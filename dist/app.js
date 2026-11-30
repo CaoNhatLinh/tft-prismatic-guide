@@ -6,6 +6,7 @@ const $ = (selector, parent = document) => parent.querySelector(selector);
 const normalize = (value = "") => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[’']/g, "'");
 const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
 const split = (value = "") => value ? value.split("|") : [];
+const sourceFilters = { cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow" };
 const grades = { S:0, A:1, B:2, C:3, D:4 };
 const categories = { emblem:"Ấn", artifact:"Tạo tác", augment:"Lõi", gear:"Trang bị", radiant:"Đồ ánh sáng" };
 const unitIds = Object.keys(units);
@@ -37,11 +38,18 @@ const guideDetails = Object.fromEntries(playbook.guides.map(row => {
   const [id, title, damage, carries, signal, early, mid, late, caution, pivot, requirement] = row.split("~");
   return [id, { title, damage, carries:split(carries).map(unitId), signal, early, mid, late, caution, pivot:split(pivot), requirement }];
 }));
-const catalogue = [...entries, ...playbook.extra.map(entry => ({ ...entry, roster:parseBoard(entry.board), conditions:[], core:[], curated:true }))]
-  .map(entry => ({ ...entry, ...guideDetails[entry.id] }));
+const catalogue = [...entries.map(entry => ({...entry,family:"flow"})), ...playbook.extra.map(entry => ({
+  ...entry, roster:entry.roster || parseBoard(entry.board), conditions:entry.conditions || [], core:entry.core || [], curated:!entry.family
+}))].map(entry => ({
+  ...entry, ...guideDetails[entry.id],
+  sources:[...new Set([...(entry.sourceKeys || []),...(playbook.sourceRefs[entry.id] || [])])].map(key => playbook.socialSources[key]),
+  sourceRank:playbook.sourceRanks[entry.id],
+  baseTier:entry.tier, tier:playbook.tierAdjustments[entry.id] || entry.tier
+}));
 const catalogueById = Object.fromEntries(catalogue.map(entry => [entry.id, entry]));
 const sortTier = (a,b) => grades[a.tier] - grades[b.tier] || (a.curated ? 1 : 0) - (b.curated ? 1 : 0) || a.title.localeCompare(b.title,"vi");
 catalogue.sort(sortTier);
+const allTierCounts = Object.fromEntries(Object.keys(grades).map(tier => [tier,catalogue.filter(entry => entry.tier === tier).length]));
 const allPresets = Object.fromEntries(playbook.smeech.map(preset => [preset.id, preset]));
 const unitList = [...unitIds].sort((a,b) => unitLabel(a).localeCompare(unitLabel(b),"vi"));
 const keyTraits = ["Jazz","Hyperpop","Ionic Spark","Classical","K/DA","Beach Pop","Rock","True Damage","Pentakill","Heartsteel","Gu Feng","EDM"].map(traitId);
@@ -85,7 +93,7 @@ function exampleEmblem(id) {
 }
 function teamTraits(comp) {
   const emblems = exampleEmblem(comp.id);
-  return evaluate(comp.roster.map(row => makeState(row.unit,1,emblems[row.unit])));
+  return evaluate(comp.roster.map(row => makeState(row.unit,row.star,emblems[row.unit])));
 }
 function selectedTraitLabels(comp) {
   return teamTraits(comp).filter(t => t.active && !t.unique)
@@ -107,7 +115,7 @@ function readStars() {
 }
 const favorite = readStars();
 const ui = {
-  page:"", detail:null, filter:{ text:"",tier:"",pace:"",damage:"",favorite:false,smeech:false },
+  page:"", detail:null, smeechChoice:0, filter:{ text:"",tier:"",pace:"",damage:"",source:"",favorite:false,smeech:false },
   flexKind:"emblem", flexQuery:"", flexChosen:new Set(), flexAll:false, builder:{ preset:playbook.smeech[0].id, board:presetBoard(playbook.smeech[0]), level:9, collab:new Set(), locked:"", status:"" },
   unlockSearch:"", unlockCost:""
 };
@@ -146,35 +154,39 @@ function markButton(comp) {
 function compCard(comp, matchText = "") {
   const roster = [...new Set([...comp.carries, ...comp.roster.map(row => row.unit)])].filter(Boolean).slice(0,3);
   const tags = selectedTraitLabels(comp).slice(0,2);
-  const hasSmeech = Boolean(allPresets[comp.id]) || comp.roster.some(row => unitLabel(row.unit) === "Smeech");
+  const hasSmeech = usesSmeech(comp);
+  const source = comp.sources[0];
   return '<article class="comp"><button class="card-main" type="button" data-open="' + comp.id + '">' +
     '<span class="card-title-row">' + tierBadge(comp.tier) + '<span><span class="card-title">' + esc(comp.title) + '</span><span class="card-meta"><span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span>' +
-    (comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span></span></span>' +
+    (comp.ceiling && comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span></span></span>' +
     '<span class="comp-cover">' + roster.map(cover).join("") + '</span>' +
     '<span class="card-desc">' + esc(matchText || comp.signal) + '</span></button>' +
     '<div class="card-foot"><div class="card-tags">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") +
-    (hasSmeech ? '<a href="#mo-khoa/smeech/' + (allPresets[comp.id] ? comp.id : 'ionic-jazz') + '" class="tag lime">Smeech</a>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
+    (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + (source ? '<span class="tag origin" title="' + esc(source.name) + '">' + esc(source.kind === "cn" ? source.platform + " · Trung Quốc" : source.name.split(" · ")[0]) + '</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
 }
 function isReroll(comp) { return comp.pace.startsWith("reroll"); }
 function renderCatalogue() {
   const f = ui.filter;
-  getView().innerHTML = '<section class="view-section"><header class="section-head"><div><h2>Đội hình mùa 19</h2><p>Tier cơ bản · Bấm vào một bài để xem tướng, đồ và các mốc lên cấp.</p></div><span class="quiet">01/12/2026 · PBE</span></header>' +
+  getView().innerHTML = '<section class="view-section"><header class="section-head"><div><h2>Đội hình mùa 19</h2><p>Tier tham khảo PBE · Bấm vào bài để xem đội hình, trang bị và nguồn gốc.</p></div><span class="quiet">01/12/2026 · PBE</span></header>' +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
     '<button class="btn" type="button" data-clear-catalogue>Đặt lại</button></div>' +
-    '<div class="tier-bar"><span class="filter-label">Tier</span>' + [["","Tất cả"], ...Object.keys(grades).map(tier => [tier,tier])].map(([tier,label]) => chip(label,"data-tier",tier,f.tier === tier)).join("") +
-    chip("Smeech","data-catalogue-toggle","smeech",f.smeech,"action") + chip("★ Đã lưu","data-catalogue-toggle","favorite",f.favorite,"action") + '</div></div>' +
+    '<div class="tier-bar"><span class="filter-label">Tier</span>' + [["","Tất cả"], ...Object.keys(grades).map(tier => [tier,tier + " · " + allTierCounts[tier]])].map(([tier,label]) => chip(label,"data-tier",tier,f.tier === tier)).join("") +
+    chip("Smeech","data-catalogue-toggle","smeech",f.smeech,"action") + chip("★ Đã lưu","data-catalogue-toggle","favorite",f.favorite,"action") +
+    '<select class="field source-filter" id="source" aria-label="Nguồn đội hình">' + option("","Tất cả nguồn",f.source) +
+    Object.entries(sourceFilters).map(([key,label]) => option(key,label,f.source)).join("") + '</select></div></div>'  +
     '<div class="list-heading"><span id="catalogue-count" aria-live="polite"></span><a href="https://tftflow.com/tier-list/" target="_blank" rel="noopener">Cách đọc tier</a></div><div id="catalogue-grid" class="card-grid"></div></section>';
   renderCatalogueResults();
 }
 function renderCatalogueResults() {
-  const { text,tier,pace,damage,smeech,favorite:onlySaved } = ui.filter;
+  const { text,tier,pace,damage,source,smeech,favorite:onlySaved } = ui.filter;
   const terms = normalize(text.trim()).split(/\s+/).filter(Boolean);
   const comps = catalogue.filter(comp => {
     if (tier && comp.tier !== tier || damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
-    if (onlySaved && !favorite.has(comp.id) || smeech && !allPresets[comp.id] && !comp.roster.some(row => unitLabel(row.unit) === "Smeech")) return false;
-    const searchable = normalize([comp.title,comp.signal,...comp.roster.flatMap(row => [unitLabel(row.unit),...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
+    if ((onlySaved && !favorite.has(comp.id)) || (smeech && !usesSmeech(comp))) return false;
+    if (source && comp.family !== source && !comp.sources.some(entry => entry.kind === source)) return false;
+    const searchable = normalize([comp.title,comp.signal,...comp.sources.map(source => source.name),...comp.roster.flatMap(row => [unitLabel(row.unit),...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
     return terms.every(term => searchable.includes(term));
   });
   $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + catalogue.length + ' đội hình';
@@ -226,12 +238,13 @@ function detailItems(comp) {
     '<p class="subtitle">Xem gợi ý đồ trong lộ trình bên dưới.</p>';
 }
 
-function openDetail(id) {
+function openDetail(id, jumpToSmeech = false) {
   const comp = catalogueById[id];
   if (!comp) return;
   ui.detail = id;
+  ui.smeechChoice = 0;
   const currentUnlocks = activeUnlocks(comp);
-  const preset = allPresets[id];
+  const showSmeech = usesSmeech(comp);
   const tags = selectedTraitLabels(comp);
   const conditionTags = [...flexOptions.values()].filter(cond => cond.matches.has(id) && cond.kind !== "gear").slice(0,8);
   const teamText = comp.roster.map(row => unitLabel(row.unit)).join(", ");
@@ -246,19 +259,22 @@ function openDetail(id) {
     boardMarkup(comp) + '<p class="roster-text">' + esc(teamText) + '</p>' +
     '<div class="pill-row">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") + '</div>' +
     '<div class="detail-actions"><button class="btn" type="button" data-copy="' + id + '">Sao chép tên tướng</button>' +
-    (preset ? '<a class="btn primary" href="#mo-khoa/smeech/' + id + '">Bàn mở Smeech</a>' : '') + '<span id="copy-status" class="subtitle" role="status"></span></div></section>' +
+    (showSmeech ? '<button class="btn primary" type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '<span id="copy-status" class="subtitle" role="status"></span></div></section>' +
     '<section><div class="block-head"><h3>Trang bị gợi ý</h3></div>' + detailItems(comp) +
     (conditionTags.length ? '<div class="block-head spaced"><h3>Ấn, tạo tác và lõi hợp bài</h3></div><div class="pill-row">' +
     conditionTags.map(cond => '<span class="tag" title="' + esc(categories[cond.kind]) + '">' + esc(displayOption(cond.kind,cond.name)) + '</span>').join("") + '</div>' : '') + '</section></div>' +
+    (showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '') +
     '<section class="detail-section"><h3>Lộ trình trong trận</h3><div class="plan-grid">' +
     [["Đầu trận",comp.early],["Giữa trận",comp.mid],["Cuối trận",comp.late]].map(([title,note]) => '<div><h4>' + title + '</h4><p>' + esc(note) + '</p></div>').join("") + '</div>' +
     '<p class="callout"><strong>Lưu ý</strong> ' + esc(comp.caution) + '</p></section>' +
     (currentUnlocks.length ? '<section class="detail-section"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' + currentUnlocks.map(id => unlockRow(id)).join("") + '</div></section>' : '') +
     '<section class="detail-section"><h3>Hướng xoay</h3><div class="compact-links">' + comp.pivot.map(pivot => '<button class="btn" type="button" data-open="' + pivot + '">' + esc(catalogueById[pivot].title) + '</button>').join("") + '</div></section>' +
-    '<p class="source">' + (comp.curated ? 'Khung thực hành của trang. ' : 'Bàn cuối và tier tham khảo theo ảnh chụp dữ liệu PBE. ') + '<a href="' + esc(comp.url) + '" target="_blank" rel="noopener">Mở nguồn đối chiếu</a></p></div>';
+    referenceMarkup(comp) + '</div>';
+  if (showSmeech) renderInlineSmeech(comp);
   if (!dialog.open) dialog.showModal();
   $(".detail-scroll").scrollTop = 0;
   $(".close",dialog).focus();
+  if (jumpToSmeech) focusSmeech();
 }
 
 async function copyTeam(id, button) {
@@ -300,6 +316,14 @@ for (const line of playbook.flex) {
 for (const comp of catalogue) {
   for (const tag of comp.conditions) linkOption(tag.kind,tag.name,comp.id);
   for (const gear of comp.core) if (gear) linkOption("gear",gear,comp.id);
+  if (comp.family === "casita" || comp.sources.length) {
+    for (const member of comp.roster.filter(row => comp.carries.slice(0,2).includes(row.unit))) {
+      for (const item of member.items) {
+        const gear = items[item]?.name;
+        if (gear) linkOption(item.includes("_Artifact_") ? "artifact" : "gear",gear,comp.id);
+      }
+    }
+  }
 }
 
 function renderFlex() {
@@ -341,10 +365,13 @@ function renderFlexResults() {
 
 const lockedIds = unitList.filter(id => Boolean(units[id].unlock)).sort((a,b) => units[a].cost - units[b].cost || unitLabel(a).localeCompare(unitLabel(b),"vi"));
 const currentBoard = () => ui.builder.board;
-function changePreset(id) {
-  const preset = allPresets[id];
-  if (!preset) return;
-  ui.builder = { board:presetBoard(preset), preset:id, level:9, collab:new Set(), status:"" };
+function changePreset(id, variant = 0) {
+  const comp = catalogueById[id];
+  if (!comp) return;
+  const options = smeechProposals(comp);
+  const choice = options[variant] || options[0];
+  if (!choice) return;
+  ui.builder = { board:choice.board.map(member => ({...member})), preset:id, level:9, collab:new Set(), status:"", plan:choice };
 }
 function builderUnitOptions(selection = "") {
   const occupied = new Set(currentBoard().map(member => member.id));
@@ -403,7 +430,7 @@ function renderBuilderResults() {
   $("#add-unit-button").disabled = size >= level;
   $("#builder-status").textContent = ui.builder.status;
   const preset = allPresets[ui.builder.preset];
-  $("#builder-note").textContent = preset ? preset.hint : "Bạn đang thử bàn riêng. Có thể chỉnh số sao cho K/DA và đánh dấu các tướng Collab của ván.";
+  $("#builder-note").textContent = ui.builder.plan ? "Mẫu của " + catalogueById[ui.builder.preset].title + ". " + describeSmeechChange(ui.builder.plan) : preset ? preset.hint : "Bạn đang thử bàn riêng. Có thể chỉnh số sao cho K/DA và đánh dấu các tướng Collab của ván.";
 }
 function renderUnlock() {
   getView().innerHTML = '<section class="subview">' +
@@ -463,7 +490,7 @@ function route() {
   if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
   if (page === "mo-khoa") {
-    if (segments[1] === "smeech" && segments[2]) changePreset(segments[2]);
+    if (segments[1] === "smeech" && segments[2]) changePreset(segments[2],Number(segments[3]) || 0);
     renderUnlock();
     if (segments[1] === "smeech") requestAnimationFrame(() => $("#smeech-builder")?.scrollIntoView({ block:"start" }));
   }
@@ -476,6 +503,19 @@ document.addEventListener("click", e => {
   if (!b) return;
   const d = b.dataset;
   if (d.open) { openDetail(d.open); return; }
+  if (d.openSmeech) { openDetail(d.openSmeech,true); return; }
+  if (d.useSmeech) {
+    const next = "#mo-khoa/smeech/" + d.useSmeech + "/" + ui.smeechChoice;
+    if (location.hash === next) route(); else location.hash = next;
+    return;
+  }
+  if (d.jumpSmeech !== undefined) { focusSmeech(); return; }
+  if (d.smeechVariant !== undefined) {
+    ui.smeechChoice = Number(d.smeechVariant);
+    renderInlineSmeech(catalogueById[ui.detail]);
+    $("[data-smeech-variant='" + ui.smeechChoice + "']",dialog)?.focus();
+    return;
+  }
   if (d.mark) { favoriteToggle(d.mark,b); return; }
   if (d.close !== undefined) { dialog.close(); return; }
   if (d.copy) { void copyTeam(d.copy,b); return; }
@@ -490,7 +530,7 @@ document.addEventListener("click", e => {
     renderCatalogueResults();
   }
   if (d.clearCatalogue !== undefined) {
-    ui.filter = { text:"",tier:"",pace:"",damage:"",favorite:false,smeech:false };
+    ui.filter = { text:"",tier:"",pace:"",damage:"",source:"",favorite:false,smeech:false };
     renderCatalogue();
     $("#comp-search").focus();
   }
@@ -540,7 +580,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const field = e.target;
-  if (field.id === "pace" || field.id === "damage") { ui.filter[field.id] = field.value; renderCatalogueResults(); }
+  if (["pace","damage","source"].includes(field.id)) { ui.filter[field.id] = field.value; renderCatalogueResults(); }
   if (field.id === "flex-all") { ui.flexAll = field.checked; renderFlexResults(); }
   if (field.id === "unlock-cost") { ui.unlockCost = field.value; renderUnlockList(); }
   if (field.id === "board-level") { ui.builder.level = Number(field.value); renderBuilderResults(); }
@@ -567,3 +607,18 @@ dialog.addEventListener("click",event => { if (event.target === dialog) dialog.c
 window.addEventListener("hashchange",route);
 route();
 
+
+function referenceMarkup(comp) {
+  const baseUrl = comp.url;
+  const baseName = comp.family === "casita" ? "La Casita" : comp.family === "flow" ? "TFT Flow" : "Nguồn đối chiếu";
+  const rankText = comp.family ? baseName + " · Tier " + comp.baseTier : "Tier tham khảo do trang xếp";
+  return '<section class="references" aria-label="Nguồn đội hình"><h3>Nguồn & tier tham khảo</h3>' +
+    '<div class="reference-row"><span>' + esc(rankText) + '</span>' +
+    (baseUrl ? '<a href="' + esc(baseUrl) + '" target="_blank" rel="noopener">Xem khung tham chiếu</a>' : '') +
+    (comp.tier !== comp.baseTier ? '<span>Tier tổng hợp · ' + esc(comp.tier) + '</span>' : '') +
+    (comp.sourceRank ? '<a href="https://tftanalytics.com/zh-tw/set-19/tier-list" target="_blank" rel="noopener">TFT Analytics 中文 · Nhánh tương ứng ' + esc(comp.sourceRank) + '</a>' : '') + '</div>' +
+    comp.sources.map(source => '<div class="reference-row"><span class="tag origin">' + esc(source.platform) + '</span><a href="' + esc(source.url) +
+    '" target="_blank" rel="noopener">' + esc(source.name) + '</a>' +
+    (source.notes ? '<a href="' + esc(source.notes) + '" target="_blank" rel="noopener">Bản ghi đối chiếu</a>' : '') + '</div>').join("") +
+    (comp.sources.length || comp.family === "casita" ? '<p class="source">Khung đấu tham chiếu PBE. Trang bị và cách xoay có điều chỉnh cho dễ áp dụng.</p>' : '') + '</section>';
+}
