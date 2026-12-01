@@ -2,6 +2,8 @@
 
 [Mở cẩm nang ĐTCL mùa 19 trên Cloudflare](https://tft-prismatic-guide.caonhatlinh005.workers.dev/)
 
+Bốn ảnh thiết kế của giao diện sân khấu gồm [đội hình](dist/design/doi-hinh.webp), [bàn đấu và trang bị](dist/design/ban-dau.webp), [tra cứu](dist/design/tra-cuu.webp) và [xoay bài, mở khóa, mẹo chơi](dist/design/cong-cu.webp). Hình trong bản thiết kế dùng để tham khảo bố cục. Trang chạy thật lấy đội hình, tier, tướng, kỹ năng và trang bị từ dữ liệu của cẩm nang.
+
 Cẩm nang tiếng Việt để tra đội hình theo tier, xoay bài theo đồ đang có, tra tướng và trang bị hai chiều, xem combo mạnh khi gặp đúng điều kiện và tính bàn mở tướng. Mã nguồn chạy trực tiếp từ [dist/index.html](dist/index.html) trên trình duyệt. Node.js dùng để kiểm tra cú pháp và dữ liệu khi sửa repo.
 
 Khi đang làm việc trong repo TFT, nhắn **cập nhật** để rà dữ liệu hiện tại, so với website rồi thêm, sửa, hạ tier hoặc rút bài theo bằng chứng. Có thể nói rõ phạm vi như “cập nhật tạo tác và trang bị trấn phái” hoặc “cập nhật bàn mở Smeech”. [Quy tắc cho Codex](AGENTS.md) · [Skill update-tft-guide](.agents/skills/update-tft-guide/SKILL.md) · [Cách đặt skill trong repo](https://developers.openai.com/blog/skills-agents-sdk)
@@ -77,7 +79,7 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 - **Mục tiêu sao.** `strategies.reroll[id]` có nhóm ưu tiên 3★ và nhóm đuổi khi gần đủ bản sao, đều dùng tên tướng ngăn bởi `|`. `compStars()` đối chiếu đội hình thật và đánh dấu 2★ cho các chủ lực và tank quan trọng còn lại. `teamBoard()` dùng mục tiêu chính, mốc nâng 2★ hoặc số sao trong roster để tính các mốc hiện trên bàn.
 - **Gợi ý theo nguồn.** Bản ghi điều kiện có `kind` và `name`. Hàng gợi ý xoay có dạng `kind~name~giải thích~id1|id2`. Cùng một món ở nhiều bài được gom theo khóa loại + tên chuẩn hóa. Thay đổi alias, nhóm đồ hay tên hiển thị cần xong cả tìm kiếm Anh–Việt và liên kết mở đúng món.
 - **Tra cứu và combo.** Ưu tiên bộ đồ hợp vai trò hoặc được dùng trong bàn có nguồn. Phân biệt trong UI giữa món có trên bàn mẫu, điểm hợp từ combo, đồ thay thế, mốc hệ và gợi ý theo vai trò. Với Ấn, xác minh có mốc cộng thêm và tướng cầm chưa có hệ đó. Combo ghi lý do, điều kiện và bài liên quan, kèm một nguồn cụ thể.
-- **Ảnh.** Tra ID và ảnh thật trong dữ liệu phiên bản tương ứng. Lấy URL ảnh gốc từ metadata Riot hoặc thuộc tính srcset đã quan sát trong index. Lõi có thể đối chiếu [index TFT Flow](https://tftflow.com/augments/set19) khi một CDN trả thiếu ảnh. Dùng ảnh cục bộ trong repo và kiểm tra ảnh mở được. Hình mùa lấy từ [bài giới thiệu Riot](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/). Phông giao diện theo [Be Vietnam Pro và Manrope](https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap).
+- **Ảnh.** Tra ID và ảnh thật trong dữ liệu phiên bản tương ứng. Lấy URL ảnh gốc từ metadata Riot hoặc thuộc tính srcset trong [danh mục tướng](https://beta.tft.tools/info/units). Bộ ảnh lớn nằm trong `dist/assets/splashes/`, mỗi tệp WebP mang ID tướng. Ảnh nhỏ dùng trong danh sách và ô trang bị nằm trong `dist/assets/units/`. Lõi có thể đối chiếu [index TFT Flow](https://tftflow.com/augments/set19). Hình sân khấu và hậu trường được dựng riêng theo chủ đề [Nhạc Hội Muôn Màu](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/). Phông Playfair Display và Be Vietnam Pro được lưu cục bộ cùng giấy phép trong `dist/assets/fonts/`.
 
 ## Công thức đang dùng
 

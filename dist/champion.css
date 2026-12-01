@@ -48,26 +48,10 @@ a.hex.filled:focus-visible { outline-offset: 0; }
 .champion-crumb > [aria-current] { color: var(--ink); font-weight: 650; }
 .champion-combat {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: 12px;
-  margin-bottom: 12px;
 }
 .champion-combat > section { min-width: 0; }
 .champion-missing { margin-bottom: 12px; }
-.skill-panel {
-  border-top: 2px solid var(--pink);
-  background: radial-gradient(ellipse at top right, #8b3c7621, transparent 65%), var(--surface);
-}
-.skill-label {
-  margin: 0 0 .5rem;
-  font-family: Manrope, system-ui, sans-serif;
-  font-size: .69rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--pink);
-}
-.skill-panel > h3 { font-size: clamp(1.15rem, 2.1vw, 1.55rem); line-height: 1.2; }
+.skill-label { margin: 0 0 .5rem; }
 .skill-description {
   margin-top: .72rem;
   max-width: 70ch;
@@ -76,7 +60,6 @@ a.hex.filled:focus-visible { outline-offset: 0; }
   overflow-wrap: anywhere;
 }
 .skill-description p + p { margin-top: .55rem; }
-.stat-panel { border-top: 2px solid var(--lime); }
 .stat-panel > header { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
 .base-star {
   padding: .1rem .36rem;
@@ -105,10 +88,189 @@ a.hex.filled:focus-visible { outline-offset: 0; }
 .champion-stats dd small { color: var(--muted); font-size: .64rem; font-weight: 500; white-space: nowrap; }
 .champion-stats dd .stat-unknown { font-size: .7rem; white-space: normal; }
 .champion-source { display: inline-block; margin-top: .8rem; font-size: .72rem; }
-@media (max-width: 850px) {
-  .champion-combat { grid-template-columns: 1fr; }
-}
 @media (max-width: 440px) {
   .champion-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reference-toolbar:has(.champion-crumb) { flex-wrap: wrap; }
+}
+
+.reference-profile .unit-feature {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin-bottom: 0;
+  border: 1px solid var(--desk-line);
+  border-bottom: 2px solid var(--champagne, #edcea6);
+  color: var(--desk-ink);
+  background: linear-gradient(90deg, #10152cf5, #11162eae 65%, #191b3099),
+    var(--venue-image, none) center 48% / cover, #161a2f;
+}
+.champion-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  align-items: center;
+  padding: 0;
+}
+.champion-intro { position: relative; z-index: 1; min-width: 0; padding: clamp(18px, 3.3vw, 46px); }
+.profile-label, .reference-profile .skill-label {
+  color: var(--champagne, #edcea6);
+  font-family: inherit;
+  font-weight: 750;
+  font-size: .69rem;
+  line-height: 1.45;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.reference-profile .unit-feature h2 {
+  margin: 6px 0 8px;
+  color: var(--desk-ink);
+  font: 700 clamp(2.25rem, 5vw, 4.9rem)/1.01 var(--desk-title);
+  overflow-wrap: anywhere;
+  letter-spacing: -.038em;
+}
+.profile-role { color: #e5d6ca; font-size: .92rem; }
+.profile-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--desk-muted);
+  font-size: .8rem;
+}
+.profile-traits li { padding-left: 8px; border-left: 2px solid #ac92a6; }
+.champion-screen {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: stretch;
+  align-self: stretch;
+  min-width: 0;
+  background: #0f1625;
+  mask-image: linear-gradient(90deg, transparent, black 15%);
+}
+.champion-screen > .portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 176 / 78;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+.champion-screen .portrait-lock-icon { width: 26px; inset: 9px 9px auto auto; }
+.champion-feature .unlock-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px clamp(16px, 3.3vw, 46px);
+  background: #171e30f0;
+  border-top: 1px solid var(--desk-line);
+  color: #e5dfdc;
+  font-size: .86rem;
+}
+.champion-feature .unlock-tip > .portrait-lock-icon { flex: none; width: 18px; height: 18px; }
+.champion-feature .unlock-tip > strong { flex: none; margin: 0; color: var(--champagne, #edcea6); }
+.reference-profile .champion-combat {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 0;
+  margin: 0;
+  background: var(--desk-surface);
+  border: 1px solid var(--desk-line);
+  border-top: 0;
+}
+.reference-profile .champion-combat > .module,
+.reference-profile .stat-panel,
+.reference-profile .unit-detail-grid > .module,
+.reference-profile .detail-section {
+  padding: clamp(17px, 2vw, 29px);
+  clip-path: none;
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface);
+}
+.reference-profile .champion-combat > .module { border: 0; background: none; }
+.reference-profile .champion-combat .skill-panel { border-left: 1px solid var(--desk-line); }
+.reference-profile .verdict > h3, .reference-profile .stat-panel h3,
+.reference-profile .unit-detail-grid h3, .reference-profile .detail-section h3 {
+  font: 700 1.29rem/1.2 var(--desk-title);
+  color: var(--desk-ink);
+}
+.reference-profile .verdict .subtitle { margin: 5px 0; font-size: .81rem; }
+.reference-profile .verdict > .item-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 7px;
+  margin: 15px 0 8px;
+}
+.reference-profile .verdict > .item-strip .item-link {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--desk-ink);
+  font-size: .81rem;
+  line-height: 1.32;
+}
+.reference-profile .verdict > .item-strip .item-link:hover { color: var(--champagne, #edcea6); text-decoration: underline; }
+.reference-profile .verdict > .item-strip .loot-icon { width: 48px; height: 48px; }
+.reference-profile .skill-panel > h3 {
+  font: 700 clamp(1.27rem, 2.2vw, 1.7rem)/1.2 var(--desk-title);
+  color: var(--desk-ink);
+}
+.reference-profile .skill-description { line-height: 1.6; }
+.reference-profile .stat-panel { margin: 13px 0; }
+.reference-profile .champion-stats { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.reference-profile .champion-stats dt { color: var(--desk-muted); line-height: 1.5; }
+.reference-profile .champion-stats dd { color: var(--desk-ink); font-size: 1.14rem; }
+.reference-profile .unit-detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reference-profile .unit-detail-grid .item-link {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+}
+.reference-profile .unit-detail-grid .item-link:hover { color: var(--champagne, #edcea6); text-decoration: underline; }
+.reference-profile .equipment-feature {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(20px, 3.5vw, 46px);
+}
+.equipment-emblem {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: clamp(6px, 1.15vw, 14px);
+  border: 1px solid #b7a1788c;
+  background: #101426b8;
+}
+.equipment-emblem .loot-icon { width: clamp(50px, 7vw, 92px); height: auto; }
+.equipment-intro { min-width: 0; }
+.equipment-intro .item-note { max-width: 75ch; margin-top: 10px; font-size: .87rem; color: #dadbe4; }
+.reference-profile .item-detail-actions {
+  margin: 0;
+  padding: 13px clamp(14px, 2.2vw, 29px);
+  background: var(--desk-surface);
+  border: 1px solid var(--desk-line);
+  border-top: 0;
+}
+@media (max-width: 800px) {
+  .reference-profile .unit-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .champion-feature { grid-template-columns: minmax(0, 1fr); }
+  .champion-screen { grid-row: 1; mask-image: none; }
+  .champion-intro { padding: 15px 17px 16px; }
+  .profile-traits { margin-top: 9px; }
+  .champion-feature .unlock-tip { align-items: flex-start; }
+  .reference-profile .champion-combat, .reference-profile .unit-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .reference-profile .champion-combat .skill-panel { border: 0; border-top: 1px solid var(--desk-line); }
+  .reference-profile .equipment-feature h2 { font-size: clamp(1.65rem, 6.3vw, 2.35rem); }
+  .reference-profile .champion-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

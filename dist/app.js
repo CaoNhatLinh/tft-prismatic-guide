@@ -130,12 +130,15 @@ const ui = {
 const getView = () => $("#view");
 const dialog = $("#comp-detail");
 
-function favoriteToggle(id, button) {
+function favoriteToggle(id) {
   if (favorite.has(id)) favorite.delete(id); else favorite.add(id);
   try { localStorage.setItem("prismatic-favorites",JSON.stringify([...favorite])); } catch { /* use in-memory state */ }
-  button.setAttribute("aria-pressed",String(favorite.has(id)));
-  button.setAttribute("aria-label",favorite.has(id) ? "Bỏ lưu " + catalogueById[id].title : "Lưu " + catalogueById[id].title);
-  button.textContent = favorite.has(id) ? "★" : "☆";
+  const saved = favorite.has(id);
+  for (const button of document.querySelectorAll('[data-mark="' + id + '"]')) {
+    button.setAttribute("aria-pressed",String(saved));
+    button.setAttribute("aria-label",(saved ? "Bỏ lưu " : "Lưu ") + catalogueById[id].title);
+    button.textContent = saved ? "★" : "☆";
+  }
   if (ui.page === "doi-hinh" && ui.filter.favorite && dialog.open === false) renderCatalogueResults();
 }
 function option(value, label, current = "") {
@@ -158,25 +161,28 @@ function markButton(comp) {
   const saved = favorite.has(comp.id);
   return '<button class="mark" type="button" data-mark="' + comp.id + '" aria-label="' + (saved ? 'Bỏ lưu ' : 'Lưu ') + esc(comp.title) + '" aria-pressed="' + saved + '">' + (saved ? '★' : '☆') + '</button>';
 }
+function splashPath(id) {
+  return "assets/splashes/" + id + ".webp";
+}
 function compCard(comp, matchText = "") {
-  const roster = [...new Set([...comp.carries, ...comp.roster.map(row => row.unit)])].filter(Boolean).slice(0,3);
+  const roster = [...new Set([...comp.carries, ...comp.roster.map(row => row.unit)])].filter(id => units[id]);
   const tags = selectedTraitLabels(comp).slice(0,2);
   const goals = compStars(comp).filter(row => row.priority === "main").slice(0,2);
   const hasSmeech = usesSmeech(comp);
-  const source = comp.sources[0];
-  return '<article class="comp"><button class="card-main" type="button" data-open="' + comp.id + '">' +
-    '<span class="card-title-row">' + tierBadge(comp.tier) + '<span><span class="card-title">' + esc(comp.title) + '</span><span class="card-meta"><span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span>' +
-    (comp.ceiling && comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span></span></span>' +
-    '<span class="comp-cover">' + roster.map(cover).join("") + '</span>' +
-    '<span class="card-desc">' + esc(matchText || comp.signal) + '</span></button>' +
+  const art = roster[0] ? splashPath(roster[0]) : "assets/venue.webp";
+  return '<article class="comp album-card"><button class="card-main" type="button" data-open="' + comp.id + '" aria-label="Xem đội hình ' + esc(comp.title) + '">' +
+    '<span class="album-art"><img src="' + esc(art) + '" alt="" loading="lazy" decoding="async" width="900" height="400">' + tierBadge(comp.tier) + '</span>' +
+    '<span class="album-label"><span class="card-title">' + esc(comp.title) + '</span><span class="card-meta"><span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span>' +
+    (comp.ceiling && comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span>' +
+    '<span class="card-desc">' + esc(matchText || comp.signal) + '</span><span class="comp-cover">' + roster.slice(0,5).map(cover).join("") + '</span></span></button>' +
     '<div class="card-foot"><div class="card-tags">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") +
     goals.map(({id,star}) => '<span class="tag star-tag">' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
-    (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + (source ? '<span class="tag origin" title="' + esc(source.name) + '">' + esc(source.kind === "cn" ? source.platform + " · Trung Quốc" : source.name.split(" · ")[0]) + '</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
+    (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech ↗</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
 }
 function isReroll(comp) { return comp.pace.startsWith("reroll"); }
 function renderCatalogue() {
   const f = ui.filter;
-  getView().innerHTML = '<section class="view-section"><header class="section-head"><div><h2>Đội hình mùa 19</h2><p>Tier tham khảo PBE · Bấm vào bài để xem đội hình, trang bị và nguồn gốc.</p></div><span class="quiet">01/12/2026 · PBE</span></header>' +
+  getView().innerHTML = '<section class="view-section venue-catalogue"><header class="section-head"><h2>Đội hình mùa 19</h2><span class="section-rule" aria-hidden="true"></span><span class="quiet">Tier tham khảo PBE</span></header>' +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
@@ -203,11 +209,11 @@ function renderCatalogueResults() {
 }
 
 
-function portrait(id, width = 38) {
+function portrait(id, width = 38, imagePath) {
   const unit = units[id];
   const height = Math.round(width * unitArtHeight / unitArtWidth);
   const frame = "portrait cost-" + unit.cost;
-  const image = '<img class="' + (unit.unlock ? "portrait-art" : frame) + '" src="' + esc(unit.image) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
+  const image = '<img class="' + (unit.unlock ? "portrait-art" : frame) + '" src="' + esc(imagePath || unit.image) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
   if (!unit.unlock) return image;
   return '<span class="' + frame + ' portrait-locked" style="--portrait-width:' + width + 'px" role="img" aria-label="Cần mở khóa" title="' +
     esc(unlockText(id) || "Cần mở khóa trong trận") + '">' + image + portraitLockIcon() + '</span>';
@@ -226,23 +232,38 @@ function itemIcon(id) {
   return item.image ? '<img src="' + item.image + '" alt="' + label + '" title="' + label + '" width="17" height="17">' : "";
 }
 
-function boardMarkup(comp,goals) {
-  const positions = new Map(comp.roster.map(member => [member.position,member]));
-  const emblems = exampleEmblem(comp.id);
+function arenaPortrait(id) {
+  const name = unitLabel(id);
+  const initials = name.split(/\s+/).slice(0,2).map(word => word[0]).join("");
+  const photo = units[id].image;
+  return '<span class="stage-initials" aria-hidden="true">' + esc(initials) + '</span>' +
+    (photo ? '<span class="stage-photo" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(splashPath(id))) + '),url(' + esc(JSON.stringify(photo)) + ')"></span>' : '');
+}
+
+function boardMarkup(roster,goals,emblems) {
+  const positions = new Map(roster.map(member => [member.position,member]));
   const stars = new Map(goals.map(row => [row.id,row]));
-  return '<div class="arena" aria-label="Sơ đồ xếp đội, hàng trước đến hàng sau">' +
+  return '<div class="tactical-stage"><div class="arena-scroll" role="group" aria-label="Sơ đồ xếp đội, từ hàng trước đến hàng sau">' +
+    '<div class="arena-floor"><div class="stage-edge"><span>Tuyến trước</span></div><div class="arena-rink">' +
     Array.from({length:4}, (_, row) => '<div class="arena-row">' + Array.from({length:7},(_,col) => {
       const member = positions.get(row * 7 + col);
-      if (!member) return '<div class="hex empty-hex" aria-hidden="true"></div>';
+      if (!member) return '<span class="hex empty-hex" aria-hidden="true"><span class="stage-core"></span></span>';
       const id = member.unit;
+      const name = unitLabel(id);
       const badge = stars.get(id);
       const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
       const gear = (emblem ? optionImage(emblem,15) : "") + member.items.map(itemIcon).join("");
-      const starMark = badge ? '<span class="hex-stars ' + (badge.priority === "optional" ? "optional" : "") + '">' + badge.star + '★</span>' : "";
-      return '<a class="hex filled" href="' + unitRoute(id) + '" title="' + esc(unitLabel(id) + (badge ? " · Mục tiêu " + badge.star + "★" : "")) + '">' + portrait(id,60) +
-        '<small class="hex-name">' + esc(unitLabel(id)) + '</small>' +
-        (gear || starMark ? '<div class="hex-meta">' + (gear ? '<span class="hex-items">' + gear + '</span>' : "") + starMark + '</div>' : "") + '</a>';
-    }).join("") + '</div>').join("") + '</div>';
+      const label = [name, "Hàng " + (row + 1) + ", cột " + (col + 1), units[id].cost + " vàng",
+        units[id].unlock && "Cần mở khóa", badge && (badge.priority === "optional" ? "Tùy chọn " : "") + badge.star + " sao",
+        emblem && displayOption(emblem.kind,emblem.name), ...member.items.filter(key => items[key]).map(key => itemName(items[key].name))
+      ].filter(Boolean).join(" · ");
+      return '<a class="hex filled cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+        '<span class="stage-core">' + arenaPortrait(id) + '</span>' +
+        (badge ? '<span class="hex-stars' + (badge.priority === "optional" ? ' optional' : '') + '" aria-hidden="true">' + '★'.repeat(badge.star) + '</span>' : '') +
+        (units[id].unlock ? portraitLockIcon() : '') +
+        '<small class="hex-name' + (name.length > 11 ? ' long-name' : '') + '">' + esc(name) + '</small>' +
+        (gear ? '<span class="hex-items" aria-hidden="true">' + gear + '</span>' : '') + '</a>';
+    }).join("") + '</div>').join("") + '</div><div class="stage-edge"><span>Tuyến sau</span></div></div></div></div>';
 }
 
 function unlockRow(id, links = false) {
@@ -266,7 +287,7 @@ function detailItems(comp) {
     const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
     const swaps = compItemSwaps(id,member.items);
     const special = member.items.filter(key => !referenceForBoardItem(key) && items[key]);
-    return '<article class="equipment-row"><a class="equipment-unit" href="' + unitRoute(id) + '">' + portrait(id,34) +
+    return '<article class="equipment-row"><a class="equipment-unit" href="' + unitRoute(id) + '"><span class="stage-holder cost-' + units[id].cost + '">' + arenaPortrait(id) + (units[id].unlock ? portraitLockIcon() : '') + '</span>' +
       '<b>' + esc(unitLabel(id)) + '</b></a><div class="equipment-items">' +
       [...(emblem ? [emblem] : []),...equipped].map(record => itemLink(record,24)).join("") +
       special.map(key => '<span class="item-link">' + itemIcon(key) + esc(itemName(items[key].name)) + '</span>').join("") + '</div>' +
@@ -285,20 +306,23 @@ function openDetail(id, jumpToSmeech = false) {
   const goals = compStars(comp);
   const teamText = comp.roster.map(row => unitLabel(row.unit)).join(", ");
   const cost = boardSize(comp.roster.map(row => makeState(row.unit)));
+  const headliner = comp.carries.find(id => units[id]) || comp.roster[0]?.unit;
   $("#detail-body").innerHTML =
-    '<header class="detail-head">' + tierBadge(comp.tier) + '<div><p class="eyebrow">' + esc(playbook.paces[comp.pace] + " · " + comp.damage) + '</p>' +
-    '<h2 id="detail-title">' + esc(comp.title) + '</h2></div><div class="detail-tools">' + markButton(comp) +
+    '<header class="detail-head">' +
+    (headliner ? '<span class="detail-headliner-art" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(splashPath(headliner))) + ')"></span>' : '') +
+    '<div class="detail-headline"><div class="detail-meta">' + tierBadge(comp.tier) + '<p class="eyebrow">' + esc(playbook.paces[comp.pace] + " · " + comp.damage) + '</p></div>' +
+    '<h2 id="detail-title">' + esc(comp.title) + '</h2>' +
+    '<div class="detail-traits">' + tags.map(tag => '<span>' + esc(tag) + '</span>').join("") + '</div></div><div class="detail-tools">' + markButton(comp) +
     '<button type="button" class="btn close" data-close aria-label="Đóng đội hình">×</button></div></header>' +
     '<div class="detail-scroll"><div class="detail-intro"><p>' + esc(comp.signal) + '</p>' +
     (comp.requirement ? '<p class="callout warn"><strong>Điều kiện</strong> ' + esc(comp.requirement) + '</p>' : '') + '</div>' +
-    '<div class="detail-grid"><section><div class="block-head"><h3>Bàn đấu cuối</h3><span class="tag">' + cost + ' ô</span></div>' +
-    boardMarkup(comp,goals) + '<p class="roster-text">' + esc(teamText) + '</p>' +
-    '<div class="pill-row">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") + '</div>' +
+    '<div class="detail-grid"><section class="stage-position-panel"><div class="block-head"><h3>Bàn đấu cuối</h3><span class="tag">' + cost + ' ô</span></div>' +
+    boardMarkup(comp.roster,goals,exampleEmblem(comp.id)) + '<p class="roster-text">' + esc(teamText) + '</p>' +
     '<div class="detail-actions"><button class="btn" type="button" data-copy="' + id + '">Sao chép tên tướng</button>' +
     (showSmeech ? '<button class="btn primary" type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '<span id="copy-status" class="subtitle" role="status"></span></div></section>' +
-    '<section><div class="block-head"><h3>Trang bị gợi ý</h3></div>' + detailItems(comp) + '</section></div>' +
+    '<section class="stage-loadout-panel"><div class="block-head"><h3>Trang bị gợi ý</h3></div>' + detailItems(comp) + goalMarkup(goals) + '</section></div>' +
     (showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '') +
-    goalMarkup(goals) + conditionPanel(comp) +
+    conditionPanel(comp) +
     '<section class="detail-section"><h3>Lộ trình trong trận</h3><div class="plan-grid">' +
     [["Đầu trận",comp.early],["Giữa trận",comp.mid],["Cuối trận",comp.late]].map(([title,note]) => '<div><h4>' + title + '</h4><p>' + esc(note) + '</p></div>').join("") + '</div>' +
     '<p class="callout"><strong>Lưu ý</strong> ' + esc(comp.caution) + '</p></section>' +
@@ -375,18 +399,35 @@ for (const record of referenceByKey.values()) {
 buildLoadouts();
 for (const record of flexOptions.values()) record.rank = sourceRanking(record);
 
+function routeTeamRow(comp, matchText = "") {
+  const roster = [...new Set([...comp.carries,...comp.roster.map(member => member.unit)])];
+  const stars = compStars(comp).filter(member => member.priority === "main").slice(0,2);
+  const source = comp.sources[0];
+  return '<article class="route-team">' +
+    '<div class="route-team-top">' + tierBadge(comp.tier) + '<div><h4><button type="button" data-open="' + comp.id + '">' + esc(comp.title) + '</button></h4>' +
+    '<p>' + [playbook.paces[comp.pace],comp.damage,...selectedTraitLabels(comp).slice(0,2)].filter(Boolean).map(esc).join(" · ") + '</p></div>' + markButton(comp) + '</div>' +
+    '<div class="route-team-roster">' + roster.map(id => '<a href="' + unitRoute(id) + '" title="Tra ' + esc(unitLabel(id)) + '">' + portrait(id,88) + '<span>' + esc(unitLabel(id)) + '</span></a>').join("") + '</div>' +
+    '<p class="route-team-signal">' + esc(matchText || comp.signal) + '</p><div class="route-team-foot">' +
+    stars.map(({id,star}) => '<span>' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
+    (comp.ceiling && comp.ceiling !== comp.tier ? '<span>Trần ' + esc(comp.ceiling) + '</span>' : '') +
+    (comp.requirement ? '<span>Có điều kiện</span>' : '') +
+    (source ? '<span>' + esc(source.kind === "cn" ? source.platform + " · Trung Quốc" : source.name.split(" · ")[0]) + '</span>' : '') +
+    (usesSmeech(comp) ? '<button class="text-btn" type="button" data-open-smeech="' + comp.id + '">Mở Smeech</button>' : '') +
+    '<button class="text-btn route-team-open" type="button" data-open="' + comp.id + '">Xem đội hình <span aria-hidden="true">↗</span></button></div></article>';
+}
+
 function renderFlex() {
-  getView().innerHTML = '<section class="subview">' +
-    pageHeading("LINH HOẠT TRONG TRẬN","Xoay bài theo đồ","Chọn món bạn đang có để xem bài phù hợp.") +
-    '<div class="flex-layout"><div class="module"><div class="block-head"><h3>Đồ và lõi đang có</h3><button class="btn" type="button" data-clear-flex>Xóa lựa chọn</button></div>' +
-    '<div class="tier-bar option-tabs">' + Object.entries(referenceKinds).map(([kind,title]) => chip(title,"data-flex-tab",kind,ui.flexKind === kind)).join("") + '</div>' +
+  getView().innerHTML = '<section class="subview utility-route flex-route">' +
+    '<header class="utility-hero"><h2>Tìm hướng xoay</h2><p>Chọn đồ, ấn hoặc lõi đang có để tìm đội hình phù hợp.</p></header>' +
+    '<div class="inventory-layout"><section class="inventory-tray"><h3>Đồ và lõi đang có</h3>' +
+    '<div class="option-tabs route-tabs" role="group" aria-label="Loại đồ và lõi">' + Object.entries(referenceKinds).map(([kind,title]) => chip(title,"data-flex-tab",kind,ui.flexKind === kind)).join("") + '</div>' +
     '<div class="armory-filter-grid ' + (ui.flexKind === "augment" ? 'with-rarity' : '') + '">' +
     searchInput("flex-search",ui.flexQuery,"Tìm theo tên tiếng Việt hoặc tiếng Anh") +
     '<select class="field" id="flex-tier" aria-label="Tier đồ và lõi">' + rankOptions(ui.flexTier) + '</select>' +
     (ui.flexKind === "augment" ? '<select class="field" id="flex-rarity" aria-label="Bậc lõi">' + rarityOptions(ui.flexRarity) + '</select>' : '') +
-    '</div>' + referenceTierHelp() + '<div class="option-grid ranked-flex" id="options-list"></div></div>' +
-    '<aside class="module flex-selection"><h3>Đã chọn</h3><div id="selected-options"></div></aside></div>' +
-    '<div class="block-head flex-result-title"><div><h3>Hướng chơi gợi ý</h3><p class="subtitle" id="flex-count" aria-live="polite"></p></div><label class="label-toggle"><input type="checkbox" id="flex-all"' + (ui.flexAll ? ' checked' : '') + '> Khớp toàn bộ</label></div><div class="card-grid" id="flex-results"></div></section>';
+    '</div>' + referenceTierHelp() + '<div class="option-grid ranked-flex" id="options-list" role="region" aria-label="Khay đồ và lõi" tabindex="0"></div></section>' +
+    '<aside class="inventory-selection"><div class="block-head"><h3>Đã chọn</h3><button class="text-btn" type="button" data-clear-flex>Xóa lựa chọn</button></div><div id="selected-options" aria-live="polite"></div></aside></div>' +
+    '<section class="route-shortlist"><div class="block-head flex-result-title"><div><h3>Hướng chơi gợi ý</h3><p class="subtitle" id="flex-count" aria-live="polite"></p></div><label class="label-toggle"><input type="checkbox" id="flex-all"' + (ui.flexAll ? ' checked' : '') + '> Khớp toàn bộ</label></div><div class="route-team-list" id="flex-results"></div></section></section>';
   renderFlexOptions();
   renderFlexResults();
 }
@@ -406,7 +447,7 @@ function renderFlexResults() {
     ["ionic-jazz","classical-jhin","choreographer-ahri"].map(id => ({ comp:catalogueById[id],hits:[] }));
   matches.sort((a,b) => b.hits.length - a.hits.length || sortTier(a.comp,b.comp));
   $("#flex-count").textContent = selected.length ? matches.length + (ui.flexAll ? " bài khớp toàn bộ lựa chọn" : " bài có ít nhất một lựa chọn phù hợp") : "Ba hướng dễ giữ đồ khi chưa chốt";
-  $("#flex-results").innerHTML = matches.length ? matches.map(({comp,hits}) => compCard(comp,hits.length ?
+  $("#flex-results").innerHTML = matches.length ? matches.map(({comp,hits}) => routeTeamRow(comp,hits.length ?
     "Hợp " + hits.length + "/" + selected.length + " · " + hits.map(e => displayOption(e.kind,e.name)).join(", ") : "")).join("") :
     '<p class="empty">Chưa có bài phù hợp. Có thể thử đồ khác hoặc mở toàn bộ đội hình.</p>';
 }
@@ -455,6 +496,25 @@ function builderSuggestions(normal) {
   return picks.length ? '<div class="suggestions"><h4>Tướng có thể kích thêm hệ</h4><div class="pill-row">' +
     picks.map(({id,gain}) => '<button class="chip" type="button" data-suggest-unit="' + id + '">' + esc(unitLabel(id)) + ' · +' + gain + '</button>').join("") + '</div></div>' : "";
 }
+function smeechBoardMarkup(board,presetId) {
+  const presetPositions = new Map(catalogueById[presetId]?.roster.map(member => [member.unit,member.position]));
+  const occupied = new Set(board.filter(member => presetPositions.has(member.id)).map(member => presetPositions.get(member.id)));
+  const rangeStats = window.CHAMPION_DETAILS.byId;
+  const frontCells = [3,2,4,1,5,0,6,10,9,11,8,12,7,13];
+  const backCells = [21,27,22,26,23,25,24,14,20,15,19,16,18,17];
+  const roster = board.map(member => {
+    let position = presetPositions.get(member.id);
+    if (position === undefined) {
+      const ranged = (rangeStats[member.id]?.stats?.range || 1) >= 3;
+      position = (ranged ? [...backCells,...frontCells] : [...frontCells,...backCells]).find(cell => !occupied.has(cell));
+      occupied.add(position);
+    }
+    return {unit:member.id,position,items:[]};
+  });
+  const stars = board.filter(member => member.star > 1);
+  const emblems = Object.fromEntries(board.filter(member => member.emblem).map(member => [member.id,member.emblem]));
+  return '<h4>Vị trí gợi ý</h4>' + boardMarkup(roster,stars,emblems);
+}
 function renderBuilderResults() {
   const board = currentBoard();
   const level = ui.builder.level;
@@ -466,6 +526,7 @@ function renderBuilderResults() {
     "Đủ điều kiện tộc/hệ và cấp. Giữ đội hình này để hoàn tất trong trận." : "Cần kích thêm " + (requiredTraits - normal) + " hệ thường.";
   const standard = report.filter(trait => !trait.unique);
   const unique = report.filter(trait => trait.unique);
+  $("#builder-board").innerHTML = smeechBoardMarkup(board,ui.builder.preset);
   $("#builder-roster").innerHTML = board.length ? board.map(builderRow).join("") : '<p class="empty">Bàn trống. Chọn một tướng hoặc một khung mẫu.</p>';
   $("#builder-progress").innerHTML = '<div class="block-head"><h3>Số hệ tính cho Smeech</h3><span class="tag ' + (ready ? "lime" : "warn") + '">' + (ready ? "Đủ điều kiện" : "Chưa đủ") + '</span></div>' +
     '<div class="big-count"><strong>' + normal + '</strong><span> / 9</span></div><progress max="9" value="' + Math.min(normal,9) + '" aria-label="Số hệ mở Smeech"></progress><p class="subtitle">' + esc(explanation) + '</p>' +
@@ -482,37 +543,37 @@ function renderBuilderResults() {
   $("#builder-note").textContent = ui.builder.plan ? "Mẫu của " + catalogueById[ui.builder.preset].title + ". " + describeSmeechChange(ui.builder.plan) : preset ? preset.hint : "Bạn đang thử bàn riêng. Có thể chỉnh số sao cho K/DA và đánh dấu các tướng Collab của ván.";
 }
 function renderUnlock(showBuilder) {
-  const tabs = '<div class="reference-tabs" role="navigation" aria-label="Mở khóa">' +
-    '<a class="ref-tab" href="#mo-khoa"' + (showBuilder ? '' : ' aria-current="page"') + '>Điều kiện mở khóa</a>' +
-    '<a class="ref-tab" href="#mo-khoa/smeech"' + (showBuilder ? ' aria-current="page"' : '') + '>Bàn mở Smeech</a></div>';
-  const heading = showBuilder
-    ? pageHeading("MỞ KHÓA", "Bàn mở Smeech", "Thử khung cấp 9, điều chỉnh số sao và ấn để kích đủ 9 tộc hệ.")
-    : pageHeading("MỞ KHÓA", "Điều kiện mở khóa tướng", "Tra nhiệm vụ và các đội hình dùng tướng đó.");
-  getView().innerHTML = '<section class="subview">' + heading + tabs +
+  const tabs = '<nav class="route-tabs" aria-label="Mở khóa">' +
+    '<a href="#mo-khoa"' + (showBuilder ? '' : ' aria-current="page"') + '>Nhiệm vụ mở khóa</a>' +
+    '<a href="#mo-khoa/smeech"' + (showBuilder ? ' aria-current="page"' : '') + '>Bàn mở Smeech</a></nav>';
+  const heading = '<header class="utility-hero"><h2>' + (showBuilder ? 'Bàn mở Smeech' : 'Mở khóa tướng') + '</h2><p>' +
+    (showBuilder ? 'Thử khung cấp 9, điều chỉnh số sao và ấn để kích đủ 9 tộc hệ.' : 'Tra điều kiện mở tướng và tìm đội hình dùng từng tướng.') + '</p></header>';
+  getView().innerHTML = '<section class="subview utility-route unlock-route">' + heading + tabs +
     (showBuilder ? builderPanel() : unlockPanel()) + '</section>';
   if (showBuilder) renderBuilderResults();
   else renderUnlockList();
 }
 function builderPanel() {
-  return '<div class="module" id="smeech-builder"><div class="block-head"><h3>Xếp đội</h3><button type="button" class="btn" data-reset-board>Bàn trống</button></div>' +
+  return '<div class="tactics-planner" id="smeech-builder"><div class="block-head"><h3>Xếp đội mở Smeech</h3><button type="button" class="btn" data-reset-board>Bàn trống</button></div>' +
   '<div class="preset-list">' + playbook.smeech.map(preset => chip(preset.label,"data-preset",preset.id,ui.builder.preset === preset.id)).join("") + '</div>' +
   '<p id="builder-note" class="subtitle"></p><div class="builder-layout"><div><div class="builder-controls">' +
   '<label>Cấp<select class="field" id="board-level">' + [7,8,9,10,11].map(n => option(n,"Cấp " + n,ui.builder.level)).join("") + '</select></label>' +
   '<form id="add-form"><label>Thêm tướng<select class="field" id="add-unit"></select></label><button type="submit" id="add-unit-button" class="btn primary">Thêm</button></form></div>' +
-  '<p id="builder-status" class="subtitle" role="status"></p><div id="builder-roster" class="builder-roster"></div></div>' +
+  '<p id="builder-status" class="subtitle" role="status"></p><section id="builder-board"></section><div id="builder-roster" class="builder-roster"></div></div>' +
   '<aside id="builder-progress" class="builder-progress" aria-live="polite"></aside></div></div>';
 }
 function unlockPanel() {
-  return '<div id="unit-unlocks" class="module unlock-module"><div class="block-head"><h3>Tra điều kiện mở khóa</h3><span class="tag">' + lockedIds.length + ' tướng</span></div><div class="unlock-controls">' +
+  return '<div id="unit-unlocks" class="mission-directory"><div class="block-head"><h3>Danh sách nhiệm vụ</h3><span class="subtitle" id="unlock-count" role="status"></span></div><div class="unlock-controls">' +
     searchInput("unlock-search",ui.unlockSearch,"Tìm tên tướng hoặc nhiệm vụ") +
     '<select class="field" id="unlock-cost" aria-label="Giá tướng">' + option("","Mọi mức giá",ui.unlockCost) +
     [1,2,3,4,5,7].map(cost => option(cost,cost + " vàng",ui.unlockCost)).join("") + '</select></div>' +
-    '<div id="unlock-results" class="unlock-list"></div></div>';
+    '<div class="mission-columns" aria-hidden="true"><span>Tướng</span><span>Nhiệm vụ</span><span>Đội hình liên quan</span></div><div id="unlock-results" class="unlock-list"></div></div>';
 }
 function renderUnlockList() {
   const query = normalize(ui.unlockSearch.trim());
   const matches = lockedIds.filter(id => (!ui.unlockCost || Number(ui.unlockCost) === units[id].cost) &&
     normalize(unitLabel(id) + " " + units[id].name + " " + unlockText(id)).includes(query));
+  $("#unlock-count").textContent = matches.length === lockedIds.length ? lockedIds.length + " tướng" : matches.length + " / " + lockedIds.length + " tướng";
   $("#unlock-results").innerHTML = matches.length ? matches.map(id => unlockRow(id,true)).join("") : '<p class="empty">Không tìm thấy tướng khớp bộ lọc.</p>';
 }
 function addBoardUnit(id) {
@@ -529,11 +590,20 @@ function addBoardUnit(id) {
 }
 
 function renderTips() {
-  getView().innerHTML = '<section class="subview">' +
-    pageHeading("TỪ ĐẦU ĐẾN CUỐI TRẬN","Mẹo chơi và các hướng đi","Dùng các mốc dưới đây để quyết định ghép đồ, roll, lên cấp hoặc chuyển bài.") +
-    '<div class="tip-grid">' + playbook.tips.map(([title,note]) => '<article class="module"><h3>' + esc(title) + '</h3><p>' + esc(note) + '</p></article>').join("") + '</div>' +
-    '<div class="module route-module"><div class="block-head"><h3>Ba bài để tập xoay</h3><a class="btn" href="#xoay-bai">Chọn từ đồ của bạn</a></div>' +
-    '<div class="card-grid">' + ["classical-jhin","jazz-kayle","choreographer-ahri"].map(id => compCard(catalogueById[id])).join("") + '</div></div></section>';
+  const current = Number(location.hash.split("/")[1]) || 0;
+  const showIndex = window.matchMedia?.("(min-width: 760px)")?.matches ?? true;
+  getView().innerHTML = '<section class="subview utility-route tips-route">' +
+    '<header class="utility-hero"><h2>Mẹo chơi</h2><p>Các mốc ghép đồ, roll, lên cấp và chuyển bài từ đầu đến cuối trận.</p></header>' +
+    '<div class="roadbook-layout"><nav class="roadbook-index" aria-label="Mục lục mẹo chơi"><details' + (showIndex ? ' open' : '') + '><summary>Mục lục</summary><ol>' +
+    playbook.tips.map(([title],index) => '<li><a href="#meo/' + (index + 1) + '"' + (current === index + 1 ? ' aria-current="location"' : '') + '>' + esc(title) + '</a></li>').join("") + '</ol></details></nav>' +
+    '<div class="roadbook-text">' + playbook.tips.map(([title,note],index) => '<article class="roadbook-entry" id="tip-' + (index + 1) + '"><h3 id="meo/' + (index + 1) + '" tabindex="-1">' + esc(title) + '</h3><p>' + esc(note) + '</p></article>').join("") + '</div></div>' +
+    '<section class="route-shortlist roadbook-practice"><div class="block-head"><h3>Ba bài để tập xoay</h3><a class="btn" href="#xoay-bai">Chọn từ đồ của bạn</a></div>' +
+    '<div class="route-team-list">' + ["classical-jhin","jazz-kayle","choreographer-ahri"].map(id => routeTeamRow(catalogueById[id])).join("") + '</div></section></section>';
+  const entry = current ? document.getElementById("tip-" + current) : null;
+  if (entry) requestAnimationFrame(() => {
+    entry.scrollIntoView({block:"start"});
+    entry.querySelector("h3").focus({preventScroll:true});
+  });
 }
 
 function route() {
@@ -582,7 +652,7 @@ document.addEventListener("click", e => {
     $("[data-smeech-variant='" + ui.smeechChoice + "']",dialog)?.focus();
     return;
   }
-  if (d.mark) { favoriteToggle(d.mark,b); return; }
+  if (d.mark) { favoriteToggle(d.mark); return; }
   if (d.close !== undefined) { dialog.close(); return; }
   if (d.copy) { void copyTeam(d.copy,b); return; }
   if (d.tier !== undefined) {

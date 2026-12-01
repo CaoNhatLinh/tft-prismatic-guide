@@ -52,9 +52,10 @@ function galleryMarkup(records, isPick = false) {
     if (!groups.has(group)) groups.set(group,[]);
     groups.get(group).push(record);
   }
-  return [...groups].map(([grade,list]) => '<section class="rank-group"><h4 class="rank-group-title">' +
+  const heading = isPick ? "h4" : "h3";
+  return [...groups].map(([grade,list]) => '<section class="rank-group"><' + heading + ' class="rank-group-title">' +
     (grade ? tierBadge(grade) + '<span>Tier ' + grade + '</span>' : '<span>Chưa xếp tier</span>') +
-    '<small>' + list.length + '</small></h4><div class="loot-grid">' +
+    '<small>' + list.length + '</small></' + heading + '><div class="loot-grid">' +
     list.map(entry => recordedItemCard(entry,isPick)).join("") + '</div></section>').join("");
 }
 
@@ -99,26 +100,26 @@ function goalMarkup(goals) {
 
 function renderArmory(segments) {
   const next = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
-  const titles = { tuong:"Danh sách tướng", mon:"Tra người cầm đồ", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
+  const titles = { tuong:"Thư viện tướng", mon:"Trang bị & lõi", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
   const summary = {
     tuong:"Tra kỹ năng, chỉ số, điều kiện mở khóa và trang bị cho từng tướng.",
     mon:"Chọn trang bị, tạo tác hoặc ấn để xem ai dùng tốt và đội hình nào đang dùng.",
     "xu-huong":"Số đội hình có tướng hoặc gợi ý món đó trong " + catalogue.length + " bài PBE 19.1.",
     combo:"Những tương tác đặc biệt mạnh khi gặp đúng tướng, đồ hoặc lõi."
   };
-  const tabs = '<div class="reference-tabs" role="navigation" aria-label="Tra cứu">' +
+  const tabs = '<nav class="reference-tabs library-nav" aria-label="Tra cứu">' +
     Object.entries(referenceTabs).map(([tab,name]) => '<a class="ref-tab" href="#tra-cuu/' + tab + '"' +
-      (tab === next ? ' aria-current="page"' : '') + '>' + esc(name) + '</a>').join("") + '</div>';
+      (tab === next ? ' aria-current="page"' : '') + '>' + esc(name) + '</a>').join("") + '</nav>';
   if (next === "tuong" && Object.hasOwn(units,segments[2])) {
-    getView().innerHTML = '<section class="subview reference-view">' + tabs + unitDetail(segments[2]) + '</section>';
+    getView().innerHTML = '<section class="subview reference-view reference-profile">' + tabs + unitDetail(segments[2]) + '</section>';
     return;
   }
   const record = next === "mon" && referenceById.get(decodeURIComponentSafe(segments[2]));
   if (record) {
-    getView().innerHTML = '<section class="subview reference-view">' + tabs + equipmentDetail(flexOptions.get(record.key) || {...record,matches:new Set()}) + '</section>';
+    getView().innerHTML = '<section class="subview reference-view reference-profile">' + tabs + equipmentDetail(flexOptions.get(record.key) || {...record,matches:new Set()}) + '</section>';
     return;
   }
-  getView().innerHTML = '<section class="subview reference-view">' + pageHeading("TRA CỨU MÙA 19",titles[next],summary[next]) + tabs +
+  getView().innerHTML = '<section class="subview reference-view reference-collection">' + tabs + pageHeading("TRA CỨU MÙA 19",titles[next],summary[next]) +
     '<div id="armory-view"></div></section>';
   const pane = $("#armory-view");
   if (next === "tuong") renderUnitPicker(pane);
@@ -134,10 +135,24 @@ function decodeURIComponentSafe(value) {
 
 function renderUnitPicker(pane) {
   const { unitQuery,cost } = ui.armory;
-  pane.innerHTML = '<div class="module armory-filter"><div class="armory-filter-grid">' +
+  const prices = ["","1","2","3","4","5","7"];
+  pane.innerHTML = '<div class="armory-filter roster-filter"><div class="armory-filter-grid">' +
     searchInput("unit-search",unitQuery,"Tìm tướng hoặc tộc/hệ") +
-    '<select class="field" id="unit-cost" aria-label="Giá tướng">' + option("","Mọi giá tướng",cost) +
-    [1,2,3,4,5,7].map(value => option(value,value + " vàng",cost)).join("") + '</select></div></div><div id="unit-results"></div>';
+    '<label class="roster-cost"><span>Giá tướng</span><select class="field" id="unit-cost">' +
+    prices.map(value => option(value,value ? value + " vàng" : "Mọi giá",cost)).join("") + '</select></label>' +
+    '<div class="price-band" role="radiogroup" aria-label="Giá tướng"><span aria-hidden="true">Giá tướng</span>' +
+    prices.map(value => '<label><input type="radio" name="roster-price" value="' + value + '" aria-label="' +
+      (value ? value + ' vàng' : 'Mọi giá tướng') + '"' + (value === cost ? ' checked' : '') + '><span>' +
+      (value || 'Tất cả') + '</span></label>').join("") + '</div></div></div><div id="unit-results"></div>';
+  const select = $("#unit-cost",pane);
+  const pricesBar = $(".price-band",pane);
+  pricesBar.addEventListener("change",event => {
+    select.value = event.target.value;
+    select.dispatchEvent(new Event("change",{ bubbles:true }));
+  });
+  select.addEventListener("change",() => {
+    for (const radio of pricesBar.querySelectorAll("input")) radio.checked = radio.value === select.value;
+  });
   renderUnitGrid();
 }
 
@@ -162,15 +177,16 @@ function renderUnitGrid() {
   const hasUnlocks = candidates.some(id => units[id].unlock);
   $("#unit-results").innerHTML = '<div class="list-heading"><span aria-live="polite">' + candidates.length + ' tướng</span>' +
     (hasUnlocks ? '<span class="unlock-key">' + portraitLockIcon() + 'Có điều kiện mở khóa</span>' : '') + '</div>' +
-    ([...groups].sort(([a],[b]) => a - b).map(([cost,ids]) => '<section class="rank-group"><h4 class="rank-group-title">' +
-      '<span class="cost-mark cost-' + cost + '">' + cost + ' vàng</span></h4><div class="unit-picker-grid">' +
-      ids.map(id => '<a class="unit-pick" href="' + unitRoute(id) + '">' + portrait(id,96) + '<b>' + esc(unitLabel(id)) + '</b></a>').join("") +
+    ([...groups].sort(([a],[b]) => a - b).map(([cost,ids]) => '<section class="rank-group"><h3 class="rank-group-title">' +
+      '<span class="cost-mark cost-' + cost + '">' + cost + ' vàng</span><small>' + ids.length + ' tướng</small></h3><div class="unit-picker-grid">' +
+      ids.map(id => '<a class="unit-pick cost-' + cost + '" href="' + unitRoute(id) + '">' + portrait(id,320,splashPath(id)) +
+        '<span class="unit-pick-copy"><b>' + esc(unitLabel(id)) + '</b><small>' + esc(units[id].traits.map(traitName).join(" · ")) + '</small></span></a>').join("") +
       '</div></section>').join("") || '<p class="empty">Không tìm thấy tướng khớp bộ lọc.</p>');
 }
 
 function renderEquipmentPicker(pane) {
   const { kind,itemQuery,tier,rarity } = ui.armory;
-  pane.innerHTML = '<div class="module armory-filter">' +
+  pane.innerHTML = '<div class="armory-filter gear-filter">' +
     '<div class="tier-bar option-tabs">' + Object.entries(referenceKinds).map(([key,label]) => chip(label,"data-gear-tab",key,key === kind)).join("") + '</div>' +
     '<div class="armory-filter-grid ' + (kind === "augment" ? 'with-rarity' : '') + '">' +
     searchInput("armory-search",itemQuery,"Tìm tên đồ, ấn hoặc lõi") + '<select class="field" id="armory-tier" aria-label="Tier trang bị">' + rankOptions(tier) + '</select>' +
@@ -216,20 +232,20 @@ const championStatRows = [
   ["startMana","Năng lượng đầu trận"], ["maxMana","Năng lượng tối đa"]
 ];
 
-function championCombat(id) {
+function championCombat(id, build) {
   const dataset = window.CHAMPION_DETAILS;
   const details = dataset?.byId[id];
-  if (!details) return '<p class="module champion-missing">Chưa có dữ liệu kỹ năng và chỉ số cho tướng này.</p>';
+  if (!details) return '<div class="champion-combat">' + build + '<p class="module champion-missing">Chưa có dữ liệu kỹ năng và chỉ số cho tướng này.</p></div>';
 
   const ability = details.ability;
   const paragraphs = (ability?.description || "").split(/\n+/).map(line => line.trim()).filter(Boolean);
   const stats = details.stats;
   const source = dataset.source ? '<a class="text-link champion-source" href="' + esc(dataset.source) +
     '" target="_blank" rel="noopener">' + esc(dataset.sourceLabel || "Nguồn dữ liệu") + ' ↗</a>' : "";
-  return '<div class="champion-combat"><section class="module skill-panel" aria-labelledby="ability-name">' +
+  return '<div class="champion-combat">' + build + '<section class="module skill-panel" aria-labelledby="ability-name">' +
     '<p class="skill-label">Kỹ năng</p><h3 id="ability-name">' + esc(ability?.name || unitLabel(id)) + '</h3>' +
     '<div class="skill-description">' + (paragraphs.length ? paragraphs.map(line => '<p>' + esc(line) + '</p>').join("") :
-      '<p>Chưa có mô tả kỹ năng ở bản dữ liệu này.</p>') + '</div></section>' +
+      '<p>Chưa có mô tả kỹ năng ở bản dữ liệu này.</p>') + '</div></section></div>' +
     '<section class="module stat-panel" aria-labelledby="stat-heading"><header><h3 id="stat-heading">Chỉ số cơ bản</h3>' +
     '<span class="base-star" aria-label="1 sao">1★</span></header>' +
     (stats ? '<dl class="champion-stats">' + championStatRows.map(([key,label,suffix]) => {
@@ -237,7 +253,7 @@ function championCombat(id) {
         '<small class="stat-unknown">Chưa có dữ liệu</small>';
       return '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
     }).join("") + '</dl>' :
-      '<p class="subtle">Chưa có chỉ số ở bản dữ liệu này.</p>') + source + '</section></div>';
+      '<p class="subtle">Chưa có chỉ số ở bản dữ liệu này.</p>') + source + '</section>';
 }
 
 function unitDetail(id) {
@@ -248,20 +264,23 @@ function unitDetail(id) {
   used.sort((a,b) => Number(b.carries.includes(id)) - Number(a.carries.includes(id)) || sortTier(a,b));
   const recommended = profile.builds.length ? profile.builds[0].comp : null;
   const alternativeBuild = profile.builds.find(sample => sample.records.length >= 2 && sample.records.some(record => !profile.core.includes(record)));
+  const build = '<section class="module verdict"><h3>Trang bị trấn phái</h3><p class="subtitle">' +
+    (profile.fromRole ? 'Bộ đồ theo vai trò của tướng.' : 'Bộ đồ chính để tham khảo khi vào bài.') + '</p>' +
+    itemStrip(profile.core,48) +
+    (alternativeBuild ? '<details class="alternate-build"><summary>Bộ đồ khác từ bàn mẫu</summary>' + itemStrip(alternativeBuild.records,29) +
+      sampleLinks([alternativeBuild.comp],1) + '</details>' : '') +
+    (profile.guide ? '<a class="text-link guide-link" href="' + esc(profile.guide) + '" target="_blank" rel="noopener">Nguồn build ↗</a>' : '') + '</section>';
   return '<div class="reference-toolbar"><div class="champion-crumb" role="navigation" aria-label="Đường dẫn tướng">' +
     '<a class="text-link" href="#tra-cuu/tuong">Tất cả tướng</a><span aria-hidden="true">/</span>' +
     '<span aria-current="page">' + esc(unitLabel(id)) + '</span></div>' +
     '<label><span>Đổi tướng</span><select class="field" id="inspect-unit">' +
     unitList.map(key => option(key,unitLabel(key),id)).join("") + '</select></label></div>' +
-    '<header class="unit-feature module"><div class="unit-feature-info">' + portrait(id,132) + '<div><h2>' + esc(unitLabel(id)) + '</h2><p class="subtitle">' +
-    unit.cost + ' vàng · ' + esc(roleLabel(id)) + '</p><div class="pill-row">' + unit.traits.map(key => '<span class="tag">' + esc(traitName(key)) + '</span>').join("") + '</div></div></div>' +
-    (unit.unlock ? '<p class="unlock-tip"><strong>Mở khóa</strong> ' + esc(unlockText(id)) + '</p>' : '') + '</header>' +
-    championCombat(id) + '<div class="unit-detail-grid"><section class="module verdict"><h3>Trang bị trấn phái</h3><p class="subtitle">' +
-    (profile.fromRole ? 'Bộ đồ theo vai trò của tướng.' : 'Bộ đồ chính để tham khảo khi vào bài.') + '</p>' +
-    itemStrip(profile.core,37) +
-    (alternativeBuild ? '<details class="alternate-build"><summary>Bộ đồ khác từ bàn mẫu</summary>' + itemStrip(alternativeBuild.records,29) +
-      sampleLinks([alternativeBuild.comp],1) + '</details>' : '') +
-    (profile.guide ? '<a class="text-link guide-link" href="' + esc(profile.guide) + '" target="_blank" rel="noopener">Nguồn build ↗</a>' : '') + '</section>' +
+    '<header class="unit-feature champion-feature cost-' + unit.cost + '"><div class="champion-intro"><p class="profile-label">Hồ sơ tướng</p><h2>' + esc(unitLabel(id)) + '</h2>' +
+    '<p class="profile-role">' + unit.cost + ' vàng · ' + esc(roleLabel(id)) + '</p><ul class="profile-traits">' +
+    unit.traits.map(key => '<li>' + esc(traitName(key)) + '</li>').join("") + '</ul></div>' +
+    '<div class="champion-screen">' + portrait(id,740,splashPath(id)) + '</div>' +
+    (unit.unlock ? '<p class="unlock-tip">' + portraitLockIcon() + '<strong>Mở khóa</strong><span>' + esc(unlockText(id)) + '</span></p>' : '') + '</header>' +
+    championCombat(id,build) + '<div class="unit-detail-grid">' +
     '<section class="module"><h3>Trang bị thay thế</h3>' + loadoutList(profile.alternatives,5) + '</section>' +
     '<section class="module"><h3>Tạo tác hợp</h3>' + loadoutList(picksForUnit(id,"artifact")) + '</section>' +
     '<section class="module"><h3>Ấn hợp</h3>' + loadoutList(picksForUnit(id,"emblem")) + '</section></div>' +
@@ -281,11 +300,11 @@ function equipmentDetail(record) {
   const related = [...relatedCompIds].map(id => catalogueById[id]).filter(Boolean).sort(sortTier);
   const back = referenceKinds[record.kind];
   return '<div class="reference-toolbar"><button class="text-btn" type="button" data-armory-return="' + esc(record.kind) + '">← Tất cả ' + esc(back.toLowerCase()) + '</button></div>' +
-    '<header class="unit-feature module"><div class="unit-feature-info">' + optionImage(record,76) +
-    '<div><div class="pill-row"><span class="tag">' + esc(back) + '</span>' + (record.rarity ? '<span class="tag rarity-' + record.rarity + '">' + upgradeRarity[record.rarity] + '</span>' : '') + '</div>' +
+    '<header class="unit-feature equipment-feature"><div class="equipment-emblem">' + optionImage(record,88) + '</div>' +
+    '<div class="equipment-intro"><p class="profile-label">' + esc(back) + (record.rarity ? '<span class="rarity-' + record.rarity + '"> · ' + upgradeRarity[record.rarity] + '</span>' : '') + '</p>' +
     '<h2>' + esc(label) + '</h2>' +
-    (label !== record.name ? '<p class="subtitle">' + esc(record.name) + '</p>' : '') + '</div></div>' +
-    (note ? '<p class="unlock-tip">' + esc(note) + '</p>' : '') + '</header>' +
+    (label !== record.name ? '<p class="subtitle">' + esc(record.name) + '</p>' : '') +
+    (note ? '<p class="item-note">' + esc(note) + '</p>' : '') + '</div></header>' +
     '<div class="item-detail-actions"><button type="button" class="btn" data-pick-for-flex="' + esc(record.key) + '">Dùng để tìm bài</button><a class="text-link" href="' +
     (record.kind === "augment" ? 'https://beta.tft.tools/info/augments' : 'https://beta.tft.tools/info/items') + '" target="_blank" rel="noopener">Dữ liệu PBE ↗</a></div>' +
     (record.kind !== "augment" ? '<section class="module detail-section"><div class="block-head"><h3>Tướng dùng tốt</h3><span class="subtle">' + users.length + ' gợi ý</span></div>' +
