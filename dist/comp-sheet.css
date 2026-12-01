@@ -1,0 +1,118 @@
+/* The tactical view uses a separate, quiet surface so cost, stars and tier keep their own colours. */
+#comp-detail {
+  --sheet-panel: #181a1c; --sheet-surface: #222427; --sheet-line: #404144;
+  --sheet-ink: #f6f4f0; --sheet-gold: #f7cb88; --sheet-dim: #c3c2c3;
+  width: min(1360px,calc(100% - 32px)); border: 1px solid #545250; border-radius: 9px; color: var(--sheet-ink); background: #1d1f21;
+}
+#comp-detail::backdrop { background: #080b10dd; backdrop-filter: blur(4px); }
+.sheet-head {
+  flex: none; display: flex; align-items: center; gap: clamp(12px,2.8vw,42px);
+  padding: 11px clamp(13px,2vw,26px); border-top: 2px solid #d9b578; border-bottom: 1px solid #393b3e;
+  background: linear-gradient(108deg,#29292d,#202122 65%); position: relative;
+}
+.sheet-identity { display: flex; gap: 13px; align-items: center; margin-right: auto; min-width: 0; }
+.sheet-lead { width: 63px; aspect-ratio: 1; flex: none; border-radius: 50%; overflow: hidden; border: 2px solid var(--cost,#a9aec3); background: #1e1f22; }
+.sheet-lead img { width: 100%; height: 100%; object-fit: cover; object-position: 69% 38%; }
+.sheet-head h2 { font: 700 clamp(1.24rem,1.9vw,1.78rem)/1.22 "Be Vietnam Pro",sans-serif; letter-spacing: -.04em; margin: 0; }
+.sheet-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; color: #d7d5cf; font-size: .76rem; }
+.sheet-meta span + span + span { border-left: 1px solid #5f6060; padding-left: 8px; }
+.sheet-meta .tier { width: 25px; min-width: 25px; height: 24px; font-size: .82rem; }
+.sheet-setup,.sheet-opener-slot { min-width: 0; flex: 0 1 auto; }
+.sheet-head h3 { color: #ded8c9; font: 650 .75rem/1.35 "Be Vietnam Pro",sans-serif; margin: 0 0 5px; }
+.sheet-setup ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 10px; }
+.sheet-setup li { font: 650 .72rem/1.4 "Be Vietnam Pro",sans-serif; color: #ffcf8b; border: 1px solid #8b7149; padding: 3px 6px; border-radius: 4px; position: relative; white-space: nowrap; }
+.sheet-setup li + li::before { content: "›"; color: #a7a7aa; position: absolute; left: -9px; }
+.sheet-setup li[data-setup="Item"] { border-color: #4b8d9c; color: #98e7fa; }
+.sheet-setup li[data-setup="Combat"] { border-color: #a2616a; color: #f6b5c2; }
+.sheet-setup li[data-setup="Emblem"] { border-color: #9580b2; color: #dbc1fd; }
+.sheet-tools { display: flex; gap: 5px; align-self: flex-start; }
+.sheet-tools > button { position: static; width: 33px; height: 33px; min-height: 33px; border: 1px solid #505055; border-radius: 5px; background: #292a2c; color: #f5eee3; padding: 0; font-size: 1.15rem; }
+.sheet-tools .mark[aria-pressed="true"] { color: var(--sheet-gold); }
+.sheet-tools > button:hover { background: #414040; }
+#comp-detail .detail-scroll { padding: 0 clamp(10px,1.5vw,21px) 16px; min-height: 0; background: #1d1f21; scrollbar-color: #666665 #1a1b1d; }
+.sheet-index { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px 0 8px; margin-bottom: 10px; border-bottom: 1px solid var(--sheet-line); }
+.sheet-index button,.sheet-board-foot > button { background: transparent; border: 1px solid transparent; color: #dddcd9; border-radius: 4px; }
+.sheet-index button { padding: 5px 9px; font-size: .77rem; font-weight: 650; }
+.sheet-index button:hover,.sheet-board-foot > button:hover { background: #363535; color: #ffe0a6; }
+.sheet-layout { display: grid; grid-template-columns: minmax(0,2.8fr) minmax(268px,1fr); gap: clamp(12px,1.5vw,21px); align-items: start; }
+.sheet-main,.sheet-sidebar { display: grid; min-width: 0; align-content: start; }
+.sheet-main { gap: 13px; }
+.sheet-sidebar { gap: 12px; border-left: 1px solid var(--sheet-line); padding-left: clamp(10px,1.1vw,17px); }
+#sheet-build,#sheet-advice,#sheet-formation,#detail-smeech { scroll-margin-block-start: 12px; min-width: 0; }
+#sheet-advice { display: grid; gap: 13px; }
+.sheet-board-foot { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-top: -9px; color: var(--sheet-dim); }
+.team-copy-names { font-size: .75rem; }
+.team-copy-names summary { cursor: pointer; color: #d9dadc; }
+.team-copy-names p { margin: 4px 0; }
+.sheet-board-foot > button { border-color: #424347; font-size: .72rem; padding: 3px 7px; }
+#copy-status { font-size: .77rem; overflow-wrap: anywhere; }
+.sheet-panel,.sheet-more-items,#comp-detail .sheet-sidebar .goal-box {
+  border: 1px solid var(--sheet-line); border-radius: 6px; background: var(--sheet-panel); min-width: 0; margin: 0;
+}
+.sheet-panel > h3,#comp-detail .sheet-sidebar .goal-box > h4,.sheet-more-items > summary {
+  margin: 0; padding: 9px 13px; color: var(--sheet-gold); background: var(--sheet-surface);
+  border-bottom: 1px solid var(--sheet-line); border-radius: 5px 5px 0 0;
+  font: 650 .96rem/1.4 "Be Vietnam Pro",sans-serif;
+}
+.sheet-swaps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 10px; }
+.sheet-swap { min-width: 0; border: 1px solid #3c3d40; background: #212225; border-radius: 4px; padding: 8px 10px; }
+.sheet-swap:only-child { grid-column: 1/-1; }
+.sheet-swap:has(.swap-piece:nth-child(4)) { grid-column: 1/-1; }
+.sheet-swap h4 { margin: 0 0 6px; font-size: .79rem; color: #f0e6d4; }
+.swap-line,.swap-group,.sheet-pivots { display: flex; flex-wrap: wrap; align-items: center; }
+.swap-line { gap: 5px; } .swap-group { gap: 4px; }
+.swap-piece { display: grid; gap: 2px; justify-items: center; font-size: .63rem; line-height: 1.2; color: #d9d8da; max-width: 58px; text-align: center; }
+.swap-piece img { height: 31px; width: 31px; object-fit: cover; object-position: 67% 35%; border: 1px solid var(--cost,#a9aec3); border-radius: 3px; }
+.swap-piece:hover,.sheet-pivot:hover { color: var(--sheet-gold); }
+.swap-arrow { font-size: 1rem; color: var(--sheet-gold); align-self: start; padding-top: 3px; }
+.sheet-pivots { padding: 9px 12px; gap: 5px; }
+.sheet-swaps + .sheet-pivots { padding-top: 0; }
+.sheet-pivots > b { color: var(--sheet-dim); font-size: .7rem; margin-right: 3px; }
+.sheet-pivot { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #444447; border-radius: 3px; background: #242526; padding: 2px 5px 2px 2px; font-size: .72rem; color: #e1dfda; }
+.sheet-pivot img { width: 23px; height: 23px; object-fit: cover; object-position: 67% 40%; }
+.sheet-note-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; align-items: start; }
+.sheet-note-grid > :only-child { grid-column: 1/-1; }
+.sheet-tips ul { list-style: disc; margin: 0; padding: 12px 15px 14px 30px; color: #e5e3df; }
+.sheet-tips li,.sheet-economy li,.sheet-signal p,.sheet-requirement { font-size: .86rem; line-height: 1.64; }
+.sheet-tips li + li { margin-top: 8px; }
+.sheet-tips li::marker { color: var(--sheet-gold); }
+.sheet-signal p,.sheet-requirement { margin: 0; padding: 10px 13px; }
+.sheet-econ-meta { width: fit-content; padding: 4px 9px; margin: 11px 13px 0; font-size: .74rem; color: #d8edff; background: #23354b; border-radius: 4px; }
+.sheet-economy ol { list-style: none; margin: 0; padding: 5px 13px 10px; }
+.sheet-economy li { display: grid; grid-template-columns: minmax(68px,.18fr) 1fr; gap: 8px; padding: 6px 0; }
+.sheet-economy li + li { border-top: 1px solid #343538; }
+.sheet-economy li b { color: #ffce88; font-size: .8rem; }
+.sheet-encounters ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 10px; list-style: none; }
+.sheet-encounters li { color: #e8ded3; font-size: .73rem; background: #292828; border: 1px solid #48423c; border-radius: 4px; padding: 4px 7px; }
+#comp-detail .sheet-sidebar .goal-box { padding: 0 0 9px; }
+.sheet-sidebar .goal-line { padding: 0 11px; }
+.sheet-sidebar .goal-token { color: #eee; background: #29292c; border-color: #454448; }
+.sheet-more-items > summary { cursor: pointer; font-size: .83rem; }
+.sheet-more-items:not([open]) > summary { border-bottom: 0; border-radius: 5px; }
+.sheet-more-items .comp-conditions { margin: 0; padding: 8px; display: grid; grid-template-columns: minmax(0,1fr); }
+.sheet-unlocks .unlock-list { padding: 9px; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+.sheet-unlocks .unlock-row { background: #222326; border: 1px solid #404044; border-radius: 4px; }
+#comp-detail :is(button,a,summary,select,[tabindex="-1"]):focus-visible { outline: 2px solid #ffd99e; outline-offset: 2px; }
+.sheet-sidebar .kit-priority { margin: 0; }
+@media (max-width: 1050px) {
+  .sheet-head { gap: 13px; }
+  .sheet-layout { grid-template-columns: minmax(0,2.3fr) minmax(247px,1fr); }
+  .sheet-swaps,.sheet-note-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  #comp-detail { width: calc(100% - 8px); }
+  .sheet-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px 8px; padding: 8px 11px; max-height: 34dvh; overflow: auto; }
+  .sheet-tools { grid-column: 2; grid-row: 1; }
+  .sheet-identity { gap: 8px; }
+  .sheet-lead { width: 43px; }
+  .sheet-head h2 { font-size: 1.15rem; }
+  .sheet-head .sheet-setup,.sheet-head .sheet-opener-slot { grid-column: 1/-1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sheet-head h3 { margin: 0; }
+  .sheet-layout { display: flex; flex-direction: column; align-items: stretch; }
+  .sheet-sidebar { border: 0; padding: 0; }
+  .sheet-index { margin-bottom: 7px; }
+  .sheet-swap:only-child,.sheet-swap:has(.swap-piece:nth-child(4)) { grid-column: auto; }
+}
+@media (max-height: 550px) {
+  .sheet-head { max-height: 26dvh; overflow: auto; }
+}

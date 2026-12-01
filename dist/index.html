@@ -20,6 +20,11 @@
   <link rel="stylesheet" href="item-tiers.css">
   <link rel="stylesheet" href="bis-roster.css">
   <link rel="stylesheet" href="season-guide.css">
+  <link rel="stylesheet" href="comp-sheet.css">
+  <link rel="stylesheet" href="detail-board.css">
+  <link rel="stylesheet" href="detail-loadout.css">
+  <link rel="stylesheet" href="detail-conditions.css">
+  <link rel="stylesheet" href="navigation.css">
   <script defer src="data.js"></script>
   <script defer src="playbook.js"></script>
   <script defer src="expansion.js"></script>
@@ -29,6 +34,13 @@
   <script defer src="champion-data.js"></script>
   <script defer src="armory.js"></script>
   <script defer src="smeech.js"></script>
+  <script defer src="comp-notes-data.js"></script>
+  <script defer src="flow-conditions-data.js"></script>
+  <script defer src="detail-loadout-data.js"></script>
+  <script defer src="detail-conditions.js"></script>
+  <script defer src="detail-board.js"></script>
+  <script defer src="detail-loadout.js"></script>
+  <script defer src="comp-notes.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -39,12 +51,25 @@
         <img src="assets/favicon.svg" alt="" width="36" height="36">
         <span>Prismatic <b>Playbook</b></span>
       </a>
-      <nav aria-label="Điều hướng chính">
-        <a href="#doi-hinh" data-page="doi-hinh">Đội hình</a>
-        <a href="#xoay-bai" data-page="xoay-bai">Xoay bài</a>
-        <a href="#tra-cuu" data-page="tra-cuu">Tra cứu</a>
-        <a href="#mo-khoa" data-page="mo-khoa">Mở khóa</a>
-        <a href="#meo" data-page="meo">Mẹo chơi</a>
+      <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-lines" aria-hidden="true"></span>Menu
+      </button>
+      <nav id="site-nav" aria-label="Điều hướng chính">
+        <a href="#doi-hinh" data-nav="doi-hinh">Đội hình</a>
+        <a href="#tra-cuu/mon/gear" data-nav="items">Trang bị</a>
+        <a href="#tra-cuu/mon/augment" data-nav="augments">Lõi</a>
+        <a href="#xoay-bai" data-nav="xoay-bai">Xoay bài</a>
+        <details id="lookup-nav">
+          <summary>Tra cứu</summary>
+          <div class="nav-options">
+            <a href="#tra-cuu/tuong" data-nav="tuong">Đồ trấn phái</a>
+            <a href="#tra-cuu/dieu-kien" data-nav="dieu-kien">Điều kiện mạnh</a>
+            <a href="#tra-cuu/xu-huong" data-nav="xu-huong">Xu hướng</a>
+            <a href="#tra-cuu/combo" data-nav="combo">Combo đột biến</a>
+          </div>
+        </details>
+        <a href="#mo-khoa" data-nav="mo-khoa">Mở khóa</a>
+        <a href="#meo" data-nav="meo">Mẹo chơi</a>
       </nav>
       <span class="patch"><i></i>PBE 19.1</span>
     </div>
@@ -62,18 +87,6 @@
       </div>
     </section>
 
-    <nav id="ranking-nav" aria-label="Bảng xếp hạng và trang bị trấn phái" hidden>
-      <div class="ranking-switch">
-        <a href="#doi-hinh" data-ranking="teams">Đội hình</a>
-        <a href="#tra-cuu/mon/gear" data-ranking="items">Trang bị</a>
-        <a href="#tra-cuu/mon/augment" data-ranking="augments">Lõi</a>
-        <a href="#tra-cuu/tuong" data-ranking="bis">Đồ trấn phái</a>
-      </div>
-      <div class="ranking-related">
-        <a href="#tra-cuu/xu-huong">Xu hướng</a>
-        <a href="#tra-cuu/combo">Combo đột biến</a>
-      </div>
-    </nav>
     <div id="view"></div>
     <noscript>Hãy bật JavaScript để dùng bộ lọc và công cụ mở khóa.</noscript>
   </main>

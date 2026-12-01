@@ -1,0 +1,79 @@
+.flow-strength,.flow-finder,.flow-opener {
+  --flow-rule:#414347;
+  --flow-surface:#202121;
+  --flow-type:#f2f0eb;
+  --flow-note:#c4c3bd;
+  --flow-accent:#ffd393;
+  color:var(--flow-type);
+}
+.flow-strength {
+  min-width:0; border:1px solid var(--flow-rule); border-radius:6px; background:#191a1a;
+}
+.flow-strength > h3 {
+  margin:0; padding:10px 14px; text-align:center; background:#252624;
+  border-bottom:1px solid var(--flow-rule); border-radius:6px 6px 0 0; color:var(--flow-accent);
+  font:700 1rem/1.4 "Be Vietnam Pro",sans-serif;
+}
+.flow-level { padding:12px 14px; }
+.flow-level + .flow-level { border-top:1px solid #383936; }
+.flow-level h4 { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:9px; margin:0 0 9px; font:650 .87rem/1.35 "Be Vietnam Pro",sans-serif; color:#ffe1ac; }
+.flow-move { display:inline-flex; align-items:center; gap:6px; color:#aba99f; font-variant-numeric:tabular-nums; }
+.flow-rank {
+  display:inline-grid; place-items:center; min-width:25px; padding:3px 4px; border-radius:3px;
+  background:var(--tier-color,#59616e); color:var(--tier-ink,#fff); font:800 .76rem/1.12 "Be Vietnam Pro",sans-serif;
+}
+.flow-rank[data-rank="OP"] { background:linear-gradient(105deg,#97e7ff,#d6bdff 48%,#ffcee5); color:#20192d; }
+.flow-rank[data-rank="S+"] { background:#ff7892; color:#300a16; }
+.flow-choices { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 7px; }
+.flow-pick { display:flex; flex-direction:column; align-items:center; width:clamp(61px,6.1vw,82px); gap:5px; padding:4px 3px; text-align:center; font-size:.71rem; line-height:1.35; color:#eee; text-wrap:balance; }
+.flow-pick-icon { display:block; position:relative; width:36px; height:36px; }
+.flow-pick-icon > img:first-child { display:block; width:36px; height:36px; object-fit:cover; border:1px solid #676b70; border-radius:4px; background:#15171c; }
+.flow-pick-icon .flow-holder { position:absolute; right:-3px; bottom:-2px; width:18px; height:18px; border:1px solid #cbb080; border-radius:3px; object-fit:cover; background:#17181b; }
+.flow-pick small,.flow-outcomes small { display:block; color:var(--flow-note); font-size:.67rem; font-weight:400; }
+.flow-pick[href]:hover { color:var(--flow-accent); }
+.flow-strength footer { padding:7px 14px; border-top:1px solid var(--flow-rule); text-align:right; }
+.flow-strength footer > span { display:block; font-size:.71rem; color:var(--flow-note); }
+.flow-strength footer a,.flow-finder-meta a { color:#d6c6a7; font-size:.72rem; text-decoration:underline; text-underline-offset:3px; }
+.flow-opener { min-width:0; position:relative; }
+.flow-opener h3 { margin:0 0 4px; color:#f0dcc0; font:650 .77rem/1.25 "Be Vietnam Pro",sans-serif; }
+.flow-slots { display:flex; flex-wrap:wrap; gap:3px; }
+.flow-slot { display:inline-flex; flex-direction:column; align-items:center; min-width:0; width:35px; gap:3px; }
+.flow-slot > img { display:block; width:32px; height:29px; object-fit:cover; border:1px solid var(--cost,#777); border-radius:3px; background:#222629; }
+.flow-slot-trait > .comp-trait-icon { padding:3px; object-fit:contain; }
+.flow-slot > span { font-size:.61rem; text-align:center; line-height:1.12; color:#d6d5d2; overflow-wrap:anywhere; }
+.flow-opener details { margin-top:4px; width:fit-content; }
+.flow-opener summary { cursor:pointer; font-size:.68rem; color:var(--flow-accent); }
+.flow-opener details[open] > .flow-slots { margin:5px 0 3px; }
+.flow-finder { padding:0; }
+body:has(.flow-finder)::before { background:radial-gradient(ellipse at 90% 0%,#24242a,transparent 47%),#101112; }
+.reference-collection:has(.flow-finder) > .sub-head { min-height:0; padding:12px 0; margin:0; background:none; border:0; }
+.reference-collection:has(.flow-finder) > .sub-head::after,.reference-collection:has(.flow-finder) > .sub-head .eyebrow { display:none; }
+.reference-collection:has(.flow-finder) > .sub-head h2 { color:#f4f2ed; margin:0; font:700 clamp(1.5rem,2.5vw,2rem)/1.3 "Be Vietnam Pro",sans-serif; letter-spacing:-.035em; text-shadow:none; }
+.reference-collection:has(.flow-finder) > .sub-head p { color:#cbc9c6; max-width:none; margin:3px 0 0; }
+.reference-collection #armory-view:has(.flow-finder) { background:transparent; padding:0; border:0; }
+.flow-controls { display:flex; flex-direction:column; gap:12px; }
+.flow-group-switch { display:flex; flex-wrap:wrap; gap:4px; }
+.flow-group-switch button { border:1px solid transparent; padding:7px 12px; border-radius:20px; color:#c9c8cf; background:#252528; font-size:.8rem; }
+.flow-group-switch button[aria-pressed="true"] { background:#ffce46; color:#251b06; font-weight:700; }
+.flow-filter-line { display:flex; flex-wrap:wrap; align-items:end; gap:8px 12px; }
+.flow-filter-line > .search-field { flex:1 1 220px; max-width:430px; }
+.flow-filter { display:grid; gap:3px; color:var(--flow-note); font-size:.75rem; }
+.flow-filter .field { min-width:118px; }
+.flow-finder-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:14px 0 8px; font-size:.8rem; color:var(--flow-note); }
+.flow-results { display:grid; gap:7px; }
+.flow-entry { display:grid; grid-template-columns:minmax(200px,26%) minmax(0,1fr); align-items:center; gap:12px; padding:10px 14px; border:1px solid var(--flow-rule); border-radius:6px; background:var(--flow-surface); }
+.flow-entry h3 { color:var(--flow-type); font:650 .94rem/1.4 "Be Vietnam Pro",sans-serif; margin:0; }
+.flow-item-title { display:flex; gap:9px; align-items:center; }
+.flow-item-title .loot-icon { flex:none; width:36px; height:36px; border:1px solid #66665d; border-radius:4px; }
+.flow-entry-head > small { display:block; margin:3px 0 0 45px; font-size:.7rem; color:var(--flow-note); }
+.flow-entry-head .flow-slots { margin-top:6px; }
+.flow-outcomes { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.flow-comp { display:inline-flex; align-items:center; gap:6px; text-align:left; background:#151615; color:var(--flow-type); border:1px solid #454641; padding:6px 9px 6px 6px; border-radius:4px; font-size:.77rem; line-height:1.35; }
+.flow-comp:hover { border-color:#c7975c; color:var(--flow-accent); }
+.flow-finder :is(a,button,select,input):focus-visible,.flow-strength :is(a,button):focus-visible,.flow-opener :is(a,summary):focus-visible { outline:2px solid #ffdb85; outline-offset:2px; }
+@media(max-width:700px) {
+  .flow-entry { grid-template-columns:1fr; gap:8px; padding:10px; }
+  .flow-filter-line { gap:7px; }
+  .flow-filter .field { min-width:90px; }
+  .flow-group-switch button { padding:6px 9px; }
+}

@@ -1,11 +1,5 @@
 /* Team catalogue */
-.venue-catalogue .section-head { gap: 12px; margin: 0 0 9px; }
-.venue-catalogue .section-head h2 {
-  color: #f5f5f6; font: 700 clamp(1.35rem, 2.1vw, 1.85rem)/1.24 "Be Vietnam Pro", sans-serif;
-  letter-spacing: -.045em; text-shadow: none;
-}
-.venue-catalogue .section-rule { background: #292b30; }
-.venue-catalogue .section-head .quiet, .venue-catalogue .list-heading { color: #bcbec5; text-shadow: none; }
+.venue-catalogue .list-heading { color: #bcbec5; text-shadow: none; }
 .venue-catalogue .control-panel {
   background: #131417; border: 1px solid #2b2d32; border-radius: 10px; box-shadow: none;
   padding: 9px 12px;
@@ -20,7 +14,10 @@
   border-radius: 5px; background: #1d1f23; border-color: #373a40; color: #c9cbd1;
 }
 .venue-catalogue .tier-bar .chip[aria-pressed=true],
-.venue-catalogue .catalogue-view-switch button[aria-pressed=true] { color: #171407; background: #ffcf36; border-color: #ffcf36; }
+.venue-catalogue .catalogue-view-switch button[aria-pressed=true] {
+  color:#f7f4ff; border:1px solid transparent;
+  background:linear-gradient(#312e44,#29273b) padding-box,var(--foil) border-box;
+}
 .venue-catalogue .tier-bar .chip[data-tier]:not([data-tier=""]) {
   color: color-mix(in srgb,var(--tier-color) 72%,white); border-color: color-mix(in srgb,var(--tier-color) 43%,#17191a); background: #17191a;
 }
@@ -31,7 +28,7 @@
 .venue-catalogue .list-heading a { color: #d4d5da; text-decoration: underline; text-underline-offset: 2px; }
 .catalogue-view-switch { margin-inline-start: auto; display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: #202226; }
 .catalogue-view-switch button {
-  border: 0; border-radius: 5px; background: transparent; color: #c8cbd2; padding: 5px 10px;
+  border:1px solid transparent; border-radius: 5px; background: transparent; color: #c8cbd2; padding: 5px 10px;
   font-size: .73rem; font-weight: 700;
 }
 .catalogue-view-switch button:hover { color: white; }

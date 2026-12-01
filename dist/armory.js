@@ -1,7 +1,7 @@
 "use strict";
 
 const referenceKinds = { gear:"Đồ ghép", artifact:"Tạo tác", emblem:"Ấn", radiant:"Ánh Sáng", augment:"Lõi" };
-const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "xu-huong":"Xu hướng", combo:"Combo đột biến" };
+const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "dieu-kien":"Điều kiện mạnh", "xu-huong":"Xu hướng", combo:"Combo đột biến" };
 const basisLabel = {
   combo:"Combo đột biến", signature:"Gợi ý theo tướng", board:"Có trong bàn mẫu",
   alternate:"Đồ thay thế", emblem:"Chạm mốc hệ", role:"Theo vai trò"
@@ -114,25 +114,28 @@ function goalMarkup(goals) {
     targets.map(({id,star}) => '<a href="' + unitRoute(id) + '" class="goal-token ' + tone + '">' + portrait(id,22) + esc(unitLabel(id)) + ' <strong>' + star + '★</strong></a>').join("") + '</div></div>').join("") + '</section>';
 }
 
+function librarySeasonHeading(page) {
+  const headings = {
+    tuong: ["Đồ trấn phái theo tướng", "Chọn tướng để xem bộ đồ, kỹ năng và chỉ số.", "Ahri"],
+    mon: ["Trang bị", "Chọn món để xem tướng cầm tốt và đội hình phù hợp.", "Jhin"],
+    augment: ["Lõi nâng cấp", "Lọc theo bậc lõi và xem đội hình dùng tốt từng lõi.", "Seraphine"],
+    "dieu-kien": ["Điều kiện mạnh", "Xem món đồ, lõi và khung mở đầu nào có thể nâng tier đội hình theo TFTFlow.", "Senna"],
+    "xu-huong": ["Xu hướng", "Tần suất xuất hiện của tướng, trang bị và lõi trong " + catalogue.length + " đội hình của cẩm nang.", "Bard"],
+    combo: ["Combo đột biến", "Tìm cặp tướng và trang bị có tương tác đặc biệt mạnh.", "Malzahar"]
+  };
+  const [title, subtitle, champion] = headings[page === "mon" && ui.armory.kind === "augment" ? "augment" : page];
+  return seasonHeading(title, subtitle, unitId(champion));
+}
+
 function renderArmory(segments) {
   const next = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
-  const titles = { tuong:"Trang bị trấn phái theo tướng", mon:"Trang bị & lõi", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
-  const summary = {
-    tuong:"Xem nhanh bộ đồ gợi ý theo giá tướng. Chọn chân dung để xem kỹ năng, chỉ số và cách mở khóa.",
-    mon:"Xếp hạng theo các đội hình trong cẩm nang. Chọn một mục để xem gợi ý sử dụng.",
-    "xu-huong":"Số đội hình có tướng hoặc gợi ý món đó trong " + catalogue.length + " bài PBE 19.1.",
-    combo:"Những tương tác đặc biệt mạnh khi gặp đúng tướng, đồ hoặc lõi."
-  };
-  const tabs = '<nav class="reference-tabs library-nav" aria-label="Tra cứu">' +
-    Object.entries(referenceTabs).map(([tab,name]) => '<a class="ref-tab" href="#tra-cuu/' + tab + '"' +
-      (tab === next ? ' aria-current="page"' : '') + '>' + esc(name) + '</a>').join("") + '</nav>';
   if (next === "tuong" && Object.hasOwn(units,segments[2])) {
-    getView().innerHTML = '<section class="subview reference-view reference-profile">' + tabs + unitDetail(segments[2]) + '</section>';
+    getView().innerHTML = '<section class="subview reference-view reference-profile">' + unitDetail(segments[2]) + '</section>';
     return;
   }
   const record = next === "mon" && referenceById.get(decodeURIComponentSafe(segments[2]));
   if (record) {
-    getView().innerHTML = '<section class="subview reference-view reference-profile">' + tabs + equipmentDetail(flexOptions.get(record.key) || {...record,matches:new Set()}) + '</section>';
+    getView().innerHTML = '<section class="subview reference-view reference-profile">' + equipmentDetail(flexOptions.get(record.key) || {...record,matches:new Set()}) + '</section>';
     return;
   }
   if (next === "mon" && Object.hasOwn(referenceKinds,segments[2]) && segments[2] !== ui.armory.kind) {
@@ -140,11 +143,12 @@ function renderArmory(segments) {
     ui.armory.itemQuery = "";
     ui.armory.tier = "";
   }
-  getView().innerHTML = '<section class="subview reference-view reference-collection">' + tabs + pageHeading("TRA CỨU MÙA 19",titles[next],summary[next]) +
+  getView().innerHTML = '<section class="subview reference-view reference-collection">' + librarySeasonHeading(next) +
     '<div id="armory-view"></div></section>';
   const pane = $("#armory-view");
   if (next === "tuong") renderUnitPicker(pane);
   if (next === "mon") renderEquipmentPicker(pane);
+  if (next === "dieu-kien") renderConditionFinder(pane);
   if (next === "xu-huong") renderTrends(pane);
   if (next === "combo") renderCombos(pane,segments[2]);
 }
@@ -233,19 +237,18 @@ function renderUnitGrid() {
 function renderEquipmentPicker(pane) {
   const { kind,itemQuery,tier,rarity } = ui.armory;
   const augment = kind === "augment";
-  const heading = $(".sub-head h2",pane.parentElement);
-  heading.textContent = augment ? "Lõi nâng cấp" : "Trang bị";
-  document.title = heading.textContent + " · Prismatic Playbook";
   const categoryRoute = "#tra-cuu/mon/" + kind;
   if (location.hash !== categoryRoute) history.replaceState(history.state,"",categoryRoute);
   pane.innerHTML = '<div class="armory-filter gear-filter">' +
-    '<div class="tier-bar option-tabs" role="group" aria-label="Loại trang bị và lõi">' + Object.entries(referenceKinds).map(([key,label]) => chip(label,"data-gear-tab",key,key === kind)).join("") + '</div>' +
+    (augment ? '' : '<div class="tier-bar option-tabs" role="group" aria-label="Loại trang bị">' +
+      Object.entries(referenceKinds).filter(([key]) => key !== "augment").map(([key,label]) =>
+        '<a class="chip" data-gear-tab="' + key + '" href="#tra-cuu/mon/' + key + '"' +
+        (key === kind ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>').join("") + '</div>') +
     '<div class="armory-filter-grid ' + (augment ? 'with-rarity' : '') + '">' +
     searchInput("armory-search",itemQuery,augment ? "Tìm lõi nâng cấp…" : "Tìm trang bị…") + '<select class="field" id="armory-tier" aria-label="Tier gợi ý">' + rankOptions(tier) + '</select>' +
     (augment ? '<select class="field" id="armory-rarity" aria-label="Bậc lõi">' + rarityOptions(rarity) + '</select>' : '') + '</div>' +
     referenceTierHelp() + '</div><div id="armory-items"></div>';
   renderArmoryItems();
-  syncRankingNav();
 }
 
 function renderArmoryItems() {

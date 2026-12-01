@@ -32,8 +32,9 @@
 }
 
 .gear-filter .option-tabs .chip[aria-pressed="true"] {
-  color: #231b10;
-  background: var(--ranking-active);
+  color:#f7f4ff;
+  border-color:transparent;
+  background:linear-gradient(#312e44,#29273b) padding-box,var(--foil) border-box;
 }
 
 .gear-filter .armory-filter-grid {

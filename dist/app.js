@@ -96,9 +96,8 @@ function exampleEmblem(id) {
   const example = { ...allPresets[id]?.emblems, ...catalogueById[id]?.emblems };
   return Object.fromEntries(Object.entries(example).map(([name, trait]) => [unitId(name),traitId(trait)]));
 }
-function teamBoard(comp) {
-  const emblems = exampleEmblem(comp.id);
-  const levels = new Map(compStars(comp).filter(goal => goal.priority === "main" || goal.priority === "upgrade")
+function teamBoard(comp, goals = compStars(comp), emblems = exampleEmblem(comp.id)) {
+  const levels = new Map(goals.filter(goal => goal.priority === "main" || goal.priority === "upgrade")
     .map(goal => [goal.id,goal.star]));
   return comp.roster.map(row => makeState(row.unit,levels.get(row.unit) || row.star,emblems[row.unit]));
 }
@@ -144,9 +143,6 @@ function favoriteToggle(id) {
 }
 function option(value, label, current = "") {
   return '<option value="' + esc(value) + '"' + (String(current) === String(value) ? ' selected' : '') + '>' + esc(label) + '</option>';
-}
-function pageHeading(kicker, title, subtitle) {
-  return '<header class="sub-head"><p class="eyebrow"><span class="eyebrow-line"></span>' + esc(kicker) + '</p><h2>' + esc(title) + '</h2><p class="subtitle">' + esc(subtitle) + '</p></header>';
 }
 function searchInput(id, value, placeholder) {
   return '<label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><input id="' + id + '" type="search" value="' + esc(value) + '" aria-label="' + esc(placeholder) + '" placeholder="' + esc(placeholder) + '"></label>';
@@ -218,7 +214,8 @@ function renderCatalogue() {
   const f = ui.filter;
   const tierFilters = [["", "Tất cả"], ...Object.entries(allTierCounts).map(([tier,count]) => [tier, tier + " · " + count])];
   if (conditionalCount) tierFilters.push(["X", "X · Tình huống"]);
-  getView().innerHTML = '<section class="view-section venue-catalogue"><header class="section-head"><h2>Đội hình mùa 19</h2><span class="section-rule" aria-hidden="true"></span><span class="quiet">Tier tham khảo PBE</span></header>' +
+  getView().innerHTML = '<section class="view-section venue-catalogue">' +
+    seasonHeading("Đội hình mùa 19","Tier tham khảo PBE · Nhạc Hội Muôn Màu",unitId("Smeech")) +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
@@ -293,7 +290,7 @@ function arenaPortrait(id) {
     (photo ? '<span class="stage-photo" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(splashPath(id))) + '),url(' + esc(JSON.stringify(photo)) + ')"></span>' : '');
 }
 
-function boardMarkup(roster,goals,emblems) {
+function boardMarkup(roster,goals,emblems,unitBadges = null) {
   const positions = new Map(roster.map(member => [member.position,member]));
   const stars = new Map(goals.map(row => [row.id,row]));
   return '<div class="tactical-stage"><div class="arena-scroll" role="group" aria-label="Sơ đồ xếp đội, từ hàng trước đến hàng sau">' +
@@ -311,7 +308,7 @@ function boardMarkup(roster,goals,emblems) {
         emblem && displayOption(emblem.kind,emblem.name), ...member.items.filter(key => items[key]).map(key => itemName(items[key].name))
       ].filter(Boolean).join(" · ");
       return '<a class="hex filled cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
-        '<span class="stage-core">' + arenaPortrait(id) + '</span>' +
+        '<span class="stage-core">' + arenaPortrait(id) + '</span>' + (unitBadges ? unitBadges(id) : '') +
         (badge ? '<span class="hex-stars' + (badge.priority === "optional" ? ' optional' : '') + '" aria-hidden="true">' + '★'.repeat(badge.star) + '</span>' : '') +
         (units[id].unlock ? portraitLockIcon() : '') +
         '<small class="hex-name' + (name.length > 11 ? ' long-name' : '') + '">' + esc(name) + '</small>' +
@@ -328,67 +325,44 @@ function unlockRow(id) {
     '<p>' + esc(unlockText(id)) + '</p></div></article>';
 }
 
-function detailItems(comp) {
-  const emblems = exampleEmblem(comp.id);
-  const stocked = comp.roster.filter(member => member.items.length || emblems[member.unit]);
-  if (!stocked.length) return '<p class="subtitle">Xem gợi ý đồ trong lộ trình bên dưới.</p>';
-  return '<div class="equipment-list">' + stocked.map(member => {
-    const id = member.unit;
-    const equipped = member.items.map(referenceForBoardItem).filter(Boolean);
-    const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
-    const swaps = compItemSwaps(id,member.items);
-    const special = member.items.filter(key => !referenceForBoardItem(key) && items[key]);
-    return '<article class="equipment-row"><a class="equipment-unit" href="' + unitRoute(id) + '"><span class="stage-holder cost-' + units[id].cost + '">' + arenaPortrait(id) + (units[id].unlock ? portraitLockIcon() : '') + '</span>' +
-      '<b>' + esc(unitLabel(id)) + '</b></a><div class="equipment-items">' +
-      [...(emblem ? [emblem] : []),...equipped].map(record => itemLink(record,24)).join("") +
-      special.map(key => '<span class="item-link">' + itemIcon(key) + esc(itemName(items[key].name)) + '</span>').join("") + '</div>' +
-      (swaps.length ? '<details class="gear-swaps"><summary>Nếu thiếu đồ</summary>' + loadoutList(swaps) + '</details>' : '') + '</article>';
-  }).join("") + '</div>';
-}
-
 function openDetail(id, jumpToSmeech = false) {
   const comp = catalogueById[id];
   if (!comp) return;
   ui.detail = id;
   ui.smeechChoice = 0;
-  const currentUnlocks = activeUnlocks(comp);
-  const showSmeech = usesSmeech(comp);
-  const tags = selectedTraitLabels(comp);
   const goals = compStars(comp);
-  const teamText = comp.roster.map(row => unitLabel(row.unit)).join(", ");
-  const cost = boardSize(comp.roster.map(row => makeState(row.unit)));
-  const headliner = comp.carries.find(id => units[id]) || comp.roster[0]?.unit;
-  $("#detail-body").innerHTML =
-    '<header class="detail-head">' +
-    (headliner ? '<span class="detail-headliner-art" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(splashPath(headliner))) + ')"></span>' : '') +
-    '<div class="detail-headline"><div class="detail-meta">' + tierBadge(comp.tier) + '<p class="eyebrow">' + esc(playbook.paces[comp.pace] + " · " + comp.damage) + '</p></div>' +
-    '<h2 id="detail-title">' + esc(comp.title) + '</h2>' +
-    '<div class="detail-traits">' + tags.map(tag => '<span>' + esc(tag) + '</span>').join("") + '</div></div><div class="detail-tools">' + markButton(comp) +
-    '<button type="button" class="btn close" data-close aria-label="Đóng đội hình">×</button></div></header>' +
-    '<div class="detail-scroll"><div class="detail-intro"><p>' + esc(comp.signal) + '</p>' +
-    (comp.requirement ? '<p class="callout warn"><strong>Điều kiện</strong> ' + esc(comp.requirement) + '</p>' : '') + '</div>' +
-    '<div class="detail-grid"><section class="stage-position-panel"><div class="block-head"><h3>Bàn đấu cuối</h3><span class="tag">' + cost + ' ô</span></div>' +
-    boardMarkup(comp.roster,goals,exampleEmblem(comp.id)) + '<p class="roster-text">' + esc(teamText) + '</p>' +
-    '<div class="detail-actions"><button class="btn" type="button" data-copy="' + id + '">Sao chép tên tướng</button>' +
-    (showSmeech ? '<button class="btn primary" type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '<span id="copy-status" class="subtitle" role="status"></span></div></section>' +
-    '<section class="stage-loadout-panel"><div class="block-head"><h3>Trang bị gợi ý</h3></div>' + detailItems(comp) + goalMarkup(goals) + '</section></div>' +
-    (showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '') +
-    conditionPanel(comp) +
-    '<section class="detail-section"><h3>Lộ trình trong trận</h3><div class="plan-grid">' +
-    [["Đầu trận",comp.early],["Giữa trận",comp.mid],["Cuối trận",comp.late]].map(([title,note]) => '<div><h4>' + title + '</h4><p>' + esc(note) + '</p></div>').join("") + '</div>' +
-    '<p class="callout"><strong>Lưu ý</strong> ' + esc(comp.caution) + '</p></section>' +
-    (currentUnlocks.length ? '<section class="detail-section"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' + currentUnlocks.map(id => unlockRow(id)).join("") + '</div></section>' : '') +
-    '<section class="detail-section"><h3>Hướng xoay</h3><div class="compact-links">' + comp.pivot.map(pivot => '<button class="btn" type="button" data-open="' + pivot + '">' + esc(catalogueById[pivot].title) + '</button>').join("") + '</div></section>' +
-    referenceMarkup(comp) + '</div>';
+  const showSmeech = usesSmeech(comp);
+  const unlocks = activeUnlocks(comp);
+  const roster = comp.roster.map(row => unitLabel(row.unit)).join(", ");
+  const smeech = showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '';
+  const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
+    unlocks.map(unlockRow).join("") + '</div></section>' : '';
+  const nav = '<nav class="sheet-index" aria-label="Trong đội hình này">' +
+    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"]].map(([target,label]) =>
+      '<button type="button" data-sheet-jump="' + target + '">' + label + '</button>').join("") +
+    (showSmeech ? '<button type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '</nav>';
+  $("#detail-body").innerHTML = sheetHeader(comp) + '<div class="detail-scroll">' + nav +
+    '<div class="sheet-layout"><div class="sheet-main"><div id="sheet-formation" tabindex="-1">' + tacticalCompBoard(comp,goals,exampleEmblem(id)) +
+    '</div><div class="sheet-board-foot"><details class="team-copy-names"><summary>Danh sách tướng</summary><p>' + esc(roster) +
+    '</p></details><button type="button" data-copy="' + id + '">Sao chép tên</button>' +
+    '<button type="button" data-copy-link="' + id + '">Sao chép liên kết</button><span id="copy-status" role="status"></span></div>' +
+    compVariations(comp) + '<div id="sheet-advice" tabindex="-1">' + notesPanels(comp) + '</div>' +
+    smeech + unlockPanel + '</div><aside class="sheet-sidebar" aria-label="Trang bị và cách chọn bài">' +
+    '<div id="sheet-build" tabindex="-1">' + detailLoadout(comp) + '</div>' +
+    '<section class="sheet-panel sheet-signal"><h3>Khi nào nên chơi?</h3><p>' + esc(comp.signal) + '</p></section>' +
+    '<div class="loadout-desk">' + loadoutPriority(comp) + '</div>' +
+    goalMarkup(goals) + encounterPanel(comp) +
+    '<details class="sheet-more-items"><summary>Lõi, ấn và tạo tác gợi ý</summary>' + conditionPanel(comp) +
+    '</details></aside></div>' + referenceMarkup(comp) + '</div>';
   if (showSmeech) renderInlineSmeech(comp);
   if (!dialog.open) dialog.showModal();
   $(".detail-scroll").scrollTop = 0;
-  $(".close",dialog).focus();
+  $(".close",dialog).focus({preventScroll:true});
   if (jumpToSmeech) focusSmeech();
 }
 
-async function copyTeam(id, button) {
-  const text = catalogueById[id].roster.map(row => unitLabel(row.unit)).join(", ");
+async function copyTeam(id, button, link = false) {
+  const text = link ? new URL("#doi-hinh/" + id,location.href).href : catalogueById[id].roster.map(row => unitLabel(row.unit)).join(", ");
   try {
     if (!navigator.clipboard?.writeText) {
       const field = document.createElement("textarea");
@@ -405,9 +379,9 @@ async function copyTeam(id, button) {
     } else {
       await navigator.clipboard.writeText(text);
     }
-    if (ui.detail === id) $("#copy-status").textContent = "Đã sao chép.";
+    if (ui.detail === id) $("#copy-status").textContent = link ? "Đã sao chép liên kết." : "Đã sao chép tên tướng.";
   } catch {
-    if (ui.detail === id) $("#copy-status").textContent = "Có thể bôi đen dòng tên tướng dưới bàn đấu và sao chép.";
+    if (ui.detail === id) $("#copy-status").textContent = link ? text : "Mở danh sách tướng bên cạnh để sao chép.";
   }
 }
 
@@ -469,7 +443,7 @@ function routeTeamRow(comp, matchText = "") {
 
 function renderFlex() {
   getView().innerHTML = '<section class="subview utility-route flex-route">' +
-    '<header class="utility-hero"><h2>Tìm hướng xoay</h2><p>Chọn đồ, ấn hoặc lõi đang có để tìm đội hình phù hợp.</p></header>' +
+    seasonHeading("Tìm hướng xoay","Chọn đồ, ấn hoặc lõi đang có để tìm đội hình phù hợp.",unitId("Twisted Fate")) +
     '<div class="inventory-layout"><section class="inventory-tray"><h3>Đồ và lõi đang có</h3>' +
     '<div class="option-tabs route-tabs" role="group" aria-label="Loại đồ và lõi">' + Object.entries(referenceKinds).map(([kind,title]) => chip(title,"data-flex-tab",kind,ui.flexKind === kind)).join("") + '</div>' +
     '<div class="armory-filter-grid ' + (ui.flexKind === "augment" ? 'with-rarity' : '') + '">' +
@@ -700,31 +674,67 @@ function renderTips() {
   });
 }
 
-function syncRankingNav() {
-  const panel = $("#ranking-nav");
-  let active = "";
-  if (ui.page === "doi-hinh") active = "teams";
-  else if (ui.page === "tra-cuu" && $("#armory-items")) active = ui.armory.kind === "augment" ? "augments" : "items";
-  else if (ui.page === "tra-cuu" && $("#unit-results")) active = "bis";
-  panel.hidden = !active;
-  document.body.dataset.rankingView = active;
-  for (const link of panel.querySelectorAll("[data-ranking]")) {
-    if (link.dataset.ranking === active) link.setAttribute("aria-current","page");
+const siteNav = $("#site-nav");
+const navToggle = $("#nav-toggle");
+const lookupNav = $("#lookup-nav");
+
+function closeNavigation() {
+  if (siteNav.contains(document.activeElement) && navToggle.getAttribute("aria-expanded") === "true") navToggle.focus({preventScroll:true});
+  else if (lookupNav.contains(document.activeElement) && lookupNav.open) $("summary",lookupNav).focus({preventScroll:true});
+  lookupNav.open = false;
+  navToggle.setAttribute("aria-expanded","false");
+}
+
+function syncSiteNav(segments) {
+  let active = ui.page;
+  if (ui.page === "tra-cuu") {
+    active = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
+    if (active === "mon") {
+      const record = referenceById.get(decodeURIComponentSafe(segments[2]));
+      active = (record?.kind || ui.armory.kind) === "augment" ? "augments" : "items";
+    }
+  }
+  document.body.dataset.rankingView = ui.page === "doi-hinh" ? "teams" :
+    $("#armory-items") ? active : $("#unit-results") ? "bis" : "";
+  for (const link of siteNav.querySelectorAll("[data-nav]")) {
+    if (link.dataset.nav === active) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   }
 }
 
+navToggle.addEventListener("click",() => {
+  if (navToggle.getAttribute("aria-expanded") === "true") closeNavigation();
+  else navToggle.setAttribute("aria-expanded","true");
+});
+window.matchMedia?.("(max-width: 880px)")?.addEventListener("change",closeNavigation);
+document.addEventListener("click",event => {
+  if (event.target.closest("#site-nav a") || !event.target.closest("#site-nav,#nav-toggle")) closeNavigation();
+  else if (!lookupNav.contains(event.target)) lookupNav.open = false;
+});
+document.addEventListener("focusin",event => {
+  if (!event.target.closest("#site-nav,#nav-toggle")) closeNavigation();
+  else if (!lookupNav.contains(event.target)) lookupNav.open = false;
+});
+document.addEventListener("keydown",event => {
+  if (event.key !== "Escape") return;
+  if (lookupNav.open) {
+    lookupNav.open = false;
+    $("summary",lookupNav).focus();
+  } else if (navToggle.getAttribute("aria-expanded") === "true") {
+    closeNavigation();
+    navToggle.focus();
+  }
+});
+
 function route() {
   tierTrackResize.disconnect();
+  const categoryFocused = document.activeElement?.hasAttribute("data-gear-tab");
+  closeNavigation();
   const segments = location.hash.replace(/^#/, "").split("/");
   const page = ["doi-hinh","xoay-bai","tra-cuu","mo-khoa","meo"].includes(segments[0]) ? segments[0] : "doi-hinh";
   ui.page = page;
   if (dialog.open) dialog.close();
   $("#home-hero").hidden = page !== "doi-hinh";
-  document.querySelectorAll("[data-page]").forEach(link => {
-    if (link.dataset.page === page) link.setAttribute("aria-current","page");
-    else link.removeAttribute("aria-current");
-  });
   if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
   if (page === "tra-cuu") renderArmory(segments);
@@ -733,10 +743,15 @@ function route() {
     renderUnlock(segments[1] === "smeech");
   }
   if (page === "meo") renderTips();
-  syncRankingNav();
+  syncSiteNav(segments);
+  if (categoryFocused) $("[data-gear-tab][aria-current]")?.focus({preventScroll:true});
   const heading = getView().querySelector("h2");
   if (heading) document.title = heading.textContent + " · Prismatic Playbook";
   window.scrollTo(0,0);
+  if (page === "doi-hinh" && Object.hasOwn(catalogueById,segments[1])) {
+    openDetail(segments[1]);
+    document.title = catalogueById[segments[1]].title + " · Prismatic Playbook";
+  }
 }
 
 document.addEventListener("click", e => {
@@ -748,7 +763,13 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
-  if (d.open) { openDetail(d.open); return; }
+  if (d.open) {
+    if (dialog.open && location.hash.startsWith("#doi-hinh/")) {
+      history.replaceState(null,"","#doi-hinh/" + d.open);
+      document.title = catalogueById[d.open].title + " · Prismatic Playbook";
+    }
+    openDetail(d.open); return;
+  }
   if (d.openSmeech) { openDetail(d.openSmeech,true); return; }
   if (d.useSmeech) {
     const next = "#mo-khoa/smeech/" + d.useSmeech + "/" + ui.smeechChoice;
@@ -756,6 +777,12 @@ document.addEventListener("click", e => {
     return;
   }
   if (d.jumpSmeech !== undefined) { focusSmeech(); return; }
+  if (d.sheetJump) {
+    const target = document.getElementById(d.sheetJump);
+    target.scrollIntoView({block:"start"});
+    target.focus({preventScroll:true});
+    return;
+  }
   if (d.smeechVariant !== undefined) {
     ui.smeechChoice = Number(d.smeechVariant);
     renderInlineSmeech(catalogueById[ui.detail]);
@@ -776,6 +803,7 @@ document.addEventListener("click", e => {
   }
   if (d.close !== undefined) { dialog.close(); return; }
   if (d.copy) { void copyTeam(d.copy,b); return; }
+  if (d.copyLink) { void copyTeam(d.copyLink,b,true); return; }
   if (d.tier !== undefined) {
     ui.filter.tier = d.tier;
     document.querySelectorAll("[data-tier]").forEach(elem => elem.setAttribute("aria-pressed",String(elem === b)));
@@ -799,19 +827,11 @@ document.addEventListener("click", e => {
     $('[data-flex-tab="' + d.flexTab + '"]').focus({preventScroll:true});
     return;
   }
-  if (d.gearTab) {
-    ui.armory.kind = d.gearTab;
-    ui.armory.itemQuery = "";
-    ui.armory.tier = "";
-    renderEquipmentPicker($("#armory-view"));
-    $('[data-gear-tab="' + d.gearTab + '"]').focus({preventScroll:true});
-    return;
-  }
   if (d.armoryReturn) {
     ui.armory.kind = d.armoryReturn;
     ui.armory.itemQuery = "";
     ui.armory.tier = "";
-    location.hash = "#tra-cuu/mon";
+    location.hash = "#tra-cuu/mon/" + d.armoryReturn;
     return;
   }
   if (d.pickForFlex) {
@@ -893,7 +913,17 @@ document.addEventListener("submit", e => {
   e.preventDefault();
   addBoardUnit($("#add-unit").value);
 });
-dialog.addEventListener("close",() => { ui.detail = null; if (ui.page === "doi-hinh" && ui.filter.favorite) renderCatalogueResults(); });
+dialog.addEventListener("close",() => {
+  if (dialog.open) return;
+  if (ui.detail && location.hash === "#doi-hinh/" + ui.detail) {
+    history.replaceState(null,"","#doi-hinh");
+    document.title = "Đội hình mùa 19 · Prismatic Playbook";
+    const origin = Array.from(getView().querySelectorAll("[data-open]")).find(button => button.dataset.open === ui.detail);
+    origin?.focus({preventScroll:true});
+  }
+  ui.detail = null;
+  if (ui.page === "doi-hinh" && ui.filter.favorite) renderCatalogueResults();
+});
 dialog.addEventListener("click", event => {
   const link = event.target.closest('a[href^="#"]');
   if (event.target === dialog || (link && link.hash === location.hash)) dialog.close();

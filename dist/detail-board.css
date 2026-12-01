@@ -1,0 +1,137 @@
+.comp-tactics {
+  container: tactics / inline-size;
+  --board-bg: #1b1d20;
+  --board-line: #41403d;
+  --board-gold: #edc77f;
+  min-width: 0;
+}
+.tactics-layout {
+  display: grid;
+  grid-template-columns: clamp(133px,18%,178px) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(9px,1.5cqw,17px);
+}
+.tactics-traits {
+  align-self: stretch;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--board-line);
+  border-radius: 6px;
+  background: #151619;
+  overflow: hidden;
+}
+.tactics-traits h3,.formation-head h3 {
+  color: #f1ce92;
+  margin: 0;
+  font: 700 1rem/1.3 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.025em;
+}
+.tactics-traits h3 {
+  background: #242527;
+  border-bottom: 1px solid var(--board-line);
+  text-align: center;
+  padding: 10px;
+}
+.trait-scroll {
+  max-height: clamp(201px,38cqw,363px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #595750 transparent;
+  scrollbar-gutter: stable;
+  padding: 4px 2px 6px 6px;
+}
+.tactics-trait-list { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.tactics-trait {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 26px minmax(11px,max-content) minmax(0,1fr);
+  gap: 5px;
+  align-items: center;
+  min-height: 35px;
+  padding: 3px 5px 3px 1px;
+  border: 1px solid transparent;
+  background: none;
+  text-align: left;
+  color: #f5f2ef;
+  border-radius: 3px;
+}
+.tactics-trait:hover { background: #2a2926; }
+.tactics-trait[aria-pressed="true"] { background: #3a3023; border-color: #947448; }
+.tactics-trait:focus-visible,.trait-inactive summary:focus-visible { outline: 2px solid #ffe1ab; outline-offset: -2px; }
+.trait-medal,.hex-traits > span {
+  display: grid; place-items: center;
+  background: linear-gradient(155deg,#967444,#59412c 80%);
+  clip-path: polygon(50% 0,96% 23%,96% 75%,50% 100%,4% 75%,4% 23%);
+}
+.trait-medal { width: 26px; height: 28px; }
+.trait-medal.unique { background: linear-gradient(155deg,#cc9360,#92502c 80%); }
+.comp-trait-icon { display: block; width: 65%; height: 65%; object-fit: contain; }
+.trait-count { font-size: .85rem; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.trait-label { min-width: 0; }
+.trait-label strong,.trait-label small { display: block; overflow-wrap: anywhere; }
+.trait-label strong { font: 650 .76rem/1.25 "Be Vietnam Pro",sans-serif; }
+.trait-label small { color: #c8bcab; font-size: .65rem; line-height: 1.35; margin-top: 1px; }
+.trait-inactive { margin-top: 6px; padding-top: 3px; border-top: 1px solid #393837; }
+.trait-inactive summary { cursor: pointer; color: #c7c4bf; padding: 5px 3px; font-size: .68rem; }
+.trait-inactive .trait-medal { background: #434448; }
+.tactics-formation { min-width: 0; align-self: start; }
+.formation-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 5px; }
+.formation-head::after { content: ""; flex: 1; height: 1px; background: #4a443c; }
+.formation-head > span { order: 1; font-size: .77rem; font-weight: 600; color: #d7c5aa; }
+.comp-tactics .tactical-stage { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.comp-tactics .arena-scroll { overflow: visible; }
+.comp-tactics .arena-floor {
+  min-width: 0; padding: 0 clamp(2px,.6cqw,7px); background: transparent; box-shadow: none;
+}
+.comp-tactics .arena-floor::before,.comp-tactics .stage-edge { display: none; }
+.comp-tactics .arena-rink { max-width: 800px; margin: auto; }
+.comp-tactics .arena-row + .arena-row { margin-top: -1.6%; }
+.comp-tactics .arena-rink .hex { width: calc(100% - 4px); }
+.comp-tactics .empty-hex::before { background: #484748; }
+.comp-tactics .empty-hex .stage-core { background: linear-gradient(150deg,#27292b,#222426); }
+.comp-tactics .filled::before { background: var(--cost,#bca575); }
+.comp-tactics .filled .stage-core { inset: clamp(2px,.53cqw,4px); }
+.comp-tactics .filled .stage-core::after {
+  background: linear-gradient(0deg,#101115 2%,#12151acc 25%,transparent 52%,transparent 84%,#12151a40);
+}
+.comp-tactics .filled:is(:hover,:focus-visible,.trait-member)::before { background: #ffdf96; }
+.comp-tactics .filled:is(:hover,:focus-visible) { filter: drop-shadow(0 0 3px #f6bf68); }
+.comp-tactics .filled.trait-muted { opacity: .45; }
+.comp-tactics .filled.trait-muted:is(:hover,:focus-visible) { opacity: 1; }
+.comp-tactics .hex-name {
+  inset: auto 1px 22%;
+  font: 700 clamp(9px,1.8cqw,15px)/1.05 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.035em;
+}
+.comp-tactics .hex-name.long-name { font-size: clamp(8px,1.46cqw,12px); }
+.comp-tactics .hex-traits {
+  position: absolute; z-index: 1;
+  top: 0; left: 50%; transform: translateX(-50%); display: flex;
+  justify-content: center; pointer-events: none; gap: 1px;
+}
+.hex-traits > span { width: clamp(9px,2.21cqw,17px); aspect-ratio: 1; background: #5b4935; }
+.hex-traits .comp-trait-icon { width: 70%; height: 70%; }
+.comp-tactics .hex-stars {
+  color: #ffda73; background: #1a160dd4; top: 16%; padding: 0 2px 1px;
+  font-size: clamp(9px,1.74cqw,14px);
+}
+.comp-tactics .hex-stars.optional { color: #d9c2a7; }
+.comp-tactics .arena-rink .portrait-lock-icon { top: 31%; right: 7%; width: clamp(10px,1.7cqw,15px); }
+.comp-tactics .hex-items { bottom: 2%; }
+.comp-tactics .hex-items > :is(img,span) { width: clamp(10px,2.55cqw,21px); border-color: #a08864; }
+
+@container tactics (max-width: 590px) {
+  .tactics-layout { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .tactics-formation { order: -1; }
+  .tactics-traits h3 { text-align: left; padding: 7px 10px; font-size: .85rem; }
+  .trait-scroll { max-height: none; scrollbar-gutter: auto; padding: 4px 6px; }
+  .tactics-trait-list { grid-template-columns: repeat(auto-fill,minmax(116px,1fr)); }
+  .trait-inactive { margin-top: 3px; }
+  .comp-tactics .arena-rink .hex { width: calc(100% - 2px); }
+}
+@container tactics (max-width: 390px) {
+  .comp-tactics .arena-rink .hex-name { font-size: 8px; }
+  .comp-tactics .hex-name.long-name { font-size: 7.5px; }
+  .comp-tactics .arena-row + .arena-row { margin-top: 0; }
+}

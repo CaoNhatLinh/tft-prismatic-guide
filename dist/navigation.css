@@ -1,0 +1,79 @@
+.topbar { z-index: 8; }
+.topbar .bar {
+  position: relative;
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center; gap: clamp(12px,2.5vw,36px);
+  height: 62px; padding-block: 0;
+}
+.topbar .brand { grid-area: 1/1; }
+.topbar .patch { grid-area: 1/3; }
+#nav-toggle { display: none; }
+#site-nav {
+  grid-area: 1/2; display: flex; justify-content: center; align-items: center;
+  gap: clamp(1px,.4vw,6px); min-width: 0; height: 100%; padding: 0;
+}
+#site-nav a,#lookup-nav summary,#nav-toggle {
+  min-width: 0; border: 0; border-radius: 5px;
+  color: #cfced9; background: none; font: 600 .84rem/1.35 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.015em; white-space: nowrap; cursor: pointer;
+}
+#site-nav > a,#lookup-nav summary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px clamp(7px,.85vw,13px); min-height: 36px; border: 1px solid transparent;
+}
+#site-nav :is(a,summary):hover,#nav-toggle:hover { color: white; background: #302d3b; }
+#site-nav a[aria-current],#lookup-nav:has(a[aria-current]) summary {
+  color: #faf5ff; border: 1px solid transparent;
+  background: linear-gradient(#312c47,#312c47) padding-box, var(--foil) border-box;
+}
+#site-nav a[aria-current]::after { content: none; }
+#site-nav :is(a,summary):focus-visible,#nav-toggle:focus-visible { outline: 2px solid #b6e6ff; outline-offset: 2px; }
+#lookup-nav { position: relative; }
+#lookup-nav summary { list-style: none; }
+#lookup-nav summary::-webkit-details-marker { display: none; }
+#lookup-nav summary::after {
+  content: ""; width: 5px; height: 5px; margin: -3px 1px 0 3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+#lookup-nav[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+.nav-options {
+  position: absolute; z-index: 1; top: calc(100% + 7px); left: 0; min-width: 180px;
+  display: grid; gap: 2px; padding: 5px; border: 1px solid #494552; border-radius: 7px;
+  background: #1a1920; box-shadow: 0 10px 25px #08070c70;
+}
+#site-nav .nav-options a { justify-content: flex-start; padding: 9px 11px; border: 1px solid transparent; }
+.gear-filter .option-tabs .chip[aria-current] {
+  color: #faf5ff; border: 1px solid transparent;
+  background: linear-gradient(#312c47,#312c47) padding-box, var(--foil) border-box;
+}
+.gear-filter .option-tabs a.chip { display: inline-flex; align-items: center; justify-content: center; }
+.gear-filter:not(:has(.option-tabs)) .armory-filter-grid { margin-inline: 0 auto; }
+
+@media (max-width: 880px) {
+  .topbar .bar { height: 52px; min-height: 0; grid-template-columns: minmax(0,1fr) auto auto; gap: 10px; }
+  .topbar .brand { font-size: 1.06rem; gap: 7px; }
+  .topbar .brand img { width: 28px; height: 28px; }
+  .topbar .patch { grid-area: 1/2; }
+  #nav-toggle {
+    grid-area: 1/3; display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px;
+    min-height: 34px; color: #eeedf6; background: #27252e; border: 1px solid #47434f;
+  }
+  .menu-lines,.menu-lines::before,.menu-lines::after { width: 12px; height: 1.5px; background: currentColor; border-radius: 2px; }
+  .menu-lines { position: relative; }
+  .menu-lines::before,.menu-lines::after { content:""; position: absolute; left: 0; }
+  .menu-lines::before { top: -4px; }
+  .menu-lines::after { top: 4px; }
+  #site-nav {
+    display: none; position: absolute; top: calc(100% - 1px); right: 0;
+    width: min(300px,100%); height: auto; max-height: calc(100dvh - 59px); overflow: auto; overscroll-behavior: contain;
+    grid-area: auto; gap: 2px; padding: 6px; justify-content: stretch;
+    border: 1px solid #494552; border-radius: 7px; background: #1a1920; box-shadow: 0 10px 25px #08070c70;
+  }
+  #nav-toggle[aria-expanded="true"] + #site-nav { display: grid; }
+  #site-nav > a,#lookup-nav summary { justify-content: flex-start; padding: 8px 12px; min-height: 38px; font-size: .88rem; }
+  #lookup-nav summary { display: flex; justify-content: space-between; }
+  #lookup-nav .nav-options {
+    position: static; border: 0; border-left: 1px solid #58515e; border-radius: 0; box-shadow: none;
+    padding: 0 0 0 6px; margin-inline-start: 17px; background: transparent;
+  }
+}

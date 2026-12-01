@@ -28,8 +28,16 @@ description: Làm mới cẩm nang Prismatic Playbook khi người dùng nói �
 4. Nếu Smeech xuất hiện trong bài, chạy lại bàn mở theo số ô và mốc hiện hành. Giữ carry chính, đồ chủ lực và tank mạnh, ưu tiên ít quân đổi nhất. Chỉ rõ trước và sau khi mua Smeech, số sao, Ấn hoặc lựa chọn Collab cần thiết. Với bài cần tướng mở khóa khác, kiểm tra cả điều kiện và thời điểm thực tế có thể bày.
 5. Đồng bộ mẹo, ví dụ, nhãn patch và ngày ở các màn có dữ liệu đổi. Khi thay công thức, sửa nơi tính, lời giải thích trong UI và README cùng nhau. Khi loại bài, duyệt các hướng xoay, gợi ý trang bị, ví dụ mặc định, combo, link nguồn và bàn mở để tránh ID treo.
 
+## Làm mới bài TFTFlow, build và điều kiện
+
+- Cập nhật danh sách bài, roster, nguồn và danh mục món/lõi trước. Từ gốc repo, làm theo [lệnh làm mới dữ liệu chi tiết](../../../README.md#làm-mới-dữ-liệu-chi-tiết-đội-hình). Dùng một thư mục cache mới và chia sẻ nó cho cả ba script trong cùng lần quét.
+- So sánh dữ liệu sinh lại cho từng bài. Đổi quân, thứ tự lõi và sự kiện lấy từ đúng trang nguồn. Kiểm tra đồ mặc định, đồ trấn phái và các lựa chọn ở từng ô trên đúng tướng, kể cả dạng Akali. Đối chiếu công thức ghép đồ ở mùa đang xét và kiểm tra ảnh thành phần mới.
+- Ghép điều kiện theo mã ở cuối URL đội hình. Khi nguồn xếp hạng khác nếu có đúng món/lõi/đội mở đầu, cập nhật cả hai chiều tra cứu và người cầm nếu nguồn chỉ định. Giữ tier nguồn, tier có điều kiện và tier biên soạn riêng. Với bài biên soạn chưa có bản nguồn trùng khớp, kiểm tra hướng dẫn, bàn và các bộ đồ dự phòng trong dữ liệu tiếng Việt.
+- Khi tộc/hệ thay đổi, đối chiếu biểu tượng theo ID, tính lại mốc và thử chọn tộc/hệ để xem quân đóng góp trên bàn. Rà lại vị trí, tên tướng, mục tiêu sao và nhóm thay ra/vào sau các thay đổi roster.
+
 ## Kiểm tra và bàn giao
 
 - Kiểm tra schema, mã trùng, ô trùng, số ô, tướng/đồ/ảnh không tồn tại, liên kết nguồn và mốc sao. Mở thử đội hình, Xoay bài, hai chiều Tra cứu, Xu hướng, Combo và Mở khóa có liên quan. Kiểm tra từng bàn Smeech bị đổi và ít nhất một bàn cũ để phát hiện hồi quy. Chạy kiểm tra cú pháp và diff nêu trong README.
+- Mở đội hình trực tiếp bằng `#doi-hinh/<id>`, chọn một tướng rồi mở trang món đồ. Từ **Tra cứu → Điều kiện mạnh** (`#tra-cuu/dieu-kien`), lọc điều kiện, mở một bài và dùng nút Quay lại. So với trang nguồn một trường hợp có tier thay đổi; thử thêm một bài ngoài TFTFlow để kiểm tra bộ đồ dự phòng.
 - Ghi patch, Live/PBE, ngày kiểm, số bài và mục đã thêm/sửa/rút, các đổi tier nổi bật, combo hoặc mẹo mới và nguồn chính. Nêu phần còn thiếu bằng chứng, nếu có. Nếu đã rà mà chưa có thay đổi đáng tin cậy, báo các nguồn và mốc đã đối chiếu.
 - Lưu thay đổi vào checkout hiện tại. Commit hoặc push theo phạm vi người dùng đã cho phép cho repo này, rồi xác minh kết quả tương ứng.

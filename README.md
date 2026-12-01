@@ -2,7 +2,9 @@
 
 [Mở cẩm nang ĐTCL mùa 19 trên Cloudflare](https://tft-prismatic-guide.caonhatlinh005.workers.dev/)
 
-Bốn ảnh thiết kế của giao diện sân khấu gồm [đội hình](dist/design/doi-hinh.webp), [bàn đấu và trang bị](dist/design/ban-dau.webp), [tra cứu](dist/design/tra-cuu.webp) và [xoay bài, mở khóa, mẹo chơi](dist/design/cong-cu.webp). Hình trong bản thiết kế dùng để tham khảo bố cục. Trang chạy thật lấy đội hình, tier, tướng, kỹ năng và trang bị từ dữ liệu của cẩm nang.
+Mở **Đội hình** và chọn một bài để xem bàn đấu, cách xoay quân, bộ đồ của từng tướng và nhịp dùng vàng. Muốn biết một món đồ, lõi hoặc khởi đầu giúp đánh bài nào, mở **Tra cứu → Điều kiện mạnh**. [Ví dụ Senna Reroll](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#doi-hinh/senna-reroll-4) · [Tra điều kiện mạnh](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#tra-cuu/dieu-kien)
+
+Bốn ảnh thiết kế giai đoạn đầu được lưu để tham khảo bố cục. [Đội hình](dist/design/doi-hinh.webp) · [Bàn đấu và trang bị](dist/design/ban-dau.webp) · [Tra cứu](dist/design/tra-cuu.webp) · [Xoay bài, mở khóa, mẹo chơi](dist/design/cong-cu.webp)
 
 Cẩm nang tiếng Việt để tra đội hình theo tier, xoay bài theo đồ đang có, tra tướng và trang bị hai chiều, xem combo mạnh khi gặp đúng điều kiện và tính bàn mở tướng. Mã nguồn chạy trực tiếp từ [dist/index.html](dist/index.html) trên trình duyệt. Node.js dùng để kiểm tra cú pháp và dữ liệu khi sửa repo.
 
@@ -65,12 +67,39 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 | [dist/strategies.js](dist/strategies.js) | Mục tiêu reroll, bộ đồ theo vai trò, nhóm thay thế, build trấn phái, gợi ý người cầm, combo đột biến, biến thể Ngộ Không/Rakan/Baron và liên kết đến bài. |
 | [dist/reference.js](dist/reference.js) | Chuẩn hóa tên và alias, xếp ưu tiên build, gợi ý đồ và ấn, ánh xạ hai chiều tướng–món, công thức tier trang bị/lõi. |
 | [dist/app.js](dist/app.js) | Hợp nhất danh mục, lọc tier/nguồn, bàn đấu, mục tiêu sao, bộ đếm hệ, Xoay bài, menu, hướng xoay và Mở khóa. |
+| [detail-board.js](dist/detail-board.js) · [biểu tượng hệ](dist/assets/trait-symbols.svg) | Bàn chi tiết dùng vị trí tướng, ấn và mốc hệ từ dữ liệu đội hình. Chọn một hệ để thấy quân đóng góp. Khi thêm hoặc đổi hệ, đối chiếu mã và hình với [danh mục hệ Set 19](https://beta.tft.tools/info/traits) rồi cập nhật biểu tượng tương ứng. |
+| [comp-notes-data.js](dist/comp-notes-data.js) · [comp-notes.js](dist/comp-notes.js) | Thứ tự loại lõi, biến thể với quân vào/ra và sự kiện lấy từ bài TFTFlow. Nhịp dùng vàng và chỉ dẫn trong trận bằng tiếng Việt nằm trong phần biên soạn. |
+| [detail-loadout-data.js](dist/detail-loadout-data.js) · [detail-loadout.js](dist/detail-loadout.js) · [ảnh mảnh đồ](dist/assets/components/) | Bộ đồ mặc định, trấn phái và phương án thay thế theo từng tướng trong **từng bài**, cùng các lựa chọn theo ô đồ. Với tướng chưa có bộ đồ từ bài nguồn, giao diện dùng đồ trên bàn và gợi ý từ hồ sơ tướng. |
+| [flow-conditions-data.js](dist/flow-conditions-data.js) · [detail-conditions.js](dist/detail-conditions.js) | Một điều kiện nối tới các đội hình qua đúng mã bài TFTFlow. Dữ liệu lưu tier gốc của nguồn, tier khi đủ điều kiện, người cầm, vòng chọn lõi, khung mở đầu và ví dụ khi nguồn cung cấp. |
 | [dist/champion-data.js](dist/champion-data.js) · [dist/champion.css](dist/champion.css) | Hồ sơ tướng ghép theo ID, gồm tóm tắt kỹ năng tiếng Việt và 8 chỉ số cơ bản ở 1★. Hai dạng Akali có ID riêng. Đối chiếu [chỉ số và cơ chế PBE](https://beta.tft.tools/info/units) và [tên kỹ năng tiếng Việt](https://tactics.tools/vie/info/set-update) khi đổi patch. Dấu khóa trên ảnh lấy theo điều kiện mở trong dữ liệu tướng. |
 | [dist/armory.js](dist/armory.js) · [dist/armory.css](dist/armory.css) | Ba khung Lõi, Ấn và Tạo tác, giao diện tra cứu, đồ thay thế, xu hướng và combo. |
 | [dist/smeech.js](dist/smeech.js) | Tìm bàn mở, so sánh phương án và tính thao tác sau khi mua Smeech. |
 | [dist/index.html](dist/index.html) · [dist/style.css](dist/style.css) · [dist/ranks.css](dist/ranks.css) | Điểm vào website và bảng màu xếp hạng. S đỏ, A cam, B vàng, C xanh lá, D xám và X xanh ngọc cho bài có điều kiện. Viền chân dung trong bảng đồ trấn phái biểu thị giá tướng. |
 | [dist/season-guide.css](dist/season-guide.css) · [Mẹo chơi](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#meo) · [Mở khóa](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#mo-khoa) | Mẹo chia theo đầu, giữa và cuối trận. Bảng mở khóa tra được theo tên, điều kiện và giá tướng. Ảnh tiêu đề lấy từ bộ tướng mùa 19. Viền tiêu đề tôn trọng tùy chọn giảm chuyển động của trình duyệt. |
 | [dist/assets](dist/assets) | Ảnh tướng trong `units/`, ảnh đồ trên bàn trong `items/`, ảnh tra cứu trong `reference/`, hình mùa và favicon ở gốc. |
+
+### Làm mới dữ liệu chi tiết đội hình
+
+Ở bản PBE 19.1 ngày 01/12/2026, 28 trong 60 bài có trang TFTFlow khớp trực tiếp. Các trang này cung cấp 317 bộ đồ cho 89 cặp đội hình–tướng. Bảng điều kiện giữ 162 điều kiện tương ứng 490 liên kết tới bài trong cẩm nang. Đây là số đối chiếu của lần ghi nhận này. Khi thêm bài hoặc đổi patch, hãy kiểm tra các mục tăng, giảm và bị xóa.
+
+1. Cập nhật danh sách, URL nguồn, roster và vị trí trong `dist/data.js`; cập nhật danh mục đồ/lõi và ảnh mới trước khi sinh các tệp phụ thuộc. Bản đồ, đồ mặc định/BIS và biến thể đều phải khớp đúng phiên bản của bài. Đối chiếu từng cặp thành phần với bảng công thức Set 19. [Bài TFTFlow mẫu](https://tftflow.com/composition/set19/senna-reroll-4) · [Điều kiện Set 19](https://tftflow.com/conditions/set19) · [Công thức và hình mảnh đồ](https://beta.tft.tools/info/items)
+2. Chạy các lệnh sau từ gốc repo trong PowerShell. Hai script Python dùng Beautiful Soup. Script Node dùng Node.js 20 trở lên và jsdom. Bước cài thư viện chỉ cần thực hiện trên máy dùng để cập nhật. Thư mục tạm mới cho mỗi lần quét giúp ba script đọc cùng bản HTML và tránh dùng trang đã lưu từ patch cũ.
+
+```powershell
+py -m pip install beautifulsoup4
+$tftTools = Join-Path ([System.IO.Path]::GetTempPath()) "prismatic-playbook-tools"
+npm install --prefix $tftTools --no-save --package-lock=false jsdom@26
+$env:NODE_PATH = Join-Path $tftTools "node_modules"
+$tftCache = Join-Path ([System.IO.Path]::GetTempPath()) ("tft-set19-" + [guid]::NewGuid())
+py tools/refresh_comp_details.py --cache $tftCache
+py tools/refresh_comp_loadouts.py --cache $tftCache
+node tools/refresh_flow_conditions.cjs --cache $tftCache
+```
+
+3. Đọc diff của ba tệp dữ liệu vừa sinh. Mở một bài có nguồn và đối chiếu đội mở đầu, quân thay thế, món trấn phái, công thức và tier điều kiện. Chẳng hạn, ở 19.1, TFTFlow xếp Senna Reroll hạng D ở điều kiện thường và hạng OP khi có Chùy Bạch Ngân (Silvermere Dawn). Hạng này gắn với đúng bài Senna và món đồ đó. Với các bài biên soạn ở `expansion.js`, kiểm tra bàn, nhịp chơi, nguồn gốc tier và đồ thay thế trong dữ liệu tiếng Việt.
+4. Trong trình duyệt, thử đường dẫn trực tiếp `#doi-hinh/<id>`, chọn hệ trên bàn, đổi tướng ở cột trang bị và bấm vào món đồ. Từ `#tra-cuu/dieu-kien`, tìm một điều kiện rồi mở bài tương ứng. Dùng nút Quay lại của trình duyệt để kiểm tra lối về màn trước. Thử một bài có Smeech và một bài biên soạn để kiểm tra cả hai kiểu dữ liệu.
+
+Mã sinh dữ liệu theo thứ tự chạy. [Biến thể và lõi](tools/refresh_comp_details.py) · [Build và công thức](tools/refresh_comp_loadouts.py) · [Điều kiện mạnh](tools/refresh_flow_conditions.cjs)
 
 ### ID, bố cục và nội dung bài
 

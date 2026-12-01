@@ -29,13 +29,13 @@ body:has(.tips-route,.unlock-route)::before {
   background: linear-gradient(111deg, #211d38, #191a31 46%, #34284e);
   border-radius: 3px 17px 3px 17px;
 }
-.season-heading::before {
+.season-heading::before,.reference-profile .unit-feature::before {
   content: ""; position: absolute; z-index: 2; pointer-events: none; inset: 0; padding: 2px;
   border-radius: inherit; background: var(--foil) 0 50% / 230% 100%;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
-.season-heading::after {
+.season-heading::after,.reference-profile .equipment-feature::after {
   content: ""; pointer-events: none; position: absolute; z-index: 1; right: clamp(18px, 3.5vw, 48px); top: 14px;
   width: 20px; height: 27px; background: linear-gradient(140deg, #fffbd2 16%, white 50%, #93eaff 85%);
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 60%, 50% 100%, 39% 60%, 0 50%, 39% 39%);
@@ -50,6 +50,52 @@ body:has(.tips-route,.unlock-route)::before {
   position: absolute; right: 0; inset-block: 0; width: 49%; height: 100%; object-fit: cover; object-position: 57% 34%;
   mask-image: linear-gradient(90deg, transparent, #000c 28%, #000 47%);
 }
+.reference-view {
+  --desk-ink: var(--guide-ink);
+  --desk-muted: var(--guide-muted);
+  --desk-line: var(--guide-line);
+  --desk-surface: var(--guide-surface);
+  --desk-title: "Be Vietnam Pro", sans-serif;
+}
+body:has(.reference-view,.flex-route)::before {
+  background: radial-gradient(ellipse at 85% 0%, #252239, transparent 53%), #10111a;
+}
+.reference-collection > .season-heading,.flex-route > .season-heading { margin-bottom: 16px; }
+.reference-profile .unit-feature {
+  overflow: hidden; border: 0; border-radius: 3px 17px 3px 17px;
+  background: linear-gradient(111deg, #211d38, #191a31 56%, #34284e);
+}
+.reference-profile .unit-feature h2 {
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem); line-height: 1.16;
+}
+.reference-profile .reference-toolbar { padding: 6px 0; background: transparent; border: 0; }
+.reference-profile .champion-combat,.reference-profile .item-detail-actions {
+  border: 1px solid var(--guide-line); margin-top: 12px; border-radius: 3px 10px;
+}
+.reference-profile :is(.profile-label,.skill-label) { color: var(--guide-muted); }
+.reference-profile .equipment-emblem { background: #181729; border-color: #716785; border-radius: 3px 9px; }
+.reference-collection #armory-view:has(> .combo-grid,> .trend-grid) { padding: 0; border: 0; background: transparent; }
+.reference-view :is(.snapshot,.combo-card) {
+  background: var(--guide-surface); border: 1px solid var(--guide-line); border-radius: 3px 11px;
+}
+.reference-view :is(.snapshot,.combo-card) h3 { font-size: 1.06rem; line-height: 1.4; }
+.reference-view .combo-when { background: #222235; border-color: #a8a0dd; }
+.reference-view .combo-when strong { color: #ded6fc; }
+.reference-view .chart-bar i { background: linear-gradient(90deg, #9088c8, #a5edff); }
+.reference-view .chart-row:hover { background: #202033; }
+.reference-view .flow-entry { border-color: var(--guide-line); background: var(--guide-surface); border-radius: 3px 10px; }
+.reference-collection .flow-group-switch button,.flex-route .route-tabs .chip { border-radius: 3px 9px; }
+.reference-view .flow-group-switch button[aria-pressed="true"],
+.roster-filter .price-band input:checked + span,
+.flex-route .route-tabs .chip[aria-pressed="true"] {
+  background: linear-gradient(#302c49, #302c49) padding-box, var(--foil) border-box;
+  color: #fff; border: 1px solid transparent;
+}
+.flex-route { --route-serif: "Be Vietnam Pro",sans-serif; }
+.flex-route h3,.flex-route .block-head h3 {
+  font: 700 clamp(1.08rem,1.65vw,1.4rem)/1.35 var(--route-serif); letter-spacing: -.025em;
+}
+.flex-route .route-team-top h4 button { font: 650 1.05rem/1.45 var(--route-serif); }
 :is(.tips-route,.unlock-route) > .route-tabs {
   margin: 14px 0 19px; border-bottom: 1px solid var(--guide-line); padding: 0 0 9px; gap: 5px;
 }
@@ -123,7 +169,7 @@ body:has(.tips-route,.unlock-route)::before {
 .mission-desk .empty { padding: 25px 16px; }
 @keyframes guide-foil { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: no-preference) {
-  .season-heading::before { animation: guide-foil 7s ease-in-out infinite alternate; }
+  .season-heading::before,.reference-profile .unit-feature::before { animation: guide-foil 7s ease-in-out infinite alternate; }
 }
 @media (max-width: 700px) {
   .guide-tips { grid-template-columns: minmax(0,1fr); }
