@@ -17,20 +17,22 @@ byName.set("akali true damage", unitIds.find(id => id.includes("akali_truedamage
 const unitId = name => byName.get(normalize(name));
 const traitId = name => Object.keys(traits).find(id => traits[id].name === name);
 const traitName = id => playbook.traitVi[traits[id]?.name] || traits[id]?.name || id;
-const itemName = name => playbook.itemVi[name] || name;
+const itemName = name => playbook.itemVi[name] || referenceItem(name)?.vi || name;
 const displayOption = (category, name) => {
   if (category === "emblem") {
     const trait = name.replace(/ Emblem$/i, "");
-    return "Ấn " + (playbook.traitVi[trait] || (trait === "IllBeats" ? "Illbeats" : trait));
+    return "Ấn " + (playbook.traitVi[trait] || (trait.toLowerCase() === "illbeats" ? "Illbeats" : trait));
   }
-  return itemName(name);
+  return category === "augment" ? (referenceEntry(category,name)?.vi || name) : itemName(name);
 };
+
+initializeReference();
 
 function parseBoard(board) {
   return split(board).map(position => {
     const [name, placement] = position.split("@");
     const [hex, itemNames = ""] = placement.split(":");
-    return { unit:unitId(name), position:Number(hex), items:itemNames.split(",").filter(Boolean).map(name => "DA_" + name) };
+    return { unit:unitId(name), position:Number(hex), items:itemNames.split(",").filter(Boolean).map(name => boardItem("DA_" + name)) };
   });
 }
 
@@ -88,13 +90,17 @@ function evaluate(board, collab = []) {
 }
 const countOrdinary = (report) => report.filter(trait => trait.active && !trait.unique).length;
 function exampleEmblem(id) {
-  const example = allPresets[id]?.emblems || {};
+  const example = { ...allPresets[id]?.emblems, ...catalogueById[id]?.emblems };
   return Object.fromEntries(Object.entries(example).map(([name, trait]) => [unitId(name),traitId(trait)]));
 }
-function teamTraits(comp) {
+function teamBoard(comp) {
   const emblems = exampleEmblem(comp.id);
-  return evaluate(comp.roster.map(row => makeState(row.unit,row.star,emblems[row.unit])));
+  const levels = new Map(compStars(comp).filter(goal => goal.priority === "main" || goal.priority === "upgrade")
+    .map(goal => [goal.id,goal.star]));
+  return comp.roster.map(row => makeState(row.unit,levels.get(row.unit) || row.star,emblems[row.unit]));
 }
+const teamTraits = comp => evaluate(teamBoard(comp));
+
 function selectedTraitLabels(comp) {
   return teamTraits(comp).filter(t => t.active && !t.unique)
     .sort((a,b) => (keyTraits.includes(b.id) ? 1 : 0) - (keyTraits.includes(a.id) ? 1 : 0) || b.active - a.active)
@@ -116,8 +122,8 @@ function readStars() {
 const favorite = readStars();
 const ui = {
   page:"", detail:null, smeechChoice:0, filter:{ text:"",tier:"",pace:"",damage:"",source:"",favorite:false,smeech:false },
-  flexKind:"emblem", flexQuery:"", flexChosen:new Set(), flexAll:false, builder:{ preset:playbook.smeech[0].id, board:presetBoard(playbook.smeech[0]), level:9, collab:new Set(), locked:"", status:"" },
-  unlockSearch:"", unlockCost:""
+  flexKind:"gear", flexQuery:"", flexTier:"", flexRarity:"", flexChosen:new Set(), flexAll:false, builder:{ preset:playbook.smeech[0].id, board:presetBoard(playbook.smeech[0]), level:9, collab:new Set(), locked:"", status:"" },
+  unlockSearch:"", unlockCost:"", armory:{unitQuery:"",cost:"",kind:"gear",itemQuery:"",tier:"",rarity:""}
 };
 const getView = () => $("#view");
 const dialog = $("#comp-detail");
@@ -154,6 +160,7 @@ function markButton(comp) {
 function compCard(comp, matchText = "") {
   const roster = [...new Set([...comp.carries, ...comp.roster.map(row => row.unit)])].filter(Boolean).slice(0,3);
   const tags = selectedTraitLabels(comp).slice(0,2);
+  const goals = compStars(comp).filter(row => row.priority === "main").slice(0,2);
   const hasSmeech = usesSmeech(comp);
   const source = comp.sources[0];
   return '<article class="comp"><button class="card-main" type="button" data-open="' + comp.id + '">' +
@@ -162,6 +169,7 @@ function compCard(comp, matchText = "") {
     '<span class="comp-cover">' + roster.map(cover).join("") + '</span>' +
     '<span class="card-desc">' + esc(matchText || comp.signal) + '</span></button>' +
     '<div class="card-foot"><div class="card-tags">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") +
+    goals.map(({id,star}) => '<span class="tag star-tag">' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
     (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + (source ? '<span class="tag origin" title="' + esc(source.name) + '">' + esc(source.kind === "cn" ? source.platform + " · Trung Quốc" : source.name.split(" · ")[0]) + '</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
 }
 function isReroll(comp) { return comp.pace.startsWith("reroll"); }
@@ -186,7 +194,7 @@ function renderCatalogueResults() {
     if (tier && comp.tier !== tier || damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
     if ((onlySaved && !favorite.has(comp.id)) || (smeech && !usesSmeech(comp))) return false;
     if (source && comp.family !== source && !comp.sources.some(entry => entry.kind === source)) return false;
-    const searchable = normalize([comp.title,comp.signal,...comp.sources.map(source => source.name),...comp.roster.flatMap(row => [unitLabel(row.unit),...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
+    const searchable = normalize([comp.title,comp.signal,...comp.sources.map(source => source.name),...comp.roster.flatMap(row => [unitLabel(row.unit),units[row.unit].name,row.unit === "da_baronnashor19" ? "3ron" : "",...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
     return terms.every(term => searchable.includes(term));
   });
   $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + catalogue.length + ' đội hình';
@@ -205,18 +213,21 @@ function itemIcon(id) {
   return item.image ? '<img src="' + item.image + '" alt="' + label + '" title="' + label + '" width="17" height="17">' : "";
 }
 
-function boardMarkup(comp) {
+function boardMarkup(comp,goals) {
   const positions = new Map(comp.roster.map(member => [member.position,member]));
   const emblems = exampleEmblem(comp.id);
+  const stars = new Map(goals.map(row => [row.id,row]));
   return '<div class="arena" aria-label="Sơ đồ xếp đội, hàng trước đến hàng sau">' +
     Array.from({length:4}, (_, row) => '<div class="arena-row">' + Array.from({length:7},(_,col) => {
       const member = positions.get(row * 7 + col);
       if (!member) return '<div class="hex empty-hex" aria-hidden="true"></div>';
       const id = member.unit;
-      return '<div class="hex filled" title="' + esc(unitLabel(id)) + '">' + portrait(id,60) + '<small>' + esc(unitLabel(id)) + '</small>' +
-        (member.items.length || emblems[id] ? '<span class="hex-items">' +
-          (emblems[id] ? '<span title="' + esc("Ấn " + traitName(emblems[id])) + '">◆</span>' : '') +
-          member.items.map(itemIcon).join("") + '</span>' : '') + '</div>';
+      const badge = stars.get(id);
+      const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
+      return '<div class="hex filled" title="' + esc(unitLabel(id) + (badge ? " · Mục tiêu " + badge.star + "★" : "")) + '">' + portrait(id,60) +
+        '<small>' + esc(unitLabel(id)) + '</small>' + (badge ? '<span class="hex-stars ' + (badge.priority === "optional" ? "optional" : "") + '">' + badge.star + '★</span>' : '') +
+        (member.items.length || emblem ? '<span class="hex-items">' +
+          (emblem ? optionImage(emblem,15) : '') + member.items.map(itemIcon).join("") + '</span>' : '') + '</div>';
     }).join("") + '</div>').join("") + '</div>';
 }
 
@@ -232,10 +243,21 @@ function unlockRow(id, links = false) {
 }
 
 function detailItems(comp) {
-  const stocked = comp.roster.filter(member => member.items.length);
-  return stocked.length ? '<div class="equipment-list">' + stocked.map(member => '<div class="equipment-row">' + portrait(member.unit,36) +
-    '<b>' + esc(unitLabel(member.unit)) + '</b><div>' + member.items.map(id => '<span>' + itemIcon(id) + esc(itemName(items[id]?.name || "")) + '</span>').join("") + '</div></div>').join("") + '</div>' :
-    '<p class="subtitle">Xem gợi ý đồ trong lộ trình bên dưới.</p>';
+  const emblems = exampleEmblem(comp.id);
+  const stocked = comp.roster.filter(member => member.items.length || emblems[member.unit]);
+  if (!stocked.length) return '<p class="subtitle">Xem gợi ý đồ trong lộ trình bên dưới.</p>';
+  return '<div class="equipment-list">' + stocked.map(member => {
+    const id = member.unit;
+    const equipped = member.items.map(referenceForBoardItem).filter(Boolean);
+    const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
+    const swaps = compItemSwaps(id,member.items);
+    const special = member.items.filter(key => !referenceForBoardItem(key) && items[key]);
+    return '<article class="equipment-row"><a class="equipment-unit" href="' + unitRoute(id) + '">' + portrait(id,34) +
+      '<b>' + esc(unitLabel(id)) + '</b></a><div class="equipment-items">' +
+      [...(emblem ? [emblem] : []),...equipped].map(record => itemLink(record,24)).join("") +
+      special.map(key => '<span class="item-link">' + itemIcon(key) + esc(itemName(items[key].name)) + '</span>').join("") + '</div>' +
+      (swaps.length ? '<details class="gear-swaps"><summary>Nếu thiếu đồ</summary>' + loadoutList(swaps) + '</details>' : '') + '</article>';
+  }).join("") + '</div>';
 }
 
 function openDetail(id, jumpToSmeech = false) {
@@ -246,7 +268,7 @@ function openDetail(id, jumpToSmeech = false) {
   const currentUnlocks = activeUnlocks(comp);
   const showSmeech = usesSmeech(comp);
   const tags = selectedTraitLabels(comp);
-  const conditionTags = [...flexOptions.values()].filter(cond => cond.matches.has(id) && cond.kind !== "gear").slice(0,8);
+  const goals = compStars(comp);
   const teamText = comp.roster.map(row => unitLabel(row.unit)).join(", ");
   const cost = boardSize(comp.roster.map(row => makeState(row.unit)));
   $("#detail-body").innerHTML =
@@ -256,14 +278,13 @@ function openDetail(id, jumpToSmeech = false) {
     '<div class="detail-scroll"><div class="detail-intro"><p>' + esc(comp.signal) + '</p>' +
     (comp.requirement ? '<p class="callout warn"><strong>Điều kiện</strong> ' + esc(comp.requirement) + '</p>' : '') + '</div>' +
     '<div class="detail-grid"><section><div class="block-head"><h3>Bàn đấu cuối</h3><span class="tag">' + cost + ' ô</span></div>' +
-    boardMarkup(comp) + '<p class="roster-text">' + esc(teamText) + '</p>' +
+    boardMarkup(comp,goals) + '<p class="roster-text">' + esc(teamText) + '</p>' +
     '<div class="pill-row">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") + '</div>' +
     '<div class="detail-actions"><button class="btn" type="button" data-copy="' + id + '">Sao chép tên tướng</button>' +
     (showSmeech ? '<button class="btn primary" type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '<span id="copy-status" class="subtitle" role="status"></span></div></section>' +
-    '<section><div class="block-head"><h3>Trang bị gợi ý</h3></div>' + detailItems(comp) +
-    (conditionTags.length ? '<div class="block-head spaced"><h3>Ấn, tạo tác và lõi hợp bài</h3></div><div class="pill-row">' +
-    conditionTags.map(cond => '<span class="tag" title="' + esc(categories[cond.kind]) + '">' + esc(displayOption(cond.kind,cond.name)) + '</span>').join("") + '</div>' : '') + '</section></div>' +
+    '<section><div class="block-head"><h3>Trang bị gợi ý</h3></div>' + detailItems(comp) + '</section></div>' +
     (showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '') +
+    goalMarkup(goals) + conditionPanel(comp) +
     '<section class="detail-section"><h3>Lộ trình trong trận</h3><div class="plan-grid">' +
     [["Đầu trận",comp.early],["Giữa trận",comp.mid],["Cuối trận",comp.late]].map(([title,note]) => '<div><h4>' + title + '</h4><p>' + esc(note) + '</p></div>').join("") + '</div>' +
     '<p class="callout"><strong>Lưu ý</strong> ' + esc(comp.caution) + '</p></section>' +
@@ -303,8 +324,10 @@ async function copyTeam(id, button) {
 
 const flexOptions = new Map();
 function linkOption(kind,name,id,explanation = "") {
-  const key = kind + ":" + normalize(name);
-  const entry = flexOptions.get(key) || { key,kind,name,matches:new Set(),explanation:"" };
+
+  const key = referenceKey(kind,name);
+  const info = referenceByKey.get(key);
+  const entry = flexOptions.get(key) || { ...info,key,kind,name:info?.name || name,matches:new Set(),explanation:"" };
   entry.matches.add(id);
   if (explanation) entry.explanation = explanation;
   flexOptions.set(key,entry);
@@ -314,24 +337,40 @@ for (const line of playbook.flex) {
   for (const id of split(keys)) linkOption(kind,name,id,note);
 }
 for (const comp of catalogue) {
-  for (const tag of comp.conditions) linkOption(tag.kind,tag.name,comp.id);
-  for (const gear of comp.core) if (gear) linkOption("gear",gear,comp.id);
-  if (comp.family === "casita" || comp.sources.length) {
-    for (const member of comp.roster.filter(row => comp.carries.slice(0,2).includes(row.unit))) {
-      for (const item of member.items) {
-        const gear = items[item]?.name;
-        if (gear) linkOption(item.includes("_Artifact_") ? "artifact" : "gear",gear,comp.id);
-      }
+  for (const tag of comp.conditions) {
+    if (tag.name === "Required Condition Icon") continue;
+    linkOption(referenceItem(tag.name)?.kind || tag.kind,tag.name,comp.id);
+  }
+  for (const gear of comp.core) {
+    const record = referenceItem(gear);
+    if (record) linkOption(record.kind,record.name,comp.id);
+  }
+  const emblems = exampleEmblem(comp.id);
+  for (const member of comp.roster) {
+    for (const id of member.items) {
+      const record = referenceForBoardItem(id);
+      if (record) linkOption(record.kind,record.name,comp.id);
     }
+    const emblem = emblems[member.unit];
+    if (emblem) linkOption("emblem",traits[emblem].name + " Emblem",comp.id);
   }
 }
+for (const record of referenceByKey.values()) {
+  if (categories[record.kind] && !flexOptions.has(record.key)) flexOptions.set(record.key,{...record,matches:new Set(),explanation:""});
+}
+buildLoadouts();
+for (const record of flexOptions.values()) record.rank = sourceRanking(record);
 
 function renderFlex() {
   getView().innerHTML = '<section class="subview">' +
-    pageHeading("LINH HOẠT TRONG TRẬN","Xoay bài theo đồ","Chọn ấn, tạo tác, lõi hoặc món đồ bạn đang có. Bài khớp nhiều lựa chọn sẽ hiện lên trước.") +
+    pageHeading("LINH HOẠT TRONG TRẬN","Xoay bài theo đồ","Chọn món bạn đang có để xem bài phù hợp.") +
     '<div class="flex-layout"><div class="module"><div class="block-head"><h3>Đồ và lõi đang có</h3><button class="btn" type="button" data-clear-flex>Xóa lựa chọn</button></div>' +
-    '<div class="tier-bar option-tabs">' + Object.entries(categories).map(([kind,title]) => chip(title,"data-flex-tab",kind,ui.flexKind === kind)).join("") + '</div>' +
-    searchInput("flex-search",ui.flexQuery,"Tìm theo tên tiếng Việt hoặc tiếng Anh") + '<div class="option-grid" id="options-list"></div></div>' +
+    '<div class="tier-bar option-tabs">' + Object.entries(referenceKinds).map(([kind,title]) => chip(title,"data-flex-tab",kind,ui.flexKind === kind)).join("") + '</div>' +
+    '<div class="armory-filter-grid ' + (ui.flexKind === "augment" ? 'with-rarity' : '') + '">' +
+    searchInput("flex-search",ui.flexQuery,"Tìm theo tên tiếng Việt hoặc tiếng Anh") +
+    '<select class="field" id="flex-tier" aria-label="Tier đồ và lõi">' + rankOptions(ui.flexTier) + '</select>' +
+    (ui.flexKind === "augment" ? '<select class="field" id="flex-rarity" aria-label="Bậc lõi">' + rarityOptions(ui.flexRarity) + '</select>' : '') +
+    '</div>' + referenceTierHelp() + '<div class="option-grid ranked-flex" id="options-list"></div></div>' +
     '<aside class="module flex-selection"><h3>Đã chọn</h3><div id="selected-options"></div></aside></div>' +
     '<div class="block-head flex-result-title"><div><h3>Hướng chơi gợi ý</h3><p class="subtitle" id="flex-count" aria-live="polite"></p></div><label class="label-toggle"><input type="checkbox" id="flex-all"' + (ui.flexAll ? ' checked' : '') + '> Khớp toàn bộ</label></div><div class="card-grid" id="flex-results"></div></section>';
   renderFlexOptions();
@@ -339,18 +378,14 @@ function renderFlex() {
 }
 
 function renderFlexOptions() {
-  const query = normalize(ui.flexQuery.trim());
-  const options = [...flexOptions.values()].filter(e => ui.flexKind === e.kind &&
-    normalize(displayOption(e.kind,e.name) + " " + e.name).includes(query));
-  options.sort((a,b) => Number(Boolean(b.explanation)) - Number(Boolean(a.explanation)) || displayOption(a.kind,a.name).localeCompare(displayOption(b.kind,b.name),"vi"));
-  $("#options-list").innerHTML = options.length ? options.map(cond => chip(displayOption(cond.kind,cond.name),"data-flex-option",cond.key,ui.flexChosen.has(cond.key))).join("") :
-    '<p class="subtitle">Không tìm thấy lựa chọn này trong nhóm đang mở.</p>';
+  const choices = findMatchingOptions(ui.flexKind,ui.flexQuery,ui.flexTier,ui.flexKind === "augment" ? ui.flexRarity : "");
+  $("#options-list").innerHTML = galleryMarkup(choices,true);
 }
 
 function renderFlexResults() {
   const selected = [...ui.flexChosen].map(key => flexOptions.get(key));
   $("#selected-options").innerHTML = selected.length ? '<ul class="selection-list">' + selected.map(cond =>
-    '<li><div><strong>' + esc(displayOption(cond.kind,cond.name)) + '</strong><span class="tag">' + categories[cond.kind] + '</span><button class="text-btn" type="button" data-flex-option="' + esc(cond.key) + '" aria-label="Bỏ chọn ' + esc(displayOption(cond.kind,cond.name)) + '">×</button></div>' +
+    '<li><div>' + optionImage(cond,25) + '<strong>' + esc(displayOption(cond.kind,cond.name)) + '</strong><span class="tag">' + categories[cond.kind] + '</span><button class="text-btn" type="button" data-flex-option="' + esc(cond.key) + '" aria-label="Bỏ chọn ' + esc(displayOption(cond.kind,cond.name)) + '">×</button></div>' +
     (cond.explanation ? '<p>' + esc(cond.explanation) + '</p>' : '') + '</li>').join("") + '</ul>' :
     '<p class="subtitle">Chưa có lựa chọn. Bạn có thể chọn nhiều nhóm cùng lúc.</p>';
   const matches = selected.length ? catalogue.map(comp => ({ comp,hits:selected.filter(cond => cond.matches.has(comp.id)) })).filter(rec => ui.flexAll ? rec.hits.length === selected.length : rec.hits.length) :
@@ -479,7 +514,7 @@ function renderTips() {
 
 function route() {
   const segments = location.hash.replace(/^#/, "").split("/");
-  const page = ["doi-hinh","xoay-bai","mo-khoa","meo"].includes(segments[0]) ? segments[0] : "doi-hinh";
+  const page = ["doi-hinh","xoay-bai","tra-cuu","mo-khoa","meo"].includes(segments[0]) ? segments[0] : "doi-hinh";
   ui.page = page;
   if (dialog.open) dialog.close();
   $("#home-hero").hidden = page !== "doi-hinh";
@@ -489,6 +524,7 @@ function route() {
   });
   if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
+  if (page === "tra-cuu") renderArmory(segments);
   if (page === "mo-khoa") {
     if (segments[1] === "smeech" && segments[2]) changePreset(segments[2],Number(segments[3]) || 0);
     renderUnlock();
@@ -537,15 +573,41 @@ document.addEventListener("click", e => {
   if (d.flexTab) {
     ui.flexKind = d.flexTab;
     ui.flexQuery = "";
-    $("#flex-search").value = "";
-    document.querySelectorAll("[data-flex-tab]").forEach(elem => elem.setAttribute("aria-pressed",String(elem === b)));
-    renderFlexOptions();
+    ui.flexTier = "";
+    renderFlex();
+    $('[data-flex-tab="' + d.flexTab + '"]').focus({preventScroll:true});
+    return;
+  }
+  if (d.gearTab) {
+    ui.armory.kind = d.gearTab;
+    ui.armory.itemQuery = "";
+    ui.armory.tier = "";
+    renderEquipmentPicker($("#armory-view"));
+    $('[data-gear-tab="' + d.gearTab + '"]').focus({preventScroll:true});
+    return;
+  }
+  if (d.armoryReturn) {
+    ui.armory.kind = d.armoryReturn;
+    ui.armory.itemQuery = "";
+    ui.armory.tier = "";
+    location.hash = "#tra-cuu/mon";
+    return;
+  }
+  if (d.pickForFlex) {
+    const selected = flexOptions.get(d.pickForFlex);
+    if (!selected) return;
+    ui.flexChosen.add(selected.key);
+    ui.flexKind = selected.kind;
+    ui.flexQuery = "";
+    ui.flexTier = "";
+    location.hash = "#xoay-bai";
+    return;
   }
   if (d.flexOption) {
     if (ui.flexChosen.has(d.flexOption)) ui.flexChosen.delete(d.flexOption); else ui.flexChosen.add(d.flexOption);
     renderFlexOptions();
     renderFlexResults();
-    document.querySelectorAll("#options-list [data-flex-option]").forEach(elem => { if (elem.dataset.flexOption === d.flexOption) elem.focus(); });
+    document.querySelectorAll("#options-list [data-flex-option]").forEach(elem => { if (elem.dataset.flexOption === d.flexOption) elem.focus({preventScroll:true}); });
   }
   if (d.clearFlex !== undefined) {
     ui.flexChosen.clear();
@@ -576,11 +638,19 @@ document.addEventListener("input", e => {
   const field = e.target;
   if (field.id === "comp-search") { ui.filter.text = field.value; renderCatalogueResults(); }
   if (field.id === "flex-search") { ui.flexQuery = field.value; renderFlexOptions(); }
+  if (field.id === "unit-search") { ui.armory.unitQuery = field.value; renderUnitGrid(); }
+  if (field.id === "armory-search") { ui.armory.itemQuery = field.value; renderArmoryItems(); }
   if (field.id === "unlock-search") { ui.unlockSearch = field.value; renderUnlockList(); }
 });
 document.addEventListener("change", e => {
   const field = e.target;
   if (["pace","damage","source"].includes(field.id)) { ui.filter[field.id] = field.value; renderCatalogueResults(); }
+  if (field.id === "flex-tier") { ui.flexTier = field.value; renderFlexOptions(); }
+  if (field.id === "flex-rarity") { ui.flexRarity = field.value; renderFlexOptions(); }
+  if (field.id === "unit-cost") { ui.armory.cost = field.value; renderUnitGrid(); }
+  if (field.id === "armory-tier") { ui.armory.tier = field.value; renderArmoryItems(); }
+  if (field.id === "armory-rarity") { ui.armory.rarity = field.value; renderArmoryItems(); }
+  if (field.id === "inspect-unit") location.hash = unitRoute(field.value);
   if (field.id === "flex-all") { ui.flexAll = field.checked; renderFlexResults(); }
   if (field.id === "unlock-cost") { ui.unlockCost = field.value; renderUnlockList(); }
   if (field.id === "board-level") { ui.builder.level = Number(field.value); renderBuilderResults(); }
