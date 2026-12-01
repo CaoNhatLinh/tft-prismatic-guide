@@ -1,5 +1,6 @@
 window.PLAYBOOK = {};
 window.PLAYBOOK.guides = `
+double-trouble-flex~Cặp Đôi Hoàn Cảnh · Flex 3 vàng~Hỗn hợp~Viego|Malzahar|Kai'Sa~Có lõi Cặp Đôi Hoàn Cảnh ở 2-1 hoặc 3-2. Ưu tiên cặp tank và chủ lực 3 vàng ra nhiều, đồng thời xem hướng đồ và người tranh bài.~Ở vòng 2–3, bày đôi tướng đã có để giữ máu. Giữ món chống chịu cho Amumu, Ekko hoặc Braum. Dùng tướng 2★ cầm đồ sát thương tạm.~Nhắm cấp 7 ở 4-1. Roll để có một cặp tank và một cặp chủ lực, mỗi cặp có ít nhất một bản 2★. Khi bàn đã giữ máu, dùng vàng dư trên 50 để tìm chủ lực 3★.~Ưu tiên chốt một chủ lực 3★, rồi chọn đuổi tank nếu gần đủ bản sao. Khi bàn cấp 7 đã ổn, lên 8 để bày thêm bản sao có giá trị hoặc đạt mốc hệ mới.~Chỉ bày đúng hai bản của mỗi tướng cần hiệu ứng. Dồn đồ vào bản mạnh nhất trước. Giữ bản 2★ được tặng khi lên 3★ và tránh mua cùng lúc quá nhiều hướng 3 vàng.~emo-slayers|malzahar-reroll-3|illbeats-draven~Cần lõi Vàng Cặp Đôi Hoàn Cảnh. Mỗi cặp đang bày nhận 30% SMCK và SMPT, cùng 30 Giáp và Kháng Phép trên từng bản. Lên 3★ nhận thêm một bản 2★.
 ionic-jazz~Jinx · Mel Jazz~Hỗn hợp~Jinx|Mel~Có Cuồng Đao và một bộ đồ AP/mana. Yunara 2★ giữ đồ đầu game.~Elise + Yunara + Annie mở 3 Ionic Spark. Ghép đồ giữ máu.~Cấp 7 cho tướng Ionic Spark hoặc Hitmaker cầm 3 đồ. Cấp 8 roll Jinx/Shyvana 2★.~Cấp 8 dùng khung thiếu Smeech. Lên 9 thêm Smeech, Mel cầm AP, Yuumi cầm đồ hiệu ứng.~Nếu Jinx bị tranh, giữ dàn tank và chuyển sang carry 2★ phù hợp.~ionic-spark|choreographer-ahri|classical-jhin
 classical-jhin~Jhin · Cổ Điển Jazz~AD~Jhin|Vladimir~Nhiều kiếm/găng và đã chơi Cổ Điển sớm.~Dùng Nasus và Renata tích thời gian mê hoặc. Ezreal/Lucian giữ đồ AD.~Cấp 8 xếp đúng 1 quân trong 2 hàng đầu để mở Vladimir. Tìm Jhin và Thresh 2★.~Lv9 dùng Senna bật Hitmaker với Lucian, sau khi mở đổi Senna lấy Smeech.~Kiểm tra tiến độ Thresh trước khi bán dàn tank đang dùng.~ionic-jazz|zeri-fast-9|encore-ezreal
 zeri-fast-9~Zeri · Fast 9~AD~Zeri|Dr. Mundo~Có chuỗi thắng hoặc lõi vàng/XP. Hợp Shojin và Vô Cực.~Giữ máu với Ezreal, Lucian, Nasus và K’Sante.~Cấp 8 roll vừa đủ nếu máu tụt. Cần chừa vàng để roll sau khi lên 9.~Tìm Zeri và Mundo 2★. Dùng khung mở Smeech Zeri nếu thiếu hệ.~Hết tiền ở cấp 8 thì ổn định bằng Jhin hoặc Jinx 2★.~classical-jhin|ionic-jazz|rock
@@ -7,7 +8,7 @@ hyperpop-reroll~Ziggs · Hyperpop reroll~AP~Ziggs|Kobuko|Teemo~Ziggs 2★ sớm,
 choreographer-ahri~Ahri · Biên đạo~AP~Ahri|Mel|Garen~Có Thánh Kiếm Manazane, đồ mana/AP, hoặc đã có dàn K/DA 2★.~Lillia, Neeko, Gragas và một tank giữ máu. Neeko giữ AP tạm.~Roll cấp 8 tìm Ahri và Garen 2★. K’Sante và Leona ghép tuyến trước.~Thêm Smeech ở 9 khi đủ hệ. Đồ AP dư đưa Mel. Có khung Ahri riêng ở tab Mở khóa.~Chỉ dùng hai tướng K/DA thì Ahri hoặc Leona phải 2★ để đạt mốc 3 sao.~alistar-aurora|ionic-jazz|k-da-reroll
 beach-pop~Graves · Zac Beach Pop~Hỗn hợp~Graves|Zac|Taliyah~Có đồ đấu sĩ cho Graves và tank cho Zac, tiến độ Taliyah tốt.~Dùng Taric, Renekton và một quân Beach Pop. Đưa đồ cho quân 2★ dễ thay.~Cấp 7 bày 5 tướng khác nhau thuộc Beach Pop/Dũng Sĩ để mở Zac. Roll cấp 8.~Dùng đúng ô Beach Pop để mở Taliyah, đưa Yuumi/Rell vào khi lên cấp.~Nếu chưa mở Taliyah, dùng Syndra hoặc Yuumi giữ đồ phép.~lifeguard-on-duty-renekton|alistar-aurora|gu-feng
 rock~Vayne · Pyke Rock~AD~Vayne|Pyke|Shyvana~Nhiều đồ AD, có Ấn Tốc Kích hoặc tích vàng thuận để mở Pyke.~Olaf, Varus và Camille bật Rock 3. Swain giữ đồ tank tạm.~Cấp 7 cần 5 sao trên các tướng Rock/Xạ Thuật Sư khác nhau để mở Vayne.~Pyke cần kết thúc giao tranh với 85 vàng từ cấp 7. Khi đủ điều kiện mới lên 9 roll.~Máu thấp thì ổn định bằng Vayne 2★ ở 8.~classical-jhin|jazz-kayle|zeri-fast-9
-illbeats-draven~Draven · Kai’Sa Illbeats~AD~Draven|Kai'Sa|Braum~Có Draven tự nhiên, Braum sớm hoặc Ấn Illbeats.~Illaoi và tank 2★ làm nền. Dùng tướng tầm xa giữ đồ.~Cấp 7 tìm Draven/Braum. Slow roll khi có nhiều bản, ít người tranh.~Cấp 8 thêm Yuumi/Vayne, chỉnh Decibel theo dàn tank và carry đang cần chỉ số.~Nếu Draven bị tranh, nâng cấp và hướng Vayne/Jinx.~draven-viego|rock|ionic-jazz
+illbeats-draven~Draven · Kai’Sa Illbeats~AD~Draven|Kai'Sa|Braum~Có Draven tự nhiên, Braum sớm hoặc Ấn Illbeats.~Illaoi và tank 2★ làm nền. Dùng tướng tầm xa giữ đồ.~Cấp 7 tìm Draven/Braum. Slow roll khi có nhiều bản, ít người tranh.~Cấp 8 thêm Yuumi/Vayne, chỉnh Decibel theo dàn tank và carry đang cần chỉ số.~Nếu Draven bị tranh, nâng cấp và hướng Vayne/Jinx.~draven-viego|rock|ionic-jazz|double-trouble-flex
 draven-viego~Draven · Viego Pentakill~AD~Draven|Viego|Braum~Nhiều Draven/Viego, có cả đồ AD tầm xa và đồ đấu sĩ.~Giữ Gnar/Olaf và các quân Illbeats rơi sớm.~Cấp 7 nâng Draven, Viego, Braum. Đuổi 3★ theo số bản có thật.~Thêm Yorick/Yone hoặc Twisted Fate theo đồ. Braum cầm tank để Viego có thời gian đánh.~Xem số người giữ Draven và Viego trước khi roll sâu.~illbeats-draven|emo-slayers|pentakill
 trickshot-draven~Draven · Xạ Thuật Sư~AD~Draven|Kai'Sa|Braum~Có đôi Draven và đồ AD sớm.~Dùng Illbeats hoặc K/DA sẵn sao. Giữ Kai’Sa tạo nhánh phụ.~Cấp 7 roll Draven và Braum, giữ Vayne nếu gần mốc mở.~Lên 8 bổ sung Xạ Thuật Sư. Kai’Sa nhận phần đồ sát thương còn lại.~Nếu nhiều người giữ Draven, chuyển Vayne/Jhin khi vẫn còn vàng.~illbeats-draven|rock|classical-jhin
 jazz-kayle~Kayle · Yorick Jazz~AP~Kayle|Yorick|Mel~Cuồng Đao + AP và nhiều tướng Pentakill/Tốc Kích.~Olaf, Gnar và quân tốc đánh 2★ giữ máu. Giữ Bard cho Jazz.~Cấp 7 bày 4 tướng khác nhau thuộc Pentakill/Tốc Kích. Cấp 8 nâng Kayle/Yorick.~Dùng khung Camille + Sett ở tab Mở khóa. Sau đó có thể đổi Camille lấy Locke nếu muốn thêm Tốc Kích.~Khi Yorick chưa 2★, chia sát thương tuyến trước cho Galio/Olaf.~pentakill|choreographer-ahri|ionic-jazz
@@ -18,8 +19,8 @@ gu-feng~Xayah · Cổ Phong~Hỗn hợp~Xayah|Janna|Wukong|Lee Sin~Có đồ Xay
 window.PLAYBOOK.guides.push(...`
 renata-bodyguards~Renata · Vệ Sĩ~AP~Renata Glasc|Nasus|Jax~Nhiều Renata/Nasus, có đồ mana hoặc Đá Hắc Hóa.~Cổ Điển và dàn tank 2★ giữ máu. Renata cầm món hồi mana.~Roll 6 cho Renata 3★, sau đó nâng tank nếu đủ bản sao.~Lên 8 thêm Leona/Garen, cho một tank cầm giảm kháng phép.~Khi còn xa 3★, dùng đồ này xoay Ahri/Aurora.~classical-jhin|choreographer-ahri|alistar-aurora
 alistar-aurora~Aurora · Alistar~AP~Aurora|Mel|Alistar~Nhiều gậy/nước mắt, có tạo tác phép hoặc tank tốt.~Từ cấp 7, cho một Thuật Sư hoặc Xạ Thủ cầm Giáp Lưới để mở Alistar, chẳng hạn Varus hoặc Yunara.~Roll cấp 8 cho Aurora/dàn tank. Xếp Aurora vào góc có đường bắn tốt.~Lên 9 bổ sung Rell cho Mel. Đổi Pyke lấy một quân 2★ nếu không mở.~Đừng giữ 85 vàng để đợi Pyke khi đang cần roll cứu máu.~choreographer-ahri|ionic-spark|rock
-malzahar-reroll-3~Malzahar · Phi Thường~AP~Malzahar|Ekko|Alune~Malzahar nhiều bản sao, có đồ mana hoặc Ấn Phi Thường.~Giữ Ekko để cầm tank. Mua nhạc cụ ngay khi thấy.~Roll cấp 7 cho Malzahar và Ekko. Chỉ đuổi nhạc cụ khi bàn đã giữ được máu.~Đủ 5 nhạc cụ và đủ sát thương, có thể thêm Baron. Chừa hai ô trên sân.~Alune có thể nhận đồ mana nếu chưa mở Baron.~choreographer-ahri|alistar-aurora|k-da-reroll
-emo-slayers~Viego · Briar Đồ Tể~AD~Viego|Briar|Amumu~Nhiều kiếm/áo choàng và đấu sĩ ra tự nhiên.~Kayn, Camille giữ đồ. Cho Amumu đứng tách để tận dụng Emo.~Cấp 7 nâng Viego, Briar và Amumu. Chọn quân 3★ dựa trên bản sao.~Yone hoặc Yasuo nhận đồ dư. Garen thêm độ bền tuyến trước.~Tránh để toàn bộ đấu sĩ cùng một góc chịu dồn sát thương.~draven-viego|pentakill|true-damage
+malzahar-reroll-3~Malzahar · Phi Thường~AP~Malzahar|Ekko|Alune~Malzahar nhiều bản sao, có đồ mana hoặc Ấn Phi Thường.~Giữ Ekko để cầm tank. Mua nhạc cụ ngay khi thấy.~Roll cấp 7 cho Malzahar và Ekko. Chỉ đuổi nhạc cụ khi bàn đã giữ được máu.~Đủ 5 nhạc cụ và đủ sát thương, có thể thêm Baron. Chừa hai ô trên sân.~Alune có thể nhận đồ mana nếu chưa mở Baron.~choreographer-ahri|alistar-aurora|k-da-reroll|double-trouble-flex
+emo-slayers~Viego · Briar Đồ Tể~AD~Viego|Briar|Amumu~Nhiều kiếm/áo choàng và đấu sĩ ra tự nhiên.~Kayn, Camille giữ đồ. Cho Amumu đứng tách để tận dụng Emo.~Cấp 7 nâng Viego, Briar và Amumu. Chọn quân 3★ dựa trên bản sao.~Yone hoặc Yasuo nhận đồ dư. Garen thêm độ bền tuyến trước.~Tránh để toàn bộ đấu sĩ cùng một góc chịu dồn sát thương.~draven-viego|pentakill|true-damage|double-trouble-flex
 dancin-n-prancin-lillia~Lillia · Lõi anh hùng~AP~Lillia|Neeko|Gragas~Có lõi Dancin’ n’ Prancin’ và Lillia sớm.~Giữ các tướng K/DA rẻ, Neeko mang đồ hiệu ứng tạm.~Roll 5 cho Lillia; lên 6 nếu cần thêm bản Neeko/Gragas.~Thêm Leona và Akali K/DA khi đủ tiến độ. Ekko giúp hàng trước.~Nếu không có lõi, theo K/DA thường.~k-da-reroll|choreographer-ahri~Cần lõi Dancin’ n’ Prancin’.
 k-da-reroll~Neeko · K/DA reroll~AP~Neeko|Gragas|Seraphine~Nhiều Neeko/Gragas, có đồ mana hoặc Ấn K/DA.~Giữ K/DA rẻ. Nếu cần Seraphine, làm mới 4 lần trước chợ 2-4.~Roll cấp 6 cho Neeko/Gragas, ưu tiên tổng sao K/DA.~Thêm Leona khi cần tank hoặc Akali K/DA khi đủ sao.~Bán quân theo thứ tự để không đánh mất mốc tổng sao.~dancin-n-prancin-lillia|choreographer-ahri|hyperpop-reroll
 bite-marks-elise~Elise · Lõi Bite Marks~AP~Elise|Gwen|Shyvana~Có lõi Bite Marks và đồ AP đấu sĩ.~Ghép món có hồi phục cho Elise. Bật 3 Ionic để lấy tiến độ fan.~Roll cấp 5 cho Elise 3★. Mở Tibbers bằng Annie 2★ có một món.~Lên 8 tìm Shyvana và Gwen, Nunu là ô cuối khi lên cấp.~Giữ một slot đồ hồi phục hoặc chống sốc cho Elise.~ionic-spark|ionic-jazz|tibbers-i-cant-see-the-stage~Cần lõi Bite Marks.
@@ -124,6 +125,7 @@ augment~Dancin' n' Prancin'~Lõi định hình Lillia reroll. Xem bản sao và 
 augment~Lifeguard on Duty~Renekton reroll cấp 6. Dùng Ashe làm carry phụ.~lifeguard-on-duty-renekton
 augment~Bite Marks~Dồn AP có hồi phục cho Elise. Giữ Ionic để đi lên Gwen.~bite-marks-elise
 augment~Golden Ticket~Có nhiều bản sao thì dùng cho reroll. Xem quân bị tranh trước khi roll.~hyperpop-reroll|illbeats-draven|malzahar-reroll-3
+augment~Double Trouble~Roll cấp 7 theo cặp tank và chủ lực ra nhiều. Đấu sĩ cầm đồ Viego hoặc Briar, đồ phép cho Malzahar, đồ đánh xa cho Kai’Sa hoặc Draven.~double-trouble-flex|emo-slayers|malzahar-reroll-3
 augment~Level Up!~Ưu tiên thế bàn mạnh, tính cả vàng roll sau khi mua XP.~zeri-fast-9|hyperpop-fast-10|gu-feng
 gear~Guinsoo's Rageblade~Cuồng Đao mở cả Jinx, Kayle và Ziggs. Đọc phần đồ dư đang AP hay AD.~ionic-jazz|jazz-kayle|hyperpop-reroll|pentakill
 gear~Infinity Edge~Nhiều B.F. và găng thì giữ Jhin, Jinx hoặc Zeri theo tướng lên sao.~classical-jhin|ionic-jazz|zeri-fast-9|rock
@@ -157,4 +159,96 @@ emblem~Slayer Emblem~Phù hợp khi có sẵn Viego hoặc Briar và còn nhiề
 emblem~Beach Pop Emblem~Mở mốc Beach Pop bằng ít ô hơn, giữ chỗ cho tank hoặc carry đã lên sao.~beach-pop|lifeguard-on-duty-renekton
 emblem~Classical Emblem~Dùng sớm khi có Nasus/Renata để bắt đầu tích tiến độ cho Thresh.~classical-jhin|renata-bodyguards
 `.trim().split("\n"));
+
+const doubleTroubleGear = {
+  amumu:"GargoyleStoneplate,SpiritVisage,Crownguard",
+  ekko:"Crownguard,GargoyleStoneplate,SpiritVisage",
+  braum:"Crownguard,GargoyleStoneplate,WarmogsArmor",
+  viego:"EdgeOfNight,InfinityEdge,HandOfJustice",
+  briar:"Deathblade,Bloodthirster,SteraksGage",
+  malzahar:"JeweledGauntlet,StrikersFlail,HextechGunblade",
+  kaisa:"GuinsoosRageblade,KrakensFury,LastWhisper",
+  draven:"InfinityEdge,BlueBuff,StrikersFlail",
+  alune:"AdaptiveHelm,Morellonomicon"
+};
+
+window.PLAYBOOK.extra.push({
+  id:"double-trouble-flex",
+  tier:"B",
+  pace:"reroll3",
+  url:"https://tftflow.com/line-selection/set19",
+  credit:"Sơ đồ ghép cặp và các khung cấp 8 tham khảo từ hai ảnh Nâng Tầm TFT. Bàn mẫu được điều chỉnh theo tướng, sao và trang bị. Chỉ số lõi đối chiếu với bản 19.1 ngày 02/12/2026.",
+  conditions:[{kind:"augment",name:"Double Trouble"}],
+  core:["Gargoyle Stoneplate"],
+  boards:[
+    {
+      key:"amumu-viego", label:"Amumu + Viego", damage:"AD", carries:"Viego|Briar",
+      reroll:["Viego","Amumu|Briar"],
+      levelSeven:"Cấp 7 · Bày 2 Amumu, 2 Viego, Briar, Yone và Kayn để có 4 Đồ Tể. Lên 8 thêm Briar thứ hai, đổi Kayn sang Yasuo khi đã mở. Briar cầm đồ đấu sĩ dư.",
+      board:[
+        "Amumu@2:" + doubleTroubleGear.amumu, "Amumu@4", "Viego@9:" + doubleTroubleGear.viego, "Viego@12",
+        "Briar@8:" + doubleTroubleGear.briar, "Briar@11", "Yasuo@10", "Yone@13"
+      ].join("|")
+    },
+    {
+      key:"amumu-malzahar", label:"Amumu + Malzahar", damage:"AP", carries:"Malzahar|Alune",
+      reroll:["Malzahar","Amumu"],
+      levelSeven:"Cấp 7 · Bày 2 Amumu, 2 Malzahar, Ekko, Lux và Neeko. Bốn tướng Phi Thường khác nhau giúp mở Alune. Thêm Alune ở cấp 8 để đạt 5 Phi Thường.",
+      board:[
+        "Amumu@2:" + doubleTroubleGear.amumu, "Amumu@4", "Ekko@3",
+        "Malzahar@21:" + doubleTroubleGear.malzahar, "Malzahar@26",
+        "Alune@22:" + doubleTroubleGear.alune, "Lux@27", "Neeko@25"
+      ].join("|")
+    },
+    {
+      key:"amumu-kaisa", label:"Amumu + Kai’Sa", damage:"AD", carries:"Kai'Sa|Draven",
+      reroll:["Kai'Sa","Amumu|Draven"],
+      levelSeven:"Cấp 7 · Bày 2 Amumu, 2 Kai’Sa, 2 Draven và Braum. Lên 8 thêm Gnar hoặc Samira để có 3 Xạ Thuật Sư, rồi đổi sang Twisted Fate khi tìm được.",
+      board:[
+        "Amumu@2:" + doubleTroubleGear.amumu, "Amumu@4", "Braum@3",
+        "Kai'Sa@21:" + doubleTroubleGear.kaisa, "Kai'Sa@25", "Draven@22:" + doubleTroubleGear.draven, "Draven@26",
+        "Twisted Fate@27"
+      ].join("|")
+    },
+    {
+      key:"ekko-malzahar", label:"Ekko + Malzahar", damage:"AP", carries:"Malzahar|Alune",
+      reroll:["Malzahar","Ekko"],
+      levelSeven:"Cấp 7 · Bày 2 Ekko, 2 Malzahar, Lux, Neeko và Braum. Bốn quân Phi Thường khác nhau mở Alune. Lên 8 thêm Alune để đạt mốc 5.",
+      board:[
+        "Ekko@2:" + doubleTroubleGear.ekko, "Ekko@4", "Braum@3",
+        "Malzahar@21:" + doubleTroubleGear.malzahar, "Malzahar@26",
+        "Alune@22:" + doubleTroubleGear.alune, "Lux@27", "Neeko@25"
+      ].join("|")
+    },
+    {
+      key:"ekko-kaisa", label:"Ekko + Kai’Sa", damage:"AD", carries:"Kai'Sa|Draven",
+      reroll:["Kai'Sa","Ekko"],
+      levelSeven:"Cấp 7 · Bày 2 Ekko, 2 Kai’Sa, Braum, Draven và Neeko. Lên 8 thêm Leona. Kai’Sa 3★ cùng Neeko và Leona 2★ chạm 7 điểm K/DA.",
+      board:[
+        "Ekko@2:" + doubleTroubleGear.ekko, "Ekko@4", "Braum@3", "Leona@5",
+        "Kai'Sa@21:" + doubleTroubleGear.kaisa, "Kai'Sa@25", "Draven@22:" + doubleTroubleGear.draven, "Neeko@27"
+      ].join("|")
+    },
+    {
+      key:"braum-malzahar", label:"Braum + Malzahar", damage:"AP", carries:"Malzahar|Alune",
+      reroll:["Malzahar","Braum"],
+      levelSeven:"Cấp 7 · Bày 2 Braum, 2 Malzahar, Ekko, Lux và Neeko. Ekko kích Dũng Sĩ với Braum. Thêm Alune ở 8 để đủ 5 Phi Thường.",
+      board:[
+        "Braum@2:" + doubleTroubleGear.braum, "Braum@4", "Ekko@3",
+        "Malzahar@21:" + doubleTroubleGear.malzahar, "Malzahar@26",
+        "Alune@22:" + doubleTroubleGear.alune, "Lux@27", "Neeko@25"
+      ].join("|")
+    },
+    {
+      key:"braum-kaisa", label:"Braum + Kai’Sa", damage:"AD", carries:"Kai'Sa|Draven",
+      reroll:["Kai'Sa","Braum|Draven"],
+      levelSeven:"Cấp 7 · Bày 2 Braum, 2 Kai’Sa, 2 Draven và Gragas. Nếu Draven gần 3★ hơn và có Bùa Xanh, có thể chốt Draven trước. Lên 8 thêm Gnar, Samira hoặc Twisted Fate.",
+      board:[
+        "Braum@2:" + doubleTroubleGear.braum, "Braum@4", "Gragas@3",
+        "Kai'Sa@21:" + doubleTroubleGear.kaisa, "Kai'Sa@25", "Draven@22:" + doubleTroubleGear.draven, "Draven@26",
+        "Twisted Fate@27"
+      ].join("|")
+    }
+  ]
+});
 

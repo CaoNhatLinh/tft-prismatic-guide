@@ -318,7 +318,7 @@ function unitDetail(id) {
   const unit = units[id];
   const profile = unitLoadouts.get(id);
   const spotlight = strategy.combos.filter(combo => unitId(combo.unit) === id);
-  const used = catalogue.filter(comp => comp.roster.some(member => member.unit === id));
+  const used = catalogue.filter(comp => compMembers(comp).some(member => member.unit === id));
   used.sort((a,b) => Number(b.carries.includes(id)) - Number(a.carries.includes(id)) || sortTier(a,b));
   const recommended = profile.builds.length ? profile.builds[0].comp : null;
   const alternativeBuild = profile.builds.find(sample => sample.records.length >= 2 && sample.records.some(record => !profile.core.includes(record)));
@@ -385,7 +385,7 @@ function equipmentDetail(record) {
 }
 
 function renderTrends(pane) {
-  const unitUse = new Map(unitIds.map(id => [id, catalogue.filter(comp => comp.roster.some(member => member.unit === id)).length]));
+  const unitUse = new Map(unitIds.map(id => [id, catalogue.filter(comp => compMembers(comp).some(member => member.unit === id)).length]));
   const mostPlayed = [...unitUse].sort((a,b) => b[1] - a[1]).slice(0,9);
   const table = (title,rows) => '<section class="module snapshot"><h3>' + title + '</h3><div class="chart-list">' +
     rows.map(({link,icon,name,count}) => '<a class="chart-row" href="' + link + '"><span>' + icon + esc(name) +

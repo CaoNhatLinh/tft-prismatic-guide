@@ -105,7 +105,7 @@ function roleLabel(id) {
 
 function compStars(comp) {
   const roster = new Map(comp.roster.map(member => [member.unit,member]));
-  const [primaryNames = "", optionalNames = ""] = strategy.reroll[comp.id] || [];
+  const [primaryNames = "", optionalNames = ""] = comp.reroll || strategy.reroll[comp.id] || [];
   const primary = split(primaryNames).map(unitId).filter(id => roster.has(id));
   const optional = split(optionalNames).map(unitId).filter(id => roster.has(id) && !primary.includes(id));
   const carryIds = comp.carries.filter(id => roster.has(id));
@@ -134,7 +134,7 @@ function sampleBuildScore(sample) {
 function buildLoadouts() {
   const samples = new Map();
   for (const comp of catalogue) {
-    for (const member of comp.roster) {
+    for (const member of compMembers(comp)) {
       const records = [...new Set(member.items.map(referenceForBoardItem).filter(Boolean))];
       if (records.length) {
         const unitSamples = samples.get(member.unit) || [];

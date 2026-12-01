@@ -12,12 +12,20 @@ function compTraitButton(trait, board) {
   const next = traits[id].levels.find(level => level > count);
   const progress = active ? (next ? active + ' › ' + next : active + ' · Mốc cuối') : count + ' / ' + trait.threshold;
   const name = traitName(id);
-  const memberNames = members.map(member => unitLabel(member.id)).join(", ");
+  const memberNames = [...new Set(members.map(member => unitLabel(member.id)))].join(", ");
   return '<li><button class="tactics-trait" type="button" data-board-trait="' + esc(id) + '" aria-pressed="false" title="' +
     esc(memberNames) + '" aria-label="' + esc(name + ", " + count + " điểm. Tướng đóng góp: " + memberNames) + '">' +
     '<span class="trait-medal' + (trait.unique ? ' unique' : '') + '">' + compTraitIcon(id) + '</span>' +
     '<b class="trait-count">' + count + '</b><span class="trait-label"><strong>' + esc(name) + '</strong>' +
     '<small>' + (trait.unique ? 'Độc nhất' : progress) + '</small></span></button></li>';
+}
+
+function compBoardPicker(comp) {
+  if (!comp.boards?.length) return "";
+  return '<div class="sheet-board-picker"><div role="group" aria-label="Chọn cặp tank và chủ lực">' +
+    comp.boards.map(board => '<button type="button" data-comp-board="' + esc(board.key) +
+      '" aria-pressed="' + (board.key === comp.selectedBoard) + '">' + esc(board.label) + '</button>').join("") +
+    '</div><p>' + esc(comp.levelSeven) + '</p></div>';
 }
 
 function tacticalCompBoard(comp, goals, emblems) {

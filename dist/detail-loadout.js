@@ -108,13 +108,14 @@ function loadoutPriority(comp) {
 }
 
 function detailLoadout(comp) {
-  const roster = comp.roster.map(row => row.unit);
+  const roster = [...new Set(comp.roster.map(row => row.unit))];
   const featured = [...new Set([...comp.carries, ...Object.keys(compLoadoutSources[comp.id]?.units || {}),
     ...comp.roster.filter(row => row.items.length).map(row => row.unit)])].filter(id => roster.includes(id)).slice(0,4);
   if (!featured.length && roster.length) featured.push(roster[0]);
   if (!featured.length) return "";
   const selected = featured[0];
-  return '<aside class="loadout-desk" data-loadout-comp="' + esc(comp.id) + '" aria-label="Trang bị đội hình"><h3>Trang bị theo tướng</h3>' +
+  return '<aside class="loadout-desk" data-loadout-comp="' + esc(comp.id) + '" data-board-key="' + esc(comp.selectedBoard || "") +
+    '" aria-label="Trang bị đội hình"><h3>Trang bị theo tướng</h3>' +
     '<div class="kit-picker"><div class="kit-choices" role="group" aria-label="Chọn tướng xem đồ">' + featured.map(id =>
       '<button type="button" class="kit-pick cost-' + units[id].cost + '" data-loadout-pick="' + esc(id) + '" ' +
       'aria-pressed="' + (id === selected) + '" aria-label="Xem đồ ' + esc(unitLabel(id)) + '" title="' + esc(unitLabel(id)) + '">' +
@@ -126,8 +127,10 @@ function detailLoadout(comp) {
 
 function chooseLoadout(control,id) {
   const aside = control.closest(".loadout-desk");
-  const comp = catalogueById[aside?.dataset.loadoutComp];
-  if (!comp || !comp.roster.some(row => row.unit === id)) return;
+  const base = catalogueById[aside?.dataset.loadoutComp];
+  if (!base) return;
+  const comp = compWithBoard(base,aside.dataset.boardKey);
+  if (!comp.roster.some(row => row.unit === id)) return;
   for (const button of aside.querySelectorAll("[data-loadout-pick]")) button.setAttribute("aria-pressed",String(button.dataset.loadoutPick === id));
   const select = aside.querySelector(".kit-all");
   select.value = control === select ? id : "";

@@ -60,6 +60,8 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 
 Tên tiếng Việt dùng dữ liệu client theo ID trong [bản Set 19 tiếng Việt của MetaTFT](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json). Khi cập nhật, đối chiếu `traitVi`, `roleNamesVi` và cột `vi` của danh mục. Vai trò Thuật Sư và Xạ Thủ xuất hiện trong hồ sơ tướng và điều kiện mở khóa Alistar. Tóm tắt cơ chế ra mắt và mốc dữ liệu đang dùng nằm ở [Bản cập nhật 19.1](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#ban-va).
 
+Bài [Cặp Đôi Hoàn Cảnh](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#doi-hinh/double-trouble-flex) cập nhật ngày 02/12/2026 từ hai ảnh Nâng Tầm TFT và [bản 19.1 của Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/). Bảy khung dùng chung ID đội hình và lưu theo `boards` trong `dist/playbook.js`. Mỗi bản sao chiếm một ô. Khi tính hệ, mỗi tướng chỉ đóng góp một lần cho mỗi hệ, lấy bản sao có số sao cao nhất với K/DA.
+
 | Tệp | Nội dung cần sửa |
 | --- | --- |
 | [dist/data.js](dist/data.js) | `window.TFT_DATA` chứa tướng, tộc/hệ, trang bị đang dùng trong bàn và đội hình nguồn. Tướng có ID, giá, hệ, ảnh, điều kiện mở. Hệ có danh sách mốc và nhãn như `unique`. |
@@ -185,13 +187,14 @@ git diff --check
 Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `socialSources`. Khi cập nhật, ghi nguồn mới vào các record đó và đồng bộ các hàng bị thay đổi ở đây. Nguồn mở được đến đúng bài giúp kiểm tra build nhanh hơn một trang tier tổng.
 
 <details>
-<summary>Xem nguồn của 60 đội hình ở mốc bàn giao</summary>
+<summary>Xem nguồn của 61 đội hình</summary>
 
 <!-- BEGIN TFT COMP SOURCES -->
 
 | Mã đội hình | Tên trong cẩm nang | Nguồn |
 | --- | --- | --- |
 | `senna-reroll-4` | Senna · True Damage reroll | [TFT Flow](https://tftflow.com/composition/set19/senna-reroll-4) |
+| `double-trouble-flex` | Cặp Đôi Hoàn Cảnh · Flex 3 vàng | Nâng Tầm TFT (ảnh người dùng gửi) · [Điều kiện luyện bài của TFT Flow](https://tftflow.com/line-selection/set19) · [Ghi chú 19.1 của Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) |
 | `beach-pop` | Graves · Zac Beach Pop | [TFT Flow](https://tftflow.com/composition/set19/beach-pop) |
 | `zeri-fast-9` | Zeri · Fast 9 | [TFT Flow](https://tftflow.com/composition/set19/zeri-fast-9) |
 | `punch-line-sett` | Sett · Cú Chốt | [TFT Flow](https://tftflow.com/composition/set19/punch-line-sett) |

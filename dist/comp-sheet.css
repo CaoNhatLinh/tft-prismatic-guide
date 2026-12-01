@@ -40,6 +40,11 @@
 .sheet-sidebar { gap: 12px; border-left: 1px solid var(--sheet-line); padding-left: clamp(10px,1.1vw,17px); }
 #sheet-build,#sheet-advice,#sheet-formation,#detail-smeech { scroll-margin-block-start: 12px; min-width: 0; }
 #sheet-advice { display: grid; gap: 13px; }
+.sheet-board-picker { margin-bottom: 9px; padding: 9px 10px; border: 1px solid var(--sheet-line); border-radius: 5px; background: var(--sheet-panel); }
+.sheet-board-picker > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.sheet-board-picker button { min-height: 32px; padding: 4px 8px; border: 1px solid #54504b; border-radius: 4px; background: #232427; color: #e7e5e0; font-size: .75rem; font-weight: 650; }
+.sheet-board-picker button:hover,.sheet-board-picker button[aria-pressed="true"] { border-color: var(--sheet-gold); color: #ffe0a6; background: #413322; }
+.sheet-board-picker p { margin-top: 8px; font-size: .8rem; color: var(--sheet-dim); line-height: 1.5; }
 .sheet-board-foot { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-top: -9px; color: var(--sheet-dim); }
 .team-copy-names { font-size: .75rem; }
 .team-copy-names summary { cursor: pointer; color: #d9dadc; }
