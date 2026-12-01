@@ -1,0 +1,249 @@
+# Prismatic Playbook · Cẩm nang ĐTCL
+
+Cẩm nang tiếng Việt để tra đội hình theo tier, xoay bài theo đồ đang có, tra tướng và trang bị hai chiều, xem combo mạnh khi gặp đúng điều kiện và tính bàn mở tướng. Mã nguồn chạy trực tiếp từ [dist/index.html](dist/index.html) trên trình duyệt. Node.js dùng để kiểm tra cú pháp và dữ liệu khi sửa repo.
+
+Khi đang làm việc trong repo TFT, nhắn **cập nhật** để rà dữ liệu hiện tại, so với website rồi thêm, sửa, hạ tier hoặc rút bài theo bằng chứng. Có thể nói rõ phạm vi như “cập nhật tạo tác và trang bị trấn phái” hoặc “cập nhật bàn mở Smeech”. [Quy tắc cho Codex](AGENTS.md) · [Skill update-tft-guide](.agents/skills/update-tft-guide/SKILL.md) · [Cách đặt skill trong repo](https://developers.openai.com/blog/skills-agents-sdk)
+
+## Mốc bàn giao
+
+Bản đầu của tài liệu ghi theo commit [5b979bc](https://github.com/CaoNhatLinh/tft-prismatic-guide/commit/5b979bc). Website lúc đó dùng **Mùa 19 · PBE 19.1**, kiểm tra ngày **01/12/2026** theo giờ Việt Nam. Mốc này dùng để đối chiếu lần cập nhật kế tiếp.
+
+| Phần | Dữ liệu ở mốc bàn giao |
+| --- | --- |
+| Đội hình | 60 bài gồm 5 S, 13 A, 35 B, 5 C và 2 D. Có bài lên cấp, reroll, biến thể theo lõi/ấn/tạo tác và hướng xoay. |
+| Tra cứu | 94 tướng có đồ chính, đồ thay thế, tạo tác và ấn theo bộ đồ mẫu, gợi ý biên soạn hoặc vai trò. |
+| Kho đồ và lõi | 481 mục có ảnh. Có 36 đồ ghép, 33 tạo tác, 22 ấn, 37 mục Ánh Sáng và 353 lõi. Đồ Ánh Sáng gồm cả rương mở đồ theo tướng. |
+| Combo đột biến | 8 combo có tướng cầm đồ, cơ chế, điều kiện và đường dẫn đến bài. |
+| Mở khóa | 15 bài có phương án Smeech ở cấp 9. Mục Mở khóa cũng chứa nhiệm vụ của các tướng khác. |
+
+## Nguồn cần quét
+
+| Nhóm | Dùng để xác minh | Đường dẫn |
+| --- | --- | --- |
+| Riot Games | Patch Live, lịch ra mắt, thay đổi cơ chế và mô tả mùa. Đọc đúng phiên bản người dùng đang chơi. | [Patch notes](https://teamfighttactics.leagueoflegends.com/en-gb/news/tags/patch-notes/) · [Tổng quan Mùa 19 tiếng Việt](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) · [Tổng quan tiếng Anh](https://teamfighttactics.leagueoflegends.com/en-us/news/media/tft-set-19-prismatic-tour-overview/) |
+| Dữ liệu Riot | ID, tên địa phương hóa, ảnh, điều kiện mở và mô tả. Từ pipeline TFT Unreal, lấy đường dẫn ảnh theo trường image.group và image.full. | [TFT Data Dragon](https://developer.riotgames.com/docs/tft) · [Danh sách phiên bản](https://ddragon.leagueoflegends.com/api/versions.json) |
+| Tactics.tools | Dữ liệu tướng, hệ, đồ và lõi đang hiển thị. Kho ảnh của site là một nguồn ảnh cục bộ. Kiểm tra nhãn set từng trang. | [Tướng PBE](https://beta.tft.tools/info/units) · [Tộc/hệ PBE](https://beta.tft.tools/info/traits) · [Trang bị PBE](https://beta.tft.tools/info/items) · [Lõi PBE](https://beta.tft.tools/info/augments) |
+| Tactics.tools Live | Đối chiếu build, thống kê và ý tưởng luồng tra cứu. Lọc patch, mode và bậc phù hợp trước khi so sánh. | [Tướng](https://tactics.tools/units) · [Trang bị](https://tactics.tools/items) · [Xu hướng](https://tactics.tools/trends) |
+| CommunityDragon | Đối chiếu dữ liệu trong client, tên Anh–Việt và đường dẫn ảnh. Xác minh set và ID trong JSON vì một bản export có thể trộn nhiều set hoặc chậm hơn client. | [Danh mục TFT](https://explore.communitydragon.org/tft/) · [PBE en_US](https://raw.communitydragon.org/pbe/cdragon/tft/en_us.json) · [PBE vi_VN](https://raw.communitydragon.org/pbe/cdragon/tft/vi_vn.json) · [Cấu trúc asset](https://communitydragon.org/docs/assets) |
+| TFT Flow | Tier của bài và điều kiện tăng sức mạnh, bàn mẫu, cách roll, build chính, đồ thay thế, cách mở tướng, nhịp và các mốc đặc thù. Đọc patch trong bài và nội dung cụ thể. | [Tier đội hình](https://tftflow.com/tier-list/) · [Thay đổi Mùa 19](https://tftflow.com/patch-changes/set19) · [Đồ hợp hướng xoay](https://tftflow.com/line-selection/set19) · [Điều kiện mạnh](https://tftflow.com/conditions/set19) · [Trang bị](https://tftflow.com/items/set19) · [Lõi](https://tftflow.com/augments/set19) · [Điều kiện mở tướng](https://tftflow.com/how-to-unlock-every-champion-set19) |
+| La Casita del TFT | Roster và vị trí bàn, tier, đồ, lõi, biến thể và mốc lên sao. Dùng link tới đúng bài trong danh mục bên dưới. | [Đội hình Mùa 19](https://lacasitadeltft.com/en/tierlist/comps?set=19) |
+| TFT Analytics và 云顶虾神 | So lại nhánh meta từ nguồn tiếng Trung, thay đổi PBE và ngày cập nhật. Gắn hạng nguồn vào đúng đội hình hoặc ghi “nhánh tương ứng” khi chỉ trùng lối chơi. | [TFT Analytics 中文](https://tftanalytics.com/zh-tw/set-19/tier-list) · [Bản tiếng Anh](https://tftanalytics.com/en/set-19/tier-list) · [云顶虾神 · Mốc đối chiếu PBE 25/11](https://tftai.cn/version-express?patch=19.1-pbe-11-25) |
+| Nguồn đối chiếu bổ sung | Kiểm tra thêm khi build, mốc sao, điều kiện hoặc chỉ số khác nhau. Xem patch và cỡ mẫu nếu có. | [TFTIQ · Mùa 19](https://www.tftiq.com/en/set-19?tab=comps) · [OP.GG · PBE](https://op.gg/tft/pbe/comps) · [Mobalytics · Mở tướng](https://mobalytics.gg/tft/guides/set-19-unlockable-champions) · [MetaTFT · Ví dụ Mordekaiser](https://www.metatft.com/units/Mordekaiser19?set=TFTSet19) · [TFTraits · Ví dụ Sniper’s Focus](https://tftraits.com/set19/items/snipers-focus/) |
+
+### Trung Quốc, tuyển thủ và mạng xã hội
+
+Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng kèm sơ đồ. Ghi mốc đăng, patch nếu xác định được, tướng, đồ, ấn, lõi, vị trí và điều kiện vào bài có trong nguồn. Với Douyin, Bilibili hoặc TapTap, đối chiếu chế độ và phiên bản. Kết quả ĐTCL PC, Kim Xẻng và bản thử nghiệm có thể khác nhau. Khi cần dùng bản ghi lại, giữ link gốc và link bản ghi để kiểm tra cả hai.
+
+<!-- BEGIN TFT SOCIAL SOURCES -->
+
+| Nguồn | Link theo dõi |
+| --- | --- |
+| `broseph` | [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
+| `broseph-x` | [X · Broseph · TFTCoaching](https://x.com/TFTCoachingcom/status/2126405707335598552) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-28) |
+| `shikamemadoka` | [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) |
+| `wasian` | [X · Wasian · Clement Chu](https://x.com/ClementKChu/status/2127136774304735300) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-30) |
+| `koyui` | [X · koyuiTFT · Asholley](https://x.com/asholley1015/status/2125311524319404500) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-25) |
+| `shuangrenlu` | [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `liuhuanghuo` | [Douyin · Yunchan Liuhuanghuo](https://www.douyin.com/video/7710211365666901290) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-yunchan-liuhuanghuo-set19-pbe-strong-comps) |
+| `huaxi` | [Bilibili · Huaxi Jingjie](https://www.bilibili.com/video/BV1gMyozgE5T) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-25) |
+| `taptap` | [TapTap · Cộng đồng TFT Trung Quốc](https://www.taptap.cn/moment/876029578605235297) |
+
+<!-- END TFT SOCIAL SOURCES -->
+
+## Bản đồ dữ liệu
+
+| Tệp | Nội dung cần sửa |
+| --- | --- |
+| [dist/data.js](dist/data.js) | `window.TFT_DATA` chứa tướng, tộc/hệ, trang bị đang dùng trong bàn và đội hình nguồn. Tướng có ID, giá, hệ, ảnh, điều kiện mở. Hệ có danh sách mốc và nhãn như `unique`. |
+| [dist/playbook.js](dist/playbook.js) | `window.PLAYBOOK` chứa guide tiếng Việt, nhịp lên cấp, bản dịch, bàn mở Smeech, gợi ý xoay bài, nhiệm vụ và mẹo. |
+| [dist/expansion.js](dist/expansion.js) | Roster mở rộng, nguồn xã hội `socialSources`, gắn nguồn theo bài `sourceRefs`, tier biên soạn `tierAdjustments`, tier nhánh tham chiếu `sourceRanks` và danh sách tank `tankIds`. |
+| [dist/catalog-data.js](dist/catalog-data.js) | `window.TFT_REFERENCE` chứa kho đồ/ấn/tạo tác/lõi/Ánh Sáng và vai trò theo ID tướng. Mỗi hàng có dạng `[kind, id, name, vi, image, rarity]`. Rarity lõi dùng 1 Bạc, 2 Vàng, 3 Kim Cương. Các món ngoài lõi dùng 0. |
+| [dist/strategies.js](dist/strategies.js) | Mục tiêu reroll, bộ đồ theo vai trò, nhóm thay thế, build trấn phái, gợi ý người cầm, combo đột biến, biến thể Ngộ Không/Rakan/Baron và liên kết đến bài. |
+| [dist/reference.js](dist/reference.js) | Chuẩn hóa tên và alias, xếp ưu tiên build, gợi ý đồ và ấn, ánh xạ hai chiều tướng–món, công thức tier trang bị/lõi. |
+| [dist/app.js](dist/app.js) | Hợp nhất danh mục, lọc tier/nguồn, bàn đấu, mục tiêu sao, bộ đếm hệ, Xoay bài, menu, hướng xoay và Mở khóa. |
+| [dist/armory.js](dist/armory.js) · [dist/armory.css](dist/armory.css) | Ba khung Lõi, Ấn và Tạo tác, giao diện tra cứu, đồ thay thế, xu hướng và combo. |
+| [dist/smeech.js](dist/smeech.js) | Tìm bàn mở, so sánh phương án và tính thao tác sau khi mua Smeech. |
+| [dist/index.html](dist/index.html) · [dist/style.css](dist/style.css) | Boot bằng script tải theo thứ tự, route nội bộ, nhãn patch và giao diện góc cắt. Huy hiệu tier dùng tông đỏ. |
+| [dist/assets](dist/assets) | Ảnh tướng trong `units/`, ảnh đồ trên bàn trong `items/`, ảnh tra cứu trong `reference/`, hình mùa và favicon ở gốc. |
+
+### ID, bố cục và nội dung bài
+
+- **Một ID cho một biến thể chơi được.** Roster dùng `unit`, `position`, `items`, `star` nếu có dữ liệu và `role` nếu nguồn mô tả. Mỗi vị trí bàn là ô 0–27. Hàng 0–6 là hàng đầu, hàng 21–27 là hàng cuối. Với bản ghi dạng chuỗi, mỗi cụm là `TênTướng@vịTrí:Đồ1,Đồ2` và các cụm ngăn bởi dấu `|`. Tên tướng và ID món phải khớp dữ liệu mà hàm phân giải đang dùng.
+- **Guide tiếng Việt dùng một dòng theo ID.** Thứ tự hiện tại là `id~tiêu đề~loại sát thương~carry1|carry2~tín hiệu~đầu trận~giữa trận~cuối trận~lưu ý~pivot1|pivot2~điều kiện`. Các trường pivot là ID đội hình. Kiểm tra cả nội dung, ảnh và đích liên kết khi thêm, đổi tên hay bỏ bài.
+- **Tín hiệu vào bài và nhịp trận.** Ghi tướng/đồ sớm, cấp roll và dấu hiệu nên xoay. Nêu ai giữ đồ, ai là carry, tank, tướng cần mở, mốc lên cấp, ô thêm ở cấp 9/10, và thứ tự ưu tiên đồ. Những bài chơi được từ nhiều bộ đồ nên có lý do thay món cụ thể.
+- **Mục tiêu sao.** `strategies.reroll[id]` có nhóm ưu tiên 3★ và nhóm đuổi khi gần đủ bản sao, đều dùng tên tướng ngăn bởi `|`. `compStars()` đối chiếu đội hình thật và đánh dấu 2★ cho các chủ lực và tank quan trọng còn lại. `teamBoard()` dùng mục tiêu chính, mốc nâng 2★ hoặc số sao trong roster để tính các mốc hiện trên bàn.
+- **Gợi ý theo nguồn.** Bản ghi điều kiện có `kind` và `name`. Hàng gợi ý xoay có dạng `kind~name~giải thích~id1|id2`. Cùng một món ở nhiều bài được gom theo khóa loại + tên chuẩn hóa. Thay đổi alias, nhóm đồ hay tên hiển thị cần xong cả tìm kiếm Anh–Việt và liên kết mở đúng món.
+- **Tra cứu và combo.** Ưu tiên bộ đồ hợp vai trò hoặc được dùng trong bàn có nguồn. Phân biệt trong UI giữa món có trên bàn mẫu, điểm hợp từ combo, đồ thay thế, mốc hệ và gợi ý theo vai trò. Với Ấn, xác minh có mốc cộng thêm và tướng cầm chưa có hệ đó. Combo ghi lý do, điều kiện và bài liên quan, kèm một nguồn cụ thể.
+- **Ảnh.** Tra ID và ảnh thật trong dữ liệu phiên bản tương ứng. Lấy URL ảnh gốc từ metadata Riot hoặc thuộc tính srcset đã quan sát trong index. Lõi có thể đối chiếu [index TFT Flow](https://tftflow.com/augments/set19) khi một CDN trả thiếu ảnh. Dùng ảnh cục bộ trong repo và kiểm tra ảnh mở được. Hình mùa lấy từ [bài giới thiệu Riot](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/). Phông giao diện theo [Be Vietnam Pro và Manrope](https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap).
+
+## Công thức đang dùng
+
+### Tier đội hình và xếp kết quả xoay bài
+
+- **Tier hiển thị** lấy `tierAdjustments[id]` khi có, mặc định lấy tier gốc của record. Thẻ chi tiết giữ dấu vết `baseTier`, trần có điều kiện `ceiling` và `sourceRank` cho nhánh được đối chiếu. Xếp S → A → B → C → D. Nếu đồng tier, bài nguồn đứng trước bài tự biên soạn, sau đó theo tên.
+- Với lựa chọn hiện có, gọi `C` là số món/lõi/ấn đã chọn và `H` là số lựa chọn có liên kết tới bài. Mặc định hiện bài có `H > 0`. Khi bật **Khớp toàn bộ**, cần `H = C`. Sắp theo `H` giảm dần rồi dùng thứ tự tier đội hình và tên như trên.
+- Khi cập nhật tier, ghi rõ yếu tố thay đổi và nguồn. Ví dụ hạ A xuống B khi nerf làm bài ít ổn định ở cấp roll, hoặc đổi bộ đồ và giữ nguyên tier khi vẫn đạt sức mạnh tương tự. Một tier “trần” cần ghi đủ điều kiện giúp với tới trần đó.
+
+### Tier đồ, lõi, tạo tác và ấn
+
+Gọi `N` là số đội hình duy nhất liên kết trực tiếp với mục trong cẩm nang. Gọi `A` là số trong `N` có tier đội hình S hoặc A. Áp dụng từ trên xuống.
+
+| Tier | Điều kiện |
+| --- | --- |
+| S | `N >= 6` và `A >= 2`. |
+| A | `N >= 3` hoặc `A >= 1`. |
+| B | Có ít nhất một bài liên kết hoặc có ít nhất một tướng được gợi ý. |
+| Chưa xếp | Chưa có mối liên kết để xếp hạng. Vẫn tra được tên, ảnh và bậc lõi khi có. |
+
+Tier này đo **mức độ hữu dụng trong danh mục cẩm nang**. Bạc, Vàng và Kim Cương biểu thị bậc lõi trong game. Nếu dùng tỷ lệ top 4, tỷ lệ thắng hay thứ hạng trung bình từ thống kê trận để biên soạn, ghi cỡ mẫu và nguồn bên cạnh số liệu.
+
+### Trang bị trấn phái và biểu đồ xu hướng
+
+- **Chọn bộ đồ.** Dùng build cụ thể đã biên soạn trong `signatures` nếu có. Nếu lấy từ bàn mẫu, ưu tiên bộ có nhiều món và đội hình đáng tham khảo hơn. Điểm hiện tại là `10 × số món + 4 × (4 − hạng số của bài) + 10 nếu là chủ lực + 2 × số đồ ghép`, với S=0, A=1, B=2, C=3, D=4. Khi thiếu bộ mẫu, bổ sung theo vai trò.
+- **Đồ thay thế.** Dùng ngoại lệ đã ghi cho tướng trước. Khi suy theo nhóm, xét mục đích của ô như năng lượng, chống sốc, hồi phục, tốc đánh, sát thương hay hiệu ứng giảm giáp/kháng phép/hồi máu. Ví dụ Thủy Ngân giúp Mordekaiser giữ nhịp khi sợ khống chế. Bóng Tối có ích khi nguy cơ chính là bị dồn chết. [Build Mordekaiser](https://tftflow.com/champions/set19/mordekaiser)
+- **Tướng dùng tốt một món.** Sắp theo grade gợi ý, rồi combo, số bài liên kết và tên. Đồ Ánh Sáng có thể kế thừa ngữ cảnh từ món thường tương ứng. Phần gợi ý ấn còn xét mức hệ sẽ đạt khi đặt ấn lên một tướng trong bài mẫu.
+- **Xu hướng trong cẩm nang.** Mỗi tướng đếm số đội hình mẫu chứa tướng đó. Mỗi món, ấn, tạo tác hoặc lõi đếm số bài liên kết. Chiều dài thanh là `100 × số bài khớp / tổng số bài`. Giữ đúng tên và mẫu số khi số bài thay đổi.
+
+### Tính mốc hệ và bàn mở Smeech
+
+1. Kích thước bàn bằng tổng số ô của tướng. Baron chiếm 2 ô, các quân thông thường chiếm 1 trong dữ liệu tại mốc bàn giao. Số ô và tính khả dụng theo cấp phải được đối chiếu khi patch đổi.
+2. Mỗi tướng đóng góp một lần cho từng hệ gốc, hệ từ Ấn hoặc Collab đang chọn. Với K/DA, mức đóng góp tính theo số sao của tướng. Một hệ kích ở mốc cao nhất mà số đếm đã chạm. Số hệ để mở Smeech là số **hệ thường khác nhau có ít nhất một mốc đang kích**. Hệ riêng của tướng không được đưa vào số đếm này.
+3. Cấu hình tại mốc bàn giao cần **9 hệ ở cấp 9**. Bàn trước khi mở chứa tối đa 9 ô và chưa có Smeech. Giữ carry chính, carry phụ có ít nhất 2 món nếu phù hợp và tank chính. Khi bàn gốc có hai tank hợp lệ trở lên, giữ ít nhất hai tank trên bàn tạm. Ưu tiên quân thêm vào có thể mua mà không cần mở nhiệm vụ mới.
+4. Bộ tìm ưu tiên **ít quân gốc phải cất trước**, sau đó **ít quân tạm phải thêm**. Với các bàn ngang nhau, chấm theo đồ và vai trò nòng cốt giữ lại, mốc hệ còn hoạt động, giá và số sao yêu cầu. Hàm `scoreUnlockBoard()` cho Jazz trọng số 5, hệ thường khác 2. Mỗi hệ còn kích cộng trọng số và `0,3 × min(mốc hiện tại, mốc gốc)`. Mất hệ thì trừ trọng số. Mỗi quân cất trừ giá và `5 × số món đang cầm`. Nếu là chủ lực, trừ thêm `18 − 2 × vị trí trong danh sách chủ lực`, tính từ 0. Mỗi quân tạm thêm được cộng 1 nếu là tank, cộng 1 nếu giá từ 2 đến 4 và trừ 2 nếu giá 5. Trừ thêm 2 cho mỗi quân cần hơn 1★. Dữ liệu bàn tạm hiện có thể nâng 1 tướng K/DA lên 2★ khi chỉ thiếu đúng một sao để kích hệ thứ 9.
+5. Đối chiếu cả phương án có và không có Ấn nếu bài hỗ trợ. Ghi rõ quân thêm/cất, sao cần nâng và Ấn cần gắn. Sau khi thêm Smeech, tính lại bàn trong giới hạn cấp. Nếu dư ô, giữ các quân được bảo vệ và xét cất quân có điểm nhỏ nhất theo `50 nếu là chủ lực + 10 × số món + giá − số hệ còn kích sau khi cất`. Nêu riêng quân chỉ vào ở cấp hoặc điều kiện sau. Khi patch đổi mốc, cập nhật `requiredTraits`, giới hạn cấp cần thiết, nội dung nhiệm vụ, preset, phép thử và UI đồng thời.
+
+### Ca cụ thể để rà lại mỗi khi dữ liệu thay đổi
+
+| Ca | Điểm cần đối chiếu |
+| --- | --- |
+| Jhin Cổ Điển Jazz | Phương án mốc bàn giao giữ 8 quân, thêm Senna để mở, rồi thay Senna bằng Smeech. Kiểm tra cả số hệ trước mua lẫn bàn sau mua. |
+| Jinx Mel Jazz và Jinx Jazz 3 Ấn | Giữ nòng cốt Jinx/Mel. Kiểm tra đúng quân cầm Ấn và nhánh không có Ấn, có thể dùng Shyvana hoặc Elise theo bản hiện tại. |
+| Seraphine | Ví dụ yêu cầu 4 lượt làm mới trước vòng đi chợ 2-4 tại mốc bàn giao. Mẹo cần cùng một thời hạn ở guide và mục Mở khóa. |
+| Ngộ Không, Xayah và Cổ Phong | Bày Xayah để tích điều kiện. Bài cấp 8 dùng Ngộ Không làm tank và Xayah carry. Xem tiến độ Janna/Lee Sin khi chuyển cấp 9. [Bài Cổ Phong](https://tftflow.com/composition/set19/gu-feng) |
+| Rakan | Mốc bàn giao yêu cầu hoàn thành chuỗi 4 thắng và chuỗi 3 thua ở cấp 8 trở lên. Kiểm tra cách tính của client khi tooltip khác nhau. Combo dựa trên loại đồ nào được phân thân sao chép và vị trí Biên Đạo. [Hồ sơ Rakan](https://tftflow.com/champions/set19/rakan) |
+| Baron, còn gọi “3ron” | Tại mốc bàn giao, mở bằng 5 nhạc cụ và 60.000 sát thương từ Malzahar mạnh nhất. Baron dùng 2 ô. Bàn mẫu cấp 9 đạt 5 Phi Thường nhờ Baron cầm Ấn cùng 4 tướng Phi Thường gốc. Combo có Kính Nhắm Ma Pháp và Mũ Thích Nghi để tận dụng hất tung và nhịp tung chiêu. [Build Baron](https://tftflow.com/champions/set19/baron-nashor) |
+
+## Kiểm tra khi hoàn tất
+
+Kiểm tra thay đổi theo đúng phần vừa cập nhật. Mục “cập nhật” toàn bộ cần rà tất cả màn chính. Chạy từ thư mục repo bằng PowerShell.
+
+~~~powershell
+Get-ChildItem -LiteralPath dist -Filter '*.js' -File | ForEach-Object {
+    node --check $_.FullName
+    if ($LASTEXITCODE -ne 0) { throw "Lỗi cú pháp ở $($_.Name)" }
+}
+git diff --check
+~~~
+
+- Kiểm tra các mã đội hình, vị trí và tướng trên từng bàn, các ô đồ, số ô thật, bậc lõi và ảnh. Mở các nguồn dùng cho thay đổi mới. Xác nhận mỗi ID được tham chiếu ở hướng xoay, gợi ý món, ví dụ mặc định, combo, danh sách yêu thích hoặc preset vẫn có đích hợp lệ.
+- Nếu cần preview qua HTTP, chạy `py -m http.server 5372 --bind 127.0.0.1 --directory dist`, mở [preview cục bộ](http://127.0.0.1:5372/) rồi dừng server kiểm thử khi xong. Bản `dist/index.html` cũng có thể mở trực tiếp với các ảnh đã lưu trong repo.
+- Thử lọc tướng, tier, nguồn và bậc lõi. Mở một bài reroll để kiểm tra 3★ và một bài lên cấp để kiểm tra 2★. Bấm từ tướng đến món và từ món về tướng. Kiểm tra các vùng Lõi/Ấn/Tạo tác, đồ thay thế và combo mới.
+- Với các bài Smeech bị đổi, xác minh số hệ trước mở, quân cần có sao/ấn, số ô, danh sách vào/ra sau mua và **Thử bàn này**. Sau đó thử ít nhất một bài cũ để tránh hồi quy bộ tính.
+- Cập nhật nhãn patch và ngày tại phần có dữ liệu mới, đồng thời ghi rõ mục nào còn dựa vào mốc cũ. Tóm tắt số bài thêm, sửa, hạ tier, rút và kết quả kiểm tra. Đối chiếu trạng thái Git với mục tiêu người dùng đã yêu cầu.
+
+## Danh mục link theo đội hình
+
+Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `socialSources`. Khi cập nhật, ghi nguồn mới vào các record đó và đồng bộ các hàng bị thay đổi ở đây. Nguồn mở được đến đúng bài giúp kiểm tra build nhanh hơn một trang tier tổng.
+
+<details>
+<summary>Xem nguồn của 60 đội hình ở mốc bàn giao</summary>
+
+<!-- BEGIN TFT COMP SOURCES -->
+
+| Mã đội hình | Tên trong cẩm nang | Nguồn |
+| --- | --- | --- |
+| `senna-reroll-4` | Senna · True Damage reroll | [TFT Flow](https://tftflow.com/composition/set19/senna-reroll-4) |
+| `beach-pop` | Graves · Zac Beach Pop | [TFT Flow](https://tftflow.com/composition/set19/beach-pop) |
+| `zeri-fast-9` | Zeri · Fast 9 | [TFT Flow](https://tftflow.com/composition/set19/zeri-fast-9) |
+| `punch-line-sett` | Sett · Lõi cú đấm | [TFT Flow](https://tftflow.com/composition/set19/punch-line-sett) |
+| `choreographer-ahri` | Ahri · Biên đạo | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
+| `renata-bodyguards` | Renata · Hộ Vệ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `dancin-n-prancin-lillia` | Lillia · Lõi anh hùng | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
+| `k-da-reroll` | Neeko · K/DA reroll | [TFT Flow](https://tftflow.com/composition/set19/k-da-reroll) |
+| `bite-marks-elise` | Elise · Lõi Bite Marks | [TFT Flow](https://tftflow.com/composition/set19/bite-marks-elise) |
+| `classical-jhin` | Jhin · Cổ Điển Jazz | [TFT Flow](https://tftflow.com/composition/set19/classical-jhin) · [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
+| `ionic-jazz` | Jinx · Mel Jazz | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) · [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) |
+| `draven-viego` | Draven · Viego Pentakill | [TFT Flow](https://tftflow.com/composition/set19/draven-viego) · [X · koyuiTFT · Asholley](https://x.com/asholley1015/status/2125311524319404500) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-25) |
+| `emo-slayers` | Viego · Briar Đồ Tể | [TFT Flow](https://tftflow.com/composition/set19/emo-slayers) |
+| `illbeats-draven` | Draven · Kai’Sa Illbeats | [TFT Flow](https://tftflow.com/composition/set19/illbeats-draven) |
+| `encore-ezreal` | Ezreal · Encore | [TFT Flow](https://tftflow.com/composition/set19/encore-ezreal) · [Bilibili · Huaxi Jingjie](https://www.bilibili.com/video/BV1gMyozgE5T) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-25) |
+| `axe-crescendo-olaf` | Olaf · Lõi rìu | [TFT Flow](https://tftflow.com/composition/set19/axe-crescendo-olaf) |
+| `alistar-aurora` | Aurora · Alistar | [TFT Flow](https://tftflow.com/composition/set19/alistar-aurora) |
+| `malzahar-reroll-3` | Malzahar · Phi Thường | [TFT Flow](https://tftflow.com/composition/set19/malzahar-reroll-3) |
+| `hyperpop-reroll` | Ziggs · Hyperpop reroll | [TFT Flow](https://tftflow.com/composition/set19/hyperpop-reroll) · [TapTap · Cộng đồng TFT Trung Quốc](https://www.taptap.cn/moment/876029578605235297) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `hes-electric-kennen` | Kennen · Lõi anh hùng | [TFT Flow](https://tftflow.com/composition/set19/hes-electric-kennen) |
+| `ionic-spark` | Jinx · Gwen Ionic Spark | [TFT Flow](https://tftflow.com/composition/set19/ionic-spark) |
+| `gu-feng` | Xayah – Ngộ Không · Cổ Phong | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) · [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `rock` | Vayne · Pyke Rock | [TFT Flow](https://tftflow.com/composition/set19/rock) |
+| `trickshot-draven` | Draven · Xạ Thuật | [TFT Flow](https://tftflow.com/composition/set19/trickshot-draven) |
+| `lifeguard-on-duty-renekton` | Renekton · Lõi cứu hộ | [TFT Flow](https://tftflow.com/composition/set19/lifeguard-on-duty-renekton) |
+| `jazz-kayle` | Kayle · Yorick Jazz | [TFT Flow](https://tftflow.com/composition/set19/jazz-kayle) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
+| `pentakill` | Kayle · Mordekaiser Pentakill | [TFT Flow](https://tftflow.com/composition/set19/pentakill) |
+| `tibbers-i-cant-see-the-stage` | Annie · Tibbers | [TFT Flow](https://tftflow.com/composition/set19/tibbers-i-cant-see-the-stage) |
+| `hyperpop-fast-10` | Teemo · Hyperpop Fast 10 | [TFT Flow](https://tftflow.com/tables/set19/hyperpop) |
+| `jazz-3-an` | Jinx · Jazz 3 Ấn | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) |
+| `true-damage` | Akali · True Damage | [Riot Games](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) |
+| `heartsteel-flex` | Aphelios · Heartsteel | [Riot Games](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) |
+| `cn-mel-arcanist` | Mel · 4 Pháp Sư Cổ Điển | [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `cn-true-heartsteel` | Yasuo · Yone 5 True Damage | [Douyin · Yunchan Liuhuanghuo](https://www.douyin.com/video/7710211365666901290) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-yunchan-liuhuanghuo-set19-pbe-strong-comps) |
+| `cn-hyper-singer` | Ziggs · Teemo 4 Hát Chính | [TapTap · Cộng đồng TFT Trung Quốc](https://www.taptap.cn/moment/876029578605235297) |
+| `cn-gu-feng-jazz` | Xayah · Cổ Phong Jazz | [Douyin · Yunchan Liuhuanghuo](https://www.douyin.com/video/7710211365666901290) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-yunchan-liuhuanghuo-set19-pbe-strong-comps) |
+| `broseph-vayne` | Vayne · Mel Rock Jazz | [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
+| `broseph-aurora` | Aurora · Locke bắn tuyến sau | [X · Broseph · TFTCoaching](https://x.com/TFTCoachingcom/status/2126405707335598552) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-28) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
+| `malou-ahri` | Ahri · Nidalee Jazz Illbeats | [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) |
+| `classic-vladimir` | Vladimir · Zeri Jazz | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/classic-vladimir) · [X · Wasian · Clement Chu](https://x.com/ClementKChu/status/2127136774304735300) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-30) |
+| `rb-jazz-mel-locke-duo` | Locke · Aurora Jazz R&B | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/rb-jazz-mel-locke-duo) |
+| `full-tanky-malzahar` | Malzahar · Dàn Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/full-tanky-malzahar) |
+| `kda-flex-duo` | Ahri · Mel song chủ lực | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/kda-flex-duo) |
+| `juggernaut-graves` | Graves · Zac Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/juggernaut-graves) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `bardxophone` | Bard · Amumu reroll | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/bardxophone) |
+| `jhin-on-the-beach` | Jhin · Beach Pop | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/jhin-on-the-beach) |
+| `juggernatu-is-back` | Yuumi · Taliyah Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/juggernatu-is-back) |
+| `legendary-nidalee-flex` | Nidalee · AP Fast 9 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
+| `legendary-aphelios` | Aphelios · Vi Fast 9 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-aphelios) |
+| `camille` | Camille · Karthus Collab | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/camille) |
+| `good-collab-karthus` | Karthus · Zoe Pháp Sư | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/good-collab-karthus) |
+| `illbeats-ashe` | Ashe · Illaoi Illbeats | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe) |
+| `im-a-dj` | Sona · Smeech cấp 10 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/im-a-dj) |
+| `special-qiyana-rng` | Qiyana · Samira Renegade | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng) |
+| `edm-jax` | Jax · Vi EDM reroll | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax) |
+| `not-solo-evelynn` | Evelynn · Kai’Sa K/DA | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/not-solo-evelynn) |
+| `i-love-u-yunara` | Yunara · Ziggs tốc đánh | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/i-love-u-yunara) |
+| `wukong-co-phong-lv8` | Xayah – Ngộ Không · Cổ Phong cấp 8 | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
+| `rakan-bien-dao` | Rakan – Ahri · Biên Đạo | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
+| `baron-phi-thuong` | Baron Nashor · Phi Thường | [TFT Flow](https://tftflow.com/champions/set19/baron-nashor) |
+
+<!-- END TFT COMP SOURCES -->
+
+</details>
+
+## Nguồn theo combo và build
+
+<!-- BEGIN TFT COMBO SOURCES -->
+
+| Combo | Bài trên web | Nguồn |
+| --- | --- | --- |
+| Baron · Phi Thường | `baron-phi-thuong` | [TFT Flow](https://tftflow.com/champions/set19/baron-nashor) |
+| Rakan · Đồ Ánh Sáng nhân bản | `rakan-bien-dao` | [TFT Flow](https://tftflow.com/champions/set19/rakan) |
+| Lillia · Ngọc Tai Ương | `dancin-n-prancin-lillia` | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
+| Mordekaiser · Đại Bác Liên Thanh | `pentakill` | [TFT Flow](https://tftflow.com/champions/set19/mordekaiser) |
+| Ngộ Không · Khiên từ kháng | `wukong-co-phong-lv8` | [Tactics.tools PBE](https://beta.tft.tools/info/items) |
+| Twisted Fate · Bão bài và tia điện | `legendary-nidalee-flex` | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
+| Ahri · Thánh Kiếm Manazane | `choreographer-ahri` | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
+| Xayah · Tay Súng Thiện Xạ | `gu-feng` | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
+
+### Build theo tướng đã có nguồn
+
+| Tướng | Nguồn bộ đồ chính hoặc phương án thay thế |
+| --- | --- |
+| Mordekaiser | [TFT Flow](https://tftflow.com/champions/set19/mordekaiser) |
+| Baron Nashor | [TFT Flow](https://tftflow.com/champions/set19/baron-nashor) |
+| Ngộ Không (Wukong) | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
+| Rakan | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
+| Xayah | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
+| Ahri | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
+| Jinx | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) |
+| Malzahar | [TFT Flow](https://tftflow.com/composition/set19/malzahar-reroll-3) |
+| Neeko | [TFT Flow](https://tftflow.com/composition/set19/k-da-reroll) |
+
+<!-- END TFT COMBO SOURCES -->
