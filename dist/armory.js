@@ -159,7 +159,7 @@ function renderUnitGrid() {
   $("#unit-results").innerHTML = '<p class="list-heading" aria-live="polite">' + candidates.length + ' tướng</p>' +
     ([...groups].sort(([a],[b]) => a - b).map(([cost,ids]) => '<section class="rank-group"><h4 class="rank-group-title">' +
       '<span class="cost-mark cost-' + cost + '">' + cost + ' vàng</span></h4><div class="unit-picker-grid">' +
-      ids.map(id => '<a class="unit-pick" href="' + unitRoute(id) + '">' + portrait(id,68) + '<b>' + esc(unitLabel(id)) + '</b></a>').join("") +
+      ids.map(id => '<a class="unit-pick" href="' + unitRoute(id) + '">' + portrait(id,96) + '<b>' + esc(unitLabel(id)) + '</b></a>').join("") +
       '</div></section>').join("") || '<p class="empty">Không tìm thấy tướng khớp bộ lọc.</p>');
 }
 
@@ -215,7 +215,7 @@ function unitDetail(id) {
   return '<div class="reference-toolbar"><a class="text-link" href="#tra-cuu/tuong">← Tất cả tướng</a>' +
     '<label><span>Đổi tướng</span><select class="field" id="inspect-unit">' +
     unitList.map(key => option(key,unitLabel(key),id)).join("") + '</select></label></div>' +
-    '<header class="unit-feature module"><div class="unit-feature-info">' + portrait(id,82) + '<div><h2>' + esc(unitLabel(id)) + '</h2><p class="subtitle">' +
+    '<header class="unit-feature module"><div class="unit-feature-info">' + portrait(id,132) + '<div><h2>' + esc(unitLabel(id)) + '</h2><p class="subtitle">' +
     unit.cost + ' vàng · ' + esc(roleLabel(id)) + '</p><div class="pill-row">' + unit.traits.map(key => '<span class="tag">' + esc(traitName(key)) + '</span>').join("") + '</div></div></div>' +
     (unit.unlock ? '<p class="unlock-tip"><strong>Mở khóa</strong> ' + esc(unlockText(id)) + '</p>' : '') + '</header>' +
     '<div class="unit-detail-grid"><section class="module verdict"><h3>Trang bị trấn phái</h3><p class="subtitle">' +

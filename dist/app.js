@@ -10,6 +10,8 @@ const sourceFilters = { cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", ca
 const grades = { S:0, A:1, B:2, C:3, D:4 };
 const categories = { emblem:"Ấn", artifact:"Tạo tác", augment:"Lõi", gear:"Trang bị", radiant:"Đồ ánh sáng" };
 const unitIds = Object.keys(units);
+const unitArtWidth = 176;
+const unitArtHeight = 78;
 const unitLabel = (id) => id.includes("akalikda") ? "Akali (K/DA)" : id.includes("akali_truedamage") ? "Akali (True Damage)" : id === "da_wukong19" ? "Ngộ Không" : units[id]?.name ?? id;
 const byName = new Map(unitIds.flatMap(id => [[normalize(unitLabel(id)), id], [normalize(id), id]]));
 byName.set("wukong", unitIds.find(id => units[id].name === "Wukong"));
@@ -149,8 +151,7 @@ function chip(label, attr, value, active = false, extra = "") {
   return '<button type="button" class="chip ' + extra + '" ' + attr + '="' + esc(value) + '" aria-pressed="' + active + '">' + esc(label) + '</button>';
 }
 function cover(id) {
-  const name = unitLabel(id);
-  return '<span class="cover-frame"><img src="' + units[id].image + '" alt="" width="126" height="66" loading="lazy"><small>' + esc(name) + '</small></span>';
+  return '<span class="cover-frame">' + portrait(id,unitArtWidth) + '<small>' + esc(unitLabel(id)) + '</small></span>';
 }
 function tierBadge(tier) { return '<span class="tier ' + tier + '" aria-label="Tier ' + tier + '">' + tier + '</span>'; }
 function markButton(comp) {
@@ -202,9 +203,10 @@ function renderCatalogueResults() {
 }
 
 
-function portrait(id, size = 38) {
+function portrait(id, width = 38) {
   const unit = units[id];
-  return '<img class="portrait cost-' + unit.cost + '" src="' + unit.image + '" alt="" width="' + size + '" height="' + size + '" loading="lazy">';
+  const height = Math.round(width * unitArtHeight / unitArtWidth);
+  return '<img class="portrait cost-' + unit.cost + '" src="' + unit.image + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
 }
 function itemIcon(id) {
   const item = items[id];
@@ -224,10 +226,11 @@ function boardMarkup(comp,goals) {
       const id = member.unit;
       const badge = stars.get(id);
       const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
+      const gear = (emblem ? optionImage(emblem,15) : "") + member.items.map(itemIcon).join("");
+      const starMark = badge ? '<span class="hex-stars ' + (badge.priority === "optional" ? "optional" : "") + '">' + badge.star + '★</span>' : "";
       return '<div class="hex filled" title="' + esc(unitLabel(id) + (badge ? " · Mục tiêu " + badge.star + "★" : "")) + '">' + portrait(id,60) +
-        '<small>' + esc(unitLabel(id)) + '</small>' + (badge ? '<span class="hex-stars ' + (badge.priority === "optional" ? "optional" : "") + '">' + badge.star + '★</span>' : '') +
-        (member.items.length || emblem ? '<span class="hex-items">' +
-          (emblem ? optionImage(emblem,15) : '') + member.items.map(itemIcon).join("") + '</span>' : '') + '</div>';
+        '<small class="hex-name">' + esc(unitLabel(id)) + '</small>' +
+        (gear || starMark ? '<div class="hex-meta">' + (gear ? '<span class="hex-items">' + gear + '</span>' : "") + starMark + '</div>' : "") + '</div>';
     }).join("") + '</div>').join("") + '</div>';
 }
 
