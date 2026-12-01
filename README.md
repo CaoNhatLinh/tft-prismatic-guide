@@ -61,6 +61,7 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 | [dist/strategies.js](dist/strategies.js) | Mục tiêu reroll, bộ đồ theo vai trò, nhóm thay thế, build trấn phái, gợi ý người cầm, combo đột biến, biến thể Ngộ Không/Rakan/Baron và liên kết đến bài. |
 | [dist/reference.js](dist/reference.js) | Chuẩn hóa tên và alias, xếp ưu tiên build, gợi ý đồ và ấn, ánh xạ hai chiều tướng–món, công thức tier trang bị/lõi. |
 | [dist/app.js](dist/app.js) | Hợp nhất danh mục, lọc tier/nguồn, bàn đấu, mục tiêu sao, bộ đếm hệ, Xoay bài, menu, hướng xoay và Mở khóa. |
+| [dist/champion-data.js](dist/champion-data.js) · [dist/champion.css](dist/champion.css) | Hồ sơ tướng ghép theo ID, gồm tóm tắt kỹ năng tiếng Việt và 8 chỉ số cơ bản ở 1★. Hai dạng Akali có ID riêng. Đối chiếu [chỉ số và cơ chế PBE](https://beta.tft.tools/info/units) và [tên kỹ năng tiếng Việt](https://tactics.tools/vie/info/set-update) khi đổi patch. Dấu khóa trên ảnh lấy theo điều kiện mở trong dữ liệu tướng. |
 | [dist/armory.js](dist/armory.js) · [dist/armory.css](dist/armory.css) | Ba khung Lõi, Ấn và Tạo tác, giao diện tra cứu, đồ thay thế, xu hướng và combo. |
 | [dist/smeech.js](dist/smeech.js) | Tìm bàn mở, so sánh phương án và tính thao tác sau khi mua Smeech. |
 | [dist/index.html](dist/index.html) · [dist/style.css](dist/style.css) | Boot bằng script tải theo thứ tự, route nội bộ, nhãn patch và giao diện góc cắt. Huy hiệu tier dùng tông đỏ. |

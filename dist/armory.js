@@ -99,9 +99,9 @@ function goalMarkup(goals) {
 
 function renderArmory(segments) {
   const next = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
-  const titles = { tuong:"Trang bị trấn phái", mon:"Tra người cầm đồ", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
+  const titles = { tuong:"Danh sách tướng", mon:"Tra người cầm đồ", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
   const summary = {
-    tuong:"Chọn tướng để xem bộ đồ chính, đồ thay thế, tạo tác và ấn hợp.",
+    tuong:"Tra kỹ năng, chỉ số, điều kiện mở khóa và trang bị cho từng tướng.",
     mon:"Chọn trang bị, tạo tác hoặc ấn để xem ai dùng tốt và đội hình nào đang dùng.",
     "xu-huong":"Số đội hình có tướng hoặc gợi ý món đó trong " + catalogue.length + " bài PBE 19.1.",
     combo:"Những tương tác đặc biệt mạnh khi gặp đúng tướng, đồ hoặc lõi."
@@ -147,8 +147,11 @@ function renderUnitGrid() {
   const candidates = unitList.filter(id => {
     const unit = units[id];
     if (cost && unit.cost !== Number(cost)) return false;
-    const match = normalize([unitLabel(id),unit.name,id === "da_baronnashor19" ? "3ron" : "",roleLabel(id),...unit.traits.map(traitName)].join(" "));
-    return tokens.every(token => match.includes(token));
+    const names = [unitLabel(id), unit.name, roleLabel(id), ...unit.traits.map(traitName), ...unit.traits.map(key => traits[key]?.name)];
+    if (id === "da_baronnashor19") names.push("3ron");
+    const match = normalize(names.join(" "));
+    const withoutPunctuation = match.replace(/[^\p{L}\p{N}\s]/gu, "");
+    return tokens.every(token => match.includes(token) || withoutPunctuation.includes(token));
   });
   const groups = new Map();
   for (const id of candidates) {
@@ -156,7 +159,9 @@ function renderUnitGrid() {
     if (!groups.has(cost)) groups.set(cost,[]);
     groups.get(cost).push(id);
   }
-  $("#unit-results").innerHTML = '<p class="list-heading" aria-live="polite">' + candidates.length + ' tướng</p>' +
+  const hasUnlocks = candidates.some(id => units[id].unlock);
+  $("#unit-results").innerHTML = '<div class="list-heading"><span aria-live="polite">' + candidates.length + ' tướng</span>' +
+    (hasUnlocks ? '<span class="unlock-key">' + portraitLockIcon() + 'Có điều kiện mở khóa</span>' : '') + '</div>' +
     ([...groups].sort(([a],[b]) => a - b).map(([cost,ids]) => '<section class="rank-group"><h4 class="rank-group-title">' +
       '<span class="cost-mark cost-' + cost + '">' + cost + ' vàng</span></h4><div class="unit-picker-grid">' +
       ids.map(id => '<a class="unit-pick" href="' + unitRoute(id) + '">' + portrait(id,96) + '<b>' + esc(unitLabel(id)) + '</b></a>').join("") +
@@ -204,6 +209,37 @@ function loadoutList(rows, limit = 5) {
     (row.grade ? tierBadge(row.grade) : '') + '</div><p>' + esc(row.note || basisLabel[row.basis]) + '</p></li>').join("") + '</ul>';
 }
 
+const championNumber = new Intl.NumberFormat("vi-VN", {maximumFractionDigits:3});
+const championStatRows = [
+  ["health","Máu"], ["attackDamage","Sức mạnh công kích"], ["armor","Giáp"], ["magicResist","Kháng phép"],
+  ["attackSpeed","Tốc độ đánh","đòn/s"], ["range","Tầm đánh","ô"],
+  ["startMana","Năng lượng đầu trận"], ["maxMana","Năng lượng tối đa"]
+];
+
+function championCombat(id) {
+  const dataset = window.CHAMPION_DETAILS;
+  const details = dataset?.byId[id];
+  if (!details) return '<p class="module champion-missing">Chưa có dữ liệu kỹ năng và chỉ số cho tướng này.</p>';
+
+  const ability = details.ability;
+  const paragraphs = (ability?.description || "").split(/\n+/).map(line => line.trim()).filter(Boolean);
+  const stats = details.stats;
+  const source = dataset.source ? '<a class="text-link champion-source" href="' + esc(dataset.source) +
+    '" target="_blank" rel="noopener">' + esc(dataset.sourceLabel || "Nguồn dữ liệu") + ' ↗</a>' : "";
+  return '<div class="champion-combat"><section class="module skill-panel" aria-labelledby="ability-name">' +
+    '<p class="skill-label">Kỹ năng</p><h3 id="ability-name">' + esc(ability?.name || unitLabel(id)) + '</h3>' +
+    '<div class="skill-description">' + (paragraphs.length ? paragraphs.map(line => '<p>' + esc(line) + '</p>').join("") :
+      '<p>Chưa có mô tả kỹ năng ở bản dữ liệu này.</p>') + '</div></section>' +
+    '<section class="module stat-panel" aria-labelledby="stat-heading"><header><h3 id="stat-heading">Chỉ số cơ bản</h3>' +
+    '<span class="base-star" aria-label="1 sao">1★</span></header>' +
+    (stats ? '<dl class="champion-stats">' + championStatRows.map(([key,label,suffix]) => {
+      const value = Number.isFinite(stats[key]) ? championNumber.format(stats[key]) + (suffix ? ' <small>' + suffix + '</small>' : '') :
+        '<small class="stat-unknown">Chưa có dữ liệu</small>';
+      return '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
+    }).join("") + '</dl>' :
+      '<p class="subtle">Chưa có chỉ số ở bản dữ liệu này.</p>') + source + '</section></div>';
+}
+
 function unitDetail(id) {
   const unit = units[id];
   const profile = unitLoadouts.get(id);
@@ -212,13 +248,15 @@ function unitDetail(id) {
   used.sort((a,b) => Number(b.carries.includes(id)) - Number(a.carries.includes(id)) || sortTier(a,b));
   const recommended = profile.builds.length ? profile.builds[0].comp : null;
   const alternativeBuild = profile.builds.find(sample => sample.records.length >= 2 && sample.records.some(record => !profile.core.includes(record)));
-  return '<div class="reference-toolbar"><a class="text-link" href="#tra-cuu/tuong">← Tất cả tướng</a>' +
+  return '<div class="reference-toolbar"><div class="champion-crumb" role="navigation" aria-label="Đường dẫn tướng">' +
+    '<a class="text-link" href="#tra-cuu/tuong">Tất cả tướng</a><span aria-hidden="true">/</span>' +
+    '<span aria-current="page">' + esc(unitLabel(id)) + '</span></div>' +
     '<label><span>Đổi tướng</span><select class="field" id="inspect-unit">' +
     unitList.map(key => option(key,unitLabel(key),id)).join("") + '</select></label></div>' +
     '<header class="unit-feature module"><div class="unit-feature-info">' + portrait(id,132) + '<div><h2>' + esc(unitLabel(id)) + '</h2><p class="subtitle">' +
     unit.cost + ' vàng · ' + esc(roleLabel(id)) + '</p><div class="pill-row">' + unit.traits.map(key => '<span class="tag">' + esc(traitName(key)) + '</span>').join("") + '</div></div></div>' +
     (unit.unlock ? '<p class="unlock-tip"><strong>Mở khóa</strong> ' + esc(unlockText(id)) + '</p>' : '') + '</header>' +
-    '<div class="unit-detail-grid"><section class="module verdict"><h3>Trang bị trấn phái</h3><p class="subtitle">' +
+    championCombat(id) + '<div class="unit-detail-grid"><section class="module verdict"><h3>Trang bị trấn phái</h3><p class="subtitle">' +
     (profile.fromRole ? 'Bộ đồ theo vai trò của tướng.' : 'Bộ đồ chính để tham khảo khi vào bài.') + '</p>' +
     itemStrip(profile.core,37) +
     (alternativeBuild ? '<details class="alternate-build"><summary>Bộ đồ khác từ bàn mẫu</summary>' + itemStrip(alternativeBuild.records,29) +

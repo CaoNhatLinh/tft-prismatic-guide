@@ -206,7 +206,18 @@ function renderCatalogueResults() {
 function portrait(id, width = 38) {
   const unit = units[id];
   const height = Math.round(width * unitArtHeight / unitArtWidth);
-  return '<img class="portrait cost-' + unit.cost + '" src="' + unit.image + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
+  const frame = "portrait cost-" + unit.cost;
+  const image = '<img class="' + (unit.unlock ? "portrait-art" : frame) + '" src="' + esc(unit.image) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
+  if (!unit.unlock) return image;
+  return '<span class="' + frame + ' portrait-locked" style="--portrait-width:' + width + 'px" role="img" aria-label="Cần mở khóa" title="' +
+    esc(unlockText(id) || "Cần mở khóa trong trận") + '">' + image + portraitLockIcon() + '</span>';
+}
+
+function portraitLockIcon() {
+  return '<svg class="portrait-lock-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none">' +
+    '<path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" stroke="currentColor" stroke-width="2"/>' +
+    '<rect x="4" y="8.5" width="12" height="9" rx="1.5" fill="currentColor"/>' +
+    '<path d="M10 11.5v3" stroke="#20172d" stroke-width="2" stroke-linecap="round"/></svg>';
 }
 function itemIcon(id) {
   const item = items[id];
@@ -228,9 +239,9 @@ function boardMarkup(comp,goals) {
       const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
       const gear = (emblem ? optionImage(emblem,15) : "") + member.items.map(itemIcon).join("");
       const starMark = badge ? '<span class="hex-stars ' + (badge.priority === "optional" ? "optional" : "") + '">' + badge.star + '★</span>' : "";
-      return '<div class="hex filled" title="' + esc(unitLabel(id) + (badge ? " · Mục tiêu " + badge.star + "★" : "")) + '">' + portrait(id,60) +
+      return '<a class="hex filled" href="' + unitRoute(id) + '" title="' + esc(unitLabel(id) + (badge ? " · Mục tiêu " + badge.star + "★" : "")) + '">' + portrait(id,60) +
         '<small class="hex-name">' + esc(unitLabel(id)) + '</small>' +
-        (gear || starMark ? '<div class="hex-meta">' + (gear ? '<span class="hex-items">' + gear + '</span>' : "") + starMark + '</div>' : "") + '</div>';
+        (gear || starMark ? '<div class="hex-meta">' + (gear ? '<span class="hex-items">' + gear + '</span>' : "") + starMark + '</div>' : "") + '</a>';
     }).join("") + '</div>').join("") + '</div>';
 }
 
@@ -238,7 +249,7 @@ function unlockRow(id, links = false) {
   const unit = units[id];
   const related = links ? catalogue.filter(comp => activeUnlocks(comp).includes(id)).slice(0,3) : [];
   const level = unit.unlock.level || (unit.name === "Rakan" ? 8 : 0);
-  return '<article class="unlock-row">' + portrait(id,56) + '<div><div class="unlock-name"><b>' + esc(unitLabel(id)) + '</b>' +
+  return '<article class="unlock-row">' + portrait(id,56) + '<div><div class="unlock-name"><a class="unlock-unit-link" href="' + unitRoute(id) + '">' + esc(unitLabel(id)) + '</a>' +
     '<span class="tag">' + unit.cost + ' vàng</span>' + (level ? '<span class="tag">Cấp ' + level + '+</span>' : '') +
     (unit.name === "Seraphine" ? '<span class="tag warn">Trước chợ 2-4</span>' : '') + '</div>' +
     '<p>' + esc(unlockText(id)) + '</p>' +
@@ -470,23 +481,33 @@ function renderBuilderResults() {
   const preset = allPresets[ui.builder.preset];
   $("#builder-note").textContent = ui.builder.plan ? "Mẫu của " + catalogueById[ui.builder.preset].title + ". " + describeSmeechChange(ui.builder.plan) : preset ? preset.hint : "Bạn đang thử bàn riêng. Có thể chỉnh số sao cho K/DA và đánh dấu các tướng Collab của ván.";
 }
-function renderUnlock() {
-  getView().innerHTML = '<section class="subview">' +
-  pageHeading("NHIỆM VỤ TRONG TRẬN","Mở khóa tướng","Xem điều kiện từng tướng hoặc thử một bàn đấu cấp 9 để kiểm tra mốc Smeech.") +
-  '<div class="module" id="smeech-builder"><div class="block-head"><h3>Bàn mở Smeech</h3><button type="button" class="btn" data-reset-board>Bàn trống</button></div>' +
+function renderUnlock(showBuilder) {
+  const tabs = '<div class="reference-tabs" role="navigation" aria-label="Mở khóa">' +
+    '<a class="ref-tab" href="#mo-khoa"' + (showBuilder ? '' : ' aria-current="page"') + '>Điều kiện mở khóa</a>' +
+    '<a class="ref-tab" href="#mo-khoa/smeech"' + (showBuilder ? ' aria-current="page"' : '') + '>Bàn mở Smeech</a></div>';
+  const heading = showBuilder
+    ? pageHeading("MỞ KHÓA", "Bàn mở Smeech", "Thử khung cấp 9, điều chỉnh số sao và ấn để kích đủ 9 tộc hệ.")
+    : pageHeading("MỞ KHÓA", "Điều kiện mở khóa tướng", "Tra nhiệm vụ và các đội hình dùng tướng đó.");
+  getView().innerHTML = '<section class="subview">' + heading + tabs +
+    (showBuilder ? builderPanel() : unlockPanel()) + '</section>';
+  if (showBuilder) renderBuilderResults();
+  else renderUnlockList();
+}
+function builderPanel() {
+  return '<div class="module" id="smeech-builder"><div class="block-head"><h3>Xếp đội</h3><button type="button" class="btn" data-reset-board>Bàn trống</button></div>' +
   '<div class="preset-list">' + playbook.smeech.map(preset => chip(preset.label,"data-preset",preset.id,ui.builder.preset === preset.id)).join("") + '</div>' +
   '<p id="builder-note" class="subtitle"></p><div class="builder-layout"><div><div class="builder-controls">' +
   '<label>Cấp<select class="field" id="board-level">' + [7,8,9,10,11].map(n => option(n,"Cấp " + n,ui.builder.level)).join("") + '</select></label>' +
   '<form id="add-form"><label>Thêm tướng<select class="field" id="add-unit"></select></label><button type="submit" id="add-unit-button" class="btn primary">Thêm</button></form></div>' +
   '<p id="builder-status" class="subtitle" role="status"></p><div id="builder-roster" class="builder-roster"></div></div>' +
-  '<aside id="builder-progress" class="builder-progress" aria-live="polite"></aside></div></div>' +
-  '<div id="unit-unlocks" class="module unlock-module"><div class="block-head"><h3>Tra điều kiện mở khóa</h3><span class="tag">' + lockedIds.length + ' tướng</span></div><div class="unlock-controls">' +
+  '<aside id="builder-progress" class="builder-progress" aria-live="polite"></aside></div></div>';
+}
+function unlockPanel() {
+  return '<div id="unit-unlocks" class="module unlock-module"><div class="block-head"><h3>Tra điều kiện mở khóa</h3><span class="tag">' + lockedIds.length + ' tướng</span></div><div class="unlock-controls">' +
     searchInput("unlock-search",ui.unlockSearch,"Tìm tên tướng hoặc nhiệm vụ") +
     '<select class="field" id="unlock-cost" aria-label="Giá tướng">' + option("","Mọi mức giá",ui.unlockCost) +
     [1,2,3,4,5,7].map(cost => option(cost,cost + " vàng",ui.unlockCost)).join("") + '</select></div>' +
-    '<div id="unlock-results" class="unlock-list"></div></div></section>';
-  renderBuilderResults();
-  renderUnlockList();
+    '<div id="unlock-results" class="unlock-list"></div></div>';
 }
 function renderUnlockList() {
   const query = normalize(ui.unlockSearch.trim());
@@ -530,14 +551,20 @@ function route() {
   if (page === "tra-cuu") renderArmory(segments);
   if (page === "mo-khoa") {
     if (segments[1] === "smeech" && segments[2]) changePreset(segments[2],Number(segments[3]) || 0);
-    renderUnlock();
-    if (segments[1] === "smeech") requestAnimationFrame(() => $("#smeech-builder")?.scrollIntoView({ block:"start" }));
+    renderUnlock(segments[1] === "smeech");
   }
   if (page === "meo") renderTips();
-  if (!(page === "mo-khoa" && segments[1] === "smeech")) window.scrollTo(0,0);
+  const heading = getView().querySelector("h2");
+  if (heading) document.title = heading.textContent + " · Prismatic Playbook";
+  window.scrollTo(0,0);
 }
 
 document.addEventListener("click", e => {
+  if (e.target.closest(".skip")) {
+    e.preventDefault();
+    $("#main").focus();
+    return;
+  }
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
@@ -676,7 +703,10 @@ document.addEventListener("submit", e => {
   addBoardUnit($("#add-unit").value);
 });
 dialog.addEventListener("close",() => { ui.detail = null; if (ui.page === "doi-hinh" && ui.filter.favorite) renderCatalogueResults(); });
-dialog.addEventListener("click",event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (event.target === dialog || (link && link.hash === location.hash)) dialog.close();
+});
 window.addEventListener("hashchange",route);
 route();
 
