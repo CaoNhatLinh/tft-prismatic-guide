@@ -74,6 +74,21 @@ body:has(.reference-view,.flex-route)::before {
 }
 .reference-profile :is(.profile-label,.skill-label) { color: var(--guide-muted); }
 .reference-profile .equipment-emblem { background: #181729; border-color: #716785; border-radius: 3px 9px; }
+.augment-effect { margin-top: 15px; }
+.augment-effect h3 { margin: 0 0 4px; font: 700 .83rem/1.4 "Be Vietnam Pro", sans-serif; color: #c5b6ee; }
+.augment-effect-text { max-width: 72ch; font-size: .97rem; line-height: 1.65; color: var(--guide-ink); }
+.augment-effect-text p { margin: 0; }
+.augment-effect-text p + p { margin-top: .45em; }
+@media (max-width: 620px) {
+  .reference-profile .equipment-feature:has(.augment-effect) {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 18px;
+  }
+  .equipment-feature:has(.augment-effect) .equipment-intro { display: contents; }
+  .equipment-feature:has(.augment-effect) .equipment-emblem { grid-row: 1 / 4; }
+  .equipment-feature:has(.augment-effect) :is(.profile-label,h2,.subtitle) { grid-column: 2; }
+  .equipment-feature:has(.augment-effect) h2 { margin: 0; }
+  .equipment-feature:has(.augment-effect) :is(.augment-effect,.item-note) { grid-column: 1 / -1; }
+}
 .reference-collection #armory-view:has(> .combo-grid,> .trend-grid) { padding: 0; border: 0; background: transparent; }
 .reference-view :is(.snapshot,.combo-card) {
   background: var(--guide-surface); border: 1px solid var(--guide-line); border-radius: 3px 11px;

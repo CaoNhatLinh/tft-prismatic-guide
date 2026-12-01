@@ -64,6 +64,7 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 | [dist/playbook.js](dist/playbook.js) | `window.PLAYBOOK` chứa guide tiếng Việt, nhịp lên cấp, bản dịch, bàn mở Smeech, gợi ý xoay bài, nhiệm vụ và mẹo. |
 | [dist/expansion.js](dist/expansion.js) | Roster mở rộng, nguồn xã hội `socialSources`, gắn nguồn theo bài `sourceRefs`, tier biên soạn `tierAdjustments`, tier nhánh tham chiếu `sourceRanks` và danh sách tank `tankIds`. |
 | [dist/catalog-data.js](dist/catalog-data.js) | `window.TFT_REFERENCE` chứa kho đồ/ấn/tạo tác/lõi/Ánh Sáng và vai trò theo ID tướng. Mỗi hàng có dạng `[kind, id, name, vi, image, rarity]`. Rarity lõi dùng 1 Bạc, 2 Vàng, 3 Kim Cương. Các món ngoài lõi dùng 0. |
+| [Hiệu ứng lõi](dist/augment-effects.js) | Mô tả tiếng Việt dưới tên mỗi lõi, ghép theo ID để phân biệt bản thường và bản +. Lệnh `py tools/refresh_augment_effects.py` làm mới dữ liệu từ [bản Set 19 tiếng Việt của MetaTFT](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json). |
 | [dist/strategies.js](dist/strategies.js) | Mục tiêu reroll, bộ đồ theo vai trò, nhóm thay thế, build trấn phái, gợi ý người cầm, combo đột biến, biến thể Ngộ Không/Rakan/Baron và liên kết đến bài. |
 | [dist/reference.js](dist/reference.js) | Chuẩn hóa tên và alias, xếp ưu tiên build, gợi ý đồ và ấn, ánh xạ hai chiều tướng–món, công thức tier trang bị/lõi. |
 | [dist/app.js](dist/app.js) | Hợp nhất danh mục, lọc tier/nguồn, bàn đấu, mục tiêu sao, bộ đếm hệ, Xoay bài, menu, hướng xoay và Mở khóa. |

@@ -347,9 +347,18 @@ function unitDetail(id) {
       (recommended && !used.slice(0,6).includes(recommended) ? sampleLinks([recommended,...used],6) : sampleLinks(used,6)) + '</section>' : '');
 }
 
+function augmentEffectPanel(id) {
+  const description = window.AUGMENT_EFFECTS?.byId[id] || "Chưa có mô tả đã xác minh cho lõi này.";
+  return '<section class="augment-effect" aria-labelledby="augment-effect-title">' +
+    '<h3 id="augment-effect-title">Hiệu ứng</h3><div class="augment-effect-text">' +
+    description.split(/\n+/).map(line => '<p>' + esc(line) + '</p>').join("") + '</div></section>';
+}
+
 function equipmentDetail(record) {
   const users = rankedHolders(record);
   const label = displayOption(record.kind,record.name);
+  const isAugment = record.kind === "augment";
+  const source = isAugment ? (window.AUGMENT_EFFECTS?.source || "https://beta.tft.tools/info/augments") : "https://beta.tft.tools/info/items";
   const relatedCompIds = new Set(record.matches);
   const note = record.explanation || strategy.itemPicks.find(([name]) => nameKey(name) === nameKey(record.name))?.[3] ||
     (record.name === "Radiant Lucky Item Chest" ? "Dùng rương lên tướng để nhận lựa chọn đồ Ánh Sáng theo tướng đó." : "") ||
@@ -361,10 +370,11 @@ function equipmentDetail(record) {
     '<div class="equipment-intro"><p class="profile-label">' + esc(back) + (record.rarity ? '<span class="rarity-' + record.rarity + '"> · ' + upgradeRarity[record.rarity] + '</span>' : '') + '</p>' +
     '<h2>' + esc(label) + '</h2>' +
     (label !== record.name ? '<p class="subtitle">' + esc(record.name) + '</p>' : '') +
-    (note ? '<p class="item-note">' + esc(note) + '</p>' : '') + '</div></header>' +
+    (isAugment ? augmentEffectPanel(record.id) : '') +
+    (note ? '<p class="item-note">' + (isAugment ? '<strong>Gợi ý sử dụng</strong> ' : '') + esc(note) + '</p>' : '') + '</div></header>' +
     '<div class="item-detail-actions"><button type="button" class="btn" data-pick-for-flex="' + esc(record.key) + '">Dùng để tìm bài</button><a class="text-link" href="' +
-    (record.kind === "augment" ? 'https://beta.tft.tools/info/augments' : 'https://beta.tft.tools/info/items') + '" target="_blank" rel="noopener">Dữ liệu PBE ↗</a></div>' +
-    (record.kind !== "augment" ? '<section class="module detail-section"><div class="block-head"><h3>Tướng dùng tốt</h3><span class="subtle">' + users.length + ' gợi ý</span></div>' +
+    esc(source) + '" target="_blank" rel="noopener">Dữ liệu PBE ↗</a></div>' +
+    (!isAugment ? '<section class="module detail-section"><div class="block-head"><h3>Tướng dùng tốt</h3><span class="subtle">' + users.length + ' gợi ý</span></div>' +
       (users.length ? '<div class="holder-grid">' + users.map(row => '<article class="holder"><a class="holder-link" href="' + unitRoute(row.unit) + '">' +
         portrait(row.unit,42) + '<span><b>' + esc(unitLabel(row.unit)) + '</b><small>' + esc(basisLabel[row.basis]) + '</small></span>' + tierBadge(row.grade) + '</a>' +
         (row.note ? '<p>' + esc(row.note) + '</p>' : '') + '</article>').join("") + '</div>' : '<p class="subtle">Chưa có bàn mẫu hoặc gợi ý cho món này.</p>') +
