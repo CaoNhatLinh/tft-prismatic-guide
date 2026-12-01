@@ -1,0 +1,41 @@
+/* Rank and unit cost are independent scales. These tokens only apply to rank. */
+:root { --ranking-bg:#0c0d0f; --ranking-card:#17181a; --ranking-control:#282a2c; --ranking-active:#ffc808; }
+[data-rank] { --tier-color:#adb5c3; --tier-ink:#11151b; --tier-tint:#15171a; }
+[data-rank="S"] { --tier-color:#d81f3c; --tier-ink:#fff; --tier-tint:#100e10; }
+[data-rank="A"] { --tier-color:#ff8601; --tier-ink:#221103; --tier-tint:#11100f; }
+[data-rank="B"] { --tier-color:#ffe801; --tier-ink:#221f02; --tier-tint:#11120f; }
+[data-rank="C"] { --tier-color:#b0fe01; --tier-ink:#142602; --tier-tint:#0f120f; }
+[data-rank="D"] { --tier-color:#a1adc0; --tier-ink:#101720; --tier-tint:#131519; }
+[data-rank="X"] { --tier-color:#12ffdd; --tier-ink:#012424; --tier-tint:#0d1114; }
+#ranking-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 12px; }
+.ranking-switch,.ranking-related { display:flex; flex-wrap:wrap; align-items:center; gap:2px; }
+.ranking-switch { padding:4px; border-radius:24px; background:var(--ranking-card); }
+#ranking-nav a { font-size:.82rem; line-height:1.4; font-weight:600; }
+.ranking-switch a { color:#c8cacf; padding:7px 17px; border-radius:20px; }
+.ranking-switch a:hover,.ranking-related a:hover { color:white; background:#303237; }
+.ranking-switch a[aria-current] { background:var(--ranking-active); color:#141104; }
+.ranking-related a { color:#c4c6cf; padding:6px 11px; border-radius:14px; }
+body[data-ranking-view]:not([data-ranking-view=""])::before { background:#0c0d0f; }
+body[data-ranking-view]:not([data-ranking-view=""]) .topbar { background:#101113; border-color:#27282c; }
+body[data-ranking-view]:not([data-ranking-view=""]) .shell { max-width:1360px; }
+body[data-ranking-view="teams"] #home-hero { display:none; }
+body[data-ranking-view="teams"]:has([data-catalogue-view="cards"][aria-pressed="true"]) #home-hero { display:flex; }
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection>.library-nav { display:none; }
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection { padding-top:0; }
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection>.sub-head {
+  min-height:0; margin:0 0 12px; padding:2px 0 5px; border:0; background:transparent;
+}
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection>.sub-head::after,
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection>.sub-head>.eyebrow { display:none; }
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection>.sub-head h2,
+.venue-catalogue .section-head h2 { font:700 clamp(1.55rem,2.5vw,2.15rem)/1.22 "Be Vietnam Pro",sans-serif; letter-spacing:-.045em; color:#f5f6fa; text-shadow:none; }
+body[data-ranking-view]:not([data-ranking-view=""]) .reference-collection>.sub-head p { color:#c8c9cf; margin:4px 0 0; }
+.venue-catalogue .tier-bar .chip[data-rank] { color:color-mix(in srgb,var(--tier-color) 65%,white); border-color:color-mix(in srgb,var(--tier-color) 45%,#27272a); background:var(--tier-tint); }
+.venue-catalogue .tier-bar .chip[data-rank][aria-pressed=true] { color:var(--tier-ink); background:var(--tier-color); border-color:var(--tier-color); }
+.inventory-tray .rank-group-title .tier { display:inline-grid; }
+@media(max-width:700px){
+  #ranking-nav { flex-wrap:wrap; padding:12px 0 8px; gap:4px; }
+  .ranking-switch a { padding:6px 10px; }
+  .ranking-related { margin-left:auto; }
+  .ranking-related a { padding:4px 8px; font-size:.74rem; }
+}

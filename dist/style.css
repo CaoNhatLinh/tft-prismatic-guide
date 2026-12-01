@@ -87,8 +87,7 @@ select.field{display:block;appearance:none;padding:0 34px 0 11px;background:#161
 .comp:hover{border-color:#8571ac;transform:translateY(-2px)}
 .card-main{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;padding:0;text-align:left;background:transparent;border:0}
 .card-title-row{display:flex;align-items:start;gap:10px;padding:14px 13px 0}
-.tier{flex:none;display:grid;place-items:center;min-width:35px;height:35px;padding:0 5px;font-family:Manrope,sans-serif;font-size:1.16rem;font-weight:800;line-height:1;color:var(--rank-ink,#ffd4df);background:var(--grade,#572040);border:1px solid var(--rank-edge,#be4c6d);--cut:7px}
-.tier.S{--grade:linear-gradient(140deg,#ff9ba9,#ff426a);--rank-ink:#310819;--rank-edge:#ff8eac}.tier.A{--grade:linear-gradient(140deg,#8c244a,#68203d);--rank-edge:#ff6188}.tier.B{--grade:#54203e;--rank-edge:#c55476}.tier.C{--grade:#421b34;--rank-edge:#974368}.tier.D{--grade:#351c32;--rank-edge:#88405e}
+.tier{flex:none;display:grid;place-items:center;min-width:35px;height:35px;padding:0 5px;font-family:"Be Vietnam Pro",sans-serif;font-size:1.16rem;font-weight:800;line-height:1;color:var(--tier-ink);background:var(--tier-color);border:1px solid var(--tier-color);--cut:7px}
 .card-title-row h3{font-size:1.04rem;font-weight:750;line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
 .card-meta{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:5px;font-size:.73rem;color:var(--muted)}
 .card-meta span+span::before{content:"·";margin-right:8px;color:#8d7ca7}
@@ -270,15 +269,13 @@ dialog::backdrop{background:#080610bb;backdrop-filter:blur(4px)}
 .comp:hover,.comp:focus-within{border-color:#a899d0}
 .card-title-row .card-title{font-size:1.07rem}
 .card-foot{background:#11172b8c}
-.tier-bar [data-tier]:not([data-tier=""]){color:#ffc9d4;border-color:#82415b;background:#371c35}
-.tier-bar [data-tier]:not([data-tier=""])[aria-pressed=true]{background:#a52b57;border-color:#ff88a7;color:#fff}
 
 dialog[open]{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px))}
 .smeech-inline{background:linear-gradient(135deg,#193a39,#201a3a 69%);border-color:#4e7a73}
 .smeech-count{background:#1d403c;border-color:#599386}
 @media(max-width:640px){.hero{--cut:15px}.bar nav a{font-size:.75rem;padding-inline:5px}}
 
-/* Accent colors follow the active section; red continues to identify team tiers. */
+/* Accent colors follow the active section. */
 body:has(.bar [data-page="xoay-bai"][aria-current]){--section-accent:#ffaccc}
 body:has(.bar [data-page="tra-cuu"][aria-current]){--section-accent:#99ddff}
 body:has(.bar [data-page="mo-khoa"][aria-current]){--section-accent:#ffdb9d}

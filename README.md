@@ -68,7 +68,8 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 | [dist/champion-data.js](dist/champion-data.js) · [dist/champion.css](dist/champion.css) | Hồ sơ tướng ghép theo ID, gồm tóm tắt kỹ năng tiếng Việt và 8 chỉ số cơ bản ở 1★. Hai dạng Akali có ID riêng. Đối chiếu [chỉ số và cơ chế PBE](https://beta.tft.tools/info/units) và [tên kỹ năng tiếng Việt](https://tactics.tools/vie/info/set-update) khi đổi patch. Dấu khóa trên ảnh lấy theo điều kiện mở trong dữ liệu tướng. |
 | [dist/armory.js](dist/armory.js) · [dist/armory.css](dist/armory.css) | Ba khung Lõi, Ấn và Tạo tác, giao diện tra cứu, đồ thay thế, xu hướng và combo. |
 | [dist/smeech.js](dist/smeech.js) | Tìm bàn mở, so sánh phương án và tính thao tác sau khi mua Smeech. |
-| [dist/index.html](dist/index.html) · [dist/style.css](dist/style.css) | Boot bằng script tải theo thứ tự, route nội bộ, nhãn patch và giao diện góc cắt. Huy hiệu tier dùng tông đỏ. |
+| [dist/index.html](dist/index.html) · [dist/style.css](dist/style.css) · [dist/ranks.css](dist/ranks.css) | Điểm vào website và bảng màu xếp hạng. S đỏ, A cam, B vàng, C xanh lá, D xám và X xanh ngọc cho bài có điều kiện. Viền chân dung trong bảng đồ trấn phái biểu thị giá tướng. |
+| [dist/season-guide.css](dist/season-guide.css) · [Mẹo chơi](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#meo) · [Mở khóa](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#mo-khoa) | Mẹo chia theo đầu, giữa và cuối trận. Bảng mở khóa tra được theo tên, điều kiện và giá tướng. Ảnh tiêu đề lấy từ bộ tướng mùa 19. Viền tiêu đề tôn trọng tùy chọn giảm chuyển động của trình duyệt. |
 | [dist/assets](dist/assets) | Ảnh tướng trong `units/`, ảnh đồ trên bàn trong `items/`, ảnh tra cứu trong `reference/`, hình mùa và favicon ở gốc. |
 
 ### ID, bố cục và nội dung bài
@@ -86,6 +87,7 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 ### Tier đội hình và xếp kết quả xoay bài
 
 - **Tier hiển thị** lấy `tierAdjustments[id]` khi có, mặc định lấy tier gốc của record. Thẻ chi tiết giữ dấu vết `baseTier`, trần có điều kiện `ceiling` và `sourceRank` cho nhánh được đối chiếu. Xếp S → A → B → C → D. Nếu đồng tier, bài nguồn đứng trước bài tự biên soạn, sau đó theo tên.
+- Ở chế độ **Theo tier**, đội hình có trường `requirement` nằm trong hàng X và mang huy hiệu nhỏ ghi tier của bài. Mỗi đội hình xuất hiện một lần. Bộ lọc theo chữ S–D vẫn tìm cả các bài thuộc tier đó trong hàng X.
 - Với lựa chọn hiện có, gọi `C` là số món/lõi/ấn đã chọn và `H` là số lựa chọn có liên kết tới bài. Mặc định hiện bài có `H > 0`. Khi bật **Khớp toàn bộ**, cần `H = C`. Sắp theo `H` giảm dần rồi dùng thứ tự tier đội hình và tên như trên.
 - Khi cập nhật tier, ghi rõ yếu tố thay đổi và nguồn. Ví dụ hạ A xuống B khi nerf làm bài ít ổn định ở cấp roll, hoặc đổi bộ đồ và giữ nguyên tier khi vẫn đạt sức mạnh tương tự. Một tier “trần” cần ghi đủ điều kiện giúp với tới trần đó.
 

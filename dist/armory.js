@@ -7,9 +7,16 @@ const basisLabel = {
   alternate:"Đồ thay thế", emblem:"Chạm mốc hệ", role:"Theo vai trò"
 };
 
+function itemTierLabel(rank) {
+  if (!rank) return "Chưa xếp tier";
+  return rank === "X" ? "Tình huống" : "Tier " + rank;
+}
+
 function rankOptions(current) {
-  return [["","Mọi tier"],["S","Tier S"],["A","Tier A"],["B","Tier B"],["unrated","Chưa xếp tier"]]
-    .map(([value,label]) => option(value,label,current)).join("");
+  const ranks = new Set([...flexOptions.values()].map(entry => entry.rank).filter(Boolean));
+  const ranked = [...ranks].sort((a,b) => (grades[a] ?? 9) - (grades[b] ?? 9));
+  return option("","Mọi tier",current) + ranked.map(rank => option(rank,itemTierLabel(rank),current)).join("") +
+    option("unrated",itemTierLabel(""),current);
 }
 
 function rarityOptions(current) {
@@ -37,11 +44,15 @@ function recordedItemCard(entry, isPick = false) {
   if (entry.rarity) extra.push(upgradeRarity[entry.rarity]);
   if (entry.matches.size) extra.push(entry.matches.size + " bài");
   else if (entry.rank) extra.push("Theo tướng");
-  const content = optionImage(entry,39) + '<span class="loot-card-text"><b>' + esc(name) + '</b>' +
-    (extra.length ? '<small>' + esc(extra.join(" · ")) + '</small>' : '') + '</span>' +
-    (entry.rank ? tierBadge(entry.rank) : '');
-  if (isPick) return '<button class="loot-card" type="button" data-flex-option="' + esc(entry.key) + '" aria-label="' + esc(name) + '" aria-pressed="' + ui.flexChosen.has(entry.key) + '">' + content + '</button>';
-  return '<a class="loot-card" href="' + itemRoute(entry) + '" aria-label="' + esc(name) + '">' + content + '</a>';
+  const info = esc(extra.join(" · "));
+  if (isPick) {
+    const content = optionImage(entry,39) + '<span class="loot-card-text"><b>' + esc(name) + '</b>' +
+      (info ? '<small>' + info + '</small>' : '') + '</span>' + (entry.rank ? tierBadge(entry.rank) : '');
+    return '<button class="loot-card" type="button" data-flex-option="' + esc(entry.key) + '" aria-label="' + esc(name) + '" aria-pressed="' + ui.flexChosen.has(entry.key) + '">' + content + '</button>';
+  }
+  return '<a class="item-tier-choice" href="' + itemRoute(entry) + '" aria-label="' + esc(name) + '"' +
+    (info ? ' aria-description="' + info + '"' : '') + '>' + optionImage(entry,52) +
+    '<span class="item-tier-caption">' + esc(name) + (info ? '<small>' + info + '</small>' : '') + '</span></a>';
 }
 
 function galleryMarkup(records, isPick = false) {
@@ -52,11 +63,16 @@ function galleryMarkup(records, isPick = false) {
     if (!groups.has(group)) groups.set(group,[]);
     groups.get(group).push(record);
   }
-  const heading = isPick ? "h4" : "h3";
-  return [...groups].map(([grade,list]) => '<section class="rank-group"><' + heading + ' class="rank-group-title">' +
-    (grade ? tierBadge(grade) + '<span>Tier ' + grade + '</span>' : '<span>Chưa xếp tier</span>') +
-    '<small>' + list.length + '</small></' + heading + '><div class="loot-grid">' +
-    list.map(entry => recordedItemCard(entry,isPick)).join("") + '</div></section>').join("");
+  return [...groups].map(([grade,list]) => {
+    const label = esc(itemTierLabel(grade));
+    const cards = list.map(entry => recordedItemCard(entry,isPick)).join("");
+    if (isPick) return '<section class="rank-group"><h4 class="rank-group-title">' +
+      (grade ? tierBadge(grade) : '') + '<span>' + label + '</span><small>' + list.length +
+      '</small></h4><div class="loot-grid">' + cards + '</div></section>';
+    return '<section class="item-tier-board" data-rank="' + esc(grade || "unranked") + '" data-kind="' + esc(list[0].kind) + '">' +
+      '<h3 class="item-tier-heading"><span class="item-tier-tab" aria-hidden="true">' + esc(grade || "–") + '</span>' + label +
+      '<small>' + list.length + ' mục</small></h3><div class="item-tier-grid">' + cards + '</div></section>';
+  }).join("");
 }
 
 function conditionPanel(comp) {
@@ -100,10 +116,10 @@ function goalMarkup(goals) {
 
 function renderArmory(segments) {
   const next = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
-  const titles = { tuong:"Thư viện tướng", mon:"Trang bị & lõi", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
+  const titles = { tuong:"Trang bị trấn phái theo tướng", mon:"Trang bị & lõi", "xu-huong":"Xu hướng theo cẩm nang", combo:"Combo đột biến" };
   const summary = {
-    tuong:"Tra kỹ năng, chỉ số, điều kiện mở khóa và trang bị cho từng tướng.",
-    mon:"Chọn trang bị, tạo tác hoặc ấn để xem ai dùng tốt và đội hình nào đang dùng.",
+    tuong:"Xem nhanh bộ đồ gợi ý theo giá tướng. Chọn chân dung để xem kỹ năng, chỉ số và cách mở khóa.",
+    mon:"Xếp hạng theo các đội hình trong cẩm nang. Chọn một mục để xem gợi ý sử dụng.",
     "xu-huong":"Số đội hình có tướng hoặc gợi ý món đó trong " + catalogue.length + " bài PBE 19.1.",
     combo:"Những tương tác đặc biệt mạnh khi gặp đúng tướng, đồ hoặc lõi."
   };
@@ -118,6 +134,11 @@ function renderArmory(segments) {
   if (record) {
     getView().innerHTML = '<section class="subview reference-view reference-profile">' + tabs + equipmentDetail(flexOptions.get(record.key) || {...record,matches:new Set()}) + '</section>';
     return;
+  }
+  if (next === "mon" && Object.hasOwn(referenceKinds,segments[2]) && segments[2] !== ui.armory.kind) {
+    ui.armory.kind = segments[2];
+    ui.armory.itemQuery = "";
+    ui.armory.tier = "";
   }
   getView().innerHTML = '<section class="subview reference-view reference-collection">' + tabs + pageHeading("TRA CỨU MÙA 19",titles[next],summary[next]) +
     '<div id="armory-view"></div></section>';
@@ -135,7 +156,7 @@ function decodeURIComponentSafe(value) {
 
 function renderUnitPicker(pane) {
   const { unitQuery,cost } = ui.armory;
-  const prices = ["","1","2","3","4","5","7"];
+  const prices = ["", ...new Set(unitList.map(id => units[id].cost).sort((a,b) => a - b).map(String))];
   pane.innerHTML = '<div class="armory-filter roster-filter"><div class="armory-filter-grid">' +
     searchInput("unit-search",unitQuery,"Tìm tướng hoặc tộc/hệ") +
     '<label class="roster-cost"><span>Giá tướng</span><select class="field" id="unit-cost">' +
@@ -143,7 +164,10 @@ function renderUnitPicker(pane) {
     '<div class="price-band" role="radiogroup" aria-label="Giá tướng"><span aria-hidden="true">Giá tướng</span>' +
     prices.map(value => '<label><input type="radio" name="roster-price" value="' + value + '" aria-label="' +
       (value ? value + ' vàng' : 'Mọi giá tướng') + '"' + (value === cost ? ' checked' : '') + '><span>' +
-      (value || 'Tất cả') + '</span></label>').join("") + '</div></div></div><div id="unit-results"></div>';
+      (value || 'Tất cả') + '</span></label>').join("") + '</div></div></div>' +
+    '<div class="list-heading bis-legend"><span id="unit-count" role="status"></span>' +
+    '<span class="unlock-key">' + portraitLockIcon() + 'Có điều kiện mở khóa</span>' +
+    '<span class="bis-role-key"><b class="bis-role-note">*</b> Gợi ý theo vai trò</span></div><div id="unit-results"></div>';
   const select = $("#unit-cost",pane);
   const pricesBar = $(".price-band",pane);
   pricesBar.addEventListener("change",event => {
@@ -154,6 +178,26 @@ function renderUnitPicker(pane) {
     for (const radio of pricesBar.querySelectorAll("input")) radio.checked = radio.value === select.value;
   });
   renderUnitGrid();
+}
+
+function bisUnitTile(id) {
+  const unit = units[id];
+  const name = unitLabel(id);
+  const profile = unitLoadouts.get(id);
+  const records = (profile?.core || []).slice(0,3);
+  const fromRole = records.length > 0 && profile.fromRole;
+  const itemNames = records.map(record => displayOption(record.kind,record.name));
+  const build = records.length ? (fromRole ? "Đồ theo vai trò" : "Đồ gợi ý") + " · " + itemNames.join(", ") : "Chưa có gợi ý trang bị";
+  const unlock = unit.unlock ? "Cần mở khóa · " + unlockText(id) : "";
+  const description = [name, unit.cost + " vàng", unit.traits.map(traitName).join(", "), build, unlock].filter(Boolean).join(". ");
+  const icons = records.map((record,i) => '<span class="bis-item" title="' + esc(itemNames[i]) + '">' +
+    optionImage(record,21) + '</span>').join("");
+  return '<a class="bis-unit" href="' + unitRoute(id) + '" aria-label="' + esc(description) + '" title="' + esc(description) + '">' +
+    '<span class="bis-avatar"><span class="bis-frame"><img src="' + esc(unit.image) + '" alt="" width="176" height="78" loading="lazy" decoding="async"></span>' +
+    (unit.unlock ? '<span class="bis-lock" title="' + esc(unlock) + '">' + portraitLockIcon() + '</span>' : '') +
+    (icons ? '<span class="bis-items">' + icons + '</span>' : '') + '</span>' +
+    '<span class="bis-name">' + esc(name) + (fromRole ? '<sup class="bis-role-note" aria-hidden="true">*</sup>' : '') + '</span>' +
+    (records.length ? '' : '<small>Chưa có gợi ý</small>') + '</a>';
 }
 
 function renderUnitGrid() {
@@ -174,31 +218,41 @@ function renderUnitGrid() {
     if (!groups.has(cost)) groups.set(cost,[]);
     groups.get(cost).push(id);
   }
-  const hasUnlocks = candidates.some(id => units[id].unlock);
-  $("#unit-results").innerHTML = '<div class="list-heading"><span aria-live="polite">' + candidates.length + ' tướng</span>' +
-    (hasUnlocks ? '<span class="unlock-key">' + portraitLockIcon() + 'Có điều kiện mở khóa</span>' : '') + '</div>' +
-    ([...groups].sort(([a],[b]) => a - b).map(([cost,ids]) => '<section class="rank-group"><h3 class="rank-group-title">' +
-      '<span class="cost-mark cost-' + cost + '">' + cost + ' vàng</span><small>' + ids.length + ' tướng</small></h3><div class="unit-picker-grid">' +
-      ids.map(id => '<a class="unit-pick cost-' + cost + '" href="' + unitRoute(id) + '">' + portrait(id,320,splashPath(id)) +
-        '<span class="unit-pick-copy"><b>' + esc(unitLabel(id)) + '</b><small>' + esc(units[id].traits.map(traitName).join(" · ")) + '</small></span></a>').join("") +
-      '</div></section>').join("") || '<p class="empty">Không tìm thấy tướng khớp bộ lọc.</p>');
+  $("#unit-count").textContent = candidates.length + ' tướng';
+  $(".bis-legend .unlock-key").hidden = !candidates.some(id => units[id].unlock);
+  $(".bis-role-key").hidden = !candidates.some(id => {
+    const profile = unitLoadouts.get(id);
+    return profile?.fromRole && profile.core.length > 0;
+  });
+  $("#unit-results").innerHTML = [...groups].sort(([a],[b]) => a - b).map(([price,ids]) => '<section class="bis-band cost-' + price + '" aria-labelledby="bis-cost-' + price + '">' +
+      '<header><h3 id="bis-cost-' + price + '">' + price + ' vàng</h3><small>' + ids.length + ' tướng</small></header>' +
+      '<div class="bis-roster">' + ids.map(bisUnitTile).join("") + '</div></section>').join("") ||
+      '<p class="empty">Không tìm thấy tướng khớp bộ lọc.</p>';
 }
 
 function renderEquipmentPicker(pane) {
   const { kind,itemQuery,tier,rarity } = ui.armory;
+  const augment = kind === "augment";
+  const heading = $(".sub-head h2",pane.parentElement);
+  heading.textContent = augment ? "Lõi nâng cấp" : "Trang bị";
+  document.title = heading.textContent + " · Prismatic Playbook";
+  const categoryRoute = "#tra-cuu/mon/" + kind;
+  if (location.hash !== categoryRoute) history.replaceState(history.state,"",categoryRoute);
   pane.innerHTML = '<div class="armory-filter gear-filter">' +
-    '<div class="tier-bar option-tabs">' + Object.entries(referenceKinds).map(([key,label]) => chip(label,"data-gear-tab",key,key === kind)).join("") + '</div>' +
-    '<div class="armory-filter-grid ' + (kind === "augment" ? 'with-rarity' : '') + '">' +
-    searchInput("armory-search",itemQuery,"Tìm tên đồ, ấn hoặc lõi") + '<select class="field" id="armory-tier" aria-label="Tier trang bị">' + rankOptions(tier) + '</select>' +
-    (kind === "augment" ? '<select class="field" id="armory-rarity" aria-label="Bậc lõi">' + rarityOptions(rarity) + '</select>' : '') + '</div>' +
+    '<div class="tier-bar option-tabs" role="group" aria-label="Loại trang bị và lõi">' + Object.entries(referenceKinds).map(([key,label]) => chip(label,"data-gear-tab",key,key === kind)).join("") + '</div>' +
+    '<div class="armory-filter-grid ' + (augment ? 'with-rarity' : '') + '">' +
+    searchInput("armory-search",itemQuery,augment ? "Tìm lõi nâng cấp…" : "Tìm trang bị…") + '<select class="field" id="armory-tier" aria-label="Tier gợi ý">' + rankOptions(tier) + '</select>' +
+    (augment ? '<select class="field" id="armory-rarity" aria-label="Bậc lõi">' + rarityOptions(rarity) + '</select>' : '') + '</div>' +
     referenceTierHelp() + '</div><div id="armory-items"></div>';
   renderArmoryItems();
+  syncRankingNav();
 }
 
 function renderArmoryItems() {
   const { kind,itemQuery,tier,rarity } = ui.armory;
   const choices = findMatchingOptions(kind,itemQuery,tier,kind === "augment" ? rarity : "");
-  $("#armory-items").innerHTML = '<p class="list-heading" aria-live="polite">' + choices.length + ' mục</p>' + galleryMarkup(choices);
+  $("#armory-items").innerHTML = '<p class="list-heading" aria-live="polite">' + choices.length +
+    (kind === "augment" ? ' lõi nâng cấp' : ' trang bị') + '</p>' + galleryMarkup(choices);
 }
 
 function sampleLinks(comps, limit = 4) {

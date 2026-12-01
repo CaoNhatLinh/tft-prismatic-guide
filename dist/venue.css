@@ -60,7 +60,6 @@ body::before {
 .venue-catalogue .tier-bar { gap: 6px; margin-top: 8px; }
 .venue-catalogue .tier-bar .chip { min-height: 27px; border-radius: 3px; padding: 3px 8px; font-size: .72rem; }
 .venue-catalogue .tier-bar .chip[aria-pressed=true] { box-shadow: none; background: #e9c9a1; color: #261b24; border-color: #ffe0b8; }
-.venue-catalogue .tier-bar [data-tier]:not([data-tier=""])[aria-pressed=true] { background: #943248; color: #fff2ed; border-color: #f391a1; }
 .venue-catalogue .source-filter { min-height: 29px; }
 .venue-catalogue .list-heading { padding: 10px 2px; }
 .venue-catalogue .list-heading a { color: #ffdfae; }
@@ -76,8 +75,7 @@ body::before {
 .album-art { display: block; position: relative; width: 100%; height: auto; aspect-ratio: 2.8; overflow: hidden; background: #25233d; border-bottom: 1px solid #72585a; }
 .album-art>img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 43%; }
 .album-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg,#110d2433,transparent 35%),linear-gradient(0deg,#170d2547,transparent 22%); box-shadow: inset 0 0 0 1px #ffffff29; }
-.album-art .tier { z-index: 1; position: absolute; top: 10px; left: 12px; height: 36px; min-width: 33px; padding: 1px 5px 6px; font: 600 1.28rem/1 var(--display-font); color: #fff4e2; border: 1px solid #f4bf9d; background: #962e48; clip-path: polygon(0 0,100% 0,100% 77%,50% 100%,0 77%); }
-.album-art .tier.B,.album-art .tier.C,.album-art .tier.D { background: #733245; }
+.album-art .tier { z-index: 1; position: absolute; top: 10px; left: 12px; height: 36px; min-width: 33px; padding: 1px 5px 6px; font: 700 1.25rem/1 "Be Vietnam Pro",sans-serif; clip-path: polygon(0 0,100% 0,100% 77%,50% 100%,0 77%); }
 .album-label { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 13px 15px 11px; }
 .album-label>.card-title { font: italic 600 clamp(1.15rem,1.6vw,1.55rem)/1.16 var(--display-font); color: #2b1b29; letter-spacing: -.045em; }
 .album-label .card-meta { color: #65414c; font-size: .71rem; margin: 0; font-weight: 700; }

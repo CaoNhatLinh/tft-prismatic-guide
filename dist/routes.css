@@ -31,8 +31,6 @@ body:has(.utility-route)::before {
   background: linear-gradient(90deg, #060611c7, #090a1660 45%, transparent 77%);
 }
 .flex-route { --route-photo: url("assets/mixing-console.webp"); }
-.unlock-route { --route-photo: url("assets/flight-case.webp"); }
-.tips-route { --route-photo: url("assets/tour-notes.webp"); }
 .utility-route .utility-hero h2 {
   font: italic 550 clamp(2.9rem, 6.5vw, 6.4rem)/1.06 var(--route-serif);
   letter-spacing: -.06em;
@@ -75,7 +73,7 @@ body:has(.utility-route)::before {
   border-color: #eebcba;
 }
 .inventory-layout { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(200px, 1fr); gap: clamp(16px, 2.6vw, 40px); align-items: start; }
-.inventory-tray,.inventory-selection,.route-shortlist,.roadbook-text,.tactics-planner { min-width: 0; }
+.inventory-tray,.inventory-selection,.route-shortlist,.tactics-planner { min-width: 0; }
 .inventory-tray h3 { margin-bottom: 15px; }
 .inventory-tray .armory-filter-grid { max-width: 700px; }
 .inventory-tray .tier-help summary { color: var(--route-rose); }
@@ -118,7 +116,7 @@ body:has(.utility-route)::before {
 .inventory-selection .selection-list li { border-top: 1px solid var(--route-line); padding-block: 12px; }
 .inventory-selection .selection-list li:first-child { border-top: 0; }
 .inventory-selection .selection-list strong { overflow-wrap: anywhere; }
-.inventory-selection .text-btn,.route-team .text-btn,.mission-directory .text-btn { color: var(--route-rose); }
+.inventory-selection .text-btn,.route-team .text-btn { color: var(--route-rose); }
 .route-shortlist { margin-top: clamp(24px, 4vw, 54px); }
 .route-shortlist .block-head { margin: 0 0 14px; }
 .route-shortlist .label-toggle { padding: 8px 0; }
@@ -149,27 +147,6 @@ body:has(.utility-route)::before {
 .route-team-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; margin-top: 9px; font-size: .72rem; color: var(--route-muted); }
 .route-team-foot .text-btn { font-size: .76rem; }
 .route-team-open { margin-left: auto; }
-.unlock-route > .route-tabs { margin-top: -8px; }
-.mission-directory .block-head { align-items: baseline; }
-.mission-directory .unlock-controls { max-width: 780px; margin: 16px 0 22px; }
-.mission-columns,.mission-directory .unlock-row {
-  display: grid;
-  grid-template-columns: clamp(80px, 9vw, 135px) minmax(125px, .9fr) minmax(165px, 2fr) minmax(120px, 1.12fr);
-  align-items: center;
-  gap: clamp(8px, 1.7vw, 25px);
-}
-.mission-columns { border-bottom: 1px solid #af9691; padding: 0 0 7px; color: var(--route-muted); font-size: .75rem; }
-.mission-columns span:first-child { grid-column: span 2; }
-.mission-directory .unlock-list { display: block; }
-.mission-directory .unlock-row { padding: 13px 0; border: 0; border-bottom: 1px solid var(--route-line); background: transparent; }
-.mission-directory .unlock-row > div { display: contents; }
-.mission-directory .unlock-row > .portrait { width: 100%; border-width: 1px; }
-.mission-directory .unlock-name { align-content: center; }
-.mission-directory .unlock-unit-link { width: 100%; font: 600 clamp(1.12rem, 1.75vw, 1.55rem)/1.16 var(--route-serif); color: var(--route-ink); }
-.mission-directory .unlock-name .tag { padding: 3px 6px; background: #292631; color: #e3d2c7; }
-.mission-directory .unlock-row p { font-size: .85rem; margin: 0; }
-.mission-directory .compact-links { align-items: start; flex-direction: column; gap: 2px; margin: 0; }
-.mission-directory .compact-links .text-btn { padding: 3px 0; font-size: .76rem; text-align: left; }
 .tactics-planner .preset-list { margin: 16px 0 6px; }
 .tactics-planner .builder-layout { grid-template-columns: minmax(0, 1.55fr) minmax(225px, .85fr); gap: clamp(16px, 2.5vw, 36px); }
 .tactics-planner .builder-roster { gap: 0; border-top: 1px solid var(--route-line); }
@@ -179,17 +156,6 @@ body:has(.utility-route)::before {
 .tactics-planner .builder-progress .big-count strong { color: #ffcab9; }
 .tactics-planner progress { accent-color: #eaaaba; }
 .tactics-planner .big-count { margin-block: 17px 8px; }
-.roadbook-layout { display: grid; grid-template-columns: minmax(175px, .8fr) minmax(0, 2.4fr); gap: clamp(24px, 5.4vw, 80px); align-items: start; }
-.roadbook-index { position: sticky; top: 82px; min-width: 0; border: 1px solid #504857; color: var(--route-muted); background: #13131f; }
-.roadbook-index summary { padding: 14px 16px; font: italic 600 1.35rem/1.2 var(--route-serif); color: var(--route-ink); cursor: pointer; }
-.roadbook-index ol { list-style: none; margin: 0; padding: 0 0 9px; }
-.roadbook-index a { display: block; padding: 8px 14px; border-left: 3px solid transparent; font-size: .79rem; line-height: 1.45; }
-.roadbook-index a:hover,.roadbook-index a[aria-current] { color: white; border-color: #f1a7b5; background: #312735; }
-.roadbook-entry { scroll-margin-top: 108px; border-top: 1px solid var(--route-line); padding: clamp(15px, 2.3vw, 26px) 0; max-width: 820px; }
-.roadbook-entry:first-child { border-top: 0; padding-top: 0; }
-.roadbook-entry h3 { scroll-margin-top: 108px; }
-.roadbook-entry p { color: #dbd8e1; font-size: clamp(.91rem, 1.2vw, 1.04rem); max-width: 72ch; line-height: 1.7; margin: 9px 0 0; }
-.roadbook-practice { padding-top: clamp(16px, 3vw, 36px); border-top: 1px solid #9b8385; }
 @media (max-width: 900px) {
   .inventory-layout { grid-template-columns: minmax(0, 2.8fr) minmax(160px, 1fr); }
   .tactics-planner .builder-layout { grid-template-columns: minmax(0, 1fr); }
@@ -199,19 +165,10 @@ body:has(.utility-route)::before {
   .utility-hero { min-height: 215px; padding: 24px 18px; background-position: 56% center; }
   .utility-hero::before { background: linear-gradient(90deg, #060611da, #090a1677 64%, transparent); }
   .utility-hero p { max-width: 32ch; }
-  .inventory-layout,.roadbook-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .inventory-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .inventory-selection { padding-top: 10px; }
   .inventory-selection .block-head { margin-bottom: 5px; }
   .inventory-tray .option-grid.ranked-flex { max-height: 285px; padding: 9px; }
-  .roadbook-index { position: static; }
-  .roadbook-entry,.roadbook-entry h3 { scroll-margin-top: 135px; }
-  .mission-columns { display: none; }
-  .mission-directory .unlock-list { border-top: 1px solid #a18783; }
-  .mission-directory .unlock-controls { grid-template-columns: minmax(0, 1fr) minmax(95px, .35fr); margin-bottom: 15px; }
-  .mission-directory .unlock-row { grid-template-columns: clamp(75px, 19vw, 126px) minmax(0, 1fr); align-items: start; gap: 8px 13px; }
-  .mission-directory .unlock-row > .portrait { grid-row: 1 / span 3; }
-  .mission-directory .unlock-row :is(.unlock-name,p,.compact-links) { grid-column: 2; }
-  .mission-directory .compact-links { flex-direction: row; column-gap: 8px; }
   .route-team-roster { grid-template-columns: repeat(auto-fill, minmax(min(100%, 68px), 1fr)); gap: 6px; }
 }
 @media (max-width: 480px) {
@@ -223,7 +180,4 @@ body:has(.utility-route)::before {
   .inventory-tray .armory-filter-grid.with-rarity .search-field { grid-column: 1 / -1; }
   .route-team-open { margin-left: 0; }
   .roadbook-practice .block-head { align-items: start; }
-}
-@media (max-height: 740px) and (min-width: 760px) {
-  .roadbook-index { position: static; }
 }

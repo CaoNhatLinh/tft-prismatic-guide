@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="venue.css">
   <link rel="stylesheet" href="arena.css">
   <link rel="stylesheet" href="routes.css">
+  <link rel="stylesheet" href="ranks.css">
+  <link rel="stylesheet" href="catalogue-tiers.css">
+  <link rel="stylesheet" href="item-tiers.css">
+  <link rel="stylesheet" href="bis-roster.css">
+  <link rel="stylesheet" href="season-guide.css">
   <script defer src="data.js"></script>
   <script defer src="playbook.js"></script>
   <script defer src="expansion.js"></script>
@@ -52,11 +57,23 @@
         <h1 id="hero-title">Nhạc Hội<br><em>Muôn Màu.</em></h1>
         <div class="hero-actions">
           <a class="btn primary" href="#xoay-bai">Tìm bài theo đồ</a>
-          <a class="btn ghost" href="#tra-cuu/mon">Tra trang bị</a>
+          <a class="btn ghost" href="#tra-cuu/mon/gear">Tra trang bị</a>
         </div>
       </div>
     </section>
 
+    <nav id="ranking-nav" aria-label="Bảng xếp hạng và trang bị trấn phái" hidden>
+      <div class="ranking-switch">
+        <a href="#doi-hinh" data-ranking="teams">Đội hình</a>
+        <a href="#tra-cuu/mon/gear" data-ranking="items">Trang bị</a>
+        <a href="#tra-cuu/mon/augment" data-ranking="augments">Lõi</a>
+        <a href="#tra-cuu/tuong" data-ranking="bis">Đồ trấn phái</a>
+      </div>
+      <div class="ranking-related">
+        <a href="#tra-cuu/xu-huong">Xu hướng</a>
+        <a href="#tra-cuu/combo">Combo đột biến</a>
+      </div>
+    </nav>
     <div id="view"></div>
     <noscript>Hãy bật JavaScript để dùng bộ lọc và công cụ mở khóa.</noscript>
   </main>

@@ -1,0 +1,146 @@
+/* The foil belongs to the frame. Reading surfaces stay opaque. */
+:root {
+  --foil: linear-gradient(105deg, #89f9ff 0%, #a6a7ff 22%, #ffade6 42%, #fff2b5 58%, #c0adff 78%, #89f9ff 100%);
+  --guide-ink: #f6f4ff;
+  --guide-muted: #c9c7dd;
+  --guide-accent: #a5edff;
+  --guide-surface: #171824;
+  --guide-line: #38394e;
+}
+.topbar::after {
+  content: ""; position: absolute; pointer-events: none; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--foil); opacity: .72;
+}
+.bar nav a[aria-current="page"]::after { background: var(--foil); }
+.bar .brand { color: #f5f3ff; }
+.bar .brand b { color: #c5bcff; }
+.bar .patch i { background: #a4e9fc; }
+.bar nav a[aria-current="page"] { color: #f5f0ff; background: linear-gradient(0deg, #8b81db27, transparent 75%); }
+body:has(.tips-route,.unlock-route)::before {
+  background: radial-gradient(ellipse at 83% 0%, #27223e 0%, transparent 54%), #10111b;
+}
+.tips-route,.unlock-route {
+  --route-muted: var(--guide-muted); --route-line: var(--guide-line); --route-ink: var(--guide-ink);
+  max-width: 1260px; margin-inline: auto; padding-block-start: clamp(12px, 2vw, 24px);
+}
+.season-heading {
+  display: flex; align-items: center; position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(114px, 12vw, 155px); padding: 20px clamp(20px, 3vw, 44px);
+  background: linear-gradient(111deg, #211d38, #191a31 46%, #34284e);
+  border-radius: 3px 17px 3px 17px;
+}
+.season-heading::before {
+  content: ""; position: absolute; z-index: 2; pointer-events: none; inset: 0; padding: 2px;
+  border-radius: inherit; background: var(--foil) 0 50% / 230% 100%;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.season-heading::after {
+  content: ""; pointer-events: none; position: absolute; z-index: 1; right: clamp(18px, 3.5vw, 48px); top: 14px;
+  width: 20px; height: 27px; background: linear-gradient(140deg, #fffbd2 16%, white 50%, #93eaff 85%);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 60%, 50% 100%, 39% 60%, 0 50%, 39% 39%);
+}
+.season-heading > div { z-index: 1; max-width: 61%; }
+.season-heading h2 {
+  font: 700 clamp(1.9rem, 3.5vw, 3.1rem)/1.16 "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.045em; color: #fff; margin: 0;
+}
+.season-heading p { color: #deddef; font-size: clamp(.83rem, 1vw, .97rem); margin: 7px 0 0; line-height: 1.5; }
+.season-art {
+  position: absolute; right: 0; inset-block: 0; width: 49%; height: 100%; object-fit: cover; object-position: 57% 34%;
+  mask-image: linear-gradient(90deg, transparent, #000c 28%, #000 47%);
+}
+:is(.tips-route,.unlock-route) > .route-tabs {
+  margin: 14px 0 19px; border-bottom: 1px solid var(--guide-line); padding: 0 0 9px; gap: 5px;
+}
+:is(.tips-route,.unlock-route) > .route-tabs a { color: #d1cfe2; padding: 6px 13px; min-height: 36px; border-radius: 3px 9px 3px 9px; }
+:is(.tips-route,.unlock-route) > .route-tabs a[aria-current] {
+  background: linear-gradient(#302c49, #302c49) padding-box, var(--foil) border-box;
+  border: 1px solid transparent; color: white;
+}
+:is(.tips-route,.unlock-route) :is(a,button,summary,input,select):focus-visible {
+  outline: 2px solid var(--guide-accent); outline-offset: 2px;
+}
+:is(.tips-route,.unlock-route) :is(h3,.block-head h3) {
+  font: 700 clamp(1.1rem, 1.65vw, 1.42rem)/1.35 "Be Vietnam Pro", sans-serif; letter-spacing: -.025em;
+}
+.guide-chapters { display: grid; gap: 21px; }
+.guide-chapter h3 { margin: 0 0 9px; padding-left: 11px; border-left: 3px solid var(--chapter-color, #a5edff); }
+.guide-chapter[data-phase="giua-tran"] { --chapter-color: #c1adff; }
+.guide-chapter[data-phase="cuoi-tran"] { --chapter-color: #ffb5d9; }
+.guide-tips {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  border: 1px solid var(--guide-line); border-radius: 4px 11px 4px 11px; overflow: hidden; background: var(--guide-line);
+}
+.guide-tip {
+  min-width: 0; padding: 15px 20px 17px; scroll-margin-top: 90px;
+  background: var(--guide-surface); color: var(--guide-ink);
+}
+.guide-tip:last-child:nth-child(odd) { grid-column: 1/-1; }
+.guide-tip h4 {
+  color: var(--guide-ink); font: 700 clamp(.99rem,1.3vw,1.12rem)/1.45 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.016em; margin: 0;
+}
+.guide-tip h4:focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 2px; }
+.guide-tip p { margin: 5px 0 0; max-width: 74ch; color: var(--guide-muted); font-size: .94rem; line-height: 1.65; }
+.guide-tip p strong { color: #ffe4a0; font-weight: 650; white-space: nowrap; }
+.tip-related,.mission-links button {
+  color: var(--guide-accent); font-weight: 600; text-underline-offset: 3px;
+}
+.tip-related { display: inline-block; font-size: .79rem; margin-top: 8px; }
+.tip-related:hover,.mission-links button:hover,.mission-unit:hover strong { text-decoration: underline; }
+.tips-route .roadbook-practice { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--guide-line); background: var(--guide-surface); }
+.tips-route .route-team-top h4 button { font: 650 1.08rem/1.45 "Be Vietnam Pro",sans-serif; letter-spacing: -.02em; }
+.mission-desk,.unlock-route .tactics-planner { background: var(--guide-surface); border: 1px solid var(--guide-line); border-radius: 4px 11px 4px 11px; }
+.unlock-route .tactics-planner { padding: clamp(13px, 2vw, 24px); }
+.unlock-route .builder-progress { background: #202032; border-color: #49445f; border-top-color: #bea7fc; }
+.mission-tools {
+  display: grid; grid-template-columns: minmax(15rem, 32rem) minmax(9rem, 12rem) max-content;
+  gap: 10px; align-items: center; padding: 14px 18px;
+}
+.mission-tools .field { background-color: #212230; color: var(--guide-ink); border-color: #59576c; }
+.mission-tools input::placeholder { color: #bdbbd1; }
+#unlock-count { font-size: .8rem; color: var(--guide-muted); font-variant-numeric: tabular-nums; }
+.mission-table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; }
+.mission-table th,.mission-table td { padding: 12px clamp(10px,1.35vw,20px); overflow-wrap: anywhere; vertical-align: middle; }
+.mission-table thead th { background: #252536; color: #ddd9f2; font-size: .78rem; font-weight: 600; }
+.mission-table thead th:nth-child(1) { width: 23%; }
+.mission-table thead th:nth-child(2) { width: 47%; }
+.mission-table thead th:nth-child(3) { width: 14%; }
+.mission-table .unlock-row { background: var(--guide-surface); display: table-row; border: 0; }
+.mission-table .unlock-row > * { border-top: 1px solid var(--guide-line); }
+.mission-table .unlock-row:hover,.mission-table .unlock-row:focus-within { background: #202132; }
+.mission-unit { display: flex; align-items: center; gap: 10px; color: var(--guide-ink); }
+.mission-unit > .portrait { width: clamp(54px, 5.6vw, 76px); height: auto; border-width: 1px; border-left-width: 3px; border-radius: 2px; }
+.mission-unit strong,.mission-unit small { display: block; }
+.mission-unit strong { font-size: .95rem; }
+.mission-unit small { margin-top: 2px; font-size: .74rem; font-weight: 500; color: var(--guide-muted); }
+.mission-condition { font-size: .94rem; line-height: 1.55; color: #eeedf6; }
+.mission-level,.mission-related { font-size: .83rem; color: var(--guide-muted); }
+.mission-related summary { color: var(--guide-accent); cursor: pointer; width: fit-content; padding: 4px 0; }
+.mission-links { display: grid; gap: 7px; margin: 7px 0; }
+.mission-links button { padding: 0; background: none; border: 0; text-align: left; font-size: .8rem; line-height: 1.5; }
+.mission-desk .empty { padding: 25px 16px; }
+@keyframes guide-foil { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .season-heading::before { animation: guide-foil 7s ease-in-out infinite alternate; }
+}
+@media (max-width: 700px) {
+  .guide-tips { grid-template-columns: minmax(0,1fr); }
+  .guide-tip { scroll-margin-top: 120px; padding: 13px 15px; }
+  .mission-tools { grid-template-columns: minmax(0,1fr) auto; padding: 12px; }
+  .mission-tools .search-field { grid-column: 1 / -1; }
+  .mission-table,.mission-table tbody { display: block; }
+  .mission-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mission-table .unlock-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; padding: 12px; border-top: 1px solid var(--guide-line); }
+  .mission-table .unlock-row > * { border: 0; padding: 0; }
+  .mission-level { grid-column: 2; grid-row: 1; align-self: center; }
+  .mission-table .mission-condition,.mission-related { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .season-heading { min-height: 111px; padding: 14px 15px; }
+  .season-heading > div { max-width: 65%; }
+  .season-art { width: 42%; object-position: 60% 38%; }
+  :is(.tips-route,.unlock-route) > .route-tabs { gap: 2px; }
+  :is(.tips-route,.unlock-route) > .route-tabs a { padding: 5px 8px; }
+}
