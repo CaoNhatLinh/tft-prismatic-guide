@@ -1,5 +1,7 @@
 # Prismatic Playbook · Cẩm nang ĐTCL
 
+[Mở cẩm nang ĐTCL mùa 19 trên Cloudflare](https://tft-prismatic-guide.caonhatlinh005.workers.dev/)
+
 Cẩm nang tiếng Việt để tra đội hình theo tier, xoay bài theo đồ đang có, tra tướng và trang bị hai chiều, xem combo mạnh khi gặp đúng điều kiện và tính bàn mở tướng. Mã nguồn chạy trực tiếp từ [dist/index.html](dist/index.html) trên trình duyệt. Node.js dùng để kiểm tra cú pháp và dữ liệu khi sửa repo.
 
 Khi đang làm việc trong repo TFT, nhắn **cập nhật** để rà dữ liệu hiện tại, so với website rồi thêm, sửa, hạ tier hoặc rút bài theo bằng chứng. Có thể nói rõ phạm vi như “cập nhật tạo tác và trang bị trấn phái” hoặc “cập nhật bàn mở Smeech”. [Quy tắc cho Codex](AGENTS.md) · [Skill update-tft-guide](.agents/skills/update-tft-guide/SKILL.md) · [Cách đặt skill trong repo](https://developers.openai.com/blog/skills-agents-sdk)
