@@ -2,14 +2,14 @@
 
 const setupNames = { Econ:"Kinh tế", Item:"Trang bị", Combat:"Giao tranh", Emblem:"Ấn" };
 const encounterNames = {
-  "3 Cost Start":"Khởi đầu tướng 3 vàng", "2 Cost Start":"Khởi đầu tướng 2 vàng", "Gold Subscription":"Nhận vàng định kỳ",
-  "Reroll Subscription":"Nhận lượt đổi định kỳ", "Scuttle Party":"Tiệc Cua", "Completed Item Anvil":"Đe đồ hoàn chỉnh",
-  "Component Anvils":"Đe trang bị thành phần", "Gwen's Gifts":"Quà của Gwen", "Upgraded Start":"Khởi đầu nâng cấp",
-  "Superstar":"Siêu sao", "Lucky Treasure":"Kho báu may mắn", "Emblem Ensemble":"Bộ ấn", "Cheaper Levels":"Lên cấp rẻ hơn"
+  "3 Cost Start":"Khởi Đầu Với Tướng 3 Vàng", "2 Cost Start":"Khởi Đầu Với Tướng 2 Vàng", "Gold Subscription":"Gói Đăng Ký Vàng",
+  "Reroll Subscription":"Gói Đổi Lại", "Scuttle Party":"Tiệc Cua", "Completed Item Anvil":"Gói Trang Bị Hoàn Chỉnh",
+  "Component Anvils":"Gói Trang Bị Thành Phần", "Gwen's Gifts":"Món Quà Từ Gwen", "Upgraded Start":"Nâng Cấp Khởi Điểm",
+  "Superstar":"Siêu Sao", "Lucky Treasure":"Kho Báu May Mắn", "Emblem Ensemble":"Bộ Sưu Tập Ấn", "Cheaper Levels":"Lên Cấp Tiết Kiệm"
 };
 const variationNames = {
   "Heartsteel Version":"Bàn Heartsteel", "Heartsteel with Akali":"Heartsteel với Akali", "Level 8":"Cấp 8",
-  "Rell Vlad":"Rell và Vladimir", "Smeech Unlock - Managers":"Mở Smeech với Quản Lý", "Renegade Collab Elise":"Elise Collab với Renegade",
+  "Rell Vlad":"Rell và Vladimir", "Smeech Unlock - Managers":"Mở Smeech với Quản Lý", "Renegade Collab Elise":"Elise Collab với Ngoại Đạo",
   "Collab Graves":"Graves Collab", "Double Trouble":"Cặp Đôi Hoàn Cảnh", "3 Collab":"3 Collab",
   "Smeech Unlock":"Mở Smeech", "No Seraphine":"Thiếu Seraphine", "Emblem - 01":"Bàn có ấn",
   "Collab + Emblem":"Collab và ấn", "Level 8 (before Pyke)":"Cấp 8 trước khi mở Pyke",

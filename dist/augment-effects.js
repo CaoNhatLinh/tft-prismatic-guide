@@ -2,8 +2,8 @@
 window.AUGMENT_EFFECTS = {
   "source": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json",
   "locale": "vi_VN",
-  "build": "rls-19.1.0.6054372.Set19.Shipping.pbe",
-  "generated": "2026-12-01T07:40:57.628Z",
+  "build": "rls-19.1.0.6056524.Set19.Shipping.pbe",
+  "generated": "2026-12-01T09:41:07.660Z",
   "byId": {
     "da_threefourtime1": "Nhận 3 vàng, 3 Máu Người Chơi, và 3 lượt đổi ngay bây giờ, cùng 1 tướng 3 vàng ngẫu nhiên trong 4 vòng đấu.",
     "da_fourfourtime1": "Nhận 4 vàng, 4 Máu Người Chơi, và 4 lượt đổi ngay bây giờ, cùng 1 tướng 4 vàng ngẫu nhiên trong 4 vòng đấu.",

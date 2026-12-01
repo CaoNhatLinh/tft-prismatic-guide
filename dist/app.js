@@ -19,13 +19,15 @@ byName.set("akali true damage", unitIds.find(id => id.includes("akali_truedamage
 const unitId = name => byName.get(normalize(name));
 const traitId = name => Object.keys(traits).find(id => traits[id].name === name);
 const traitName = id => playbook.traitVi[traits[id]?.name] || traits[id]?.name || id;
-const itemName = name => playbook.itemVi[name] || referenceItem(name)?.vi || name;
+const itemName = name => referenceItem(name)?.vi || name;
 const displayOption = (category, name) => {
+  const localized = referenceEntry(category,name)?.vi;
+  if (localized) return localized;
   if (category === "emblem") {
     const trait = name.replace(/ Emblem$/i, "");
     return "Ấn " + (playbook.traitVi[trait] || (trait.toLowerCase() === "illbeats" ? "Illbeats" : trait));
   }
-  return category === "augment" ? (referenceEntry(category,name)?.vi || name) : itemName(name);
+  return category === "augment" ? name : itemName(name);
 };
 
 initializeReference();
@@ -612,7 +614,7 @@ function missionRow(id) {
 function renderUnlockList() {
   const query = normalize(ui.unlockSearch.trim());
   const matches = lockedIds.filter(id => (!ui.unlockCost || Number(ui.unlockCost) === units[id].cost) &&
-    normalize(unitLabel(id) + " " + units[id].name + " " + unlockText(id)).includes(query));
+    normalize([unitLabel(id),units[id].name,unlockText(id),...units[id].unlock.parts].join(" ")).includes(query));
   $("#unlock-count").textContent = matches.length === lockedIds.length ? lockedIds.length + " tướng" : matches.length + " / " + lockedIds.length + " tướng";
   $("#unlock-results").innerHTML = matches.length ? '<table class="mission-table" aria-label="Nhiệm vụ mở khóa tướng"><thead><tr>' +
     '<th scope="col">Tướng</th><th scope="col">Điều kiện trong trận</th><th scope="col">Cấp tối thiểu</th><th scope="col">Bài liên quan</th>' +
@@ -634,6 +636,25 @@ function addBoardUnit(id) {
 function seasonHeading(title,subtitle,id) {
   return '<header class="season-heading"><div><h2>' + esc(title) + '</h2><p>' + esc(subtitle) + '</p></div>' +
     '<img src="' + esc(splashPath(id)) + '" width="900" height="400" alt="" class="season-art"></header>';
+}
+
+function renderPatchOverview() {
+  getView().innerHTML = '<section class="subview utility-route tips-route">' +
+    seasonHeading("Bản cập nhật 19.1","Nhạc Hội Muôn Màu · Ra mắt ngày 02/12/2026",unitId("Gwen")) +
+    '<section class="guide-chapter"><h3>Điểm mới trong mùa 19</h3><div class="guide-tips">' +
+    '<article class="guide-tip"><h4>Mở khóa tướng</h4>' +
+    '<p>Trong số 94 tướng, 32 tướng có điều kiện mở khóa. Hoàn thành nhiệm vụ trong trận để gặp tướng đó ở lượt làm mới cửa hàng kế tiếp.</p>' +
+    '<a class="tip-related" href="#mo-khoa">Xem điều kiện mở tướng ↗</a></article>' +
+    '<article class="guide-tip"><h4>Nhiệm Vụ Kim Cương</h4>' +
+    '<p>Một số Lõi Nâng Cấp giao nhiệm vụ riêng cho tộc/hệ. Hoàn thành nhiệm vụ để mở mốc Kim Cương tương ứng.</p>' +
+    '<a class="tip-related" href="#tra-cuu/mon/augment">Tra lõi nâng cấp ↗</a></article>' +
+    '<article class="guide-tip"><h4>Đội hình phối nhạc</h4>' +
+    '<p>Nhạc nền thay đổi theo đội hình trên sân. K/DA, Pentakill, Heartsteel và True Damage trở lại cùng dàn tướng và cơ chế của mùa mới.</p>' +
+    '<a class="tip-related" href="#doi-hinh">Xem đội hình mùa 19 ↗</a></article>' +
+    '<article class="guide-tip"><h4>Dữ liệu trong cẩm nang</h4>' +
+    '<p>Tên tiếng Việt và hiệu ứng lõi được đối chiếu với PBE 19.1 ngày 01/12/2026. Các bài và tier dựa trên dữ liệu thử nghiệm.</p>' +
+    '<a class="tip-related" href="https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/" target="_blank" rel="noopener">Đọc giới thiệu mùa 19 của Riot ↗</a>' +
+    '</article></div></section></section>';
 }
 
 function renderTips() {
@@ -731,7 +752,7 @@ function route() {
   const categoryFocused = document.activeElement?.hasAttribute("data-gear-tab");
   closeNavigation();
   const segments = location.hash.replace(/^#/, "").split("/");
-  const page = ["doi-hinh","xoay-bai","tra-cuu","mo-khoa","meo"].includes(segments[0]) ? segments[0] : "doi-hinh";
+  const page = ["doi-hinh","xoay-bai","tra-cuu","mo-khoa","meo","ban-va"].includes(segments[0]) ? segments[0] : "doi-hinh";
   ui.page = page;
   if (dialog.open) dialog.close();
   $("#home-hero").hidden = page !== "doi-hinh";
@@ -743,6 +764,7 @@ function route() {
     renderUnlock(segments[1] === "smeech");
   }
   if (page === "meo") renderTips();
+  if (page === "ban-va") renderPatchOverview();
   syncSiteNav(segments);
   if (categoryFocused) $("[data-gear-tab][aria-current]")?.focus({preventScroll:true});
   const heading = getView().querySelector("h2");

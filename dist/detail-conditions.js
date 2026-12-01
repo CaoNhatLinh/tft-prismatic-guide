@@ -5,7 +5,7 @@ const flowConditionsSource = "https://tftflow.com/conditions/set19";
 const flowFinderGroups = {item:"Trang bị",augment:"Lõi",opener:"Đội mở đầu",custom:"Thế trận"};
 const flowOpenerLabels = {
   "Amumu Slayers":"Amumu Đồ Tể", "Annie Hero":"Annie lõi anh hùng", "Beach Pop Zoe":"Zoe Beach Pop",
-  "Bodyguard Encore":"Hộ Vệ Encore", "Bodyguard Renata":"Renata Hộ Vệ", "Bodyguard Seraphine":"Seraphine Hộ Vệ",
+  "Bodyguard Encore":"Vệ Sĩ Encore", "Bodyguard Renata":"Renata Vệ Sĩ", "Bodyguard Seraphine":"Seraphine Vệ Sĩ",
   "Classical K/DA":"Cổ Điển K/DA", "Frontman Beach Pop":"Hát Chính Beach Pop", "Heartsteel":"Heartsteel",
   "Hyperpop Seraphine":"Seraphine Hyperpop", "Illbeats Draven":"Draven Illbeats", "Ionic Heartsteel":"Ionic Spark Heartsteel",
   "Ionic Hyperpop":"Ionic Spark Hyperpop", "Ionic Spark":"Ionic Spark", "Ionic Swain":"Swain Ionic Spark",

@@ -174,9 +174,9 @@ window.TFT_STRATEGIES = {
       comp:"rakan-bien-dao", source:"https://tftflow.com/champions/set19/rakan"
     },
     {
-      id:"lillia-jewel", title:"Lillia · Ngọc Tai Ương", unit:"Lillia", tier:"S",
+      id:"lillia-jewel", title:"Lillia · Đá Hắc Hóa", unit:"Lillia", tier:"S",
       equipment:"Blighting Jewel|Bloodthirster|Titan's Resolve",
-      why:"Lõi anh hùng biến Lillia thành đấu sĩ phép gây sát thương nhiều lần. Ngọc Tai Ương tận dụng nhịp gây sát thương; Huyết Kiếm và Quyền Năng kéo dài thời gian nhảy.",
+      why:"Lõi anh hùng biến Lillia thành đấu sĩ phép gây sát thương nhiều lần. Đá Hắc Hóa tận dụng nhịp gây sát thương; Huyết Kiếm và Quyền Năng kéo dài thời gian nhảy.",
       condition:"Có Dancin’ n’ Prancin’ và vào được Lillia 3★. Giữ K/DA đủ tổng sao.",
       comp:"dancin-n-prancin-lillia", source:"https://tftflow.com/composition/set19/dancin-n-prancin-lillia"
     },
@@ -209,7 +209,7 @@ window.TFT_STRATEGIES = {
       comp:"choreographer-ahri", source:"https://tftflow.com/composition/set19/choreographer-ahri"
     },
     {
-      id:"xayah-collector", title:"Xayah · Tay Súng Thiện Xạ", unit:"Xayah", tier:"A",
+      id:"xayah-collector", title:"Xayah · Đại Bác Hải Tặc", unit:"Xayah", tier:"A",
       equipment:"Gold Collector|Spear of Shojin|Infinity Edge",
       why:"Kỹ năng Xayah tận dụng kết liễu để lấy thêm vàng. Giữ Xayah sớm còn tích tiến độ cho ba quân Cổ Phong khác.",
       condition:"Dùng khi Xayah đã giữ được máu. Chuyển giảm giáp sang tank hoặc carry phụ nếu cần.",

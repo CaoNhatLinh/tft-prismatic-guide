@@ -58,6 +58,8 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 
 ## Bản đồ dữ liệu
 
+Tên tiếng Việt dùng dữ liệu client theo ID trong [bản Set 19 tiếng Việt của MetaTFT](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json). Khi cập nhật, đối chiếu `traitVi`, `roleNamesVi` và cột `vi` của danh mục. Vai trò Thuật Sư và Xạ Thủ xuất hiện trong hồ sơ tướng và điều kiện mở khóa Alistar. Tóm tắt cơ chế ra mắt và mốc dữ liệu đang dùng nằm ở [Bản cập nhật 19.1](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#ban-va).
+
 | Tệp | Nội dung cần sửa |
 | --- | --- |
 | [dist/data.js](dist/data.js) | `window.TFT_DATA` chứa tướng, tộc/hệ, trang bị đang dùng trong bàn và đội hình nguồn. Tướng có ID, giá, hệ, ảnh, điều kiện mở. Hệ có danh sách mốc và nhãn như `unique`. |
@@ -192,12 +194,12 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `senna-reroll-4` | Senna · True Damage reroll | [TFT Flow](https://tftflow.com/composition/set19/senna-reroll-4) |
 | `beach-pop` | Graves · Zac Beach Pop | [TFT Flow](https://tftflow.com/composition/set19/beach-pop) |
 | `zeri-fast-9` | Zeri · Fast 9 | [TFT Flow](https://tftflow.com/composition/set19/zeri-fast-9) |
-| `punch-line-sett` | Sett · Lõi cú đấm | [TFT Flow](https://tftflow.com/composition/set19/punch-line-sett) |
+| `punch-line-sett` | Sett · Cú Chốt | [TFT Flow](https://tftflow.com/composition/set19/punch-line-sett) |
 | `choreographer-ahri` | Ahri · Biên đạo | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
-| `renata-bodyguards` | Renata · Hộ Vệ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `renata-bodyguards` | Renata · Vệ Sĩ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
 | `dancin-n-prancin-lillia` | Lillia · Lõi anh hùng | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
 | `k-da-reroll` | Neeko · K/DA reroll | [TFT Flow](https://tftflow.com/composition/set19/k-da-reroll) |
-| `bite-marks-elise` | Elise · Lõi Bite Marks | [TFT Flow](https://tftflow.com/composition/set19/bite-marks-elise) |
+| `bite-marks-elise` | Elise · Vết Cắn | [TFT Flow](https://tftflow.com/composition/set19/bite-marks-elise) |
 | `classical-jhin` | Jhin · Cổ Điển Jazz | [TFT Flow](https://tftflow.com/composition/set19/classical-jhin) · [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
 | `ionic-jazz` | Jinx · Mel Jazz | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) · [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) |
 | `draven-viego` | Draven · Viego Pentakill | [TFT Flow](https://tftflow.com/composition/set19/draven-viego) · [X · koyuiTFT · Asholley](https://x.com/asholley1015/status/2125311524319404500) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-25) |
@@ -212,8 +214,8 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `ionic-spark` | Jinx · Gwen Ionic Spark | [TFT Flow](https://tftflow.com/composition/set19/ionic-spark) |
 | `gu-feng` | Xayah – Ngộ Không · Cổ Phong | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) · [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
 | `rock` | Vayne · Pyke Rock | [TFT Flow](https://tftflow.com/composition/set19/rock) |
-| `trickshot-draven` | Draven · Xạ Thuật | [TFT Flow](https://tftflow.com/composition/set19/trickshot-draven) |
-| `lifeguard-on-duty-renekton` | Renekton · Lõi cứu hộ | [TFT Flow](https://tftflow.com/composition/set19/lifeguard-on-duty-renekton) |
+| `trickshot-draven` | Draven · Xạ Thuật Sư | [TFT Flow](https://tftflow.com/composition/set19/trickshot-draven) |
+| `lifeguard-on-duty-renekton` | Renekton · Cứu Hộ Sẵn Sàng | [TFT Flow](https://tftflow.com/composition/set19/lifeguard-on-duty-renekton) |
 | `jazz-kayle` | Kayle · Yorick Jazz | [TFT Flow](https://tftflow.com/composition/set19/jazz-kayle) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
 | `pentakill` | Kayle · Mordekaiser Pentakill | [TFT Flow](https://tftflow.com/composition/set19/pentakill) |
 | `tibbers-i-cant-see-the-stage` | Annie · Tibbers | [TFT Flow](https://tftflow.com/composition/set19/tibbers-i-cant-see-the-stage) |
@@ -242,7 +244,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `good-collab-karthus` | Karthus · Zoe Pháp Sư | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/good-collab-karthus) |
 | `illbeats-ashe` | Ashe · Illaoi Illbeats | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe) |
 | `im-a-dj` | Sona · Smeech cấp 10 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/im-a-dj) |
-| `special-qiyana-rng` | Qiyana · Samira Renegade | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng) |
+| `special-qiyana-rng` | Qiyana · Samira Ngoại Đạo | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng) |
 | `edm-jax` | Jax · Vi EDM reroll | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax) |
 | `not-solo-evelynn` | Evelynn · Kai’Sa K/DA | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/not-solo-evelynn) |
 | `i-love-u-yunara` | Yunara · Ziggs tốc đánh | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/i-love-u-yunara) |
@@ -262,12 +264,12 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | --- | --- | --- |
 | Baron · Phi Thường | `baron-phi-thuong` | [TFT Flow](https://tftflow.com/champions/set19/baron-nashor) |
 | Rakan · Đồ Ánh Sáng nhân bản | `rakan-bien-dao` | [TFT Flow](https://tftflow.com/champions/set19/rakan) |
-| Lillia · Ngọc Tai Ương | `dancin-n-prancin-lillia` | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
+| Lillia · Đá Hắc Hóa | `dancin-n-prancin-lillia` | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
 | Mordekaiser · Đại Bác Liên Thanh | `pentakill` | [TFT Flow](https://tftflow.com/champions/set19/mordekaiser) |
 | Ngộ Không · Khiên từ kháng | `wukong-co-phong-lv8` | [Tactics.tools PBE](https://beta.tft.tools/info/items) |
 | Twisted Fate · Bão bài và tia điện | `legendary-nidalee-flex` | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
 | Ahri · Thánh Kiếm Manazane | `choreographer-ahri` | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
-| Xayah · Tay Súng Thiện Xạ | `gu-feng` | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
+| Xayah · Đại Bác Hải Tặc | `gu-feng` | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
 
 ### Build theo tướng đã có nguồn
 

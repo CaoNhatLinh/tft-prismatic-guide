@@ -7,6 +7,14 @@ const referenceByItemName = new Map();
 const unitLoadouts = new Map();
 const itemTargets = new Map();
 const upgradeRarity = { 1:"Bạc", 2:"Vàng", 3:"Kim cương" };
+const roleNamesVi = {
+  "Attack Assassin":"Sát Thủ Vật Lý", "Hybrid Assassin":"Sát Thủ Hỗn Hợp", "Magic Assassin":"Sát Thủ Phép",
+  "Attack Caster":"Thuật Sư Vật Lý", "Hybrid Caster":"Thuật Sư Hỗn Hợp", "Magic Caster":"Thuật Sư Phép",
+  "Attack Fighter":"Đấu Sĩ Vật Lý", "Hybrid Fighter":"Đấu Sĩ Hỗn Hợp", "Magic Fighter":"Đấu Sĩ Phép",
+  "Attack Marksman":"Xạ Thủ Vật Lý", "Hybrid Marksman":"Xạ Thủ Hỗn Hợp", "Magic Marksman":"Xạ Thủ Phép",
+  "Attack Specialist":"Đặc Thù Vật Lý", "Hybrid Specialist":"Đặc Thù Hỗn Hợp", "Magic Specialist":"Đặc Thù Phép",
+  "Attack Tank":"Đỡ Đòn Vật Lý", "Hybrid Tank":"Đỡ Đòn Hỗn Hợp", "Magic Tank":"Đỡ Đòn Phép"
+};
 const itemAliases = {
   rapidfire:"rapidfirecannon", goldenticket:"prismaticticket", glasscannoni:"glasscannon", capitalgainsi:"capitalgains",
   healingorbsi:"healingorbs", goodforsomethingi:"goodforsomething", pandorasitemsi:"pandorasitems"
@@ -92,12 +100,7 @@ function roleKey(id) {
 }
 
 function roleLabel(id) {
-  return ({
-    Tank:"Chống chịu", "Magic Caster":"Pháp sư sử dụng kỹ năng", "Attack Caster":"Sát thương vật lý dùng kỹ năng",
-    "Magic Marksman":"Xạ thủ phép", "Attack Marksman":"Xạ thủ vật lý", "Magic Fighter":"Đấu sĩ phép",
-    "Attack Fighter":"Đấu sĩ vật lý", "Magic Assassin":"Sát thủ phép", "Attack Assassin":"Sát thủ vật lý",
-    "Magic Specialist":"Hỗ trợ / hiệu ứng phép", "Attack Specialist":"Chủ lực vật lý", "Hybrid Specialist":"Chủ lực tốc đánh"
-  })[roleKey(id)];
+  return roleNamesVi[window.TFT_REFERENCE.roles[id]] || "Chưa rõ vai trò";
 }
 
 function compStars(comp) {

@@ -210,7 +210,8 @@ function renderUnitGrid() {
   const candidates = unitList.filter(id => {
     const unit = units[id];
     if (cost && unit.cost !== Number(cost)) return false;
-    const names = [unitLabel(id), unit.name, roleLabel(id), ...unit.traits.map(traitName), ...unit.traits.map(key => traits[key]?.name)];
+    const names = [unitLabel(id), unit.name, roleLabel(id), window.TFT_REFERENCE.roles[id],
+      ...unit.traits.map(traitName), ...unit.traits.map(key => traits[key]?.name)];
     if (id === "da_baronnashor19") names.push("3ron");
     const match = normalize(names.join(" "));
     const withoutPunctuation = match.replace(/[^\p{L}\p{N}\s]/gu, "");
