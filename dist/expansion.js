@@ -44,6 +44,35 @@ window.PLAYBOOK.sourceRefs = {
   "ionic-jazz":["shikamemadoka"],"classical-jhin":["shikamemadoka","broseph"],"jazz-kayle":["broseph"],"draven-viego":["koyui"],
   "classic-vladimir":["wasian"],"encore-ezreal":["huaxi"],"hyperpop-reroll":["taptap","shuangrenlu"],"renata-bodyguards":["shuangrenlu"],"gu-feng":["shikamemadoka","shuangrenlu"],"juggernaut-graves":["shuangrenlu"]
 };
+
+const raptorSheet = "https://docs.google.com/spreadsheets/d/1TpYTJGaT2wCZmW0s3x1n8RYyLsVdE72qdilO5FklPms/edit#gid=0";
+for (const [row,title,tier,compIds] of [
+  [8,"Hyperpop","S",["hyperpop-reroll"]],
+  [9,"Slayer Viego","S",["emo-slayers"]],
+  [10,"Ahri Flex","S",["choreographer-ahri"]],
+  [11,"Zeri Vlad","S",["classic-vladimir"]],
+  [12,"Zeri 5 costs","S",["zeri-fast-9"]],
+  [13,"Fast 10 Sona","S",["im-a-dj"]],
+  [14,"Vertical Ionic Spark","A",["ionic-spark"]],
+  [15,"K/DA Reroll","A",["k-da-reroll"]],
+  [16,"Malz Reroll","A",["malzahar-reroll-3","double-trouble-flex"]],
+  [17,"Bard Reroll","A",["bardxophone"]],
+  [18,"Draven Viego","A",["draven-viego"]],
+  [19,"Graves","A",["beach-pop"]],
+  [20,"Aurora","A",["alistar-aurora"]],
+  [21,"Renata Jax Reroll","B",["renata-bodyguards"]],
+  [22,"Vayne Trickshot","B",["rock"]],
+  [23,"Jazz Jinx","B",["ionic-jazz"]],
+  [24,"Jhin","B",["classical-jhin"]],
+  [25,"Colab Reroll","",["good-collab-karthus","special-qiyana-rng"]]
+]) {
+  const key = "raptor-" + row;
+  window.PLAYBOOK.socialSources[key] = {
+    name:"Demacian Raptor · " + title + (tier ? " · Tier " + tier : ""),
+    kind:"raptor", platform:"Google Sheets", url:raptorSheet + "&range=D" + row + ":L" + row
+  };
+  for (const id of compIds) (window.PLAYBOOK.sourceRefs[id] ??= []).push(key);
+}
 window.PLAYBOOK.tierAdjustments = {"ionic-jazz":"S","classical-jhin":"S","jazz-kayle":"A","hyperpop-reroll":"A"};
 window.PLAYBOOK.sourceRanks = {
   "ionic-jazz":"S", "classical-jhin":"S", "jazz-kayle":"S", "beach-pop":"A", "choreographer-ahri":"A",

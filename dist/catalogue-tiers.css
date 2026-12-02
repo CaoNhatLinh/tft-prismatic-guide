@@ -47,24 +47,20 @@
 .comp-tier-heading small { font: 700 .65rem/1.3 "Be Vietnam Pro", sans-serif; text-align: center; }
 .comp-tier-panel {
   --track-edge: clamp(6px, 1vw, 16px);
-  position: relative; display: grid; grid-template-columns: minmax(0,1fr) 28px; align-items: center;
-  min-width: 0; padding-right: 4px; border: 2px solid var(--tier-color); border-radius: 10px;
+  display: grid; grid-template-columns: minmax(0,1fr);
+  min-width: 0; border: 2px solid var(--tier-color); border-radius: 10px;
   background: var(--tier-tint);
 }
 .comp-tier-track {
   display: flex; align-items: flex-start; gap: clamp(3px,.6vw,10px); min-width: 0;
   margin: 0; padding: 7px var(--track-edge) 5px; list-style: none;
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--track-edge); scrollbar-width: thin;
+  scroll-padding-inline: var(--track-edge); scrollbar-width: thin; user-select: none; cursor: grab;
   scrollbar-color: color-mix(in srgb,var(--tier-color) 45%,#303135) transparent;
 }
-.comp-tier-arrows { display: grid; gap: 4px; }
-.comp-tier-arrows button {
-  display: grid; place-content: center; min-height: 27px; padding: 0; border-radius: 5px;
-  border: 1px solid #3d4045; color: #efeff1; background: #232529; font: 700 1.25rem/1 sans-serif;
-}
-.comp-tier-arrows button:is(:hover,:focus-visible) { color: var(--tier-color); border-color: var(--tier-color); }
-.comp-tier-arrows button:disabled { opacity: .3; cursor: default; }
+.comp-tier-track:focus-visible { outline-offset: -3px; }
+.comp-tier-track.is-dragging { scroll-snap-type: none; }
+.comp-tier-track.is-dragging, .comp-tier-track.is-dragging button { cursor: grabbing; }
 .comp-tier-tile { position: relative; flex: 0 0 clamp(85px,7.5vw,106px); min-width: 0; scroll-snap-align: start; }
 .comp-tier-open {
   display: flex; position: relative; flex-direction: column; align-items: center; width: 100%;
@@ -104,8 +100,7 @@
   .comp-tier-heading { border-radius: 8px; }
   .comp-tier-heading strong { font-size: 2.3rem; }
   .comp-tier-heading small { font-size: .55rem; }
-  .comp-tier-panel { border-radius: 8px; grid-template-columns: minmax(0,1fr) 24px; padding-right: 2px; }
-  .comp-tier-arrows button { min-height: 27px; }
+  .comp-tier-panel { border-radius: 8px; }
   .comp-tier-tile { flex-basis: 85px; }
 }
 @media (max-width: 470px) {

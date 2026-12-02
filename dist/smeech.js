@@ -6,7 +6,8 @@ const tankPool = new Set(window.PLAYBOOK.tankIds);
 const planCache = new Map();
 
 function usesSmeech(comp) {
-  return Boolean(comp.smeech || allPresets[comp.id] || comp.roster.some(member => member.unit === smeechId));
+  return Boolean(comp.smeech || allPresets[comp.id] || comp.boards?.some(plan => plan.smeechPlan) ||
+    comp.roster.some(member => member.unit === smeechId));
 }
 
 function visitCombinations(list, size, visit) {
@@ -31,7 +32,7 @@ function traitWeights(report) {
 }
 
 function smeechProposals(comp) {
-  if (!usesSmeech(comp)) return [];
+  if (!usesSmeech(comp) || comp.boards) return [];
   if (planCache.has(comp.id)) return planCache.get(comp.id);
 
   const original = comp.roster.filter(member => member.unit !== smeechId);

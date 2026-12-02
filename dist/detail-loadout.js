@@ -115,7 +115,7 @@ function detailLoadout(comp) {
   if (!featured.length) return "";
   const selected = featured[0];
   return '<aside class="loadout-desk" data-loadout-comp="' + esc(comp.id) + '" data-board-key="' + esc(comp.selectedBoard || "") +
-    '" aria-label="Trang bị đội hình"><h3>Trang bị theo tướng</h3>' +
+    '" data-board-stage="' + esc(comp.selectedStage || "") + '" aria-label="Trang bị đội hình"><h3>Trang bị theo tướng</h3>' +
     '<div class="kit-picker"><div class="kit-choices" role="group" aria-label="Chọn tướng xem đồ">' + featured.map(id =>
       '<button type="button" class="kit-pick cost-' + units[id].cost + '" data-loadout-pick="' + esc(id) + '" ' +
       'aria-pressed="' + (id === selected) + '" aria-label="Xem đồ ' + esc(unitLabel(id)) + '" title="' + esc(unitLabel(id)) + '">' +
@@ -129,7 +129,7 @@ function chooseLoadout(control,id) {
   const aside = control.closest(".loadout-desk");
   const base = catalogueById[aside?.dataset.loadoutComp];
   if (!base) return;
-  const comp = compWithBoard(base,aside.dataset.boardKey);
+  const comp = compWithBoard(base,aside.dataset.boardKey,aside.dataset.boardStage);
   if (!comp.roster.some(row => row.unit === id)) return;
   for (const button of aside.querySelectorAll("[data-loadout-pick]")) button.setAttribute("aria-pressed",String(button.dataset.loadoutPick === id));
   const select = aside.querySelector(".kit-all");

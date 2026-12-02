@@ -177,13 +177,16 @@ window.PLAYBOOK.extra.push({
   tier:"B",
   pace:"reroll3",
   url:"https://tftflow.com/line-selection/set19",
-  credit:"Sơ đồ ghép cặp và các khung cấp 8 tham khảo từ hai ảnh Nâng Tầm TFT. Bàn mẫu được điều chỉnh theo tướng, sao và trang bị. Chỉ số lõi đối chiếu với bản 19.1 ngày 02/12/2026.",
+  credit:"Khung cấp 8 tham khảo từ hai ảnh Nâng Tầm TFT. Bàn cấp 9 và bàn mở Smeech tính theo tướng và số sao đang hiển thị của bản 19.1. Số ô đổi so với bàn cấp 9, giữ tank và chủ lực chính.",
   conditions:[{kind:"augment",name:"Double Trouble"}],
   core:["Gargoyle Stoneplate"],
   boards:[
     {
       key:"amumu-viego", label:"Amumu + Viego", damage:"AD", carries:"Viego|Briar",
       reroll:["Viego","Amumu|Briar"],
+      levelNine:{add:"Garen@3:SunfireCape",note:"Thêm Garen để đạt 2 Biên Đạo cùng Viego. Garen có thể cầm Áo Choàng Lửa."},
+      smeechPlan:{bench:[4,10,11,12,13],add:"Leona@4|Nasus@1|Alune@22|Neeko@26|Jhin@21",twoStar:["Neeko"],
+        note:"Chuẩn bị mở Alune từ cấp 7 bằng 4 tướng khác nhau thuộc Heartsteel hoặc Phi Thường. Neeko cần 2★ để đạt mốc K/DA cùng Leona."},
       levelSeven:"Cấp 7 · Bày 2 Amumu, 2 Viego, Briar, Yone và Kayn để có 4 Đồ Tể. Lên 8 thêm Briar thứ hai, đổi Kayn sang Yasuo khi đã mở. Briar cầm đồ đấu sĩ dư.",
       board:[
         "Amumu@2:" + doubleTroubleGear.amumu, "Amumu@4", "Viego@9:" + doubleTroubleGear.viego, "Viego@12",
@@ -193,6 +196,8 @@ window.PLAYBOOK.extra.push({
     {
       key:"amumu-malzahar", label:"Amumu + Malzahar", damage:"AP", carries:"Malzahar|Alune",
       reroll:["Malzahar","Amumu"],
+      levelNine:{add:"Braum@1",note:"Thêm Braum để kích 2 Dũng Sĩ cùng Ekko và giữ 5 Phi Thường."},
+      smeechPlan:{bench:[3,4,26,27],add:"Annie@4|Leona@3|Mel@26|Yuumi@27"},
       levelSeven:"Cấp 7 · Bày 2 Amumu, 2 Malzahar, Ekko, Lux và Neeko. Bốn tướng Phi Thường khác nhau giúp mở Alune. Thêm Alune ở cấp 8 để đạt 5 Phi Thường.",
       board:[
         "Amumu@2:" + doubleTroubleGear.amumu, "Amumu@4", "Ekko@3",
@@ -203,6 +208,8 @@ window.PLAYBOOK.extra.push({
     {
       key:"amumu-kaisa", label:"Amumu + Kai’Sa", damage:"AD", carries:"Kai'Sa|Draven",
       reroll:["Kai'Sa","Amumu|Draven"],
+      levelNine:{add:"Gragas@1",note:"Thêm Gragas 2★ để cùng Braum kích 2 Dũng Sĩ. Kai’Sa 3★ và Gragas 2★ đạt 5 K/DA."},
+      smeechPlan:{bench:[4,25,26,27],add:"Jax@4|K'Sante@5|Mel@25|Ziggs@26"},
       levelSeven:"Cấp 7 · Bày 2 Amumu, 2 Kai’Sa, 2 Draven và Braum. Lên 8 thêm Gnar hoặc Samira để có 3 Xạ Thuật Sư, rồi đổi sang Twisted Fate khi tìm được.",
       board:[
         "Amumu@2:" + doubleTroubleGear.amumu, "Amumu@4", "Braum@3",
@@ -213,6 +220,8 @@ window.PLAYBOOK.extra.push({
     {
       key:"ekko-malzahar", label:"Ekko + Malzahar", damage:"AP", carries:"Malzahar|Alune",
       reroll:["Malzahar","Ekko"],
+      levelNine:{add:"Leona@1",note:"Thêm Leona để mở K/DA cùng Neeko và Quản Lý cùng Alune. Giữ 5 Phi Thường."},
+      smeechPlan:{bench:[4,26,27],add:"K'Sante@4|Mel@26|Yuumi@27"},
       levelSeven:"Cấp 7 · Bày 2 Ekko, 2 Malzahar, Lux, Neeko và Braum. Bốn quân Phi Thường khác nhau mở Alune. Lên 8 thêm Alune để đạt mốc 5.",
       board:[
         "Ekko@2:" + doubleTroubleGear.ekko, "Ekko@4", "Braum@3",
@@ -223,6 +232,8 @@ window.PLAYBOOK.extra.push({
     {
       key:"ekko-kaisa", label:"Ekko + Kai’Sa", damage:"AD", carries:"Kai'Sa|Draven",
       reroll:["Kai'Sa","Ekko"],
+      levelNine:{add:"Twisted Fate@14",star:1,note:"Thêm Twisted Fate cạnh Kai’Sa để đạt 3 Xạ Thuật Sư và chọn cô làm bạn nhảy Tango."},
+      smeechPlan:{bench:[4,5,14],add:"K'Sante@4|Nasus@5|Jhin@23",note:"Giữ cả cặp Kai’Sa trong lượt mở."},
       levelSeven:"Cấp 7 · Bày 2 Ekko, 2 Kai’Sa, Braum, Draven và Neeko. Lên 8 thêm Leona. Kai’Sa 3★ cùng Neeko và Leona 2★ chạm 7 điểm K/DA.",
       board:[
         "Ekko@2:" + doubleTroubleGear.ekko, "Ekko@4", "Braum@3", "Leona@5",
@@ -232,6 +243,8 @@ window.PLAYBOOK.extra.push({
     {
       key:"braum-malzahar", label:"Braum + Malzahar", damage:"AP", carries:"Malzahar|Alune",
       reroll:["Malzahar","Braum"],
+      levelNine:{add:"Leona@1",note:"Thêm Leona để mở K/DA và Quản Lý. Braum và Ekko giữ mốc 2 Dũng Sĩ."},
+      smeechPlan:{bench:[3,4,27],add:"Annie@3|Mel@27|Yuumi@24",note:"Giữ cả cặp Malzahar trong lượt mở."},
       levelSeven:"Cấp 7 · Bày 2 Braum, 2 Malzahar, Ekko, Lux và Neeko. Ekko kích Dũng Sĩ với Braum. Thêm Alune ở 8 để đủ 5 Phi Thường.",
       board:[
         "Braum@2:" + doubleTroubleGear.braum, "Braum@4", "Ekko@3",
@@ -242,6 +255,8 @@ window.PLAYBOOK.extra.push({
     {
       key:"braum-kaisa", label:"Braum + Kai’Sa", damage:"AD", carries:"Kai'Sa|Draven",
       reroll:["Kai'Sa","Braum|Draven"],
+      levelNine:{add:"Leona@1",note:"Thêm Leona 2★ để đạt 7 K/DA cùng Kai’Sa 3★ và Gragas 2★."},
+      smeechPlan:{bench:[3,4,26,27],add:"Annie@3|Dr. Mundo@4|K'Sante@5|Mel@26",note:"Giữ cả cặp Kai’Sa trong lượt mở."},
       levelSeven:"Cấp 7 · Bày 2 Braum, 2 Kai’Sa, 2 Draven và Gragas. Nếu Draven gần 3★ hơn và có Bùa Xanh, có thể chốt Draven trước. Lên 8 thêm Gnar, Samira hoặc Twisted Fate.",
       board:[
         "Braum@2:" + doubleTroubleGear.braum, "Braum@4", "Gragas@3",

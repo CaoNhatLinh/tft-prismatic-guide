@@ -6,7 +6,7 @@ const $ = (selector, parent = document) => parent.querySelector(selector);
 const normalize = (value = "") => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[’']/g, "'");
 const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
 const split = (value = "") => value ? value.split("|") : [];
-const sourceFilters = { cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow" };
+const sourceFilters = { cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow", raptor:"Demacian Raptor" };
 const grades = { S:0, A:1, B:2, C:3, D:4 };
 const categories = { emblem:"Ấn", artifact:"Tạo tác", augment:"Lõi", gear:"Trang bị", radiant:"Đồ ánh sáng" };
 const unitIds = Object.keys(units);
@@ -47,7 +47,21 @@ function parseCompBoard(plan) {
     seen.add(member.unit);
     return {...member, star:2, copy};
   });
-  return {...plan, roster, carries:split(plan.carries).map(unitId)};
+  const levelNine = plan.levelNine && {
+    ...plan.levelNine, roster:[...roster,...parseBoard(plan.levelNine.add).map(member => ({...member,star:plan.levelNine.star ?? 2}))]
+  };
+  let smeechPlan;
+  if (plan.smeechPlan) {
+    const {bench,add,twoStar = []} = plan.smeechPlan;
+    const removed = levelNine.roster.filter(member => bench.includes(member.position));
+    const added = parseBoard(add).map(member => {
+      const requiredStar = twoStar.includes(unitLabel(member.unit));
+      return {...member,star:requiredStar ? 2 : 1,requiredStar};
+    });
+    smeechPlan = {...plan.smeechPlan,removed,added,
+      roster:[...levelNine.roster.filter(member => !bench.includes(member.position)),...added]};
+  }
+  return {...plan,roster,levelNine,smeechPlan,carries:split(plan.carries).map(unitId)};
 }
 
 const guideDetails = Object.fromEntries(playbook.guides.map(row => {
@@ -78,16 +92,26 @@ const emblemTraits = Object.keys(traits).filter(id => !traits[id].tags.includes(
 const kda = traitId("K/DA");
 const requiredTraits = 9;
 
-function compWithBoard(comp, key) {
+function compWithBoard(comp, key, stage) {
   const plan = comp.boards?.find(board => board.key === key) || comp.boards?.[0];
-  return plan ? {...comp, ...plan, selectedBoard:plan.key} : comp;
+  if (!plan) return comp;
+  const selectedStage = stage === "smeech" && plan.smeechPlan ? "smeech" :
+    (stage === "9" || stage === "smeech") && plan.levelNine ? "9" : "8";
+  const roster = selectedStage === "smeech" ? plan.smeechPlan.roster : selectedStage === "9" ? plan.levelNine.roster : plan.roster;
+  return {...comp,...plan,roster,selectedBoard:plan.key,selectedStage};
+}
+
+function compDetailHash(comp) {
+  const branch = comp.selectedBoard ? "/" + comp.selectedBoard : "";
+  const stage = comp.selectedStage && comp.selectedStage !== "8" ? "/" + comp.selectedStage : "";
+  return "#doi-hinh/" + comp.id + branch + stage;
 }
 
 function compMembers(comp) {
   if (!comp.boards) return comp.roster;
   const distinct = new Map();
-  for (const {roster} of comp.boards) {
-    for (const member of roster) distinct.set(member.unit + ":" + member.items.join(","),member);
+  for (const plan of comp.boards) {
+    for (const member of plan.levelNine?.roster || plan.roster) distinct.set(member.unit + ":" + member.items.join(","),member);
   }
   return [...distinct.values()];
 }
@@ -227,23 +251,58 @@ function compTierRows(comps) {
   for (const comp of comps) groups.get(comp.requirement ? "X" : comp.tier).push(comp);
   return [...groups].filter(([, teams]) => teams.length).map(([rank, teams]) => {
     const title = rank === "X" ? "Tình huống" : "Tier " + rank;
-    const trackId = 'comp-tier-' + rank;
     return '<section class="comp-tier-row" data-rank="' + rank + '" aria-label="' + title + '">' +
       '<h3 class="comp-tier-heading"><strong>' + rank + '</strong><small>' + (rank === "X" ? title : teams.length + ' đội hình') + '</small></h3>' +
-      '<div class="comp-tier-panel"><ul class="comp-tier-track" id="' + trackId + '" aria-label="' + title + '">' + teams.map(compTierTile).join("") + '</ul>' +
-      '<div class="comp-tier-arrows" hidden>' + [-1, 1].map(direction => '<button type="button" data-tier-scroll="' + direction +
-        '" aria-controls="' + trackId + '" aria-label="' + (direction < 0 ? 'Cuộn về trước' : 'Cuộn tiếp') + ' · ' + title + '">' +
-        (direction < 0 ? '‹' : '›') + '</button>').join("") + '</div></div></section>';
+      '<div class="comp-tier-panel"><ul class="comp-tier-track" id="comp-tier-' + rank + '" tabindex="0" aria-label="' +
+      title + '">' + teams.map(compTierTile).join("") + '</ul></div></section>';
   }).join("");
 }
-function syncTierArrows(track) {
-  const arrows = track.nextElementSibling;
-  const end = track.scrollWidth - track.clientWidth;
-  arrows.hidden = end <= 1;
-  arrows.firstElementChild.disabled = track.scrollLeft <= 1;
-  arrows.lastElementChild.disabled = track.scrollLeft >= end - 1;
+
+let tierDrag = null;
+let draggedTierTrack = null;
+
+document.addEventListener("pointerdown", event => {
+  draggedTierTrack = null;
+  const track = event.target.closest?.(".comp-tier-track");
+  if (event.pointerType !== "mouse" || event.button !== 0 || !track || track.scrollWidth <= track.clientWidth ||
+      event.clientY >= track.getBoundingClientRect().top + track.clientHeight) return;
+  tierDrag = {track, pointer:event.pointerId, start:event.clientX, scroll:track.scrollLeft, moved:false};
+});
+document.addEventListener("pointermove", event => {
+  const drag = tierDrag;
+  if (!drag || event.pointerId !== drag.pointer || !drag.track.isConnected) return;
+  const delta = event.clientX - drag.start;
+  if (!drag.moved) {
+    if (Math.abs(delta) < 5 || !(event.buttons & 1)) return;
+    drag.track.setPointerCapture(event.pointerId);
+    drag.track.classList.add("is-dragging");
+    drag.moved = true;
+  }
+  event.preventDefault();
+  drag.track.scrollLeft = drag.scroll - delta;
+});
+function finishTierDrag(event) {
+  const drag = tierDrag;
+  if (!drag || event.pointerId !== drag.pointer) return;
+  tierDrag = null;
+  drag.track.classList.remove("is-dragging");
+  if (drag.moved) draggedTierTrack = drag.track;
 }
-const tierTrackResize = new ResizeObserver(entries => entries.forEach(entry => syncTierArrows(entry.target)));
+document.addEventListener("pointerup",finishTierDrag);
+document.addEventListener("pointercancel",finishTierDrag);
+document.addEventListener("lostpointercapture",finishTierDrag);
+document.addEventListener("dragstart",event => {
+  if (event.target.closest?.(".comp-tier-track")) event.preventDefault();
+});
+document.addEventListener("click",event => {
+  const track = draggedTierTrack;
+  draggedTierTrack = null;
+  if (event.detail && track?.contains(event.target)) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
+
 function renderCatalogue() {
   const f = ui.filter;
   const tierFilters = [["", "Tất cả"], ...Object.entries(allTierCounts).map(([tier,count]) => [tier, tier + " · " + count])];
@@ -284,14 +343,9 @@ function renderCatalogueResults() {
   $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + catalogue.length + ' đội hình';
   const grid = $("#catalogue-grid");
   const tiers = ui.catalogueView === "tiers";
-  tierTrackResize.disconnect();
   grid.className = tiers ? "comp-tier-list" : "card-grid";
   grid.innerHTML = !comps.length ? '<p class="empty">Không có đội hình khớp bộ lọc.</p>' :
     tiers ? compTierRows(comps) : comps.map(comp => compCard(comp)).join("");
-  for (const track of grid.querySelectorAll(".comp-tier-track")) {
-    tierTrackResize.observe(track);
-    track.addEventListener("scroll", () => syncTierArrows(track), {passive:true});
-  }
 }
 
 
@@ -336,7 +390,7 @@ function boardMarkup(roster,goals,emblems,unitBadges = null) {
       if (!member) return '<span class="hex empty-hex" aria-hidden="true"><span class="stage-core"></span></span>';
       const id = member.unit;
       const name = unitLabel(id);
-      const badge = member.copy ? {star:member.star} : stars.get(id);
+      const badge = member.copy || member.requiredStar ? {star:member.star} : stars.get(id);
       const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
       const gear = (emblem ? optionImage(emblem,15) : "") + member.items.map(itemIcon).join("");
       const label = [name, "Hàng " + (row + 1) + ", cột " + (col + 1), units[id].cost + " vàng",
@@ -361,17 +415,20 @@ function unlockRow(id) {
     '<p>' + esc(unlockText(id)) + '</p></div></article>';
 }
 
-function openDetail(id, jumpToSmeech = false, boardKey) {
+function openDetail(id, jumpToSmeech = false, boardKey, boardStage) {
   const base = catalogueById[id];
   if (!base) return;
-  const comp = compWithBoard(base,boardKey);
+  const unlockBranch = jumpToSmeech && base.boards?.filter(plan => plan.smeechPlan)
+    .sort((a,b) => a.smeechPlan.removed.length - b.smeechPlan.removed.length)[0];
+  const comp = compWithBoard(base,unlockBranch?.key || boardKey,unlockBranch ? "smeech" : boardStage);
   ui.detail = id;
   ui.smeechChoice = 0;
   const goals = compStars(comp);
-  const showSmeech = usesSmeech(comp);
+  const showSmeech = !comp.boards && usesSmeech(comp);
   const unlocks = activeUnlocks(comp);
   const roster = comp.roster.map(row => unitLabel(row.unit)).join(", ");
-  const boardAttribute = comp.selectedBoard ? ' data-board-key="' + esc(comp.selectedBoard) + '"' : '';
+  const boardAttribute = comp.selectedBoard ? ' data-board-key="' + esc(comp.selectedBoard) +
+    '" data-board-stage="' + esc(comp.selectedStage) + '"' : '';
   const smeech = showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '';
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
     unlocks.map(unlockRow).join("") + '</div></section>' : '';
@@ -397,13 +454,14 @@ function openDetail(id, jumpToSmeech = false, boardKey) {
   if (!dialog.open) dialog.showModal();
   $(".detail-scroll").scrollTop = 0;
   $(".close",dialog).focus({preventScroll:true});
-  if (jumpToSmeech) focusSmeech();
+  if (unlockBranch) $('[data-comp-stage="smeech"]',dialog)?.focus({preventScroll:true});
+  else if (jumpToSmeech) focusSmeech();
+  return comp;
 }
 
 async function copyTeam(id, button, link = false) {
-  const comp = compWithBoard(catalogueById[id],button.dataset.boardKey);
-  const suffix = comp.selectedBoard ? "/" + comp.selectedBoard : "";
-  const text = link ? new URL("#doi-hinh/" + id + suffix,location.href).href : comp.roster.map(row => unitLabel(row.unit)).join(", ");
+  const comp = compWithBoard(catalogueById[id],button.dataset.boardKey,button.dataset.boardStage);
+  const text = link ? new URL(compDetailHash(comp),location.href).href : comp.roster.map(row => unitLabel(row.unit)).join(", ");
   try {
     if (!navigator.clipboard?.writeText) {
       const field = document.createElement("textarea");
@@ -788,7 +846,6 @@ document.addEventListener("keydown",event => {
 });
 
 function route() {
-  tierTrackResize.disconnect();
   const categoryFocused = document.activeElement?.hasAttribute("data-gear-tab");
   closeNavigation();
   const segments = location.hash.replace(/^#/, "").split("/");
@@ -811,7 +868,7 @@ function route() {
   if (heading) document.title = heading.textContent + " · Prismatic Playbook";
   window.scrollTo(0,0);
   if (page === "doi-hinh" && Object.hasOwn(catalogueById,segments[1])) {
-    openDetail(segments[1],false,segments[2]);
+    openDetail(segments[1],false,segments[2],segments[3]);
     document.title = catalogueById[segments[1]].title + " · Prismatic Playbook";
   }
 }
@@ -833,12 +890,13 @@ document.addEventListener("click", e => {
     openDetail(d.open); return;
   }
   if (d.openSmeech) { openDetail(d.openSmeech,true); return; }
-  if (d.compBoard) {
-    if (location.hash.startsWith("#doi-hinh/" + ui.detail)) {
-      history.replaceState(null,"","#doi-hinh/" + ui.detail + "/" + d.compBoard);
-    }
-    openDetail(ui.detail,false,d.compBoard);
-    $('.sheet-board-picker [aria-pressed="true"]',dialog)?.focus({preventScroll:true});
+  if (d.compBoard || d.compStage) {
+    const board = d.compBoard || $('[data-comp-board][aria-pressed="true"]',dialog)?.dataset.compBoard;
+    const stage = d.compStage || $('[data-comp-stage][aria-pressed="true"]',dialog)?.dataset.compStage;
+    const comp = openDetail(ui.detail,false,board,stage);
+    if (comp && location.hash.split("/")[1] === comp.id) history.replaceState(null,"",compDetailHash(comp));
+    const selector = d.compStage ? '[data-comp-stage][aria-pressed="true"]' : '[data-comp-board][aria-pressed="true"]';
+    $(selector,dialog)?.focus({preventScroll:true});
     return;
   }
   if (d.useSmeech) {
@@ -860,11 +918,6 @@ document.addEventListener("click", e => {
     return;
   }
   if (d.mark) { favoriteToggle(d.mark); return; }
-  if (d.tierScroll) {
-    const track = document.getElementById(b.getAttribute("aria-controls"));
-    track.scrollBy({left:Number(d.tierScroll) * track.clientWidth * .85, behavior:"auto"});
-    return;
-  }
   if (d.catalogueView) {
     ui.catalogueView = d.catalogueView;
     document.querySelectorAll("[data-catalogue-view]").forEach(button => button.setAttribute("aria-pressed",String(button === b)));

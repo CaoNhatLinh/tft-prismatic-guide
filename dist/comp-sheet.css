@@ -42,6 +42,7 @@
 #sheet-advice { display: grid; gap: 13px; }
 .sheet-board-picker { margin-bottom: 9px; padding: 9px 10px; border: 1px solid var(--sheet-line); border-radius: 5px; background: var(--sheet-panel); }
 .sheet-board-picker > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.sheet-board-picker .sheet-stage-picker { border-top: 1px solid var(--sheet-line); margin-top: 8px; padding-top: 8px; }
 .sheet-board-picker button { min-height: 32px; padding: 4px 8px; border: 1px solid #54504b; border-radius: 4px; background: #232427; color: #e7e5e0; font-size: .75rem; font-weight: 650; }
 .sheet-board-picker button:hover,.sheet-board-picker button[aria-pressed="true"] { border-color: var(--sheet-gold); color: #ffe0a6; background: #413322; }
 .sheet-board-picker p { margin-top: 8px; font-size: .8rem; color: var(--sheet-dim); line-height: 1.5; }
