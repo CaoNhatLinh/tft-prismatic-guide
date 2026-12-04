@@ -56,9 +56,6 @@ function teamPlannerButton(ids, label = "Sao chép mã đội hình") {
   ].filter(Boolean).join(" ");
   return '<div class="planner-copy"><button type="button" class="btn planner-copy-button" data-team-code="' +
     result.code + '" data-planner-note="' + esc(note) + '">' + esc(label) + '</button>' +
-    '<details class="planner-code"><summary>Xem mã</summary>' +
-    '<input type="text" class="field planner-manual-copy" aria-label="Mã nhập đội hình" readonly spellcheck="false" value="' + result.code + '">' +
-    '<small>Dán vào Chuẩn bị đội hình. Mã chỉ lưu danh sách tướng. Xem số sao trên bàn mẫu.</small></details>' +
     '<span class="planner-copy-status" role="status"></span></div>';
 }
 
@@ -70,10 +67,14 @@ document.addEventListener("click", async event => {
     await writeClipboard(button.dataset.teamCode,button);
     status.textContent = ["Đã sao chép mã đội hình.",button.dataset.plannerNote].filter(Boolean).join(" ");
   } catch {
-    const details = button.parentElement.querySelector(".planner-code");
-    details.open = true;
-    const field = details.querySelector("input");
+    const field = document.createElement("input");
+    field.className = "field planner-manual-copy";
+    field.setAttribute("aria-label","Mã nhập đội hình");
+    field.readOnly = true;
+    field.spellcheck = false;
+    field.value = button.dataset.teamCode;
     status.textContent = ["Sao chép thủ công bằng Ctrl+C.",button.dataset.plannerNote].filter(Boolean).join(" ");
+    status.append(field);
     field.focus();
     field.select();
   }
