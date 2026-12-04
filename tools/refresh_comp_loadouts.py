@@ -45,7 +45,7 @@ def parse_loadouts(html, comp, units, known):
         for group in panel.select(".comp-item-build"):
             label_node = group.select_one(".build-label,.alt-build-label")
             label = next(label_node.stripped_strings, "") if label_node else ""
-            key = {"Default": "board", "Best-in-Slot": "bis"}.get(label)
+            key = {"Default": "board", "Current": "board", "Best-in-Slot": "bis"}.get(label)
             if key is None:
                 alt = re.fullmatch(r"Alt Build (\d+)", label)
                 if not alt:

@@ -6,7 +6,10 @@ const $ = (selector, parent = document) => parent.querySelector(selector);
 const normalize = (value = "") => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[’']/g, "'");
 const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
 const split = (value = "") => value ? value.split("|") : [];
-const sourceFilters = { cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow", raptor:"Demacian Raptor" };
+const sourceFilters = { datatft:"DataTFT", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow", raptor:"Demacian Raptor" };
+const dataTft = window.DATATFT_STATS;
+const viCount = new Intl.NumberFormat("vi-VN");
+const viMetric = new Intl.NumberFormat("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2});
 const grades = { S:0, A:1, B:2, C:3, D:4 };
 const categories = { emblem:"Ấn", artifact:"Tạo tác", augment:"Lõi", gear:"Trang bị", radiant:"Đồ ánh sáng" };
 const unitIds = Object.keys(units);
@@ -78,13 +81,14 @@ const catalogue = [...entries.map(entry => ({...entry,family:"flow"})), ...playb
   ...entry, ...guideDetails[entry.id],
   sources:[...new Set([...(entry.sourceKeys || []),...(playbook.sourceRefs[entry.id] || [])])].map(key => playbook.socialSources[key]),
   sourceRank:playbook.sourceRanks[entry.id],
-  baseTier:entry.tier, tier:playbook.tierAdjustments[entry.id] || entry.tier
+  recentStats:dataTft.comps[entry.id],
+  baseTier:entry.tier, tier:dataTft.comps[entry.id]?.tier || playbook.tierAdjustments[entry.id] || entry.tier
 }));
 const catalogueById = Object.fromEntries(catalogue.map(entry => [entry.id, entry]));
 const sortTier = (a,b) => grades[a.tier] - grades[b.tier] || (a.curated ? 1 : 0) - (b.curated ? 1 : 0) || a.title.localeCompare(b.title,"vi");
 catalogue.sort(sortTier);
-const allTierCounts = Object.fromEntries(Object.keys(grades).map(tier => [tier,catalogue.filter(entry => entry.tier === tier).length]));
-const conditionalCount = catalogue.filter(entry => entry.requirement).length;
+const primaryCatalogue = catalogue.filter(comp => compPrimary(comp.id) === comp.id);
+const conditionalCount = uniqueCompRows(catalogue.filter(entry => entry.requirement)).length;
 const allPresets = Object.fromEntries(playbook.smeech.map(preset => [preset.id, preset]));
 const unitList = [...unitIds].sort((a,b) => unitLabel(a).localeCompare(unitLabel(b),"vi"));
 const keyTraits = ["Jazz","Hyperpop","Ionic Spark","Classical","K/DA","Beach Pop","Rock","True Damage","Pentakill","Heartsteel","Gu Feng","EDM"].map(traitId);
@@ -132,7 +136,7 @@ function evaluate(board, collab = []) {
   const variable = new Set(collab);
   for (const member of [...board].sort((a,b) => b.star - a.star)) {
     const native = units[member.id].traits;
-    const counts = new Set([...native, member.emblem]);
+    const counts = new Set([...native, member.emblem, ...(member.extraEmblems || [])]);
     if (variable.has(member.id)) counts.add(collabId);
     for (const id of counts) {
       if (!traits[id] || !traits[id].levels[0]) continue;
@@ -179,7 +183,7 @@ function readStars() {
     return new Set(Array.isArray(value) ? value : []);
   } catch { return new Set(); }
 }
-const favorite = readStars();
+const favorite = new Set([...readStars()].map(compPrimary));
 const ui = {
   page:"", detail:null, smeechChoice:0, catalogueView:"tiers", filter:{ text:"",tier:"",pace:"",damage:"",source:"",favorite:false,smeech:false },
   flexKind:"gear", flexQuery:"", flexTier:"", flexRarity:"", flexChosen:new Set(), flexAll:false, builder:{ preset:playbook.smeech[0].id, board:presetBoard(playbook.smeech[0]), level:9, collab:new Set(), locked:"", status:"" },
@@ -213,8 +217,9 @@ function cover(id) {
 }
 function tierBadge(tier) { return '<span class="tier ' + tier + '" data-rank="' + tier + '" aria-label="Tier ' + tier + '">' + tier + '</span>'; }
 function markButton(comp) {
-  const saved = favorite.has(comp.id);
-  return '<button class="mark" type="button" data-mark="' + comp.id + '" aria-label="' + (saved ? 'Bỏ lưu ' : 'Lưu ') + esc(comp.title) + '" aria-pressed="' + saved + '">' + (saved ? '★' : '☆') + '</button>';
+  const id = compPrimary(comp.id);
+  const saved = favorite.has(id);
+  return '<button class="mark" type="button" data-mark="' + id + '" aria-label="' + (saved ? 'Bỏ lưu ' : 'Lưu ') + esc(catalogueById[id].title) + '" aria-pressed="' + saved + '">' + (saved ? '★' : '☆') + '</button>';
 }
 function splashPath(id) {
   return "assets/splashes/" + id + ".webp";
@@ -305,10 +310,10 @@ document.addEventListener("click",event => {
 
 function renderCatalogue() {
   const f = ui.filter;
-  const tierFilters = [["", "Tất cả"], ...Object.entries(allTierCounts).map(([tier,count]) => [tier, tier + " · " + count])];
+  const tierFilters = [["", "Tất cả"], ...Object.keys(grades).map(tier => [tier,tier])];
   if (conditionalCount) tierFilters.push(["X", "X · Tình huống"]);
   getView().innerHTML = '<section class="view-section venue-catalogue">' +
-    seasonHeading("Đội hình mùa 19","Tier tham khảo PBE · Nhạc Hội Muôn Màu",unitId("Smeech")) +
+    seasonHeading("Đội hình mùa 19","Nhạc Hội Muôn Màu · Live " + livePatch.version,unitId("Smeech")) +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
@@ -324,23 +329,25 @@ function renderCatalogue() {
     '<div class="catalogue-view-switch" role="group" aria-label="Cách hiển thị đội hình">' +
     [["tiers","Theo tier"],["cards","Thẻ đội hình"]].map(([view,label]) => '<button type="button" data-catalogue-view="' + view +
       '" aria-controls="catalogue-grid" aria-pressed="' + (ui.catalogueView === view) + '">' + label + '</button>').join("") + '</div>' +
-    '<a href="https://tftflow.com/tier-list/" target="_blank" rel="noopener">Cách đọc tier</a></div><div id="catalogue-grid"></div></section>';
+    '<a href="' + dataTftSource.explorer + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></div><div id="catalogue-grid"></div></section>';
   renderCatalogueResults();
 }
 function renderCatalogueResults() {
   const { text,tier,pace,damage,source,smeech,favorite:onlySaved } = ui.filter;
   const terms = normalize(text.trim()).split(/\s+/).filter(Boolean);
-  const comps = catalogue.filter(comp => {
+  const candidates = catalogue.filter(comp => {
     if (tier === "X" ? !comp.requirement : tier && comp.tier !== tier) return false;
     if (damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
-    if ((onlySaved && !favorite.has(comp.id)) || (smeech && !usesSmeech(comp))) return false;
-    if (source && comp.family !== source && !comp.sources.some(entry => entry.kind === source)) return false;
-    const searchable = normalize([comp.title,comp.signal,...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
+    if ((onlySaved && !favorite.has(compPrimary(comp.id))) || (smeech && !usesSmeech(comp))) return false;
+    const matchesSource = comp.family === source || (source === "datatft" ? comp.recentStats : comp.sources.some(entry => entry.kind === source));
+    if (source && !matchesSource) return false;
+    const searchable = normalize([comp.title,comp.signal,comp.recentStats ? "DataTFT" : "",...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
       ...compMembers(comp).flatMap(row => [unitLabel(row.unit),units[row.unit].name,row.unit === "da_baronnashor19" ? "3ron" : "",
         ...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
     return terms.every(term => searchable.includes(term));
   });
-  $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + catalogue.length + ' đội hình';
+  const comps = uniqueCompRows([...candidates.filter(comp => compPrimary(comp.id) === comp.id), ...candidates]).sort(sortTier);
+  $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + primaryCatalogue.length + ' đội hình';
   const grid = $("#catalogue-grid");
   const tiers = ui.catalogueView === "tiers";
   grid.className = tiers ? "comp-tier-list" : "card-grid";
@@ -439,10 +446,11 @@ function openDetail(id, jumpToSmeech = false, boardKey, boardStage) {
   $("#detail-body").innerHTML = sheetHeader(comp) + '<div class="detail-scroll">' + nav +
     '<div class="sheet-layout"><div class="sheet-main"><div id="sheet-formation" tabindex="-1">' +
     compBoardPicker(comp) + tacticalCompBoard(comp,goals,exampleEmblem(id)) +
-    '</div><div class="sheet-board-foot"><details class="team-copy-names"><summary>Danh sách tướng</summary><p>' + esc(roster) +
+    '</div><div class="sheet-board-foot">' + teamPlannerButton(comp.roster.map(row => row.unit)) +
+    '<details class="team-copy-names"><summary>Danh sách tướng</summary><p>' + esc(roster) +
     '</p></details><button type="button" data-copy="' + id + '"' + boardAttribute + '>Sao chép tên</button>' +
     '<button type="button" data-copy-link="' + id + '"' + boardAttribute + '>Sao chép liên kết</button><span id="copy-status" role="status"></span></div>' +
-    compVariations(comp) + '<div id="sheet-advice" tabindex="-1">' + notesPanels(comp) + '</div>' +
+    compVariations(comp) + positioningPanel(comp) + '<div id="sheet-advice" tabindex="-1">' + notesPanels(comp) + '</div>' +
     smeech + unlockPanel + '</div><aside class="sheet-sidebar" aria-label="Trang bị và cách chọn bài">' +
     '<div id="sheet-build" tabindex="-1">' + detailLoadout(comp) + '</div>' +
     '<section class="sheet-panel sheet-signal"><h3>Khi nào nên chơi?</h3><p>' + esc(comp.signal) + '</p></section>' +
@@ -463,21 +471,7 @@ async function copyTeam(id, button, link = false) {
   const comp = compWithBoard(catalogueById[id],button.dataset.boardKey,button.dataset.boardStage);
   const text = link ? new URL(compDetailHash(comp),location.href).href : comp.roster.map(row => unitLabel(row.unit)).join(", ");
   try {
-    if (!navigator.clipboard?.writeText) {
-      const field = document.createElement("textarea");
-      field.value = text;
-      field.className = "clipboard-proxy";
-      dialog.append(field);
-      try {
-        field.select();
-        if (!document.execCommand("copy")) throw new Error("copy");
-      } finally {
-        field.remove();
-        button.focus();
-      }
-    } else {
-      await navigator.clipboard.writeText(text);
-    }
+    await writeClipboard(text,button);
     if (ui.detail === id) $("#copy-status").textContent = link ? "Đã sao chép liên kết." : "Đã sao chép tên tướng.";
   } catch {
     if (ui.detail === id) $("#copy-status").textContent = link ? text : "Mở danh sách tướng bên cạnh để sao chép.";
@@ -521,6 +515,7 @@ for (const record of referenceByKey.values()) {
   if (categories[record.kind] && !flexOptions.has(record.key)) flexOptions.set(record.key,{...record,matches:new Set(),explanation:""});
 }
 buildLoadouts();
+applyDataTftItemRanks(flexOptions.values());
 for (const record of flexOptions.values()) record.rank = sourceRanking(record);
 
 function routeTeamRow(comp, matchText = "") {
@@ -549,7 +544,7 @@ function renderFlex() {
     searchInput("flex-search",ui.flexQuery,"Tìm theo tên tiếng Việt hoặc tiếng Anh") +
     '<select class="field" id="flex-tier" aria-label="Tier đồ và lõi">' + rankOptions(ui.flexTier) + '</select>' +
     (ui.flexKind === "augment" ? '<select class="field" id="flex-rarity" aria-label="Bậc lõi">' + rarityOptions(ui.flexRarity) + '</select>' : '') +
-    '</div>' + referenceTierHelp() + '<div class="option-grid ranked-flex" id="options-list" role="region" aria-label="Khay đồ và lõi" tabindex="0"></div></section>' +
+    '</div>' + referenceTierHelp() + '<div class="option-grid ranked-flex" id="options-list" role="region" aria-label="Khay đồ và lõi"></div></section>' +
     '<aside class="inventory-selection"><div class="block-head"><h3>Đã chọn</h3><button class="text-btn" type="button" data-clear-flex>Xóa lựa chọn</button></div><div id="selected-options" aria-live="polite"></div></aside></div>' +
     '<section class="route-shortlist"><div class="block-head flex-result-title"><div><h3>Hướng chơi gợi ý</h3><p class="subtitle" id="flex-count" aria-live="polite"></p></div><label class="label-toggle"><input type="checkbox" id="flex-all"' + (ui.flexAll ? ' checked' : '') + '> Khớp toàn bộ</label></div><div class="route-team-list" id="flex-results"></div></section></section>';
   renderFlexOptions();
@@ -567,9 +562,10 @@ function renderFlexResults() {
     '<li><div>' + optionImage(cond,25) + '<strong>' + esc(displayOption(cond.kind,cond.name)) + '</strong><span class="tag">' + categories[cond.kind] + '</span><button class="text-btn" type="button" data-flex-option="' + esc(cond.key) + '" aria-label="Bỏ chọn ' + esc(displayOption(cond.kind,cond.name)) + '">×</button></div>' +
     (cond.explanation ? '<p>' + esc(cond.explanation) + '</p>' : '') + '</li>').join("") + '</ul>' :
     '<p class="subtitle">Chưa có lựa chọn. Bạn có thể chọn nhiều nhóm cùng lúc.</p>';
-  const matches = selected.length ? catalogue.map(comp => ({ comp,hits:selected.filter(cond => cond.matches.has(comp.id)) })).filter(rec => ui.flexAll ? rec.hits.length === selected.length : rec.hits.length) :
-    ["ionic-jazz","classical-jhin","choreographer-ahri"].map(id => ({ comp:catalogueById[id],hits:[] }));
-  matches.sort((a,b) => b.hits.length - a.hits.length || sortTier(a.comp,b.comp));
+  const scored = selected.length ? catalogue.map(comp => ({ comp,hits:selected.filter(cond => cond.matches.has(comp.id)) })).filter(rec => ui.flexAll ? rec.hits.length === selected.length : rec.hits.length) :
+    ["ionic-jazz","classical-jhin","kda-flex-duo"].map(id => ({ comp:catalogueById[id],hits:[] }));
+  scored.sort((a,b) => b.hits.length - a.hits.length || sortTier(a.comp,b.comp));
+  const matches = uniqueCompRows(scored,row => row.comp);
   $("#flex-count").textContent = selected.length ? matches.length + (ui.flexAll ? " bài khớp toàn bộ lựa chọn" : " bài có ít nhất một lựa chọn phù hợp") : "Ba hướng dễ giữ đồ khi chưa chốt";
   $("#flex-results").innerHTML = matches.length ? matches.map(({comp,hits}) => routeTeamRow(comp,hits.length ?
     "Hợp " + hits.length + "/" + selected.length + " · " + hits.map(e => displayOption(e.kind,e.name)).join(", ") : "")).join("") :
@@ -651,6 +647,7 @@ function renderBuilderResults() {
   const standard = report.filter(trait => !trait.unique);
   const unique = report.filter(trait => trait.unique);
   $("#builder-board").innerHTML = smeechBoardMarkup(board,ui.builder.preset);
+  $("#builder-copy").innerHTML = teamPlannerButton(board.map(member => member.id));
   $("#builder-roster").innerHTML = board.length ? board.map(builderRow).join("") : '<p class="empty">Bàn trống. Chọn một tướng hoặc một khung mẫu.</p>';
   $("#builder-progress").innerHTML = '<div class="block-head"><h3>Số hệ tính cho Smeech</h3><span class="tag ' + (ready ? "lime" : "warn") + '">' + (ready ? "Đủ điều kiện" : "Chưa đủ") + '</span></div>' +
     '<div class="big-count"><strong>' + normal + '</strong><span> / 9</span></div><progress max="9" value="' + Math.min(normal,9) + '" aria-label="Số hệ mở Smeech"></progress><p class="subtitle">' + esc(explanation) + '</p>' +
@@ -684,7 +681,7 @@ function builderPanel() {
   '<p id="builder-note" class="subtitle"></p><div class="builder-layout"><div><div class="builder-controls">' +
   '<label>Cấp<select class="field" id="board-level">' + [7,8,9,10,11].map(n => option(n,"Cấp " + n,ui.builder.level)).join("") + '</select></label>' +
   '<form id="add-form"><label>Thêm tướng<select class="field" id="add-unit"></select></label><button type="submit" id="add-unit-button" class="btn primary">Thêm</button></form></div>' +
-  '<p id="builder-status" class="subtitle" role="status"></p><section id="builder-board"></section><div id="builder-roster" class="builder-roster"></div></div>' +
+  '<p id="builder-status" class="subtitle" role="status"></p><section id="builder-board"></section><div id="builder-copy"></div><div id="builder-roster" class="builder-roster"></div></div>' +
   '<aside id="builder-progress" class="builder-progress" aria-live="polite"></aside></div></div>';
 }
 function unlockPanel() {
@@ -737,8 +734,14 @@ function seasonHeading(title,subtitle,id) {
 
 function renderPatchOverview() {
   getView().innerHTML = '<section class="subview utility-route tips-route">' +
-    seasonHeading("Bản cập nhật 19.1","Nhạc Hội Muôn Màu · Ra mắt ngày 02/12/2026",unitId("Gwen")) +
-    '<section class="guide-chapter"><h3>Điểm mới trong mùa 19</h3><div class="guide-tips">' +
+    seasonHeading("Bản cập nhật " + livePatch.version,"Nhạc Hội Muôn Màu · Máy chủ chính thức · Đối chiếu " + livePatch.date,unitId("Gwen")) +
+    '<div class="guide-chapters"><section class="guide-chapter"><h3>Cân bằng giữa phiên bản</h3><div class="guide-tips">' +
+    livePatch.balance.map(([title,description,comp]) => '<article class="guide-tip"><h4>' + esc(title) + '</h4><p>' +
+      esc(description) + '</p><a class="tip-related" href="#doi-hinh/' + esc(comp) + '">Xem đội hình liên quan ↗</a></article>').join("") +
+    '</div></section><section class="guide-chapter"><h3>Sửa lỗi trong trận</h3><div class="guide-tips"><article class="guide-tip">' +
+    '<ul class="patch-fixes">' + livePatch.fixes.map(note => '<li>' + esc(note) + '</li>').join("") + '</ul>' +
+    '<a class="tip-related" href="' + esc(livePatch.source) + '" target="_blank" rel="noopener">Ghi chú chính thức của Riot ↗</a>' +
+    '</article></div></section><section class="guide-chapter"><h3>Điểm mới khi ra mắt mùa 19</h3><div class="guide-tips">' +
     '<article class="guide-tip"><h4>Mở khóa tướng</h4>' +
     '<p>Trong số 94 tướng, 32 tướng có điều kiện mở khóa. Hoàn thành nhiệm vụ trong trận để gặp tướng đó ở lượt làm mới cửa hàng kế tiếp.</p>' +
     '<a class="tip-related" href="#mo-khoa">Xem điều kiện mở tướng ↗</a></article>' +
@@ -749,17 +752,18 @@ function renderPatchOverview() {
     '<p>Nhạc nền thay đổi theo đội hình trên sân. K/DA, Pentakill, Heartsteel và True Damage trở lại cùng dàn tướng và cơ chế của mùa mới.</p>' +
     '<a class="tip-related" href="#doi-hinh">Xem đội hình mùa 19 ↗</a></article>' +
     '<article class="guide-tip"><h4>Dữ liệu trong cẩm nang</h4>' +
-    '<p>Cặp Đôi Hoàn Cảnh được tăng chỉ số từ 25 lên 30. Lên cấp 8 từ cấp 7 cần 60 XP. Các tier của cẩm nang vẫn là tham khảo từ PBE.</p>' +
+    '<p>Cặp Đôi Hoàn Cảnh tăng chỉ số từ 25 lên 30 ở bản ra mắt. Từ cấp 7 lên cấp 8 cần 60 XP. Các bài đã kiểm tra lại có ghi nguồn và phạm vi thống kê trong mục Nguồn &amp; tier.</p>' +
     '<a class="tip-related" href="#doi-hinh/double-trouble-flex">Xem bài Cặp Đôi Hoàn Cảnh ↗</a> · ' +
-    '<a class="tip-related" href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">Đọc chi tiết bản 19.1 của Riot ↗</a>' +
-    '</article></div></section></section>';
+    '<a class="tip-related" href="https://www.datatft.com/explorer" target="_blank" rel="noopener">Đối chiếu trên DataTFT Explorer ↗</a>' +
+    '</article></div></section></div></section>';
 }
 
 function renderTips() {
   const chapters = [
     {slug:"dau-tran",label:"Đầu trận",ids:[1,4]},
     {slug:"giua-tran",label:"Giữa trận",ids:[2,6,3,7]},
-    {slug:"cuoi-tran",label:"Cuối trận",ids:[5,8,9]}
+    {slug:"cuoi-tran",label:"Cuối trận",ids:[5,8,9]},
+    {slug:"tuong-tac",label:"Tương tác",ids:[10,11,12,13]}
   ];
   const topics = {
     1:["Xem bài theo đồ","#xoay-bai"], 4:["Hồ sơ Seraphine",unitRoute(unitId("Seraphine"))],
@@ -773,7 +777,8 @@ function renderTips() {
     return '<a href="#meo' + (slug ? '/' + slug : '') + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
   }
   function tipCard(id) {
-    const [title,note] = playbook.tips[id-1];
+    const fromDataTft = id > playbook.tips.length;
+    const [title,note] = fromDataTft ? dataTftTips[id-playbook.tips.length-1] : playbook.tips[id-1];
     const link = topics[id];
     return '<article class="guide-tip" id="tip-' + id + '"><h4 tabindex="-1">' + esc(title) + '</h4><p>' +
       esc(note).replace(/(2-4|3-2|4-1|4-2|2★|3★|3\.300 Phấn Khích)/gu,'<strong>$1</strong>') + '</p>' +
@@ -783,7 +788,9 @@ function renderTips() {
     seasonHeading("Mẹo chơi","Ghép đồ, chọn nhịp lên cấp và xoay đội hình theo giai đoạn.",unitId("Gwen")) +
     '<nav class="route-tabs chapter-tabs" aria-label="Giai đoạn trong trận">' + tab("","Tất cả",!selected) +
     chapters.map(ch => tab(ch.slug,ch.label,ch === selected)).join("") + '</nav><div class="guide-chapters">' +
-    visible.map(ch => '<section class="guide-chapter" data-phase="' + ch.slug + '"><h3>' + ch.label + '</h3><div class="guide-tips">' + ch.ids.map(tipCard).join("") + '</div></section>').join("") + '</div>' +
+    visible.map(ch => '<section class="guide-chapter" data-phase="' + ch.slug + '"><h3>' + ch.label +
+      (ch.slug === "tuong-tac" ? ' <a class="text-link chapter-source" href="' + dataTftSource.tips + '" target="_blank" rel="noopener">DataTFT ↗</a>' : '') +
+      '</h3><div class="guide-tips">' + ch.ids.map(tipCard).join("") + '</div></section>').join("") + '</div>' +
     '<section class="route-shortlist roadbook-practice"><div class="block-head"><h3>Ba bài để tập xoay</h3><a class="btn" href="#xoay-bai">Chọn từ đồ của bạn</a></div>' +
     '<div class="route-team-list">' + ["classical-jhin","jazz-kayle","choreographer-ahri"].map(id => routeTeamRow(catalogueById[id])).join("") + '</div></section></section>';
   const entry = current ? document.getElementById("tip-" + current) : null;
@@ -849,13 +856,14 @@ function route() {
   const categoryFocused = document.activeElement?.hasAttribute("data-gear-tab");
   closeNavigation();
   const segments = location.hash.replace(/^#/, "").split("/");
-  const page = ["doi-hinh","xoay-bai","tra-cuu","mo-khoa","meo","ban-va"].includes(segments[0]) ? segments[0] : "doi-hinh";
+  const page = ["doi-hinh","xoay-bai","tra-cuu","ghep-doi","mo-khoa","meo","ban-va"].includes(segments[0]) ? segments[0] : "doi-hinh";
   ui.page = page;
   if (dialog.open) dialog.close();
   $("#home-hero").hidden = page !== "doi-hinh";
   if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
   if (page === "tra-cuu") renderArmory(segments);
+  if (page === "ghep-doi") renderTeamBuilder(segments[1]);
   if (page === "mo-khoa") {
     if (segments[1] === "smeech" && segments[2]) changePreset(segments[2],Number(segments[3]) || 0);
     renderUnlock(segments[1] === "smeech");
@@ -890,6 +898,11 @@ document.addEventListener("click", e => {
     openDetail(d.open); return;
   }
   if (d.openSmeech) { openDetail(d.openSmeech,true); return; }
+  if (d.openFlex) {
+    const comp = openDetail(d.openFlex);
+    if (comp && location.hash.startsWith("#doi-hinh/")) history.replaceState(null,"",compDetailHash(comp));
+    return;
+  }
   if (d.compBoard || d.compStage) {
     const board = d.compBoard || $('[data-comp-board][aria-pressed="true"]',dialog)?.dataset.compBoard;
     const stage = d.compStage || $('[data-comp-stage][aria-pressed="true"]',dialog)?.dataset.compStage;
@@ -1055,15 +1068,29 @@ window.addEventListener("hashchange",route);
 route();
 
 
+function dataTftCompReference(comp) {
+  const stats = comp.recentStats;
+  if (!stats) return "";
+  const original = new Set(catalogueById[comp.id].roster.map(member => member.unit));
+  const sameBoard = stats.units.length === original.size && stats.units.every(id => original.has(id));
+  const label = sameBoard ? "Khớp bàn mẫu" : "Nhánh tương ứng";
+  return '<div class="reference-row datatft-comp-row"><a href="' + dataTftSource.comps +
+    '" target="_blank" rel="noopener">DataTFT · Tier ' + stats.tier + '</a>' +
+    '<span>Hạng TB <strong>' + viMetric.format(stats.place) + '</strong></span><span>Top 4 <strong>' + viCount.format(stats.top4) + '%</strong></span>' +
+    '<span>Thắng <strong>' + viCount.format(stats.won) + '%</strong></span></div>' +
+    '<p class="source">' + label + ' · ' + dataTft.patch + ' · Vàng+ · 5 ngày · Nền ' +
+    viCount.format(dataTft.compBase) + ' người chơi · Ghi nhận ' + dataTft.date + '</p>';
+}
+
 function referenceMarkup(comp) {
   const baseUrl = comp.url;
   const baseName = comp.family === "casita" ? "La Casita" : comp.family === "flow" ? "TFT Flow" : "Nguồn đối chiếu";
   const rankText = comp.family ? baseName + " · Tier " + comp.baseTier : "Tier tham khảo do trang xếp";
   return '<section class="references" aria-label="Nguồn đội hình"><h3>Nguồn & tier tham khảo</h3>' +
-    '<div class="reference-row"><span>' + esc(rankText) + '</span>' +
+    dataTftCompReference(comp) + (comp.family === "datatft" && comp.recentStats ? '' : '<div class="reference-row"><span>' + esc(rankText) + '</span>' +
     (baseUrl ? '<a href="' + esc(baseUrl) + '" target="_blank" rel="noopener">Xem khung tham chiếu</a>' : '') +
     (comp.tier !== comp.baseTier ? '<span>Tier tổng hợp · ' + esc(comp.tier) + '</span>' : '') +
-    (comp.sourceRank ? '<a href="https://tftanalytics.com/zh-tw/set-19/tier-list" target="_blank" rel="noopener">TFT Analytics 中文 · Nhánh tương ứng ' + esc(comp.sourceRank) + '</a>' : '') + '</div>' +
+    (comp.sourceRank ? '<a href="https://tftanalytics.com/zh-tw/set-19/tier-list" target="_blank" rel="noopener">TFT Analytics 中文 · Nhánh tương ứng ' + esc(comp.sourceRank) + '</a>' : '') + '</div>') +
     comp.sources.map(source => '<div class="reference-row"><span class="tag origin">' + esc(source.platform) + '</span><a href="' + esc(source.url) +
     '" target="_blank" rel="noopener">' + esc(source.name) + '</a>' +
     (source.notes ? '<a href="' + esc(source.notes) + '" target="_blank" rel="noopener">Bản ghi đối chiếu</a>' : '') + '</div>').join("") +

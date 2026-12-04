@@ -187,7 +187,8 @@ function afterSmeech(comp,plan) {
   return {
     out:[...readyIds].filter(id => !finalIds.has(id)),
     in:body.filter(id => !readyIds.has(id)),
-    later:notesAtNine
+    later:notesAtNine,
+    units:body
   };
 }
 
@@ -251,5 +252,7 @@ function renderInlineSmeech(comp) {
     (current.after.later.length ? ' <span class="subtitle">Cấp cao hơn mới thêm ' + esc(current.after.later.map(unitLabel).join(", ")) + '.</span>' : '') + '</p>' : '') +
     '<div class="smeech-footer"><p class="subtitle">' + (names.length ? 'Nòng cốt giữ lại gồm ' + esc(names.join(", ")) + '. ' : '') +
       'Ưu tiên quân giữ đồ và mốc hệ đang dùng. Vào công cụ để chỉnh số sao hoặc Collab.</p>' +
-    '<button class="btn" type="button" data-use-smeech="' + comp.id + '">Thử bàn này</button></div>';
+    '<button class="btn" type="button" data-use-smeech="' + comp.id + '">Thử bàn này</button></div>' +
+    '<div class="smeech-copy">' + teamPlannerButton(current.board.map(member => member.id),"Sao chép bàn mở") +
+    teamPlannerButton(current.after.units,"Sao chép bàn có Smeech") + '</div>';
 }

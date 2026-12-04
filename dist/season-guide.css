@@ -79,6 +79,88 @@ body:has(.reference-view,.flex-route)::before {
 .augment-effect-text { max-width: 72ch; font-size: .97rem; line-height: 1.65; color: var(--guide-ink); }
 .augment-effect-text p { margin: 0; }
 .augment-effect-text p + p { margin-top: .45em; }
+.reference-profile .equipment-details {
+  display: grid;
+  gap: 16px;
+  margin-top: 13px;
+  padding: clamp(14px, 2vw, 22px);
+}
+.equipment-details:has(.equipment-related) { grid-template-columns: minmax(0, 1fr) minmax(13rem, .48fr); }
+.equipment-properties, .equipment-related { min-width: 0; }
+.equipment-stats { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 15px; }
+.equipment-stats div {
+  display: flex; align-items: baseline; gap: 8px; padding: 6px 9px;
+  background: #2a2942; border: 1px solid #b8abeb3d; border-radius: 3px 7px 3px 7px;
+}
+.equipment-stats dt { font-size: .76rem; color: var(--guide-muted); }
+.equipment-stats dd { margin: 0; color: #d6c7ff; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.equipment-details h3 { margin: 0 0 7px; color: var(--guide-ink); font: 700 .92rem/1.3 "Be Vietnam Pro", sans-serif; }
+.equipment-effect p { margin: 0; max-width: 75ch; line-height: 1.65; color: var(--guide-muted); }
+.equipment-effect p + p { margin-top: 6px; }
+.equipment-patch-note { margin-top: 11px; font-size: .76rem; color: var(--guide-muted); }
+.equipment-patch-note summary { cursor: pointer; }
+.equipment-patch-note p { margin: 6px 0; }
+.equipment-related { padding-left: 16px; border-left: 1px solid var(--guide-line); }
+.equipment-variant:not(:first-child) { margin-top: 14px; }
+.equipment-parts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.equipment-parts span { display: flex; align-items: center; gap: 6px; font-size: .77rem; }
+.equipment-parts img { border: 1px solid #b8abeb7a; border-radius: 4px; }
+.equipment-parts b { color: var(--guide-muted); }
+.match-stats { margin-top: 13px; }
+.match-stats .block-head { align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
+.match-stats .block-head h3 { margin: 0; }
+.match-stats :is(.subtle,.source) { margin: 5px 0 0; }
+.match-stats > .equipment-stats { margin: 10px 0; }
+.match-holders { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.match-holders a { display: inline-flex; }
+.match-holders > span { margin-right: 3px; font-size: .76rem; color: var(--guide-muted); }
+.match-controls {
+  display: grid; grid-template-columns: minmax(12rem,1fr) minmax(9rem,.38fr) minmax(8rem,.35fr);
+  gap: 9px; align-items: end; margin: 12px 0;
+}
+.match-controls label > span:not(.search-icon) { display: block; margin-bottom: 4px; font-size: .76rem; color: var(--guide-muted); }
+.match-controls .field { width: 100%; }
+.match-table-scroll { overflow-x: auto; border: 1px solid var(--guide-line); }
+.match-table { min-width: 43rem; width: 100%; border-spacing: 0; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.match-table :is(th,td) { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--guide-line); }
+.match-table thead th { position: sticky; top: 0; z-index: 1; background: #2a2440; white-space: nowrap; }
+.match-table thead th[aria-sort] { color: #a9edff; }
+.match-table tbody tr:nth-child(even) { background: #a98af407; }
+.match-table tbody tr:hover { background: #a98af41b; }
+.match-table .item-link { white-space: nowrap; }
+.match-table-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; margin-top: 8px; font-size: .74rem; }
+.match-table-footer .subtle { margin: 0; }
+.local-trends { margin-top: 12px; }
+.local-trends summary { cursor: pointer; }
+.local-trends .trend-grid { margin-top: 10px; }
+.chapter-source { font: 600 .75rem/1.4 "Be Vietnam Pro",sans-serif; margin-left: 7px; }
+.smeech-copy { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+#builder-copy:not(:empty) { margin: 10px 0; }
+.flex-route .inventory-tray .option-grid.ranked-flex {
+  height: auto; max-height: none; overflow: visible; scrollbar-width: none;
+}
+[data-stat-tone="health"], [data-stat-tone="top4"] { --stat-color: #88e9b4; }
+[data-stat-tone="armor"], [data-stat-tone="place"] { --stat-color: #f8ce7c; }
+[data-stat-tone="resist"], [data-stat-tone="count"] { --stat-color: #b1baff; }
+[data-stat-tone="spell"] { --stat-color: #ddaaff; }
+[data-stat-tone="mana"] { --stat-color: #8ddfff; }
+[data-stat-tone="attack"] { --stat-color: #ffad8c; }
+[data-stat-tone="speed"] { --stat-color: #81eadb; }
+[data-stat-tone="crit"], [data-stat-tone="won"] { --stat-color: #f8a4ce; }
+.equipment-stats [data-stat-tone] {
+  background: color-mix(in srgb, var(--stat-color,#d6c7ff) 12%, #1f1e31);
+  border-color: color-mix(in srgb, var(--stat-color,#d6c7ff) 28%, #29273b);
+}
+.equipment-stats [data-stat-tone] dd, .match-table td[data-stat-tone] { color: var(--stat-color,#d6c7ff); font-weight: 700; }
+.equipment-effect strong, .augment-effect-text strong { color: #fff4ff; font-weight: 750; }
+@media (max-width: 640px) {
+  .match-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .match-controls .search-field { grid-column: 1/-1; }
+}
+@media (max-width: 620px) {
+  .equipment-details:has(.equipment-related) { grid-template-columns: minmax(0, 1fr); }
+  .equipment-related { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--guide-line); }
+}
 @media (max-width: 620px) {
   .reference-profile .equipment-feature:has(.augment-effect) {
     display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 18px;

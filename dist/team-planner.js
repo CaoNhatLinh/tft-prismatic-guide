@@ -1,0 +1,79 @@
+"use strict";
+
+const plannerCodes = window.TFT_PLANNER_CODES;
+const plannerUnits = new Map(Object.entries(plannerCodes).map(([unit,code]) => [code,unit]));
+const plannerCapacity = 10;
+
+function encodeTeamPlanner(ids) {
+  const unique = [...new Set(ids)];
+  if (!unique.length || unique.some(id => !Object.hasOwn(plannerCodes,id))) return null;
+  const codes = unique.slice(0,plannerCapacity).map(id => plannerCodes[id]);
+  return {
+    code:"02" + codes.join("").padEnd(plannerCapacity * 3,"0") + "TFTSet19",
+    duplicates:ids.length - unique.length,
+    overflow:Math.max(0,unique.length - plannerCapacity)
+  };
+}
+
+function decodeTeamPlanner(input) {
+  const code = input.trim();
+  const match = /^02([\da-f]{30})TFTSet19$/i.exec(code);
+  if (!match) throw new Error("Dán mã Team Planner Mùa 19 có dạng 02…TFTSet19.");
+  const slots = match[1].toLowerCase().match(/.{3}/g).filter(slot => slot !== "000");
+  if (!slots.length) throw new Error("Mã này chưa có tướng.");
+  if (slots.some(slot => !plannerUnits.has(slot))) throw new Error("Mã chứa ID tướng chưa nhận diện được trong Mùa 19.");
+  return [...new Set(slots.map(slot => plannerUnits.get(slot)))];
+}
+
+async function writeClipboard(text, button) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Use selection when the browser denies clipboard API access.
+    }
+  }
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.className = "clipboard-proxy";
+  (button.closest("dialog") || document.body).append(field);
+  try {
+    field.select();
+    if (!document.execCommand("copy")) throw new Error("Clipboard is unavailable");
+  } finally {
+    field.remove();
+    button.focus();
+  }
+}
+
+function teamPlannerButton(ids, label = "Sao chép mã đội") {
+  const result = encodeTeamPlanner(ids);
+  if (!result) return "";
+  const note = [
+    result.duplicates && "Bày thêm bản sao trong trận.",
+    result.overflow && "Mã chứa 10 tướng đầu."
+  ].filter(Boolean).join(" ");
+  return '<span class="planner-copy"><button type="button" class="btn planner-copy-button" data-team-code="' +
+    result.code + '" data-planner-note="' + esc(note) + '">' + esc(label) + '</button>' +
+    '<span class="planner-copy-status" role="status"></span></span>';
+}
+
+document.addEventListener("click", async event => {
+  const button = event.target.closest("button[data-team-code]");
+  if (!button) return;
+  const status = button.nextElementSibling;
+  try {
+    await writeClipboard(button.dataset.teamCode,button);
+    status.textContent = ["Đã sao chép mã.",button.dataset.plannerNote].filter(Boolean).join(" ");
+  } catch {
+    const field = document.createElement("input");
+    field.readOnly = true;
+    field.className = "field planner-manual-copy";
+    field.setAttribute("aria-label","Mã Team Planner");
+    field.value = button.dataset.teamCode;
+    status.textContent = "Chọn và sao chép mã bên dưới. " + button.dataset.plannerNote;
+    status.append(field);
+    field.select();
+  }
+});

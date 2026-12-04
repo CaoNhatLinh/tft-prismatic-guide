@@ -33,6 +33,10 @@ ID_ALIASES = {
 
 def curve_text(item, match):
     attrs = dict(re.findall(r'(\w+)="([^"]*)"', match[1]))
+    return render_curve(item, attrs)
+
+
+def render_curve(item, attrs):
     row = attrs["row"]
     values = item["curveValues"].get(row) or item["curveTable"].get(row)
     if not values:
@@ -45,6 +49,10 @@ def curve_text(item, match):
     else:
         raise ValueError(f"{item['apiName']}: ambiguous column for {row}")
 
+    return format_value(value, attrs)
+
+
+def format_value(value, attrs):
     value = Decimal(value)
     mode = attrs.get("format", "").lower()
     if mode in ("p", "percent"):

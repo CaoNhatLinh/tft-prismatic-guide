@@ -1,7 +1,7 @@
 "use strict";
 
 const referenceKinds = { gear:"Đồ ghép", artifact:"Tạo tác", emblem:"Ấn", radiant:"Ánh Sáng", augment:"Lõi" };
-const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "dieu-kien":"Điều kiện mạnh", "xu-huong":"Xu hướng", combo:"Combo đột biến" };
+const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "toc-he":"Sơ đồ tộc hệ", "dieu-kien":"Điều kiện mạnh", "xu-huong":"Xu hướng", combo:"Combo đột biến" };
 const basisLabel = {
   combo:"Combo đột biến", signature:"Gợi ý theo tướng", board:"Có trong bàn mẫu",
   alternate:"Đồ thay thế", emblem:"Chạm mốc hệ", role:"Theo vai trò"
@@ -35,14 +35,18 @@ function findMatchingOptions(kind, search, tier, rarity) {
 
 function referenceTierHelp() {
   return '<details class="tier-help"><summary>Cách xếp tier</summary>' +
-    '<p>Tier tính theo mức độ xuất hiện trong ' + catalogue.length + ' bài. S có ít nhất 6 bài, gồm 2 bài tier S/A trở lên. A có ít nhất 3 bài hoặc một bài S/A. B có gợi ý theo bài hoặc theo tướng. Lõi cũng có bậc riêng trong game.</p></details>';
+    '<p>Tier trang bị dựa trên hạng trung bình trong mẫu DataTFT Vàng+ bản ' + dataTft.patch +
+    '. Trang xếp từng nhóm đồ riêng và điều chỉnh theo cỡ mẫu. Tier lõi lấy từ bảng DataTFT. Các mục thiếu số liệu dùng gợi ý của cẩm nang.</p>' +
+    '<a class="text-link" href="#tra-cuu/xu-huong">Số liệu trang bị ↗</a> · <a class="text-link" href="' + dataTftSource.augments + '" target="_blank" rel="noopener">Tier lõi DataTFT ↗</a></details>';
 }
 
 function recordedItemCard(entry, isPick = false) {
   const name = displayOption(entry.kind,entry.name);
   const extra = [];
+  const stats = dataTft.items[entry.id];
   if (entry.rarity) extra.push(upgradeRarity[entry.rarity]);
-  if (entry.matches.size) extra.push(entry.matches.size + " bài");
+  if (stats) extra.push("Top 4 " + viCount.format(stats.top4) + "%");
+  else if (entry.matches.size) extra.push(uniqueCompRows([...entry.matches].map(id => catalogueById[id]).filter(Boolean)).length + " bài");
   else if (entry.rank) extra.push("Theo tướng");
   const info = esc(extra.join(" · "));
   if (isPick) {
@@ -120,7 +124,7 @@ function librarySeasonHeading(page) {
     mon: ["Trang bị", "Chọn món để xem tướng cầm tốt và đội hình phù hợp.", "Jhin"],
     augment: ["Lõi nâng cấp", "Lọc theo bậc lõi và xem đội hình dùng tốt từng lõi.", "Seraphine"],
     "dieu-kien": ["Điều kiện mạnh", "Xem món đồ, lõi và khung mở đầu nào có thể nâng tier đội hình theo TFTFlow.", "Senna"],
-    "xu-huong": ["Xu hướng", "Tần suất xuất hiện của tướng, trang bị và lõi trong " + catalogue.length + " đội hình của cẩm nang.", "Bard"],
+    "xu-huong": ["Xu hướng trang bị", "Xem độ phổ biến, hạng trung bình, Top 4 và tướng cầm đồ trong mẫu DataTFT.", "Bard"],
     combo: ["Combo đột biến", "Tìm cặp tướng và trang bị có tương tác đặc biệt mạnh.", "Malzahar"]
   };
   const [title, subtitle, champion] = headings[page === "mon" && ui.armory.kind === "augment" ? "augment" : page];
@@ -129,6 +133,10 @@ function librarySeasonHeading(page) {
 
 function renderArmory(segments) {
   const next = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
+  if (next === "toc-he") {
+    renderTraitMap();
+    return;
+  }
   if (next === "tuong" && Object.hasOwn(units,segments[2])) {
     getView().innerHTML = '<section class="subview reference-view reference-profile">' + unitDetail(segments[2]) + '</section>';
     return;
@@ -260,7 +268,7 @@ function renderArmoryItems() {
 }
 
 function sampleLinks(comps, limit = 4) {
-  return '<div class="compact-links">' + comps.slice(0,limit).map(comp =>
+  return '<div class="compact-links">' + uniqueCompRows(comps).slice(0,limit).map(comp =>
     '<button type="button" class="btn" data-open="' + esc(comp.id) + '">' + esc(comp.title) + '</button>').join("") + '</div>';
 }
 
@@ -348,18 +356,82 @@ function unitDetail(id) {
       (recommended && !used.slice(0,6).includes(recommended) ? sampleLinks([recommended,...used],6) : sampleLinks(used,6)) + '</section>' : '');
 }
 
+function emphasizedGameText(text) {
+  const segments = text.split(/((?:\d+[.,])*\d+(?:%|★)?\s*(?:giây|ô|vàng)?|Bắt đầu giao tranh|Hồi chiêu|Không Thể Cản Phá|Lá Chắn|Hút Máu Toàn Phần|Khuếch Đại Sát Thương|Cào Xé|Phân Tách)/gi);
+  return segments.map((segment,i) => i % 2 && segment.trim() ? '<strong>' + esc(segment.trimEnd()) + '</strong>' + esc(segment.slice(segment.trimEnd().length)) : esc(segment)).join("");
+}
+
+const equipmentStatColors = {
+  "Máu":"health", "Giáp":"armor", "Kháng phép":"resist", "Chống chịu":"resist", "Sức mạnh phép thuật":"spell",
+  "Năng lượng":"mana", "Hồi năng lượng":"mana", "Sức mạnh công kích":"attack", "Tốc độ đánh":"speed",
+  "Tỉ lệ chí mạng":"crit", "Khuếch đại sát thương":"attack", "Hút máu toàn phần":"health",
+};
+
+function statChip(label,value,color) {
+  return '<div data-stat-tone="' + esc(color || "default") + '"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
+}
+
 function augmentEffectPanel(id) {
   const description = window.AUGMENT_EFFECTS?.byId[id] || "Chưa có mô tả đã xác minh cho lõi này.";
   return '<section class="augment-effect" aria-labelledby="augment-effect-title">' +
     '<h3 id="augment-effect-title">Hiệu ứng</h3><div class="augment-effect-text">' +
-    description.split(/\n+/).map(line => '<p>' + esc(line) + '</p>').join("") + '</div></section>';
+    description.split(/\n+/).map(line => '<p>' + emphasizedGameText(line) + '</p>').join("") + '</div></section>';
+}
+
+function equipmentInfo(record) {
+  const detail = window.ITEM_DETAILS?.byId[record.id];
+  if (!detail) return "";
+  const stats = detail.stats?.length ? '<dl class="equipment-stats" aria-label="Chỉ số trang bị">' +
+    detail.stats.map(([label,value]) => statChip(label,value,equipmentStatColors[label])).join("") +
+    '</dl>' : "";
+  const effect = '<div class="equipment-effect"><h3>Hiệu ứng</h3>' + detail.effect.split("\n")
+    .map(line => '<p>' + emphasizedGameText(line) + '</p>').join("") + '</div>';
+  const recipe = detail.parts?.length ? '<div class="equipment-recipe"><h3>Công thức ghép</h3><div class="equipment-parts">' +
+    detail.parts.map(part => '<span><img src="assets/components/' + esc(part) + '.webp" width="30" height="30" alt="">' +
+      esc(loadoutParts[part]) + '</span>').join('<b aria-hidden="true">+</b>') + '</div></div>' : "";
+  const variant = referenceById.get(detail.radiant || detail.base);
+  const version = variant ? '<div class="equipment-variant"><h3>' +
+    (detail.radiant ? 'Bản Ánh Sáng' : 'Bản thường') + '</h3>' + itemLink(variant,24) + '</div>' : "";
+  const patchNote = record.id === "da_crownguard" ? '<details class="equipment-patch-note"><summary>Đối chiếu ghi chú 19.1</summary>' +
+    '<p>Riot công bố 150 Máu và tăng 20% hồi máu, lá chắn. Chỉ số phía trên lấy theo dữ liệu tooltip Set 19.</p>' +
+    '<a class="text-link" href="' + livePatch.source + '" target="_blank" rel="noopener">Bản vá Riot ↗</a></details>' : '';
+  return '<section class="module detail-section equipment-details" aria-label="Thông tin trang bị">' +
+    '<div class="equipment-properties">' + stats + effect + patchNote + '</div>' +
+    (recipe || version ? '<div class="equipment-related">' + recipe + version + '</div>' : '') + '</section>';
+}
+
+function dataTftItemScope() {
+  return 'Bản ' + dataTft.patch + ' · Vàng+ · ' + viCount.format(dataTft.itemBase) + ' ván · ' + dataTft.date;
+}
+
+const dataTftItemColumns = {
+  count:["Xuất hiện / 8",row => viMetric.format(8 * row.count / dataTft.itemBase)],
+  place:["Hạng TB",row => viMetric.format(row.place)],
+  top4:["Top 4",row => viCount.format(row.top4) + '%'],
+  won:["Thắng",row => viCount.format(row.won) + '%'],
+};
+
+function dataTftItemHolders(row) {
+  return row.units.filter(id => Object.hasOwn(units,id)).map(id => '<a href="' + unitRoute(id) + '" aria-label="' +
+    esc(unitLabel(id)) + '" title="' + esc(unitLabel(id)) + '">' + portrait(id,38) + '</a>').join("");
+}
+
+function dataTftItemPanel(record) {
+  const row = dataTft.items[record.id];
+  if (!row) return "";
+  const holders = dataTftItemHolders(row);
+  return '<section class="module detail-section match-stats" aria-label="Thống kê trang bị từ DataTFT">' +
+    '<div class="block-head"><h3>Thống kê trận</h3><a class="text-link" href="#tra-cuu/xu-huong">Xem bảng trang bị ↗</a></div>' +
+    '<dl class="equipment-stats">' + Object.entries(dataTftItemColumns).map(([key,[label,format]]) => statChip(label,format(row),key)).join("") + '</dl>' +
+    (holders ? '<div class="match-holders"><span>Tướng đề xuất</span>' + holders + '</div>' : '') +
+    '<p class="source">' + dataTftItemScope() + ' · <a href="' + dataTftSource.items + '" target="_blank" rel="noopener">DataTFT ↗</a></p></section>';
 }
 
 function equipmentDetail(record) {
   const users = rankedHolders(record);
   const label = displayOption(record.kind,record.name);
   const isAugment = record.kind === "augment";
-  const source = isAugment ? (window.AUGMENT_EFFECTS?.source || "https://beta.tft.tools/info/augments") : "https://beta.tft.tools/info/items";
+  const source = isAugment ? (dataTft.augmentTiers[record.id] ? dataTftSource.augments : window.AUGMENT_EFFECTS?.source || "https://beta.tft.tools/info/augments") : "https://tft.tools/info/items";
   const relatedCompIds = new Set(record.matches);
   const note = record.explanation || strategy.itemPicks.find(([name]) => nameKey(name) === nameKey(record.name))?.[3] ||
     (record.name === "Radiant Lucky Item Chest" ? "Dùng rương lên tướng để nhận lựa chọn đồ Ánh Sáng theo tướng đó." : "") ||
@@ -368,13 +440,15 @@ function equipmentDetail(record) {
   const back = referenceKinds[record.kind];
   return '<div class="reference-toolbar"><button class="text-btn" type="button" data-armory-return="' + esc(record.kind) + '">← Tất cả ' + esc(back.toLowerCase()) + '</button></div>' +
     '<header class="unit-feature equipment-feature"><div class="equipment-emblem">' + optionImage(record,88) + '</div>' +
-    '<div class="equipment-intro"><p class="profile-label">' + esc(back) + (record.rarity ? '<span class="rarity-' + record.rarity + '"> · ' + upgradeRarity[record.rarity] + '</span>' : '') + '</p>' +
+    '<div class="equipment-intro"><p class="profile-label">' + esc(back) + (record.rarity ? '<span class="rarity-' + record.rarity + '"> · ' + upgradeRarity[record.rarity] + '</span>' : '') +
+    (record.rank ? ' · ' + itemTierLabel(record.rank) : '') + '</p>' +
     '<h2>' + esc(label) + '</h2>' +
     (label !== record.name ? '<p class="subtitle">' + esc(record.name) + '</p>' : '') +
     (isAugment ? augmentEffectPanel(record.id) : '') +
     (note ? '<p class="item-note">' + (isAugment ? '<strong>Gợi ý sử dụng</strong> ' : '') + esc(note) + '</p>' : '') + '</div></header>' +
+    (isAugment ? '' : equipmentInfo(record) + dataTftItemPanel(record)) +
     '<div class="item-detail-actions"><button type="button" class="btn" data-pick-for-flex="' + esc(record.key) + '">Dùng để tìm bài</button><a class="text-link" href="' +
-    esc(source) + '" target="_blank" rel="noopener">Dữ liệu PBE ↗</a></div>' +
+    esc(source) + '" target="_blank" rel="noopener">' + (isAugment ? 'Dữ liệu lõi' : 'Dữ liệu trang bị') + ' ↗</a></div>' +
     (!isAugment ? '<section class="module detail-section"><div class="block-head"><h3>Tướng dùng tốt</h3><span class="subtle">' + users.length + ' gợi ý</span></div>' +
       (users.length ? '<div class="holder-grid">' + users.map(row => '<article class="holder"><a class="holder-link" href="' + unitRoute(row.unit) + '">' +
         portrait(row.unit,42) + '<span><b>' + esc(unitLabel(row.unit)) + '</b><small>' + esc(basisLabel[row.basis]) + '</small></span>' + tierBadge(row.grade) + '</a>' +
@@ -382,6 +456,26 @@ function equipmentDetail(record) {
       '</section>' : '') +
     '<section class="module detail-section"><h3>Đội hình hợp</h3>' +
     (related.length ? sampleLinks(related,8) : '<p class="subtle">Chưa có đội hình được gắn trực tiếp với mục này.</p>') + '</section>';
+}
+
+function renderDataTftItemRows(section) {
+  const query = normalize($("#match-item-search",section).value.trim());
+  const kind = $("#match-item-kind",section).value;
+  const sort = $("#match-item-sort",section).value;
+  const direction = sort === "place" ? 1 : -1;
+  const records = Object.entries(dataTft.items).map(([id,row]) => ({record:referenceById.get(id),row}));
+  const rows = records.filter(({record}) => record && (!kind || record.kind === kind) &&
+    normalize(displayOption(record.kind,record.name) + " " + record.name).includes(query))
+    .sort((a,b) => direction * (a.row[sort] - b.row[sort]) || b.row.count - a.row.count);
+  for (const header of section.querySelectorAll("[data-match-sort]")) {
+    if (header.dataset.matchSort === sort) header.setAttribute("aria-sort",direction === 1 ? "ascending" : "descending");
+    else header.removeAttribute("aria-sort");
+  }
+  $("#match-item-count",section).textContent = rows.length + " trang bị";
+  $("#match-item-rows",section).innerHTML = rows.map(({record,row}) => '<tr><th scope="row">' +
+    itemLink(record,28) + '</th>' + Object.entries(dataTftItemColumns).map(([key,[,format]]) => '<td data-stat-tone="' + key + '">' + format(row) + '</td>').join("") +
+    '<td><div class="match-holders">' + (dataTftItemHolders(row) || '—') + '</div></td></tr>').join("") ||
+    '<tr><td colspan="6">Không thấy trang bị phù hợp.</td></tr>';
 }
 
 function renderTrends(pane) {
@@ -396,9 +490,25 @@ function renderTrends(pane) {
       .sort((a,b) => b.matches.size - a.matches.size).slice(0,7);
     return table(label,entries.map(record => ({link:itemRoute(record),icon:optionImage(record,25),name:displayOption(kind,record.name),count:record.matches.size})));
   });
-  pane.innerHTML = '<div class="trend-grid">' +
+  const sortOptions = Object.entries(dataTftItemColumns).map(([key,[label]]) => option(key,label,"count")).join("");
+  pane.innerHTML = '<section class="module match-stats match-items" id="match-items"><div class="block-head"><div><h3>Trang bị trong đấu xếp hạng</h3>' +
+    '<p class="subtle">' + dataTftItemScope() + '</p></div><a class="text-link" href="' + dataTftSource.items + '" target="_blank" rel="noopener">DataTFT ↗</a></div>' +
+    '<div class="match-controls">' + searchInput("match-item-search","","Tìm trang bị") +
+    '<label><span>Loại trang bị</span><select class="field" id="match-item-kind">' + option("","Tất cả") +
+    Object.entries(referenceKinds).filter(([kind]) => kind !== "augment").map(([kind,label]) => option(kind,label)).join("") + '</select></label>' +
+    '<label><span>Sắp xếp</span><select class="field" id="match-item-sort">' + sortOptions + '</select></label></div>' +
+    '<div class="match-table-scroll" tabindex="0" aria-label="Bảng thống kê trang bị"><table class="match-table" aria-label="Thống kê trang bị từ DataTFT">' +
+    '<thead><tr><th scope="col">Trang bị</th>' +
+    Object.entries(dataTftItemColumns).map(([key,[label]]) => '<th scope="col" data-match-sort="' + key + '">' + label + '</th>').join("") +
+    '<th scope="col">Tướng đề xuất</th></tr></thead><tbody id="match-item-rows"></tbody></table></div>' +
+    '<div class="match-table-footer"><span id="match-item-count" aria-live="polite"></span>' +
+    '<p class="subtle">Xuất hiện là số lần ghi nhận món đồ, quy về một sảnh 8 người.</p></div></section>' +
+    '<details class="module local-trends"><summary>Tần suất trong các bàn của cẩm nang</summary><div class="trend-grid">' +
     table("Tướng xuất hiện nhiều",mostPlayed.map(([id,count]) => ({link:unitRoute(id),icon:portrait(id,25),name:unitLabel(id),count}))) +
-    counts.join("") + '</div>';
+    counts.join("") + '</div></details>';
+  const section = $("#match-items",pane);
+  section.addEventListener("input",() => renderDataTftItemRows(section));
+  renderDataTftItemRows(section);
 }
 
 function renderCombos(pane, target) {

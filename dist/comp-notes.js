@@ -42,8 +42,18 @@ function variantName(variant) {
 }
 function compVariations(comp) {
   const variants = window.COMP_NOTES[comp.id]?.variants || [];
-  const pivots = comp.pivot.map(id => catalogueById[id]).filter(Boolean);
-  if (!variants.length && !pivots.length) return "";
+  const main = compPrimary(comp.id);
+  const related = compGroups[main] || [];
+  const pivots = uniqueCompRows(comp.pivot.map(id => catalogueById[id]).filter(next => next && compPrimary(next.id) !== main));
+  if (!related.length && !variants.length && !pivots.length) return "";
+  const tabs = related.length ? '<div class="sheet-flex-boards">' + [[main,"Bàn chính"],...related].map(([id,label]) => {
+    const next = catalogueById[id];
+    if (!next) return "";
+    const active = id === comp.id;
+    const level = boardSize(next.roster.map(row => makeState(row.unit)));
+    return '<button type="button" class="sheet-flex-board" data-open-flex="' + esc(id) + '" aria-pressed="' + active + '">' +
+      '<b>' + esc(label) + '</b><small>Cấp ' + level + ' · Tier ' + esc(next.tier) + '</small></button>';
+  }).join("") + '</div>' : '';
   function variantCard(v) {
     const group = (ids,label) => '<span class="swap-group" role="group" aria-label="' + label + '">' + ids.map(swapPiece).join("") + '</span>';
     return '<article class="sheet-swap"><h4>' + esc(variantName(v)) + '</h4><div class="swap-line">' +
@@ -56,9 +66,37 @@ function compVariations(comp) {
     return '<button type="button" class="sheet-pivot" data-open="' + esc(next.id) + '">' +
       '<img alt="" src="' + esc(units[lead].image) + '" loading="lazy">' + esc(next.title) + '</button>';
   }).join("");
-  return '<section class="sheet-panel sheet-variants"><h3>' + (variants.length ? 'Biến thể đội hình' : 'Hướng xoay bài') + '</h3>' +
+  return '<section class="sheet-panel sheet-variants"><h3>' + (related.length ? 'Bàn Flex' : variants.length ? 'Biến thể đội hình' : 'Hướng xoay bài') + '</h3>' + tabs +
     (variants.length ? '<div class="sheet-swaps">' + variants.map(variantCard).join("") + '</div>' : '') +
     (pivots.length ? '<div class="sheet-pivots">' + (variants.length ? '<b>Xoay sang</b>' : '') + pivotLinks + '</div>' : '') + '</section>';
+}
+
+const positioningAdvice = {
+  Locke:"Đặt ở hàng hai, lệch về phía chủ lực địch. Chiêu chọn mục tiêu xa nhất trong vùng 4 ô, nên soi khoảng cách rồi đổi cánh nếu góc cần bắt đang ngoài tầm.",
+  Graves:"Đặt hàng hai sau Zac hoặc Taric, hướng về phía có các mục tiêu đứng gần nhau. Graves lướt tới mục tiêu và bắn hình nón. Ưu tiên một góc mà anh ta có thể kết liễu sớm để nối thêm đòn.",
+  Vayne:"Đứng hàng cuối sau hàng chống chịu chính. Khi đối thủ dồn sát thương vào một góc, đổi cánh Vayne và quân bảo kê cùng nhau để giữ thời gian đánh.",
+  Taliyah:"Ưu tiên ô được nhạc cụ Beach Pop cường hóa. Đặt lệch Graves để hai chủ lực tránh cùng ăn một kỹ năng diện rộng.",
+  Aurora:"Chọn cánh sao cho đường kỹ năng cắt qua nhiều quân và chạm tuyến sau. Khi dùng với Locke, soi cùng một góc để hai tướng dồn sát thương vào chung mục tiêu.",
+  Ahri:"Đặt hàng cuối, cùng phía hàng chống chịu mạnh nhất. Đổi cánh với Alune hoặc Mel khi cần tránh kỹ năng nhắm một góc.",
+  Vladimir:"Khi làm nhiệm vụ mở khóa ở cấp 8, để đúng một tướng trong hai hàng đầu. Sau khi hoàn thành, đưa hàng chống chịu trở lại vị trí trước trận.",
+  Amumu:"Chừa khoảng giữa Amumu và đồng đội khi cần điều kiện Emo. Cho một quân khác đứng trước chủ lực để Amumu giữ vị trí tách riêng.",
+  Alistar:"Đặt ở hàng đầu để nhận sát thương sớm. Để Locke và Aurora ở cánh muốn đánh, dịch tuyến trước khi cần dẫn đường kỹ năng Aurora vào góc đó.",
+  Jinx:"Đứng hàng cuối để tích nhịp đánh. Khi giữ thêm Mel hoặc Gwen, chia hai cánh nếu đối phương có sát thương diện rộng mạnh.",
+  "Lee Sin":"Đặt cùng phía mục tiêu muốn xử lý. Đòn Thiên Quyền gây thêm sát thương chuẩn nếu đánh trúng kẻ địch đã được đánh dấu.",
+  Xayah:"Đặt hàng cuối và dùng Ngộ Không hoặc Leona chắn đường tiếp cận cùng cánh. Đổi cánh nếu chủ lực địch có thể chạm Xayah sớm.",
+  Yorick:"Cho đứng ở phía nhận giao tranh đầu tiên khi Yorick đã đủ đồ. Để một ô cạnh chủ lực trống khi cần tách sát thương diện rộng.",
+  Senna:"Để Senna ở hàng cuối và tách Lucian vài ô. Chuyển góc nếu đối phương dồn khả năng bắt chủ lực vào cánh đang đứng.",
+  Zac:"Đặt ở hàng đầu, cạnh nhạc cụ Beach Pop nếu giữ được góc tốt cho Graves. Cho Taric nhận sát thương cùng cánh khi Zac còn 1★.",
+  "Twisted Fate":"Cho đứng hàng sau. Nếu cầm món giảm hồi máu, giữ góc có nhiều mục tiêu để trải hiệu ứng trong giao tranh kéo dài.",
+};
+
+function positioningPanel(comp) {
+  const roster = [...new Set([...comp.carries,...comp.roster.map(member => member.unit)])];
+  const notes = roster.filter(id => comp.roster.some(member => member.unit === id) && positioningAdvice[units[id].name]).slice(0,4);
+  if (!notes.length) return "";
+  return '<section class="sheet-panel sheet-positioning"><h3>Xếp bàn và đổi cánh</h3><ul>' + notes.map(id =>
+    '<li>' + portrait(id,45) + '<div><strong>' + esc(unitLabel(id)) + '</strong><p>' + esc(positioningAdvice[units[id].name]) + '</p></div></li>').join("") +
+    '</ul></section>';
 }
 
 const economyCheckpoints = {

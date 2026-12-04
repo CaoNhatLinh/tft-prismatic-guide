@@ -122,3 +122,15 @@
 @media (max-height: 550px) {
   .sheet-head { max-height: 26dvh; overflow: auto; }
 }
+.sheet-flex-boards { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.sheet-flex-board {
+  display: grid; gap: 4px; text-align: left; padding: 8px 11px; min-height: 46px;
+  color: #ece5fa; border: 1px solid #b09cd052; background: #211c31; border-radius: 3px 8px 3px 8px;
+}
+.sheet-flex-board small { color: #cbb9df; font-size: .71rem; }
+.sheet-flex-board:hover, .sheet-flex-board[aria-pressed="true"] { border-color: #aae8ff; background: #302943; }
+.sheet-flex-board[aria-pressed="true"] b { color: #b5efff; }
+.sheet-positioning ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 9px 16px; padding: 0; margin: 10px 0 0; list-style: none; }
+.sheet-positioning li { display: grid; grid-template-columns: auto 1fr; gap: 7px; align-items: start; }
+.sheet-positioning li strong { display: block; margin: 0 0 3px; font-size: .82rem; }
+.sheet-positioning li p { margin: 0; color: #d6cee8; font-size: .77rem; line-height: 1.5; }

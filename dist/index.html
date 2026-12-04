@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cẩm nang Đấu Trường Chân Lý mùa 19. Tra tier list, trang bị trấn phái, hướng xoay bài và cách mở khóa Smeech. Xem kỹ năng và chỉ số của từng tướng.">
+  <meta name="description" content="Cẩm nang Đấu Trường Chân Lý mùa 19. Tra đội hình, kỹ năng tướng, hiệu ứng trang bị, công thức ghép, hướng xoay bài và cách mở khóa Smeech.">
   <meta name="theme-color" content="#151326">
   <meta property="og:title" content="Prismatic Playbook · ĐTCL Mùa 19">
   <title>Prismatic Playbook · ĐTCL Mùa 19</title>
@@ -24,12 +24,15 @@
   <link rel="stylesheet" href="detail-board.css">
   <link rel="stylesheet" href="detail-loadout.css">
   <link rel="stylesheet" href="detail-conditions.css">
+  <link rel="stylesheet" href="team-tools.css">
   <link rel="stylesheet" href="navigation.css">
   <script defer src="data.js"></script>
   <script defer src="playbook.js"></script>
   <script defer src="expansion.js"></script>
   <script defer src="catalog-data.js"></script>
   <script defer src="augment-effects.js"></script>
+  <script defer src="item-details-data.js"></script>
+  <script defer src="datatft-data.js"></script>
   <script defer src="strategies.js"></script>
   <script defer src="reference.js"></script>
   <script defer src="champion-data.js"></script>
@@ -42,6 +45,12 @@
   <script defer src="detail-board.js"></script>
   <script defer src="detail-loadout.js"></script>
   <script defer src="comp-notes.js"></script>
+  <script defer src="patch-data.js"></script>
+  <script defer src="team-planner-data.js"></script>
+  <script defer src="team-planner.js"></script>
+  <script defer src="team-solver.js"></script>
+  <script defer src="team-tools.js"></script>
+  <script defer src="comp-groups.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -64,15 +73,17 @@
           <summary>Tra cứu</summary>
           <div class="nav-options">
             <a href="#tra-cuu/tuong" data-nav="tuong">Đồ trấn phái</a>
+            <a href="#tra-cuu/toc-he" data-nav="toc-he">Sơ đồ tộc hệ</a>
             <a href="#tra-cuu/dieu-kien" data-nav="dieu-kien">Điều kiện mạnh</a>
             <a href="#tra-cuu/xu-huong" data-nav="xu-huong">Xu hướng</a>
             <a href="#tra-cuu/combo" data-nav="combo">Combo đột biến</a>
           </div>
         </details>
+        <a href="#ghep-doi" data-nav="ghep-doi">Ghép đội</a>
         <a href="#mo-khoa" data-nav="mo-khoa">Mở khóa</a>
         <a href="#meo" data-nav="meo">Mẹo chơi</a>
       </nav>
-      <a class="patch" href="#ban-va" aria-label="Xem thông tin bản 19.1"><i aria-hidden="true"></i>PBE 19.1</a>
+      <a class="patch" href="#ban-va" aria-label="Xem thông tin bản 19.1b"><i aria-hidden="true"></i>Live 19.1b</a>
     </div>
   </header>
 
@@ -93,10 +104,11 @@
   </main>
 
   <footer class="shell page-footer">
-    <div><b>Prismatic Playbook</b><p>Cẩm nang cộng đồng · Mùa 19 · Dữ liệu PBE kiểm tra 01/12/2026</p></div>
+    <div><b>Prismatic Playbook</b><p>Cẩm nang cộng đồng · Mùa 19 · Live 19.1b · Kiểm tra 04/12/2026</p></div>
     <div class="foot-links">
       <a href="https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/" target="_blank" rel="noopener">Riot Games</a>
-      <a href="https://beta.tft.tools/info/units" target="_blank" rel="noopener">Dữ liệu PBE</a>
+      <a href="https://www.datatft.com/explorer" target="_blank" rel="noopener">DataTFT Explorer</a>
+      <a href="https://tft.tools/info/units" target="_blank" rel="noopener">Dữ liệu tướng</a>
       <a href="https://tftflow.com/tier-list/" target="_blank" rel="noopener">TFT Flow</a>
       <a href="https://docs.google.com/spreadsheets/d/1TpYTJGaT2wCZmW0s3x1n8RYyLsVdE72qdilO5FklPms/edit#gid=0" target="_blank" rel="noopener">Demacian Raptor</a>
       <a href="https://lacasitadeltft.com/en/tierlist/comps?set=19" target="_blank" rel="noopener">La Casita</a>

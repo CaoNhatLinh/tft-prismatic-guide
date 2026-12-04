@@ -2,7 +2,8 @@
 
 const loadoutParts = {
   bfsword:"Kiếm B.F.", recurvebow:"Cung Gỗ", needlesslylargerod:"Gậy Quá Khổ", tearofthegoddess:"Nước Mắt Nữ Thần",
-  chainvest:"Giáp Lưới", negatroncloak:"Áo Choàng Bạc", giantsbelt:"Đai Khổng Lồ", sparringgloves:"Găng Đấu Tập"
+  chainvest:"Giáp Lưới", negatroncloak:"Áo Choàng Bạc", giantsbelt:"Đai Khổng Lồ", sparringgloves:"Găng Đấu Tập",
+  spatula:"Xẻng Vàng", fryingpan:"Chảo Vàng"
 };
 
 function loadoutIcon(record) {

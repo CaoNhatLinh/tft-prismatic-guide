@@ -257,7 +257,30 @@ function rankedHolders(record) {
     b.comps.size - a.comps.size || unitLabel(a.unit).localeCompare(unitLabel(b.unit),"vi"));
 }
 
+function applyDataTftItemRanks(records) {
+  const kinds = new Map();
+  for (const record of records) {
+    const stats = dataTft.items[record.id];
+    if (!stats || stats.count < 1000) continue;
+    if (!kinds.has(record.kind)) kinds.set(record.kind,[]);
+    kinds.get(record.kind).push({record,stats});
+  }
+  for (const rows of kinds.values()) {
+    rows.sort((a,b) => a.stats.place - b.stats.place);
+    const middle = rows[Math.floor(rows.length / 2)].stats.place;
+    const score = ({stats}) => (stats.place * stats.count + middle * 10000) / (stats.count + 10000);
+    rows.sort((a,b) => score(a) - score(b));
+    for (const [i,{record}] of rows.entries()) {
+      const fraction = i / rows.length;
+      record.dataTftRank = fraction < .2 ? "S" : fraction < .5 ? "A" : fraction < .85 ? "B" : "C";
+      record.dataTftOrder = i;
+    }
+  }
+}
+
 function sourceRanking(entry) {
+  if (entry.kind === "augment" && dataTft.augmentTiers[entry.id]) return dataTft.augmentTiers[entry.id];
+  if (entry.dataTftRank) return entry.dataTftRank;
   const comps = [...entry.matches].map(id => catalogueById[id]).filter(Boolean);
   const high = comps.filter(comp => grades[comp.tier] <= grades.A).length;
   if (comps.length >= 6 && high >= 2) return "S";
@@ -268,6 +291,7 @@ function sourceRanking(entry) {
 
 function sortedOptions(choices) {
   return choices.sort((a,b) => (grades[a.rank] ?? 9) - (grades[b.rank] ?? 9) ||
+    (a.dataTftOrder ?? Infinity) - (b.dataTftOrder ?? Infinity) ||
     b.matches.size - a.matches.size || displayOption(a.kind,a.name).localeCompare(displayOption(b.kind,b.name),"vi"));
 }
 
