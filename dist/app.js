@@ -253,6 +253,8 @@ function compCard(comp, matchText = "") {
     (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech ↗</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
 }
 function isReroll(comp) { return comp.pace.startsWith("reroll"); }
+function catalogueRank(comp) { return comp.requirement ? "X" : comp.tier; }
+
 function compTierTile(comp) {
   const lead = comp.carries.find(id => units[id]) || comp.roster[0].unit;
   const [name, ...variants] = comp.title.split(" · ");
@@ -266,7 +268,7 @@ function compTierTile(comp) {
 }
 function compTierRows(comps) {
   const groups = new Map([...Object.keys(grades), "X"].map(rank => [rank, []]));
-  for (const comp of comps) groups.get(comp.requirement ? "X" : comp.tier).push(comp);
+  for (const comp of comps) groups.get(catalogueRank(comp)).push(comp);
   return [...groups].filter(([, teams]) => teams.length).map(([rank, teams]) => {
     const title = rank === "X" ? "Tình huống" : "Tier " + rank;
     return '<section class="comp-tier-row" data-rank="' + rank + '" aria-label="' + title + '">' +
@@ -349,7 +351,6 @@ function renderCatalogueResults() {
   const { text,tier,pace,damage,source,smeech,favorite:onlySaved } = ui.filter;
   const terms = normalize(text.trim()).split(/\s+/).filter(Boolean);
   const candidates = catalogue.filter(comp => {
-    if (tier === "X" ? !comp.requirement : tier && comp.tier !== tier) return false;
     if (damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
     if ((onlySaved && !favorite.has(compPrimary(comp.id))) || (smeech && !usesSmeech(comp))) return false;
     const matchesSource = comp.family === source || comp.tierReviews.some(review => review.kind === source) ||
@@ -360,7 +361,11 @@ function renderCatalogueResults() {
         ...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
     return terms.every(term => searchable.includes(term));
   });
-  const comps = uniqueCompRows([...candidates.filter(comp => compPrimary(comp.id) === comp.id), ...candidates]).sort(sortTier);
+  // Pick one qualifying board per group before applying the tier filter.
+  candidates.sort((a,b) => Number(Boolean(a.requirement)) - Number(Boolean(b.requirement)) ||
+    grades[a.tier] - grades[b.tier] ||
+    Number(compPrimary(a.id) !== a.id) - Number(compPrimary(b.id) !== b.id));
+  const comps = uniqueCompRows(candidates).filter(comp => !tier || catalogueRank(comp) === tier);
   $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + primaryCatalogue.length + ' đội hình';
   const grid = $("#catalogue-grid");
   const tiers = ui.catalogueView === "tiers";

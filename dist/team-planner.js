@@ -47,33 +47,34 @@ async function writeClipboard(text, button) {
   }
 }
 
-function teamPlannerButton(ids, label = "Sao chép mã đội") {
+function teamPlannerButton(ids, label = "Sao chép mã đội hình") {
   const result = encodeTeamPlanner(ids);
   if (!result) return "";
   const note = [
     result.duplicates && "Bày thêm bản sao trong trận.",
     result.overflow && "Mã chứa 10 tướng đầu."
   ].filter(Boolean).join(" ");
-  return '<span class="planner-copy"><button type="button" class="btn planner-copy-button" data-team-code="' +
+  return '<div class="planner-copy"><button type="button" class="btn planner-copy-button" data-team-code="' +
     result.code + '" data-planner-note="' + esc(note) + '">' + esc(label) + '</button>' +
-    '<span class="planner-copy-status" role="status"></span></span>';
+    '<details class="planner-code"><summary>Xem mã</summary>' +
+    '<input type="text" class="field planner-manual-copy" aria-label="Mã nhập đội hình" readonly spellcheck="false" value="' + result.code + '">' +
+    '<small>Dán vào Chuẩn bị đội hình. Mã chỉ lưu danh sách tướng. Xem số sao trên bàn mẫu.</small></details>' +
+    '<span class="planner-copy-status" role="status"></span></div>';
 }
 
 document.addEventListener("click", async event => {
   const button = event.target.closest("button[data-team-code]");
   if (!button) return;
-  const status = button.nextElementSibling;
+  const status = button.parentElement.querySelector(".planner-copy-status");
   try {
     await writeClipboard(button.dataset.teamCode,button);
-    status.textContent = ["Đã sao chép mã.",button.dataset.plannerNote].filter(Boolean).join(" ");
+    status.textContent = ["Đã sao chép mã đội hình.",button.dataset.plannerNote].filter(Boolean).join(" ");
   } catch {
-    const field = document.createElement("input");
-    field.readOnly = true;
-    field.className = "field planner-manual-copy";
-    field.setAttribute("aria-label","Mã Team Planner");
-    field.value = button.dataset.teamCode;
-    status.textContent = "Chọn và sao chép mã bên dưới. " + button.dataset.plannerNote;
-    status.append(field);
+    const details = button.parentElement.querySelector(".planner-code");
+    details.open = true;
+    const field = details.querySelector("input");
+    status.textContent = ["Sao chép thủ công bằng Ctrl+C.",button.dataset.plannerNote].filter(Boolean).join(" ");
+    field.focus();
     field.select();
   }
 });

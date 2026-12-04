@@ -76,10 +76,13 @@
 }
 .team-result-unit .portrait { flex-shrink: 0; }
 .team-result-unit small { display: block; color: #dec7f0; }
-.planner-copy { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.planner-copy { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; max-width: 100%; min-width: 0; }
 .planner-copy-button { color: #f9edff; border-color: #bfa6f1; }
 .planner-copy-status { color: #d5c6ed; font-size: .74rem; overflow-wrap: anywhere; }
-.planner-manual-copy { display: block; width: min(32rem,90vw); max-width: 100%; margin-top: 4px; }
+.planner-code { min-width: 0; max-width: 100%; font-size: .75rem; }
+.planner-code summary { padding: 4px 0; color: #e2d9eb; cursor: pointer; }
+.planner-manual-copy { display: block; width: min(23rem,80vw); max-width: 100%; margin-block: 4px; font: .85rem ui-monospace,monospace; }
+.planner-code small { display: block; max-width: 23rem; color: #d5c6ed; font-size: inherit; }
 .trait-map-controls { grid-template-columns: minmax(12rem,1fr) minmax(9rem,.35fr) auto; align-items: end; margin: 12px 0; }
 .trait-map-controls .text-link { align-self: center; justify-self: end; }
 .trait-map-scroll { overflow: auto; max-height: min(75vh,55rem); border: 1px solid var(--tool-border); border-radius: 5px; }

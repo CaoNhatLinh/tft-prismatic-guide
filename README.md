@@ -51,6 +51,8 @@ Bản đầu của tài liệu ghi theo commit [5b979bc](https://github.com/CaoN
 3. Với các đánh giá cùng nhánh và đúng bản vá, chọn mốc chỉnh sửa mới nhất. Dùng thời gian `updated` của từng guide hoặc mốc ghi rõ trên trang bài. Khi ngang thời điểm, chọn mẫu sát bàn đang đăng và ưu tiên dữ liệu trận DataTFT nếu cùng phạm vi. Hiển thị riêng đánh giá chỉ dành cho biến thể và số liệu gộp qua nhiều bản.
 4. Ghi `patch`, `tier`, `updated` ở dạng ISO và địa chỉ bài vào `PLAYBOOK.tierReviews`. Gắn nhãn `variant` cho nguồn tham chiếu một bàn phụ. `app.js` lấy tier mới nhất trong các nguồn khớp bản vá và khung. Lần cập nhật tiếp theo, làm mới các record ấy trước khi xét tạo bài mới.
 
+Danh sách hiển thị bàn hợp bộ lọc có tier cao nhất của mỗi nhóm. Ưu tiên bàn chơi thường trước bàn có điều kiện, rồi chọn bàn chính nếu đồng hạng. Cả hàng tổng và bộ lọc tier dùng chung bàn đại diện. Các nhánh còn lại xem trong **Bàn Flex**.
+
 ### Trung Quốc, tuyển thủ và mạng xã hội
 
 Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng kèm sơ đồ. Ghi mốc đăng, patch nếu xác định được, tướng, đồ, ấn, lõi, vị trí và điều kiện vào bài có trong nguồn. Với Douyin, Bilibili hoặc TapTap, đối chiếu chế độ và phiên bản. Kết quả ĐTCL PC, Kim Xẻng và bản thử nghiệm có thể khác nhau. Khi cần dùng bản ghi lại, giữ link gốc và link bản ghi để kiểm tra cả hai.
@@ -108,7 +110,7 @@ Bài [Cặp Đôi Hoàn Cảnh](https://tft-prismatic-guide.caonhatlinh005.worke
 
 - Mở Explorer, Đội hình, Trang bị và Tier lõi ở đúng mùa. Với 19.1, mẫu Vàng+ ghi 1.838.072 ở trang Trang bị và 1.033.240 ở trang Đội hình, lọc 5 ngày. Lưu response công khai `/team/list` và `/data/explore/list` khi trang tải. Lưu bảng lõi xác minh dạng `{"start":"… VERIFIED …","sections":[{"buttons":[["Tên lõi","URL ảnh"]]}]}` theo thứ tự S, A, B, C, D trong chế độ Tất cả. Cập nhật `COMP_MATCHES` khi bàn đối chiếu đổi, sau đó chạy `python tools/refresh_datatft_snapshot.py --teams <teams.json> --equipment <items.json> --augment-tiers <augment-tiers.json> --patch 19.1 --date 04/12/2026`.
 - Số xuất hiện trên 8 người bằng số lần nguồn ghi nhận nhân 8 rồi chia cỡ mẫu. Với tối thiểu 1.000 lượt ghi nhận, tính hạng điều chỉnh bằng trung bình có trọng số giữa hạng của món và trung vị cùng loại, với trung vị mang trọng số 10.000. S là 20% đầu, A là 30% tiếp, B là 35% tiếp, C là nhóm còn lại. Các món thiếu mẫu dùng tier gợi ý của cẩm nang. Tier lõi lấy theo bảng DataTFT, Bạc/Vàng/Kim Cương là bậc lõi trong game.
-- Trong cẩm nang, mở bàn chính hoặc chọn một **Bàn Flex** rồi bấm **Sao chép mã đội**. Dán trong **Chuẩn bị đội hình → Nhập mã** của game. Mã gồm `02`, 10 ô ID ba ký tự đệm `000` và hậu tố `TFTSet19`. Mã chứa danh sách tướng. Thêm bản sao Cặp Đôi Hoàn Cảnh, trang bị và vị trí trực tiếp trong trận.
+- Trong cẩm nang, mở bàn chính hoặc chọn một **Bàn Flex** rồi bấm **Sao chép mã đội hình**. Dùng **Xem mã** để chép tay. Dán trong **Chuẩn bị đội hình → Nhập mã** của game. Mã gồm `02`, 10 ô ID ba ký tự đệm `000` và hậu tố `TFTSet19`. Mã chỉ chứa danh sách tướng. Mốc sao, trang bị, vị trí và bản sao Cặp Đôi Hoàn Cảnh xem trên bàn mẫu.
 - Kiểm tra bộ ghép theo các chế độ Smeech, Thứ Hạng Tộc Hệ, Jazz và Collab. Smeech cần đủ 9 tộc/hệ thường ở cấp 9. K/DA đếm tổng sao và Baron chiếm hai ô. Mở sơ đồ ở `#tra-cuu/toc-he` để kiểm tra các mốc, lọc giá và bấm ảnh vào hồ sơ tướng.
 
 ### Làm mới dữ liệu chi tiết đội hình
