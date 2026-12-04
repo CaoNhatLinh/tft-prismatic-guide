@@ -1,7 +1,7 @@
 "use strict";
 
 const compGroups = {
-  "kda-flex-duo": [["ahri-lv8","Alune giữ bàn"],["choreographer-ahri","Alune và Nidalee"],["malou-ahri","Nidalee Jazz"],["im-a-dj","Sona Collab"]],
+  "kda-flex-duo": [["ahri-lv8","Alune giữ bàn"],["choreographer-ahri","Alune và Nidalee"],["malou-ahri","Nidalee Jazz"],["academy-ahri-kda","Akali K/DA dọc"],["im-a-dj","Sona Collab"]],
   "rock": [["rock-lv8","Chưa mở Pyke"],["rock-lv8-pyke","7 Rock sớm"],["rock-trickshot","4 Xạ Thuật Sư"],["data-vayne-rock-jazz","Vladimir Jazz"],["broseph-vayne","Mel Jazz"]],
   "beach-pop": [["beach-pop-lv8","Ashe và Bard"],["beach-pop-emblem","Ấn Beach Pop"],["juggernaut-graves","Zac Dũng Sĩ"],["juggernatu-is-back","Yuumi và Taliyah"],["jhin-on-the-beach","Jhin Encore"]],
   "rb-jazz-mel-locke-duo": [["alistar-aurora","Có Rell"],["broseph-aurora","Shyvana đỡ đòn"]],
@@ -13,7 +13,11 @@ const compGroups = {
   "renata-bodyguards": [["hes-electric-kennen","Lõi Kennen"]],
   "heartsteel-flex": [["punch-line-sett","Lõi Sett"]],
   "illbeats-draven": [["trickshot-draven","Xạ Thuật Sư"]],
-  "true-damage": [["cn-true-heartsteel","Yasuo và Yone"]],
+  "true-damage": [["cn-true-heartsteel","Yasuo và Yone"],["academy-true-damage-cashout","Yasuo–Pyke sau hũ"]],
+  "academy-vayne-graves": [["academy-vayne-juggernauts","4 Xạ Thuật Sư"]],
+  "special-qiyana-rng": [["academy-samira-qiyana","Bàn True Damage"]],
+  "illbeats-ashe": [["academy-ashe-lulu","Ashe và Lulu"]],
+  "good-collab-karthus": [["academy-karthus-juggernaut","Seraphine và 6 Dũng Sĩ"]],
 };
 
 const compPrimaryIds = new Map(Object.entries(compGroups).flatMap(([main,branches]) => branches.map(([id]) => [id,main])));

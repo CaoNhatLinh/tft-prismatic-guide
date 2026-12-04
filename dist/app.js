@@ -6,10 +6,11 @@ const $ = (selector, parent = document) => parent.querySelector(selector);
 const normalize = (value = "") => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[’']/g, "'");
 const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
 const split = (value = "") => value ? value.split("|") : [];
-const sourceFilters = { datatft:"DataTFT", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow", raptor:"Demacian Raptor" };
+const sourceFilters = { datatft:"DataTFT", academy:"TFT Academy", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow", raptor:"Demacian Raptor" };
 const dataTft = window.DATATFT_STATS;
 const viCount = new Intl.NumberFormat("vi-VN");
 const viMetric = new Intl.NumberFormat("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const viReviewTime = new Intl.DateTimeFormat("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",dateStyle:"short",timeStyle:"short"});
 const grades = { S:0, A:1, B:2, C:3, D:4 };
 const categories = { emblem:"Ấn", artifact:"Tạo tác", augment:"Lõi", gear:"Trang bị", radiant:"Đồ ánh sáng" };
 const unitIds = Object.keys(units);
@@ -71,19 +72,31 @@ const guideDetails = Object.fromEntries(playbook.guides.map(row => {
   const [id, title, damage, carries, signal, early, mid, late, caution, pivot, requirement] = row.split("~");
   return [id, { title, damage, carries:split(carries).map(unitId), signal, early, mid, late, caution, pivot:split(pivot), requirement }];
 }));
+
+function latestCompTierReview(reviews) {
+  return reviews.filter(review => review.patch === livePatch.version && !review.variant &&
+    Object.hasOwn(grades,review.tier) && Number.isFinite(Date.parse(review.updated)))
+    .sort((a,b) => Date.parse(b.updated) - Date.parse(a.updated) || Number(b.kind === "datatft") - Number(a.kind === "datatft"))[0];
+}
+
 const catalogue = [...entries.map(entry => ({...entry,family:"flow"})), ...playbook.extra.map(entry => {
   const boards = entry.boards?.map(parseCompBoard);
+  const roster = entry.roster?.map(member => ({...member,items:member.items.map(boardItem)}));
   return {
-    ...entry, boards, roster:entry.roster || boards?.[0]?.roster || parseBoard(entry.board),
+    ...entry, boards, roster:roster || boards?.[0]?.roster || parseBoard(entry.board),
     conditions:entry.conditions || [], core:entry.core || [], curated:!entry.family
   };
-})].map(entry => ({
-  ...entry, ...guideDetails[entry.id],
-  sources:[...new Set([...(entry.sourceKeys || []),...(playbook.sourceRefs[entry.id] || [])])].map(key => playbook.socialSources[key]),
-  sourceRank:playbook.sourceRanks[entry.id],
-  recentStats:dataTft.comps[entry.id],
-  baseTier:entry.tier, tier:dataTft.comps[entry.id]?.tier || playbook.tierAdjustments[entry.id] || entry.tier
-}));
+})].map(entry => {
+  const tierReviews = playbook.tierReviews?.[entry.id] || [];
+  const tierReview = latestCompTierReview(tierReviews);
+  const recentStats = dataTft.comps[entry.id];
+  return {
+    ...entry, ...guideDetails[entry.id], tierReviews, tierReview, recentStats,
+    sources:[...new Set([...(entry.sourceKeys || []),...(playbook.sourceRefs[entry.id] || [])])].map(key => playbook.socialSources[key]),
+    sourceRank:playbook.sourceRanks[entry.id],
+    baseTier:entry.tier, tier:tierReview?.tier || recentStats?.tier || playbook.tierAdjustments[entry.id] || entry.tier
+  };
+});
 const catalogueById = Object.fromEntries(catalogue.map(entry => [entry.id, entry]));
 const sortTier = (a,b) => grades[a.tier] - grades[b.tier] || (a.curated ? 1 : 0) - (b.curated ? 1 : 0) || a.title.localeCompare(b.title,"vi");
 catalogue.sort(sortTier);
@@ -339,9 +352,10 @@ function renderCatalogueResults() {
     if (tier === "X" ? !comp.requirement : tier && comp.tier !== tier) return false;
     if (damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
     if ((onlySaved && !favorite.has(compPrimary(comp.id))) || (smeech && !usesSmeech(comp))) return false;
-    const matchesSource = comp.family === source || (source === "datatft" ? comp.recentStats : comp.sources.some(entry => entry.kind === source));
+    const matchesSource = comp.family === source || comp.tierReviews.some(review => review.kind === source) ||
+      (source === "datatft" ? comp.recentStats : comp.sources.some(entry => entry.kind === source));
     if (source && !matchesSource) return false;
-    const searchable = normalize([comp.title,comp.signal,comp.recentStats ? "DataTFT" : "",...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
+    const searchable = normalize([comp.title,comp.signal,comp.recentStats ? "DataTFT" : "",...comp.tierReviews.flatMap(review => [review.name,review.title]),...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
       ...compMembers(comp).flatMap(row => [unitLabel(row.unit),units[row.unit].name,row.unit === "da_baronnashor19" ? "3ron" : "",
         ...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
     return terms.every(term => searchable.includes(term));
@@ -1084,13 +1098,22 @@ function dataTftCompReference(comp) {
 
 function referenceMarkup(comp) {
   const baseUrl = comp.url;
-  const baseName = comp.family === "casita" ? "La Casita" : comp.family === "flow" ? "TFT Flow" : "Nguồn đối chiếu";
+  const baseName = sourceFilters[comp.family] || "Nguồn đối chiếu";
   const rankText = comp.family ? baseName + " · Tier " + comp.baseTier : "Tier tham khảo do trang xếp";
+  const sourceReviews = comp.tierReviews.map(review => {
+    const time = Number.isFinite(Date.parse(review.updated)) ? viReviewTime.format(new Date(review.updated)) : "";
+    const suffix = [review.variant,review.patch,time].filter(Boolean).join(" · ");
+    return '<div class="reference-row"><a href="' + esc(review.url) + '" target="_blank" rel="noopener">' +
+      esc(review.name + " · " + review.title) + '</a><span>' + esc(review.tier === "X" ? "Tình huống" : "Tier " + review.tier) +
+      '</span>' + (comp.tierReview === review ? '<span class="tag">Đang dùng tier này</span>' : '') +
+      '<small>' + esc(suffix) + '</small></div>';
+  }).join("");
+  const showBase = !(comp.family === "datatft" && comp.recentStats) && !comp.tierReviews.some(review => review.kind === comp.family);
   return '<section class="references" aria-label="Nguồn đội hình"><h3>Nguồn & tier tham khảo</h3>' +
-    dataTftCompReference(comp) + (comp.family === "datatft" && comp.recentStats ? '' : '<div class="reference-row"><span>' + esc(rankText) + '</span>' +
+    sourceReviews + dataTftCompReference(comp) + (showBase ? '<div class="reference-row"><span>' + esc(rankText) + '</span>' +
     (baseUrl ? '<a href="' + esc(baseUrl) + '" target="_blank" rel="noopener">Xem khung tham chiếu</a>' : '') +
-    (comp.tier !== comp.baseTier ? '<span>Tier tổng hợp · ' + esc(comp.tier) + '</span>' : '') +
-    (comp.sourceRank ? '<a href="https://tftanalytics.com/zh-tw/set-19/tier-list" target="_blank" rel="noopener">TFT Analytics 中文 · Nhánh tương ứng ' + esc(comp.sourceRank) + '</a>' : '') + '</div>') +
+    (!comp.tierReview && comp.tier !== comp.baseTier ? '<span>Tier tổng hợp · ' + esc(comp.tier) + '</span>' : '') +
+    (comp.sourceRank ? '<a href="https://tftanalytics.com/zh-tw/set-19/tier-list" target="_blank" rel="noopener">TFT Analytics 中文 · Nhánh tương ứng ' + esc(comp.sourceRank) + '</a>' : '') + '</div>' : '') +
     comp.sources.map(source => '<div class="reference-row"><span class="tag origin">' + esc(source.platform) + '</span><a href="' + esc(source.url) +
     '" target="_blank" rel="noopener">' + esc(source.name) + '</a>' +
     (source.notes ? '<a href="' + esc(source.notes) + '" target="_blank" rel="noopener">Bản ghi đối chiếu</a>' : '') + '</div>').join("") +

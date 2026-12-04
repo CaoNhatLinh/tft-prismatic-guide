@@ -8,4 +8,6 @@ Trong ngữ cảnh cẩm nang TFT, một yêu cầu chung như “cập nhật�
 
 Đối chiếu đúng mùa, patch, phiên bản Live/PBE và chế độ. Mỗi thay đổi nội dung cần căn cứ có thể tra lại. Giữ địa chỉ trang và mã đội hình khi chỉ đổi tên, tier hoặc build. Khi bỏ một bài, xử lý các liên kết tới bài đó.
 
+Khi rà đội hình, luôn mở [tier list TFT Academy](https://tftacademy.com/tierlist/comps) cùng các nguồn trong README. So với cả bàn chính lẫn Bàn Flex, gộp bài trùng về một ID, rồi dùng tier từ nguồn hợp lệ có mốc chỉnh sửa mới nhất cho cùng phiên bản và cùng cách chơi. Giữ mốc thời gian và link trang bài để người dùng đối chiếu.
+
 Trang đọc dữ liệu tĩnh từ `dist/index.html`. Kiểm tra cả dữ liệu lẫn các luồng trên giao diện bị ảnh hưởng. Dùng repo GitHub hiện tại theo phạm vi người dùng đã cho phép.
