@@ -4,6 +4,7 @@ const teamSonaId = "da_sona19";
 const teamKdaId = "da_kda19";
 const teamJazzId = "da_jazz19";
 const teamCollabId = "da_collab19";
+const collabManualUnlocks = new Set([teamSonaId,"da_smeech19","da_rakan19"]);
 const sonaBands = [teamKdaId,"da_ionicspark19","da_pentakill19","da_truedamage19","da_heartsteel19"];
 
 class TeamRequirementsError extends Error {}
@@ -44,7 +45,7 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
   const kdaTarget = Math.max(traits[kda]?.levels[0] ?? 0,force.trait === teamKdaId ? force.level : 0);
   const collabTrait = index(teamCollabId);
   const jazzTrait = index(teamJazzId);
-  const needsUnlock = unit => collabMode && !must.has(unit.id) && (unit.id === teamSonaId || unit.id === "da_smeech19");
+  const needsUnlock = unit => collabMode && collabManualUnlocks.has(unit.id) && !must.has(unit.id);
   const pool = units.filter(unit => !excluded.has(unit.id) && unit.minLevel <= level &&
     (mode !== "smeech" || unit.id !== "da_smeech19") && !needsUnlock(unit) &&
     (unlock === "any" || (unlock === "available" ? !unit.locked || sonaBand && unit.id === teamSonaId : unit.locked || must.has(unit.id))))
