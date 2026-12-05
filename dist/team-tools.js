@@ -76,7 +76,7 @@ function renderTeamBuilder(mode) {
     'placeholder="02…TFTSet19"></label><button type="button" class="btn" data-team-import>Dùng mã</button></div>' +
     '<datalist id="team-unit-names">' + unitList.map(id => '<option value="' + esc(unitLabel(id)) + '"></option>').join("") + '</datalist>' +
     '<div class="team-picks">' + Object.keys(teamPickLabels).map(teamPickMarkup).join("") + '</div>' +
-    '<div class="team-controls"><section class="team-box"><h3>Yêu cầu đội hình</h3><div class="team-options">' +
+    '<div class="team-controls"><section class="team-box"><h3>Yêu cầu · ' + esc(title) + '</h3><div class="team-options">' +
     teamSelect("level","Cấp",Array.from({length:7},(_,i) => i + 4).filter(n => mode !== "smeech" || n >= 9).map(n => [n,n])) +
     teamInteger("tankMin","Đỡ đòn tối thiểu",Number(collabMode),10) + teamInteger("damageMin","Gây sát thương tối thiểu",Number(collabMode),10) +
     (mode === "rank" ? teamSelect("target","Số hệ cần kích",[2,3,4,5,6,7,8,9,13].map(n => [n,n])) : "") +
@@ -95,7 +95,8 @@ function renderTeamBuilder(mode) {
     [[3,"3 vàng"],[4,"4 vàng"],[5,"5 vàng trở lên"]].map(([n,text]) => '<div class="team-price"><b>' + text + '</b>' +
       teamInteger("min" + n,"Ít nhất",0,10) + teamInteger("max" + n,"Nhiều nhất",0,10) + '</div>').join("") +
     '</div></details><div class="team-submit"><button type="button" class="btn" data-team-reset>Đặt lại</button>' +
-    '<button type="submit" class="btn primary">Ghép đội</button><p id="team-status" role="status"></p></div></form>' +
+    '<button type="submit" class="btn primary">Ghép đội</button><p id="team-status" role="status"></p>' +
+    (collabMode ? '' : '<a class="text-link" href="#ghep-doi/collab">Ghép đội Collab ↗</a>') + '</div></form>' +
     '<section id="team-results" aria-label="Phương án ghép đội"></section></section>';
   if (teamDraft.boards.length) showTeamResults(teamDraft.boards,teamDraft.solved,teamDraft.plan);
 }
@@ -137,14 +138,12 @@ function addTeamPicks(input) {
 function teamSolverInput(opts) {
   const collabMode = teamDraft.mode === "collab";
   const meta = new Map();
-  if (collabMode) {
-    for (const comp of catalogue) {
-      const tier = 3 - grades[comp.tier];
-      if (tier <= 0 || comp.requirement) continue;
-      for (const member of comp.roster) {
-        if (comp.carries.includes(member.unit) || member.items.length >= 2 && tankPool.has(member.unit)) {
-          meta.set(member.unit,Math.max(tier,meta.get(member.unit) || 0));
-        }
+  for (const comp of catalogue) {
+    const tier = 3 - grades[comp.tier];
+    if (tier <= 0 || comp.requirement) continue;
+    for (const member of comp.roster) {
+      if (comp.carries.includes(member.unit) || member.items.length >= 2 && tankPool.has(member.unit)) {
+        meta.set(member.unit,Math.max(tier,meta.get(member.unit) || 0));
       }
     }
   }

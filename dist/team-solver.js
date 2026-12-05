@@ -111,15 +111,16 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
       return {unit,power};
     }).sort((a,b) => b.power - a.power);
     const lead = ranked.find(entry => entry.unit.id === baseline?.core?.carry) ||
-      ranked.find(entry => carrySet.has(entry.unit.id)) || ranked.find(entry => entry.unit.damage);
-    const tank = ranked.find(entry => entry.unit.id === baseline?.core?.tank) || ranked.find(entry => entry.unit.tank);
+      ranked.find(entry => entry.unit.damage && carrySet.has(entry.unit.id)) || ranked.find(entry => entry.unit.damage);
+    const tank = ranked.find(entry => entry.unit.id === baseline?.core?.tank) ||
+      ranked.find(entry => entry.unit.tank && carrySet.has(entry.unit.id)) || ranked.find(entry => entry.unit.tank);
     const backup = ranked.find(entry => entry !== lead && entry.unit.damage);
     const strength = (lead?.power || 0) * 2 + (tank?.power || 0) * 1.7 + (backup?.power || 0) * .65 +
       state.quality + active * (steps[jazzTrait] || 0) * 1.5;
     return {strength,core:{carry:lead?.unit.id,tank:tank?.unit.id}};
   }
 
-  function assess(state, final) {
+  function assess(state, final, includeCore = collabMode) {
     const counts = state.counts.slice();
     const assigned = final ? assign(state) : null;
     if (final) {
@@ -131,7 +132,7 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
       for (const i of emblemIndices) counts[i] += traitValue(i);
     }
     const extraKdaSlots = Math.max(0,Math.floor(((counts[kda] ?? 0) - kdaTarget) / kdaStars));
-    const steps = collabMode ? new Float32Array(traits.length) : null;
+    const steps = includeCore ? new Float32Array(traits.length) : null;
     let active = 0, strength = 0;
     for (let i = 0; i < traits.length; i++) {
       const count = counts[i];
@@ -201,7 +202,7 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
   }
   return picks.map(({state,active,missing,assigned,combat,jazz}) => ({
     units:state.members.map(i => pool[i].id), emblems:assigned, active, missing,
-    tank:state.tank, damage:state.damage, spend:state.spend, core:combat?.core, jazz, featuredBand, level
+    tank:state.tank, damage:state.damage, spend:state.spend, core:(combat || assess(state,true,true).combat).core, jazz, featuredBand, level
   }));
 }
 
