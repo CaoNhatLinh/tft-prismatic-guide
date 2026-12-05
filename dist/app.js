@@ -648,7 +648,7 @@ function smeechBoardMarkup(board,presetId) {
       position = (ranged ? [...backCells,...frontCells] : [...frontCells,...backCells]).find(cell => !occupied.has(cell));
       occupied.add(position);
     }
-    return {unit:member.id,position,items:[]};
+    return {unit:member.id,position,items:member.items || []};
   });
   const stars = board.filter(member => member.star > 1);
   const emblems = Object.fromEntries(board.filter(member => member.emblem).map(member => [member.id,member.emblem]));
