@@ -212,7 +212,8 @@ function showTeamResults(boards, settings) {
       '<span>' + result.active + ' hệ · ' + result.tank + ' đỡ đòn · ' + result.damage + ' gây sát thương</span>' +
       '<small>' + (result.missing ? 'Còn thiếu yêu cầu' : 'Đạt yêu cầu') + '</small></summary><div class="team-result-body">' +
       '<div class="team-result-board">' + smeechBoardMarkup(planned,"") + '</div><div class="team-result-info">' +
-      '<div class="pill-row">' + labels.map(t => '<span class="tag lime">' + esc(traitName(t.id)) + ' ' + t.active + '</span>').join("") + '</div>' +
+      '<div class="pill-row">' + labels.map(t => '<span class="tag lime">' + esc(traitName(t.id)) + ' ' + t.active +
+        (t.id === kda ? ' · ' + t.count + '★' : '') + '</span>').join("") + '</div>' +
       '<div class="team-result-champions">' + result.units.map(id => '<a href="' + unitRoute(id) + '" class="team-result-unit">' +
         portrait(id,32) + '<span>' + esc(unitLabel(id)) +
         (assigned.get(id).length ? '<small>Ấn ' + esc(assigned.get(id).map(traitName).join(" · ")) + '</small>' : '') +

@@ -25,6 +25,7 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
   if ([...must].filter(id => akaliForms.has(id)).length > 1) throw new Error("Mỗi trận chỉ có thể mở một dạng Akali.");
 
   const kda = index("da_kda19");
+  const kdaTarget = Math.max(traits[kda]?.levels[0] ?? 0,force.trait === "da_kda19" ? force.level : 0);
   const collabTrait = index("da_collab19");
   const pool = units.filter(unit => !excluded.has(unit.id) && unit.minLevel <= level &&
     (mode !== "smeech" || unit.id !== "da_smeech19") &&
@@ -86,19 +87,22 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     for (const i of final ? assigned.map(entry => index(entry.trait)) : emblemIndices) {
       counts[i] += i === kda ? kdaStars : 1;
     }
+    const extraKdaSlots = Math.max(0,Math.floor(((counts[kda] ?? 0) - kdaTarget) / kdaStars));
     let active = 0, strength = 0;
     for (let i = 0; i < traits.length; i++) {
       const count = counts[i];
       if (!count || !ordinaryTraits[i]) continue;
       const levels = traits[i].levels;
-      const reached = levels.findLastIndex(n => count >= n) + 1;
+      // Higher K/DA breakpoints only earn points when they are requested.
+      const rewarded = i === kda ? Math.min(count,kdaTarget) : count;
+      const reached = levels.findLastIndex(n => rewarded >= n) + 1;
       if (reached) {
         active++;
         strength += reached * 7 + (mainTraits.has(i) ? reached * 8 : 0);
       }
       if (!final) {
         const next = levels[reached];
-        if (next) strength += 13 * count / next;
+        if (next && (i !== kda || next <= kdaTarget)) strength += 13 * count / next;
       }
     }
     const needTraits = Math.max(0,target - active);
@@ -109,9 +113,9 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     const missing = needTraits + needTank + needDamage + needPrice + needForced + (final ? emblems.length - assigned.length : 0);
     const remaining = slots - state.size;
     const rolePressure = Math.max(0,needTank + needDamage - remaining) + Math.max(0,needPrice - remaining);
-    const score = active * 70 + strength + state.quality - needForced * (final ? 110 : 38) -
+    const score = active * 70 + strength + state.quality - extraKdaSlots * 7 - needForced * (final ? 110 : 38) -
       (final ? missing * 120 : rolePressure * 120 + (needTank + needDamage + needPrice) * 7);
-    return {score,active,missing,assigned};
+    return {score,active,missing,extraKdaSlots,assigned};
   }
 
   let start = empty;
@@ -137,7 +141,7 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     }
   }
   const finalists = [...lanes[slots].values()].map(state => ({state,...assess(state,true)}))
-    .sort((a,b) => a.missing - b.missing || b.score - a.score);
+    .sort((a,b) => a.missing - b.missing || b.active - a.active || a.extraKdaSlots - b.extraKdaSlots || b.score - a.score);
   if (!finalists.length) throw new Error("Chưa ghép được đủ ô với giới hạn đang chọn. Hãy nới bộ lọc giá hoặc tướng mở khóa.");
   const picks = [];
   for (const result of finalists) {
