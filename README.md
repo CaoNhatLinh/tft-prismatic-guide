@@ -279,6 +279,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `illbeats-ashe` | Ashe · Illaoi Illbeats | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe) |
 | `im-a-dj` | Sona · Smeech cấp 10 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/im-a-dj) |
 | `special-qiyana-rng` | Qiyana · Samira Ngoại Đạo | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng) |
+| `academy-samira-qiyana` | Qiyana · Evelynn Ngoại Đạo | [TFT Academy · Renegade Reroll](https://tftacademy.com/tierlist/comps/set-19-samira-qiyana) |
 | `edm-jax` | Jax · Seraphine EDM | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-jaxdd) · [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax) |
 | `jax-bard-swiftstriker` | Jax · Bard Tốc Kích | [TFT EZ](https://tftez.gg/comps/swiftstriker-jax/) · [METAsrc](https://www.metasrc.com/tft/comps/bard-jax) |
 | `academy-senna-amumu` | Senna · Amumu True Damage | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-sad-senna) |
