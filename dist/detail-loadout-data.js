@@ -117,10 +117,11 @@ const compLoadoutSources = {
     good: ["da_edgeofnight","da_steraksgage","da_bloodthirster","da_giantslayer","da_deathblade","da_guinsoosrageblade","da_krakensfury","da_redbuff","da_lastwhisper","da_handofjustice","da_steadfastheart","da_crownguard","da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_evenshroud","da_sunfirecape","da_gargoylestoneplate","da_bramblevest","da_heartsteel19_emblem"],
     units: {
       "da_sett19": {
-        board: [["da_handofjustice"],["da_infinityedge"],["da_edgeofnight","da_strikersflail","da_quicksilver","da_titansresolve","da_steraksgage"]],
+        board: [["da_handofjustice"],["da_infinityedge"],["da_strikersflail","da_deathblade","da_steraksgage"]],
         bis: [["da_artifact_silvermeredawn"],["da_bluebuff"],["da_infinityedge","da_steraksgage"]],
-        alt1: [["da_infinityedge"],["da_bloodthirster"],["da_titansresolve"]],
+        alt1: [["da_infinityedge"],["da_bloodthirster"],["da_strikersflail","da_deathblade","da_steraksgage"]],
         alt2: [["da_artifact_mittens"],["da_handofjustice"],["da_infinityedge"]],
+        alt3: [["da_artifact_rapidfirecannon"],["da_infinityedge"],["da_handofjustice","da_strikersflail"]],
       },
       "da_leona19": {
         board: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage","da_steadfastheart","da_bramblevest","da_dragonsclaw","da_protectorsvow"]],
@@ -177,9 +178,9 @@ const compLoadoutSources = {
         alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
       },
       "da_nasus19": {
-        alt1: [["da_sunfirecape"],["da_ionicspark"],["da_warmogsarmor","da_spiritvisage"]],
-        board: [["da_crownguard"],["da_spiritvisage"],["da_titansresolve","da_protectorsvow","da_warmogsarmor","da_gargoylestoneplate"]],
         alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
+        board: [["da_crownguard"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow","da_titansresolve","da_gargoylestoneplate"]],
+        alt1: [["da_sunfirecape"],["da_ionicspark"],["da_warmogsarmor","da_spiritvisage"]],
       },
     }
   },
@@ -263,9 +264,10 @@ const compLoadoutSources = {
     units: {
       "da_jhin19": {
         board: [["da_lastwhisper"],["da_infinityedge"],["da_deathblade","da_strikersflail"]],
-        bis: [["da_artifact_goldcollector"],["da_infinityedge"],["da_strikersflail","da_deathblade"]],
+        bis: [["da_artifact_goldcollector"],["da_infinityedge"],["da_strikersflail","da_lastwhisper","da_deathblade"]],
         alt1: [["da_guinsoosrageblade"],["da_infinityedge"],["da_lastwhisper","da_deathblade"]],
         alt2: [["da_deathblade"],["da_infinityedge"],["da_strikersflail"]],
+        alt3: [["da_artifact_fishbones"],["da_infinityedge"],["da_strikersflail","da_lastwhisper"]],
       },
       "da_thresh19": {
         board: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_warmogsarmor","da_protectorsvow"]],
@@ -284,8 +286,8 @@ const compLoadoutSources = {
         board: [["da_gargoylestoneplate"],["da_spiritvisage"],["da_crownguard","da_warmogsarmor","da_protectorsvow","da_steadfastheart"]],
       },
       "da_jinx19": {
-        board: [["da_guinsoosrageblade"],["da_deathblade"],["da_lastwhisper"]],
-        alt1: [["da_redbuff"],["da_lastwhisper"],["da_deathblade","da_krakensfury"]],
+        board: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_infinityedge","da_deathblade"]],
+        alt1: [["da_redbuff"],["da_lastwhisper"],["da_infinityedge","da_deathblade","da_krakensfury"]],
         alt2: [["da_guinsoosrageblade"],["da_deathblade"],["da_infinityedge","da_krakensfury","da_giantslayer"]],
         alt3: [["da_guinsoosrageblade"],["da_infinityedge"],["da_strikersflail","da_krakensfury"]],
       },
@@ -374,9 +376,9 @@ const compLoadoutSources = {
         alt3: [["da_bluebuffradiant"],["da_infinityedge"],["da_strikersflail","da_deathblade","da_giantslayer"]],
       },
       "da_nasus19": {
-        alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
-        board: [["da_crownguard"],["da_spiritvisage"],["da_titansresolve","da_protectorsvow","da_warmogsarmor","da_gargoylestoneplate"]],
+        board: [["da_crownguard"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow","da_titansresolve","da_gargoylestoneplate"]],
         alt1: [["da_sunfirecape"],["da_ionicspark"],["da_warmogsarmor","da_spiritvisage"]],
+        alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
       },
       "da_lucian19": {
         board: [["da_spearofshojin"],["da_lastwhisper"],["da_redbuff"]],
@@ -492,7 +494,7 @@ const compLoadoutSources = {
         alt4: [["da_artifact_manazane"],["da_handofjustice"],["da_jeweledgauntlet"]],
       },
       "da_nasus19": {
-        board: [["da_crownguard"],["da_spiritvisage"],["da_titansresolve","da_protectorsvow","da_warmogsarmor","da_gargoylestoneplate"]],
+        board: [["da_crownguard"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow","da_titansresolve","da_gargoylestoneplate"]],
         alt1: [["da_sunfirecape"],["da_ionicspark"],["da_warmogsarmor","da_spiritvisage"]],
         alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
       },
@@ -513,8 +515,8 @@ const compLoadoutSources = {
     good: ["da_deathblade","da_infinityedge","da_giantslayer","da_guinsoosrageblade","da_redbuff","da_krakensfury","da_handofjustice","da_jeweledgauntlet","da_steadfastheart","da_crownguard","da_rabadonsdeathcap","da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_sunfirecape","da_gargoylestoneplate","da_bramblevest","da_ionicspark19_emblem"],
     units: {
       "da_jinx19": {
-        board: [["da_guinsoosrageblade"],["da_deathblade"],["da_lastwhisper"]],
-        alt1: [["da_redbuff"],["da_lastwhisper"],["da_deathblade","da_krakensfury"]],
+        board: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_infinityedge","da_deathblade"]],
+        alt1: [["da_redbuff"],["da_lastwhisper"],["da_infinityedge","da_deathblade","da_krakensfury"]],
         alt2: [["da_guinsoosrageblade"],["da_deathblade"],["da_infinityedge","da_krakensfury","da_giantslayer"]],
         alt3: [["da_guinsoosrageblade"],["da_infinityedge"],["da_strikersflail","da_krakensfury"]],
       },
@@ -558,7 +560,7 @@ const compLoadoutSources = {
         board: [["da_bloodthirster"],["da_edgeofnight"],["da_titansresolve","da_steraksgage","da_handofjustice"]],
         alt1: [["da_heavenscale19_dangerousitem"],["da_edgeofnight"],["da_steraksgage","da_titansresolve","da_bloodthirster"]],
         alt3: [["da_bloodthirster"],["da_steraksgage"],["da_titansresolve"]],
-        alt4: [["da_edgeofnight"],["da_steraksgage"],["da_titansresolve"]],
+        alt4: [["da_edgeofnight"],["da_titansresolve"],["da_steraksgage"]],
       },
     }
   },
@@ -611,12 +613,11 @@ const compLoadoutSources = {
         alt2: [["da_handofjustice"],["da_infinityedge"],["da_edgeofnight"]],
       },
       "da_ashe19": {
-        board: [["da_krakensfury"],["da_redbuff"],["da_lastwhisper"]],
-        alt1: [["da_guinsoosrageblade"],["da_giantslayer"],["da_deathblade","da_krakensfury"]],
-        alt2: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_krakensfury","da_giantslayer","da_deathblade"]],
-        alt3: [["da_guinsoosrageblade"],["da_redbuff"],["da_krakensfury","da_giantslayer","da_deathblade"]],
-        alt4: [["da_artifact_witsend"],["da_guinsoosrageblade"],["da_krakensfury"]],
-        alt5: [["da_artifact_titanichydra"],["da_guinsoosrageblade"],["da_krakensfury"]],
+        board: [["da_lastwhisper"],["da_infinityedge"],["da_deathblade","da_krakensfury","da_giantslayer","da_strikersflail"]],
+        bis: [["da_artifact_goldcollector"],["da_lastwhisper"],["da_infinityedge"]],
+        alt1: [["da_krakensfury"],["da_lastwhisper"],["da_redbuff","da_infinityedge"]],
+        alt2: [["da_artifact_witsend"],["da_lastwhisper"],["da_infinityedge"]],
+        alt3: [["da_artifact_titanichydra"],["da_lastwhisper"],["da_infinityedge"]],
       },
       "da_illaoi19": {
         board: [["da_crownguard"],["da_gargoylestoneplate"],["da_gargoylestoneplate","da_protectorsvow","da_warmogsarmor","da_steadfastheart","da_spiritvisage"]],

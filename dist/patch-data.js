@@ -2,7 +2,7 @@
 
 const livePatch = {
   version: "19.1b",
-  date: "04/12/2026",
+  date: "06/12/2026",
   source: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
   balance: [
     ["Kayle", "Sát thương phép cộng thêm mỗi kiếm ở 1★/2★ tăng từ 42/63% lên 45/68% SMPT.", "pentakill"],

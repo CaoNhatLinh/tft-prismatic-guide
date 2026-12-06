@@ -5,7 +5,7 @@ window.TFT_STRATEGIES = {
   reroll: {
     "senna-reroll-4":["Senna","Lucian|Braum"],
     "punch-line-sett":["Sett",""],
-    "renata-bodyguards":["Renata Glasc","Nasus|Jax"],
+    "renata-bodyguards":["Jax|Nasus|Renata Glasc",""],
     "dancin-n-prancin-lillia":["Lillia|Neeko","Gragas"],
     "k-da-reroll":["Neeko","Gragas|Lillia"],
     "bite-marks-elise":["Elise","Yunara"],
@@ -27,7 +27,8 @@ window.TFT_STRATEGIES = {
     "good-collab-karthus":["Karthus|Annie","Zoe|Renekton"],
     "illbeats-ashe":["Ashe|Illaoi","Renekton|Jax"],
     "special-qiyana-rng":["Qiyana|Samira","Gragas|Annie"],
-    "edm-jax":["Jax|Nasus",""],
+    "edm-jax":["Jax|Nasus|Seraphine","Kennen|Lillia"],
+    "jax-bard-swiftstriker":["Jax|Nasus",""],
     "not-solo-evelynn":["Evelynn|Kai'Sa","Ekko"],
     "i-love-u-yunara":["Yunara|Elise","Ziggs|Kobuko"],
     "baron-phi-thuong":["Malzahar|Ekko","Braum"]

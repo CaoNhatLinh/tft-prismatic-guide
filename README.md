@@ -12,9 +12,9 @@ Khi đang làm việc trong repo TFT, nhắn **cập nhật** để rà dữ li�
 
 ## Mốc bàn giao
 
-**Live 19.1b · 04/12/2026.** Đã đồng bộ các thay đổi giữa phiên bản, các bài Vayne và Graves, và khung Ahri–Alune. Lọc danh mục theo DataTFT để xem các bài đã đối chiếu với kho thống kê 19.1. Dữ liệu trận đang mang nhãn 19.1 của nguồn. Số liệu 19.1b riêng cần đợi DataTFT tách phiên bản. [Bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) · [DataTFT Explorer](https://www.datatft.com/explorer)
+**Live 19.1b · 06/12/2026.** Đã cập nhật Jax–Renata, Jax–Seraphine, Bard–Amumu và thêm các bàn Flex Jax–Bard, Senna–Amumu, Graves Ấn Tốc Kích. Bộ thống kê DataTFT lưu trong trang vẫn dùng mẫu 19.1 ghi nhận ngày 04/12. Có thể đối chiếu riêng Jax–Renata ở bảng đội hình 19.1b. [Bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) · [DataTFT Explorer](https://www.datatft.com/explorer)
 
-Đã rà 35 bài trên bảng TFT Academy mùa 19 cùng các biến thể công khai liên quan. Có 8 bàn mới và các nguồn cập nhật cho bài đã có. Bộ lọc **TFT Academy** mở những bài được đối chiếu. Ngày giờ chỉnh sửa và tier đang dùng nằm trong **Nguồn & tier tham khảo**. [TFT Academy · Tier đội hình](https://tftacademy.com/tierlist/comps)
+Bảng TFT Academy ngày 06/12 xếp Jax–Seraphine A, Senna–Amumu B và Bard–Amumu C. Jax–Renata giữ B theo TFT Flow và thống kê 19.1b. Bàn Jax–Bard xếp C tham khảo, với mốc cấp 8 từ TFT EZ và Vi cấp 9 từ METAsrc. Ngày giờ chỉnh sửa và tier đang dùng nằm trong **Nguồn & tier tham khảo**. [TFT Academy · Tier đội hình](https://tftacademy.com/tierlist/comps/19) · [LUM.GG · Jax Vệ Sĩ](https://lum.gg/tft/team/jax-bodyguard) · [TFT EZ · Jax Tốc Kích](https://tftez.gg/comps/swiftstriker-jax/)
 
 Bản đầu của tài liệu ghi theo commit [5b979bc](https://github.com/CaoNhatLinh/tft-prismatic-guide/commit/5b979bc). Website lúc đó dùng **Mùa 19 · PBE 19.1**, kiểm tra ngày **01/12/2026** theo giờ Việt Nam. Mốc này dùng để đối chiếu lần cập nhật kế tiếp.
 
@@ -132,7 +132,7 @@ py tools/refresh_comp_loadouts.py --cache $tftCache
 node tools/refresh_flow_conditions.cjs --cache $tftCache
 ```
 
-3. Đọc diff của ba tệp dữ liệu vừa sinh. Mở một bài có nguồn và đối chiếu đội mở đầu, quân thay thế, món trấn phái, công thức và tier điều kiện. Chẳng hạn, ở 19.1, TFTFlow xếp Senna Reroll hạng D ở điều kiện thường và hạng OP khi có Chùy Bạch Ngân (Silvermere Dawn). Hạng này gắn với đúng bài Senna và món đồ đó. Với các bài biên soạn ở `expansion.js`, kiểm tra bàn, nhịp chơi, nguồn gốc tier và đồ thay thế trong dữ liệu tiếng Việt.
+3. Đọc diff của ba tệp dữ liệu vừa sinh. Mở một bài có nguồn và đối chiếu đội mở đầu, quân thay thế, món trấn phái, công thức và tier điều kiện. Chẳng hạn, ở 19.1b, TFTFlow xếp bàn Senna Illbeats hạng D ở điều kiện thường và S+ khi có Chùy Bạch Ngân (Silvermere Dawn). Hạng này gắn với đúng bài Senna và món đồ đó. Với các bài biên soạn ở `expansion.js`, kiểm tra bàn, nhịp chơi, nguồn gốc tier và đồ thay thế trong dữ liệu tiếng Việt.
 4. Trong trình duyệt, thử đường dẫn trực tiếp `#doi-hinh/<id>`, chọn hệ trên bàn, đổi tướng ở cột trang bị và bấm vào món đồ. Từ `#tra-cuu/dieu-kien`, tìm một điều kiện rồi mở bài tương ứng. Dùng nút Quay lại của trình duyệt để kiểm tra lối về màn trước. Thử một bài có Smeech và một bài biên soạn để kiểm tra cả hai kiểu dữ liệu.
 
 Mã sinh dữ liệu theo thứ tự chạy. [Biến thể và lõi](tools/refresh_comp_details.py) · [Build và công thức](tools/refresh_comp_loadouts.py) · [Điều kiện mạnh](tools/refresh_flow_conditions.cjs)
@@ -230,7 +230,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `zeri-fast-9` | Zeri · Fast 9 | [TFT Flow](https://tftflow.com/composition/set19/zeri-fast-9) |
 | `punch-line-sett` | Sett · Cú Chốt | [TFT Flow](https://tftflow.com/composition/set19/punch-line-sett) |
 | `choreographer-ahri` | Ahri · Biên đạo | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
-| `renata-bodyguards` | Renata · Vệ Sĩ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `renata-bodyguards` | Jax · Renata Vệ Sĩ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
 | `dancin-n-prancin-lillia` | Lillia · Lõi anh hùng | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
 | `k-da-reroll` | Neeko · K/DA reroll | [TFT Flow](https://tftflow.com/composition/set19/k-da-reroll) |
 | `bite-marks-elise` | Elise · Vết Cắn | [TFT Flow](https://tftflow.com/composition/set19/bite-marks-elise) |
@@ -269,7 +269,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `full-tanky-malzahar` | Malzahar · Dàn Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/full-tanky-malzahar) |
 | `kda-flex-duo` | Ahri · Mel song chủ lực | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/kda-flex-duo) |
 | `juggernaut-graves` | Graves · Zac Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/juggernaut-graves) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
-| `bardxophone` | Bard · Amumu reroll | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/bardxophone) |
+| `bardxophone` | Bard · Amumu reroll | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-sad-sax) · [LUM.GG](https://lum.gg/tft/team/bard-jazz) |
 | `jhin-on-the-beach` | Jhin · Beach Pop | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/jhin-on-the-beach) |
 | `juggernatu-is-back` | Yuumi · Taliyah Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/juggernatu-is-back) |
 | `legendary-nidalee-flex` | Nidalee · AP Fast 9 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
@@ -279,7 +279,10 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `illbeats-ashe` | Ashe · Illaoi Illbeats | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe) |
 | `im-a-dj` | Sona · Smeech cấp 10 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/im-a-dj) |
 | `special-qiyana-rng` | Qiyana · Samira Ngoại Đạo | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng) |
-| `edm-jax` | Jax · Vi EDM reroll | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax) |
+| `edm-jax` | Jax · Seraphine EDM | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-jaxdd) · [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax) |
+| `jax-bard-swiftstriker` | Jax · Bard Tốc Kích | [TFT EZ](https://tftez.gg/comps/swiftstriker-jax/) · [METAsrc](https://www.metasrc.com/tft/comps/bard-jax) |
+| `academy-senna-amumu` | Senna · Amumu True Damage | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-sad-senna) |
+| `academy-swiftstriker-graves` | Graves · Ấn Tốc Kích | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-swiftstriker-graves) |
 | `not-solo-evelynn` | Evelynn · Kai’Sa K/DA | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/not-solo-evelynn) |
 | `i-love-u-yunara` | Yunara · Ziggs tốc đánh | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/i-love-u-yunara) |
 | `wukong-co-phong-lv8` | Xayah – Ngộ Không · Cổ Phong cấp 8 | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
