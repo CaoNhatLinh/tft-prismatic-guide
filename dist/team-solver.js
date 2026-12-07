@@ -4,7 +4,7 @@ const teamSonaId = "da_sona19";
 const teamKdaId = "da_kda19";
 const teamJazzId = "da_jazz19";
 const teamCollabId = "da_collab19";
-const collabManualUnlocks = new Set([teamSonaId,"da_smeech19","da_rakan19"]);
+const collabManualUnlocks = new Set([teamSonaId,"da_smeech19","da_rakan19","da_janna19"]);
 const sonaBands = [teamKdaId,"da_ionicspark19","da_pentakill19","da_truedamage19","da_heartsteel19"];
 
 class TeamRequirementsError extends Error {}
