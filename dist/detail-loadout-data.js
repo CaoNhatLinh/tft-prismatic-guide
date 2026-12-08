@@ -39,28 +39,6 @@ const compLoadoutRecipes = {
   "da_warmogsarmor": ["giantsbelt","giantsbelt"],
 };
 const compLoadoutSources = {
-  "senna-reroll-4": {
-    good: ["da_deathblade","da_spearofshojin","da_giantslayer","da_redbuff","da_strikersflail","da_steadfastheart","da_crownguard","da_bluebuff","da_spiritvisage","da_protectorsvow","da_warmogsarmor"],
-    units: {
-      "da_senna19": {
-        board: [["da_deathblade"],["da_infinityedge"],["da_bluebuff","da_spearofshojin"]],
-        bis: [["da_artifact_silvermeredawn"],["da_bluebuff"],["da_infinityedge"]],
-        alt1: [["da_lastwhisper"],["da_infinityedge"],["da_spearofshojin","da_bluebuff"]],
-        alt2: [["da_artifact_goldcollector"],["da_infinityedge"],["da_bluebuff","da_spearofshojin"]],
-      },
-      "da_braum19": {
-        board: [["da_crownguard"],["da_gargoylestoneplate"],["da_warmogsarmor","da_spiritvisage","da_steadfastheart","da_protectorsvow"]],
-        alt1: [["da_gargoylestoneplate"],["da_gargoylestoneplate"],["da_warmogsarmor","da_spiritvisage","da_crownguard"]],
-      },
-      "da_lucian19": {
-        board: [["da_spearofshojin"],["da_lastwhisper"],["da_redbuff"]],
-        alt1: [["da_spearofshojin"],["da_lastwhisper"],["da_deathblade","da_infinityedge","da_giantslayer"]],
-        alt2: [["da_spearofshojin"],["da_redbuff"],["da_deathblade","da_infinityedge","da_giantslayer"]],
-        alt3: [["da_bluebuff"],["da_lastwhisper"],["da_redbuff"]],
-        alt4: [["da_spearofshojin"],["da_deathblade"],["da_infinityedge","da_giantslayer"]],
-      },
-    }
-  },
   "beach-pop": {
     good: ["da_steraksgage","da_edgeofnight","da_bloodthirster","da_giantslayer","da_deathblade","da_voidstaff","da_nashorstooth","da_titansresolve","da_lastwhisper","da_jeweledgauntlet","da_strikersflail","da_handofjustice","da_quicksilver","da_steadfastheart","da_thiefsgloves","da_archangelsstaff","da_crownguard","da_rabadonsdeathcap","da_spiritvisage","da_protectorsvow","da_sunfirecape","da_warmogsarmor","da_gargoylestoneplate"],
     units: {
@@ -91,8 +69,9 @@ const compLoadoutSources = {
       "da_zeri19": {
         board: [["da_spearofshojin"],["da_infinityedge"],["da_strikersflail","da_deathblade","da_giantslayer"]],
         bis: [["da_artifact_goldcollector"],["da_spearofshojin"],["da_infinityedge"]],
-        alt1: [["da_spearofshojin"],["da_infinityedge"],["da_lastwhisper"]],
-        alt2: [["da_spearofshojin"],["da_infinityedge"],["da_redbuff"]],
+        alt1: [["da_spearofshojin"],["da_spearofshojin"],["da_infinityedge"]],
+        alt2: [["da_spearofshojin"],["da_infinityedge"],["da_lastwhisper"]],
+        alt3: [["da_spearofshojin"],["da_infinityedge"],["da_redbuff"]],
       },
       "da_drmundo19": {
         board: [["da_crownguard"],["da_gargoylestoneplate"],["da_warmogsarmor","da_spiritvisage","da_protectorsvow"]],
@@ -139,11 +118,12 @@ const compLoadoutSources = {
     good: ["da_steraksgage","da_hextechgunblade","da_voidstaff","da_nashorstooth","da_redbuff","da_jeweledgauntlet","da_strikersflail","da_steadfastheart","da_crownguard","da_morellonomicon","da_rabadonsdeathcap","da_archangelsstaff","da_spiritvisage","da_protectorsvow","da_bluebuff","da_warmogsarmor","da_gargoylestoneplate"],
     units: {
       "da_19_ahri": {
-        board: [["da_spearofshojin"],["da_nashorstooth"],["da_jeweledgauntlet"]],
+        board: [["da_spearofshojin"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail","da_hextechgunblade"]],
         bis: [["da_artifact_dawncore"],["da_jeweledgauntlet"],["da_spearofshojin","da_nashorstooth"]],
-        alt1: [["da_spearofshojin"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail","da_hextechgunblade"]],
+        alt1: [["da_spearofshojin"],["da_nashorstooth"],["da_jeweledgauntlet"]],
         alt2: [["da_bluebuff"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail","da_nashorstooth"]],
         alt3: [["da_artifact_manazane"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail","da_spearofshojin","da_nashorstooth"]],
+        alt4: [["da_artifact_eternalpact"],["da_spearofshojin"],["da_jeweledgauntlet"]],
       },
       "da_garen19": {
         board: [["da_gargoylestoneplate"],["da_steraksgage"],["da_steraksgage","da_crownguard","da_warmogsarmor","da_spiritvisage"]],
@@ -188,10 +168,10 @@ const compLoadoutSources = {
     good: ["da_edgeofnight","da_bloodthirster","da_spearofshojin","da_hextechgunblade","da_giantslayer","da_nashorstooth","da_titansresolve","da_voidstaff","da_jeweledgauntlet","da_strikersflail","da_steadfastheart","da_morellonomicon","da_archangelsstaff","da_ionicspark","da_crownguard","da_rabadonsdeathcap","da_bluebuff","da_spiritvisage","da_warmogsarmor","da_gargoylestoneplate","da_bramblevest","da_kda19_emblem"],
     units: {
       "da_lillia19": {
-        board: [["da_archangelsstaff"],["da_morellonomicon"],["da_edgeofnight","da_bloodthirster","da_hextechgunblade"]],
+        board: [["da_archangelsstaff"],["da_bloodthirster"],["da_titansresolve","da_archangelsstaff"]],
         bis: [["da_artifact_blightingjewel"],["da_bloodthirster"],["da_titansresolve"]],
-        alt1: [["da_archangelsstaff"],["da_bloodthirster"],["da_titansresolve","da_archangelsstaff"]],
-        alt2: [["da_hextechgunblade"],["da_archangelsstaff"],["da_titansresolve"]],
+        alt1: [["da_hextechgunblade"],["da_archangelsstaff"],["da_titansresolve"]],
+        alt2: [["da_bloodthirster"],["da_titansresolve"],["da_morellonomicon","da_ionicspark"]],
         alt3: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_archangelsstaff","da_titansresolve"]],
         alt4: [["da_artifact_zhonyasparadox"],["da_archangelsstaff"],["da_titansresolve"]],
         alt5: [["da_artifact_seekersarmguard"],["da_archangelsstaff"],["da_titansresolve"]],
@@ -274,8 +254,12 @@ const compLoadoutSources = {
         alt1: [["da_gargoylestoneplate"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow"]],
       },
       "da_mel19": {
-        board: [["da_voidstaff"],["da_morellonomicon"],["da_bluebuff","da_spearofshojin","da_adaptivehelm"]],
         bis: [["da_artifact_blightingjewel"],["da_voidstaff"],["da_bluebuff","da_morellonomicon","da_spearofshojin"]],
+        alt1: [["da_voidstaff"],["da_morellonomicon"],["da_bluebuff","da_spearofshojin","da_adaptivehelm"]],
+      },
+      "da_vladimir19": {
+        board: [["da_morellonomicon"],["da_voidstaff","da_jeweledgauntlet"],["da_adaptivehelm","da_bluebuff","da_spearofshojin"]],
+        alt1: [["da_bluebuff"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap"]],
       },
     }
   },
@@ -287,9 +271,11 @@ const compLoadoutSources = {
       },
       "da_jinx19": {
         board: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_infinityedge","da_deathblade"]],
+        bis: [["da_artifact_goldcollector"],["da_guinsoosrageblade"],["da_infinityedge"]],
         alt1: [["da_redbuff"],["da_lastwhisper"],["da_infinityedge","da_deathblade","da_krakensfury"]],
         alt2: [["da_guinsoosrageblade"],["da_deathblade"],["da_infinityedge","da_krakensfury","da_giantslayer"]],
         alt3: [["da_guinsoosrageblade"],["da_infinityedge"],["da_strikersflail","da_krakensfury"]],
+        alt4: [["da_artifact_gamblersblade"],["da_infinityedge"],["da_lastwhisper","da_guinsoosrageblade"]],
       },
       "da_mel19": {
         board: [["da_voidstaff"],["da_morellonomicon"],["da_bluebuff","da_spearofshojin","da_adaptivehelm"]],
@@ -464,20 +450,33 @@ const compLoadoutSources = {
     }
   },
   "hyperpop-reroll": {
-    good: ["da_hextechgunblade","da_giantslayer","da_spearofshojin","da_redbuff","da_nashorstooth","da_jeweledgauntlet","da_strikersflail","da_steadfastheart","da_morellonomicon","da_rabadonsdeathcap","da_crownguard","da_archangelsstaff","da_spiritvisage","da_bluebuff","da_warmogsarmor","da_bramblevest","da_dragonsclaw"],
+    good: ["da_spearofshojin","da_giantslayer","da_hextechgunblade","da_redbuff","da_nashorstooth","da_jeweledgauntlet","da_strikersflail","da_steadfastheart","da_morellonomicon","da_rabadonsdeathcap","da_crownguard","da_archangelsstaff","da_spiritvisage","da_bluebuff","da_warmogsarmor","da_bramblevest","da_dragonsclaw"],
     units: {
       "da_ziggs19": {
-        board: [["da_guinsoosrageblade"],["da_hextechgunblade"],["da_jeweledgauntlet","da_rabadonsdeathcap","da_archangelsstaff","da_giantslayer"]],
-        bis: [["da_artifact_statikkshiv"],["da_guinsoosrageblade"],["da_hextechgunblade","da_jeweledgauntlet"]],
-        alt1: [["da_guinsoosrageblade"],["da_jeweledgauntlet"],["da_nashorstooth","da_rabadonsdeathcap","da_strikersflail"]],
-        alt2: [["da_artifact_witsend"],["da_guinsoosrageblade"],["da_hextechgunblade","da_jeweledgauntlet"]],
-        alt3: [["da_artifact_navoriflickerblade"],["da_guinsoosrageblade"],["da_hextechgunblade","da_jeweledgauntlet"]],
-        alt4: [["da_artifact_lichbane"],["da_guinsoosrageblade"],["da_hextechgunblade","da_jeweledgauntlet"]],
+        board: [["da_guinsoosrageblade"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap","da_nashorstooth"]],
+        bis: [["da_artifact_statikkshiv"],["da_guinsoosrageblade"],["da_jeweledgauntlet","da_rabadonsdeathcap","da_hextechgunblade"]],
+        alt1: [["da_guinsoosrageblade"],["da_hextechgunblade"],["da_jeweledgauntlet","da_rabadonsdeathcap","da_archangelsstaff","da_giantslayer"]],
+        alt2: [["da_artifact_witsend"],["da_guinsoosrageblade"],["da_jeweledgauntlet","da_rabadonsdeathcap","da_hextechgunblade"]],
+        alt3: [["da_artifact_navoriflickerblade"],["da_guinsoosrageblade"],["da_jeweledgauntlet","da_rabadonsdeathcap","da_hextechgunblade"]],
+        alt4: [["da_artifact_lichbane"],["da_guinsoosrageblade"],["da_jeweledgauntlet","da_rabadonsdeathcap","da_hextechgunblade"]],
+        alt5: [["da_artifact_gamblersblade"],["da_guinsoosrageblade"],["da_jeweledgauntlet"]],
+      },
+      "da_seraphine19_indie": {
+        board: [["da_spearofshojin"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
+        bis: [["da_artifact_blightingjewel"],["da_voidstaff"],["da_morellonomicon"]],
+        alt1: [["da_bluebuff"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
+        alt2: [["da_voidstaff"],["da_morellonomicon"]],
       },
       "da_kobuko19": {
-        board: [["da_gargoylestoneplate"],["da_gargoylestoneplate"],["da_crownguard","da_warmogsarmor","da_spiritvisage"]],
+        board: [["da_gargoylestoneplate"],["da_gargoylestoneplate"],["da_crownguard","da_spiritvisage","da_warmogsarmor"]],
         alt1: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage"]],
         alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_warmogsarmor"]],
+      },
+      "da_teemo19": {
+        board: [["da_spearofshojin"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail"]],
+        alt1: [["da_nashorstooth"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail"]],
+        alt2: [["da_bluebuff"],["da_jeweledgauntlet"],["da_rabadonsdeathcap","da_strikersflail"]],
+        alt3: [["da_spearofshojin"],["da_nashorstooth"],["da_jeweledgauntlet"]],
       },
     }
   },
@@ -505,6 +504,7 @@ const compLoadoutSources = {
         alt3: [["da_bluebuffradiant"],["da_hextechgunblade"],["da_archangelsstaff"]],
       },
       "da_seraphine19_indie": {
+        bis: [["da_artifact_blightingjewel"],["da_voidstaff"],["da_morellonomicon"]],
         alt2: [["da_voidstaff"],["da_morellonomicon"]],
         board: [["da_spearofshojin"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
         alt1: [["da_bluebuff"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
@@ -516,9 +516,11 @@ const compLoadoutSources = {
     units: {
       "da_jinx19": {
         board: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_infinityedge","da_deathblade"]],
+        bis: [["da_artifact_goldcollector"],["da_guinsoosrageblade"],["da_infinityedge"]],
         alt1: [["da_redbuff"],["da_lastwhisper"],["da_infinityedge","da_deathblade","da_krakensfury"]],
         alt2: [["da_guinsoosrageblade"],["da_deathblade"],["da_infinityedge","da_krakensfury","da_giantslayer"]],
         alt3: [["da_guinsoosrageblade"],["da_infinityedge"],["da_strikersflail","da_krakensfury"]],
+        alt4: [["da_artifact_gamblersblade"],["da_infinityedge"],["da_lastwhisper","da_guinsoosrageblade"]],
       },
       "da_shyvana19": {
         board: [["da_gargoylestoneplate"],["da_spiritvisage"],["da_crownguard","da_warmogsarmor","da_protectorsvow","da_steadfastheart"]],
@@ -632,6 +634,7 @@ const compLoadoutSources = {
         bis: [["da_artifact_statikkshiv"],["da_guinsoosrageblade"],["da_jeweledgauntlet"]],
         alt1: [["da_guinsoosrageblade"],["da_voidstaff"],["da_redbuff"]],
         alt2: [["da_guinsoosrageblade"],["da_voidstaff"],["da_jeweledgauntlet","da_archangelsstaff","da_rabadonsdeathcap"]],
+        alt3: [["da_redbuff"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap"]],
       },
       "da_yorick19": {
         board: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage","da_bramblevest","da_dragonsclaw"]],
@@ -654,6 +657,7 @@ const compLoadoutSources = {
         alt2: [["da_guinsoosrageblade"],["da_voidstaff"],["da_jeweledgauntlet","da_archangelsstaff","da_rabadonsdeathcap"]],
         board: [["da_guinsoosrageblade"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap","da_archangelsstaff","da_giantslayer","da_hextechgunblade"]],
         alt1: [["da_guinsoosrageblade"],["da_voidstaff"],["da_redbuff"]],
+        alt3: [["da_redbuff"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap"]],
       },
       "da_yorick19": {
         alt4: [["da_gargoylestoneplate"],["da_spiritvisage"],["da_sunfirecape"]],
@@ -687,6 +691,113 @@ const compLoadoutSources = {
       },
       "da_lux19": {
         board: [["da_morellonomicon"],["da_voidstaff"],["da_spearofshojin","da_adaptivehelm","da_bluebuff"]],
+      },
+    }
+  },
+  "academy-senna-amumu": {
+    good: ["da_deathblade","da_giantslayer","da_lastwhisper","da_redbuff","da_strikersflail","da_steadfastheart","da_crownguard","da_bluebuff","da_spiritvisage","da_protectorsvow","da_warmogsarmor"],
+    units: {
+      "da_senna19": {
+        board: [["da_infinityedge"],["da_spearofshojin"],["da_spearofshojin","da_bluebuff"]],
+        bis: [["da_artifact_goldcollector"],["da_spearofshojin"],["da_spearofshojin","da_infinityedge"]],
+        alt1: [["da_artifact_silvermeredawn"],["da_bluebuff"],["da_infinityedge"]],
+      },
+      "da_amumu19": {
+        board: [["da_gargoylestoneplate"],["da_gargoylestoneplate"],["da_spiritvisage","da_warmogsarmor"]],
+        alt1: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage"]],
+        alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_warmogsarmor"]],
+      },
+      "da_yasuo19": {
+        board: [["da_steraksgage"],["da_infinityedge"],["da_handofjustice","da_bloodthirster"]],
+        alt1: [["da_bloodthirster"],["da_titansresolve"],["da_edgeofnight","da_steraksgage"]],
+        alt2: [["da_edgeofnight"],["da_titansresolve"],["da_steraksgage"]],
+      },
+    }
+  },
+  "academy-samira-qiyana": {
+    good: ["da_deathblade","da_giantslayer","da_infinityedge","da_nashorstooth","da_handofjustice","da_strikersflail","da_thiefsgloves","da_jeweledgauntlet","da_steadfastheart","da_crownguard","da_rabadonsdeathcap","da_spiritvisage","da_protectorsvow","da_evenshroud","da_warmogsarmor","da_gargoylestoneplate"],
+    units: {
+      "da_qiyana19": {
+        board: [["da_edgeofnight"],["da_handofjustice"],["da_handofjustice","da_strikersflail","da_infinityedge","da_deathblade"]],
+        bis: [["da_artifact_goldcollector"],["da_edgeofnight"],["da_handofjustice"]],
+      },
+      "da_evelynn19": {
+        board: [["da_nashorstooth"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap","da_quicksilver","da_hextechgunblade","da_giantslayer"]],
+        bis: [["da_nashorstoothradiant"],["da_strikersflail"],["da_handofjustice","da_rabadonsdeathcap","da_giantslayer"]],
+        alt1: [["da_handofjustice"],["da_jeweledgauntlet"],["da_strikersflail","da_nashorstooth","da_rabadonsdeathcap","da_quicksilver","da_giantslayer"]],
+      },
+      "da_gragas19": {
+        board: [["da_crownguard"],["da_gargoylestoneplate"],["da_warmogsarmor","da_spiritvisage","da_steadfastheart"]],
+        alt1: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage","da_steadfastheart"]],
+        alt2: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_ionicspark"]],
+      },
+    }
+  },
+  "academy-karthus-juggernaut": {
+    good: ["da_spearofshojin","da_voidstaff","da_redbuff","da_nashorstooth","da_strikersflail","da_steadfastheart","da_morellonomicon","da_crownguard","da_rabadonsdeathcap","da_archangelsstaff","da_ionicspark","da_bluebuff","da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_gargoylestoneplate","da_oceansong19_emblem"],
+    units: {
+      "da_karthus19": {
+        board: [["da_spearofshojin"],["da_jeweledgauntlet"],["da_giantslayer","da_strikersflail","da_rabadonsdeathcap"]],
+        bis: [["da_artifact_ludenstempest"],["da_jeweledgauntlet"],["da_bluebuff","da_spearofshojin"]],
+        alt1: [["da_bluebuff"],["da_jeweledgauntlet"],["da_giantslayer","da_strikersflail","da_rabadonsdeathcap"]],
+      },
+      "da_seraphine19_indie": {
+        board: [["da_spearofshojin"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
+        bis: [["da_artifact_blightingjewel"],["da_voidstaff"],["da_morellonomicon"]],
+        alt1: [["da_bluebuff"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
+        alt2: [["da_voidstaff"],["da_morellonomicon"]],
+      },
+      "da_annie19": {
+        alt1: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_warmogsarmor"]],
+        board: [["da_crownguard"],["da_gargoylestoneplate"],["da_gargoylestoneplate"]],
+        alt2: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage"]],
+      },
+    }
+  },
+  "edm-jax": {
+    good: ["da_bloodthirster","da_hextechgunblade","da_redbuff","da_steadfastheart","da_thiefsgloves","da_jeweledgauntlet","da_morellonomicon","da_crownguard","da_ionicspark","da_rabadonsdeathcap","da_archangelsstaff","da_spiritvisage","da_bluebuff","da_protectorsvow","da_warmogsarmor","da_sunfirecape","da_bodyguard19_emblem"],
+    units: {
+      "da_jax19": {
+        board: [["da_spearofshojin"],["da_titansresolve"],["da_bloodthirster","da_hextechgunblade","da_handofjustice","da_edgeofnight"]],
+        bis: [["da_artifact_dawncore"],["da_bloodthirster"],["da_titansresolve"]],
+        alt1: [["da_bloodthirster"],["da_titansresolve"],["da_guinsoosrageblade","da_quicksilver","da_archangelsstaff"]],
+        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_titansresolve"]],
+        alt3: [["da_artifact_witsend"],["da_spearofshojin"],["da_titansresolve"]],
+        alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
+      },
+      "da_seraphine19_indie": {
+        board: [["da_spearofshojin"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
+        bis: [["da_artifact_blightingjewel"],["da_voidstaff"],["da_morellonomicon"]],
+        alt1: [["da_bluebuff"],["da_voidstaff"],["da_morellonomicon","da_redbuff"]],
+        alt2: [["da_voidstaff"],["da_morellonomicon"]],
+      },
+      "da_nasus19": {
+        board: [["da_crownguard"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow","da_titansresolve","da_gargoylestoneplate"]],
+        alt1: [["da_sunfirecape"],["da_ionicspark"],["da_warmogsarmor","da_spiritvisage"]],
+        alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
+      },
+    }
+  },
+  "juggernaut-ashe-2": {
+    good: ["da_deathblade","da_spearofshojin","da_giantslayer","da_krakensfury","da_redbuff","da_crownguard","da_archangelsstaff","da_rabadonsdeathcap","da_adaptivehelm","da_bluebuff","da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_strikersflail","da_steadfastheart","da_oceansong19_emblem"],
+    units: {
+      "da_ashe19": {
+        board: [["da_lastwhisper"],["da_infinityedge"],["da_deathblade","da_krakensfury","da_giantslayer","da_strikersflail"]],
+        bis: [["da_artifact_goldcollector"],["da_lastwhisper"],["da_infinityedge"]],
+        alt1: [["da_krakensfury"],["da_lastwhisper"],["da_redbuff","da_infinityedge"]],
+        alt2: [["da_artifact_witsend"],["da_lastwhisper"],["da_infinityedge"]],
+        alt3: [["da_artifact_titanichydra"],["da_lastwhisper"],["da_infinityedge"]],
+      },
+      "da_lulu19": {
+        board: [["da_archangelsstaff","da_rabadonsdeathcap"],["da_spearofshojin"],["da_bluebuff","da_adaptivehelm"]],
+        alt1: [["da_archangelsstaff"],["da_archangelsstaff"],["da_spearofshojin","da_bluebuff"]],
+        alt2: [["da_guinsoosrageblade"],["da_spearofshojin"],["da_archangelsstaff"]],
+        alt3: [["da_bluebuff"],["da_spearofshojin"],["da_adaptivehelm"]],
+      },
+      "da_annie19": {
+        board: [["da_crownguard"],["da_gargoylestoneplate"],["da_gargoylestoneplate"]],
+        alt1: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_warmogsarmor"]],
+        alt2: [["da_gargoylestoneplate"],["da_warmogsarmor"],["da_spiritvisage"]],
       },
     }
   },

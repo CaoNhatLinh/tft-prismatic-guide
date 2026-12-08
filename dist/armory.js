@@ -35,8 +35,8 @@ function findMatchingOptions(kind, search, tier, rarity) {
 
 function referenceTierHelp() {
   return '<details class="tier-help"><summary>Cách xếp tier</summary>' +
-    '<p>Tier trang bị dựa trên hạng trung bình trong mẫu DataTFT Vàng+ bản ' + dataTft.patch +
-    '. Trang xếp từng nhóm đồ riêng và điều chỉnh theo cỡ mẫu. Tier lõi lấy từ bảng DataTFT. Các mục thiếu số liệu dùng gợi ý của cẩm nang.</p>' +
+    '<p>Tier trang bị dựa trên hạng trung bình trong mẫu DataTFT ' + esc(dataTft.rank) + ' bản ' + esc(dataTft.patch) +
+    '. Trang xếp từng nhóm đồ riêng và điều chỉnh theo cỡ mẫu. Tier lõi lấy từ bảng DataTFT bản ' + esc(dataTft.augmentPatch) + '. Các mục thiếu số liệu dùng gợi ý của cẩm nang.</p>' +
     '<a class="text-link" href="#tra-cuu/xu-huong">Số liệu trang bị ↗</a> · <a class="text-link" href="' + dataTftSource.augments + '" target="_blank" rel="noopener">Tier lõi DataTFT ↗</a></details>';
 }
 
@@ -401,7 +401,7 @@ function equipmentInfo(record) {
 }
 
 function dataTftItemScope() {
-  return 'Bản ' + dataTft.patch + ' · Vàng+ · ' + viCount.format(dataTft.itemBase) + ' ván · ' + dataTft.date;
+  return 'Bản ' + dataTft.patch + ' · ' + dataTft.rank + ' · ' + viCount.format(dataTft.itemBase) + ' ván · ' + dataTft.date;
 }
 
 const dataTftItemColumns = {

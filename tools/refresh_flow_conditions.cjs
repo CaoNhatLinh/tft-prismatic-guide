@@ -93,7 +93,9 @@ async function main() {
   for (const comp of comps) {
     const win = await page(comp.url,"tftflow-comp-19-" + comp.id + ".html");
     const value = compositionInfo(win.document);
-    info.set(comp.id,value);
+    const slug = new URL(comp.url).pathname.split("/").filter(Boolean).pop();
+    assert(!info.has(slug),"Duplicate TFT Flow source " + slug);
+    info.set(slug,{...value,id:comp.id});
     base[comp.id] = value.base;
     win.close();
   }
@@ -109,11 +111,11 @@ async function main() {
         const rank = link.querySelector("[data-value]").dataset.value;
         const detail = comp.details.get(node.dataset.identifier.toLowerCase());
         if (detail) assert.equal(rank,detail.tier,slug + " " + row.id);
-        row.teams[slug] = detail?.unit ? [rank,detail.unit] : [rank];
+        row.teams[comp.id] = detail?.unit ? [rank,detail.unit] : [rank];
         if (row.slots) {
           const sample = comp.examples.get(row.id);
-          if (sample?.length && sample.join("|") !== row.slots.join("|")) (row.examples ??= {})[slug] = sample;
-          if (comp.primary.join("|") === row.slots.join("|")) primaryOpeners[slug] = row.id;
+          if (sample?.length && sample.join("|") !== row.slots.join("|")) (row.examples ??= {})[comp.id] = sample;
+          if (comp.primary.join("|") === row.slots.join("|")) primaryOpeners[comp.id] = row.id;
         }
       }
       if (Object.keys(row.teams).length) rows.push(row);

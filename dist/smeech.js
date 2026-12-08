@@ -122,9 +122,17 @@ function smeechProposals(comp) {
 
   const matching = Object.keys(nativeEmblems).length ? findPlans(nativeEmblems).slice(0,2) : [];
   const without = findPlans({});
-  const fallback = fallbackSmeech(comp,originalIds,protectedIds);
+  const preset = allPresets[comp.id];
+  const alternatives = (preset?.alternatives || []).map(variant => smeechPresetPlan(variant,originalIds,protectedIds)).filter(Boolean);
+  const fallback = preset && smeechPresetPlan(preset,originalIds,protectedIds);
   const options = [...matching,...without.slice(0,matching.length ? 2 : 3)];
-  const rank = options.length ? options : fallback ? [fallback] : [];
+  const candidatesByRoster = new Map();
+  for (const plan of [...(alternatives.length ? [fallback,...alternatives] : []),...options]) {
+    if (!plan) continue;
+    const key = plan.board.map(({id,emblem}) => [id,emblem].join(":")).sort().join("|");
+    if (!candidatesByRoster.has(key)) candidatesByRoster.set(key,plan);
+  }
+  const rank = candidatesByRoster.size ? [...candidatesByRoster.values()].slice(0,3) : fallback ? [fallback] : [];
   for (const choice of rank) choice.after = afterSmeech(comp,choice);
   planCache.set(comp.id,rank);
   return rank;
@@ -150,9 +158,7 @@ function scoreUnlockBoard(comp,expected,report,removed,added,board) {
   return score - board.reduce((sum,member) => sum + (member.star > 1 ? 2 : 0),0);
 }
 
-function fallbackSmeech(comp,original,protectedIds) {
-  const preset = allPresets[comp.id];
-  if (!preset) return null;
+function smeechPresetPlan(preset,original,protectedIds) {
   const board = presetBoard(preset);
   if (boardSize(board) > maxUnlockSlots || board.some(member => member.id === smeechId || !canFieldAtNine(member.id))) return null;
   const report = evaluate(board);

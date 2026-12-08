@@ -12,9 +12,9 @@ Khi đang làm việc trong repo TFT, nhắn **cập nhật** để rà dữ li�
 
 ## Mốc bàn giao
 
-**Live 19.1b · 06/12/2026.** Đã cập nhật Jax–Renata, Jax–Seraphine, Bard–Amumu và thêm các bàn Flex Jax–Bard, Senna–Amumu, Graves Ấn Tốc Kích. Bộ thống kê DataTFT lưu trong trang vẫn dùng mẫu 19.1 ghi nhận ngày 04/12. Có thể đối chiếu riêng Jax–Renata ở bảng đội hình 19.1b. [Bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) · [DataTFT Explorer](https://www.datatft.com/explorer)
+**Live 19.1b · 08/12/2026.** Đã cập nhật mẫu DataTFT Ngọc Lục Bảo+, các build mới của TFT Flow và tier TFT Academy. Mục Bản vá có phần 19.1c theo thông báo Riot. Lúc đối chiếu, bảng đội hình và trang bị vẫn dùng dữ liệu 19.1b đang chạy. [Bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) · [DataTFT Explorer](https://www.datatft.com/explorer)
 
-Bảng TFT Academy ngày 06/12 xếp Jax–Seraphine A, Senna–Amumu B và Bard–Amumu C. Jax–Renata giữ B theo TFT Flow và thống kê 19.1b. Bàn Jax–Bard xếp C tham khảo, với mốc cấp 8 từ TFT EZ và Vi cấp 9 từ METAsrc. Ngày giờ chỉnh sửa và tier đang dùng nằm trong **Nguồn & tier tham khảo**. [TFT Academy · Tier đội hình](https://tftacademy.com/tierlist/comps/19) · [LUM.GG · Jax Vệ Sĩ](https://lum.gg/tft/team/jax-bodyguard) · [TFT EZ · Jax Tốc Kích](https://tftez.gg/comps/swiftstriker-jax/)
+Graves Ấn Tốc Kích lên A, Jinx–Yuumi Jazz xuống B. TFT Flow xếp bàn Qiyana–Evelynn B trong lần cập nhật 08/12 với Áo Choàng Bóng Tối và hai Bàn Tay Công Lý. Đã cập nhật Karthus–Annie, Senna–Amumu, nhánh Ashe–Lulu 5 Beach Pop và hai đường mở Smeech của Zeri Fast 9. [TFT Academy](https://tftacademy.com/tierlist/comps/19) · [Nhật ký TFT Flow](https://tftflow.com/change-log/set19)
 
 Bản đầu của tài liệu ghi theo commit [5b979bc](https://github.com/CaoNhatLinh/tft-prismatic-guide/commit/5b979bc). Website lúc đó dùng **Mùa 19 · PBE 19.1**, kiểm tra ngày **01/12/2026** theo giờ Việt Nam. Mốc này dùng để đối chiếu lần cập nhật kế tiếp.
 
@@ -108,7 +108,7 @@ Bài [Cặp Đôi Hoàn Cảnh](https://tft-prismatic-guide.caonhatlinh005.worke
 
 ### Cập nhật DataTFT và kiểm tra mã đội hình
 
-- Mở Explorer, Đội hình, Trang bị và Tier lõi ở đúng mùa. Với 19.1, mẫu Vàng+ ghi 1.838.072 ở trang Trang bị và 1.033.240 ở trang Đội hình, lọc 5 ngày. Lưu response công khai `/team/list` và `/data/explore/list` khi trang tải. Lưu bảng lõi xác minh dạng `{"start":"… VERIFIED …","sections":[{"buttons":[["Tên lõi","URL ảnh"]]}]}` theo thứ tự S, A, B, C, D trong chế độ Tất cả. Cập nhật `COMP_MATCHES` khi bàn đối chiếu đổi, sau đó chạy `python tools/refresh_datatft_snapshot.py --teams <teams.json> --equipment <items.json> --augment-tiers <augment-tiers.json> --patch 19.1 --date 04/12/2026`.
+- Mở Explorer, Đội hình, Trang bị và Tier lõi ở đúng mùa. Mẫu 08/12 dùng 19.1b bậc Ngọc Lục Bảo+, với 500.544 ván ở trang Trang bị và nền 499.912 ở trang Đội hình, lọc 5 ngày. Bảng lõi của DataTFT vẫn mang nhãn 19.1. Lưu response công khai `/team/list` và `/data/explore/list` khi trang tải. Lưu bảng lõi xác minh dạng `{"start":"… VERIFIED …","sections":[{"buttons":[["Tên lõi","URL ảnh"]]}]}` theo thứ tự S, A, B, C, D trong chế độ Tất cả. Cập nhật `COMP_MATCHES` khi bàn đối chiếu đổi, sau đó chạy `python tools/refresh_datatft_snapshot.py --teams <teams.json> --equipment <items.json> --augment-tiers <augment-tiers.json> --patch 19.1b --rank 'Ngọc Lục Bảo+' --augment-patch 19.1 --date 08/12/2026`.
 - Số xuất hiện trên 8 người bằng số lần nguồn ghi nhận nhân 8 rồi chia cỡ mẫu. Với tối thiểu 1.000 lượt ghi nhận, tính hạng điều chỉnh bằng trung bình có trọng số giữa hạng của món và trung vị cùng loại, với trung vị mang trọng số 10.000. S là 20% đầu, A là 30% tiếp, B là 35% tiếp, C là nhóm còn lại. Các món thiếu mẫu dùng tier gợi ý của cẩm nang. Tier lõi lấy theo bảng DataTFT, Bạc/Vàng/Kim Cương là bậc lõi trong game.
 - Trong cẩm nang, mở bàn chính hoặc chọn một **Bàn Flex** rồi bấm **Sao chép mã đội hình**. Dán trong **Chuẩn bị đội hình → Nhập mã** của game. Mã gồm `02`, 10 ô ID ba ký tự đệm `000` và hậu tố `TFTSet19`. Mã chỉ chứa danh sách tướng. Mốc sao, trang bị, vị trí và bản sao Cặp Đôi Hoàn Cảnh xem trên bàn mẫu.
 - Kiểm tra bộ ghép theo các chế độ Smeech, Thứ Hạng Tộc Hệ, Jazz và Collab. Smeech cần đủ 9 tộc/hệ thường ở cấp 9. Hai tướng K/DA 2★ đã đủ kích mốc 3. Đối với bàn ưu tiên đa hệ, khi số hệ ngang nhau, bộ ghép ưu tiên bàn dùng ít ô dư cho K/DA. Có thể chọn **Ép một mốc hệ** để nhắm K/DA 5 trở lên. Baron chiếm hai ô. Mở sơ đồ ở `#tra-cuu/toc-he` để kiểm tra các mốc, lọc giá và bấm ảnh vào hồ sơ tướng.
@@ -132,7 +132,7 @@ py tools/refresh_comp_loadouts.py --cache $tftCache
 node tools/refresh_flow_conditions.cjs --cache $tftCache
 ```
 
-3. Đọc diff của ba tệp dữ liệu vừa sinh. Mở một bài có nguồn và đối chiếu đội mở đầu, quân thay thế, món trấn phái, công thức và tier điều kiện. Chẳng hạn, ở 19.1b, TFTFlow xếp bàn Senna Illbeats hạng D ở điều kiện thường và S+ khi có Chùy Bạch Ngân (Silvermere Dawn). Hạng này gắn với đúng bài Senna và món đồ đó. Với các bài biên soạn ở `expansion.js`, kiểm tra bàn, nhịp chơi, nguồn gốc tier và đồ thay thế trong dữ liệu tiếng Việt.
+3. Đọc diff của ba tệp dữ liệu vừa sinh. Mở một bài có nguồn và đối chiếu đội mở đầu, quân thay thế, món trấn phái, công thức và tier điều kiện. Ở 19.1b, TFT Flow xếp bàn Senna–Amumu B ở điều kiện thường, S khi có Chùy Bạch Ngân và S+ khi có Đại Bác Hải Tặc. Điều kiện được gắn theo đường dẫn nguồn rồi ánh xạ sang ID của đúng bàn trong cẩm nang. Với các bài biên soạn ở `expansion.js`, kiểm tra bàn, nhịp chơi, nguồn gốc tier và đồ thay thế trong dữ liệu tiếng Việt.
 4. Trong trình duyệt, thử đường dẫn trực tiếp `#doi-hinh/<id>`, chọn hệ trên bàn, đổi tướng ở cột trang bị và bấm vào món đồ. Từ `#tra-cuu/dieu-kien`, tìm một điều kiện rồi mở bài tương ứng. Dùng nút Quay lại của trình duyệt để kiểm tra lối về màn trước. Thử một bài có Smeech và một bài biên soạn để kiểm tra cả hai kiểu dữ liệu.
 
 Mã sinh dữ liệu theo thứ tự chạy. [Biến thể và lõi](tools/refresh_comp_details.py) · [Build và công thức](tools/refresh_comp_loadouts.py) · [Điều kiện mạnh](tools/refresh_flow_conditions.cjs)
@@ -279,10 +279,12 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `illbeats-ashe` | Ashe · Illaoi Illbeats | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe) |
 | `im-a-dj` | Sona · Smeech cấp 10 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/im-a-dj) |
 | `special-qiyana-rng` | Qiyana · Samira Ngoại Đạo | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng) |
-| `academy-samira-qiyana` | Qiyana · Evelynn Ngoại Đạo | [TFT Academy · Renegade Reroll](https://tftacademy.com/tierlist/comps/set-19-samira-qiyana) |
+| `academy-samira-qiyana` | Qiyana · Evelynn Ngoại Đạo | [TFT Flow](https://tftflow.com/composition/set19/renegade-reroll) · [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-samira-qiyana) |
 | `edm-jax` | Jax · Seraphine EDM | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-jaxdd) · [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax) |
 | `jax-bard-swiftstriker` | Jax · Bard Tốc Kích | [TFT EZ](https://tftez.gg/comps/swiftstriker-jax/) · [METAsrc](https://www.metasrc.com/tft/comps/bard-jax) |
-| `academy-senna-amumu` | Senna · Amumu True Damage | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-sad-senna) |
+| `academy-senna-amumu` | Senna · Amumu True Damage | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-sad-senna) · [TFT Flow](https://tftflow.com/composition/set19/senna-reroll-4) |
+| `academy-karthus-juggernaut` | Karthus · Annie Dũng Sĩ | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-jugg-karthus) · [TFT Flow](https://tftflow.com/composition/set19/karthus-reroll) |
+| `juggernaut-ashe-2` | Ashe · Lulu 5 Beach Pop | [TFT Flow](https://tftflow.com/composition/set19/juggernaut-ashe-2) |
 | `academy-swiftstriker-graves` | Graves · Ấn Tốc Kích | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-swiftstriker-graves) |
 | `not-solo-evelynn` | Evelynn · Kai’Sa K/DA | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/not-solo-evelynn) |
 | `i-love-u-yunara` | Yunara · Ziggs tốc đánh | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/i-love-u-yunara) |

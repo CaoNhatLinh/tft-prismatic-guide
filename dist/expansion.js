@@ -152,16 +152,6 @@ window.PLAYBOOK.extra.push(
   {"id":"illbeats-ashe","tier":"B","pace":"reroll2","url":"https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe","family":"casita","roster":[{"unit":"da_ashe19","position":21,"items":["DA_LastWhisper","DA_GuinsoosRageblade","DA_HextechGunblade"],"star":3},{"unit":"da_renekton19","position":16,"items":[],"star":3},{"unit":"da_braum19","position":7,"items":[],"star":2},{"unit":"da_illaoi19","position":3,"items":["DA_WarmogsArmor","DA_GargoyleStoneplate","DA_ProtectorsVow"],"star":3},{"unit":"da_ksante19","position":8,"items":[],"star":2},{"unit":"da_vi19","position":27,"items":[],"star":2},{"unit":"da_jax19","position":22,"items":[],"star":3},{"unit":"da_taric19","position":14,"items":[],"star":2}]},
   {id:"im-a-dj",tier:"S",pace:"fast10",family:"datatft",smeech:true,board:"Swain@1|Dr. Mundo@2:Crownguard,GargoyleStoneplate,WarmogsArmor|Leona@3|K'Sante@4|Galio@5|Garen@6|Smeech@9:Bloodthirster,SteraksGage,TitansResolve|Ahri@21|Sona@23:AdaptiveHelm,BlueBuff,JeweledGauntlet|Mel@27"},
   {"id":"special-qiyana-rng","tier":"C","pace":"reroll2","url":"https://lacasitadeltft.com/en/tierlist/comps/19/special-qiyana-rng","family":"casita","roster":[{"unit":"da_qiyana19","position":22,"items":["DA_HandOfJustice","DA_Quicksilver","DA_SteraksGage"],"star":3},{"unit":"da_evelynn19","position":23,"items":[],"star":2},{"unit":"da_samira19","position":21,"items":["DA_LastWhisper","DA_SpearOfShojin","DA_Deathblade"],"star":3},{"unit":"da_gragas19","position":3,"items":["DA_WarmogsArmor","DA_RedBuff","DA_GargoyleStoneplate"],"star":3},{"unit":"da_annie19","position":24,"items":[],"star":3},{"unit":"da_kaisa19","position":25,"items":[],"star":2},{"unit":"da_vladimir19","position":26,"items":[],"star":2},{"unit":"da_aurora19","position":27,"items":[],"star":2}]},
-  {"id":"edm-jax","tier":"A","pace":"reroll2","url":"https://tftacademy.com/tierlist/comps/set-19-jaxdd","family":"academy","roster":[
-    {"unit":"da_lillia19","position":5,"star":3,"items":[]},
-    {"unit":"da_jax19","position":7,"star":3,"items":["DA_TitansResolve","DA_Bloodthirster","DA_SpearOfShojin"]},
-    {"unit":"da_nasus19","position":1,"star":3,"items":["DA_WarmogsArmor","DA_SpiritVisage","DA_Crownguard"]},
-    {"unit":"da_seraphine19_indie","position":21,"star":3,"items":["DA_Morellonomicon","DA_VoidStaff","DA_SpearOfShojin"]},
-    {"unit":"da_ksante19","position":3,"star":1,"items":[]},
-    {"unit":"da_leona19","position":15,"star":1,"items":[]},
-    {"unit":"da_vi19","position":4,"star":1,"items":["DA_ThiefsGloves"]},
-    {"unit":"da_kennen19","position":6,"star":3,"items":[]}
-  ]},
   {"id":"jax-bard-swiftstriker","tier":"C","pace":"reroll2","url":"https://tftez.gg/comps/swiftstriker-jax/","credit":"TFT EZ · 19.1b · 1.177 trận · Hạng TB 5,3 · Top 4 35%. Tier C là đánh giá tham khảo cho bàn xoay.","roster":[
     {"unit":"da_nasus19","position":3,"star":3,"items":["DA_WarmogsArmor","DA_SpiritVisage","DA_Crownguard"],"role":"Tank"},
     {"unit":"da_ksante19","position":2,"star":2,"items":[]},

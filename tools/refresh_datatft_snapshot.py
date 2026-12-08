@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 COMP_MATCHES = {
-    "beach-pop-emblem": 16371,
+    "academy-vayne-juggernauts": 16422,
     "classical-jhin": 16372,
     "data-vayne-rock-jazz": 16414,
     "encore-ezreal": 16399,
@@ -23,7 +23,6 @@ COMP_MATCHES = {
     "pentakill": 16397,
     "rb-jazz-mel-locke-duo": 16413,
     "renata-bodyguards": 16398,
-    "rock": 16369,
     "zeri-fast-9": 16377,
 }
 
@@ -76,6 +75,8 @@ def main():
     parser.add_argument("--equipment", type=Path, required=True)
     parser.add_argument("--augment-tiers", type=Path, required=True)
     parser.add_argument("--patch", required=True)
+    parser.add_argument("--rank", required=True)
+    parser.add_argument("--augment-patch")
     parser.add_argument("--date", required=True)
     parser.add_argument("--output", type=Path, default=Path("dist/datatft-data.js"))
     args = parser.parse_args()
@@ -87,9 +88,11 @@ def main():
 
     snapshot = {
         "patch": args.patch,
+        "rank": args.rank,
+        "augmentPatch": args.augment_patch or args.patch,
         "date": args.date,
-        "compBase": teams["count"],
-        "itemBase": equipment["base"]["count"],
+        "compBase": int(teams["count"]),
+        "itemBase": int(equipment["base"]["count"]),
         "comps": {},
         "items": {},
         "augmentTiers": read_augment_tiers(args.augment_tiers, args.output.parent / "catalog-data.js"),

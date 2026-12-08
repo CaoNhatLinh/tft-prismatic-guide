@@ -751,12 +751,23 @@ function seasonHeading(title,subtitle,id) {
     '<img src="' + esc(splashPath(id)) + '" width="900" height="400" alt="" class="season-art"></header>';
 }
 
+function patchChangeCards(changes) {
+  return changes.map(([title,description,comp]) => '<article class="guide-tip"><h4>' + esc(title) + '</h4><p>' +
+    esc(description) + '</p><a class="tip-related" href="#doi-hinh/' + esc(comp) + '">Xem đội hình liên quan ↗</a></article>').join("");
+}
+
 function renderPatchOverview() {
   getView().innerHTML = '<section class="subview utility-route tips-route">' +
     seasonHeading("Bản cập nhật " + livePatch.version,"Nhạc Hội Muôn Màu · Máy chủ chính thức · Đối chiếu " + livePatch.date,unitId("Gwen")) +
-    '<div class="guide-chapters"><section class="guide-chapter"><h3>Cân bằng giữa phiên bản</h3><div class="guide-tips">' +
-    livePatch.balance.map(([title,description,comp]) => '<article class="guide-tip"><h4>' + esc(title) + '</h4><p>' +
-      esc(description) + '</p><a class="tip-related" href="#doi-hinh/' + esc(comp) + '">Xem đội hình liên quan ↗</a></article>').join("") +
+    '<div class="guide-chapters"><section class="guide-chapter" id="ban-va-sap-toi"><h3>' +
+    esc(announcedPatch.version) + ' · Đã công bố ngày ' + esc(announcedPatch.date) + '</h3><div class="guide-tips">' +
+    '<article class="guide-tip"><p>Riot đã công bố các thay đổi bên dưới. Cẩm nang dùng dữ liệu ' + esc(livePatch.version) +
+    ' trong lúc chờ xác nhận bản cân bằng mới trên máy chủ.</p><a class="tip-related" href="' + esc(livePatch.source) +
+    '" target="_blank" rel="noopener">Xem thông báo Riot ↗</a></article>' +
+    patchChangeCards(announcedPatch.balance) + '<article class="guide-tip"><h4>Sửa lỗi dự kiến</h4><ul class="patch-fixes">' +
+    announcedPatch.fixes.map(note => '<li>' + esc(note) + '</li>').join("") + '</ul></article></div></section>' +
+    '<section class="guide-chapter"><h3>Cân bằng ' + esc(livePatch.version) + '</h3><div class="guide-tips">' +
+    patchChangeCards(livePatch.balance) +
     '</div></section><section class="guide-chapter"><h3>Sửa lỗi trong trận</h3><div class="guide-tips"><article class="guide-tip">' +
     '<ul class="patch-fixes">' + livePatch.fixes.map(note => '<li>' + esc(note) + '</li>').join("") + '</ul>' +
     '<a class="tip-related" href="' + esc(livePatch.source) + '" target="_blank" rel="noopener">Ghi chú chính thức của Riot ↗</a>' +
@@ -1097,7 +1108,7 @@ function dataTftCompReference(comp) {
     '" target="_blank" rel="noopener">DataTFT · Tier ' + stats.tier + '</a>' +
     '<span>Hạng TB <strong>' + viMetric.format(stats.place) + '</strong></span><span>Top 4 <strong>' + viCount.format(stats.top4) + '%</strong></span>' +
     '<span>Thắng <strong>' + viCount.format(stats.won) + '%</strong></span></div>' +
-    '<p class="source">' + label + ' · ' + dataTft.patch + ' · Vàng+ · 5 ngày · Nền ' +
+    '<p class="source">' + label + ' · ' + esc(dataTft.patch) + ' · ' + esc(dataTft.rank) + ' · 5 ngày · Nền ' +
     viCount.format(dataTft.compBase) + ' người chơi · Ghi nhận ' + dataTft.date + '</p>';
 }
 

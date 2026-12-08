@@ -17,7 +17,7 @@ const compGroups = {
   "true-damage": [["cn-true-heartsteel","Yasuo và Yone"],["academy-true-damage-cashout","Yasuo–Pyke sau hũ"]],
   "academy-vayne-graves": [["academy-vayne-juggernauts","4 Xạ Thuật Sư"]],
   "special-qiyana-rng": [["academy-samira-qiyana","Qiyana và Evelynn"]],
-  "illbeats-ashe": [["academy-ashe-lulu","Ashe và Lulu"]],
+  "illbeats-ashe": [["academy-ashe-lulu","Ashe và Lulu"],["juggernaut-ashe-2","5 Beach Pop"]],
   "good-collab-karthus": [["academy-karthus-juggernaut","Seraphine và 6 Dũng Sĩ"]],
 };
 
