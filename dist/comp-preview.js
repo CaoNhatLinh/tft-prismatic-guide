@@ -28,7 +28,7 @@ function tierPreviewUnit(id,{items = [],goal,itemLabel,lead = false} = {}) {
 
 function tierPreviewEquipped(member,emblems) {
   const emblem = emblems[member.unit] && referenceItem(traits[emblems[member.unit]].name + " Emblem");
-  const gear = member.items.map(referenceForBoardItem).filter(Boolean);
+  const gear = member.items.map(id => referenceForBoardItem(id) || buildRecord(id.toLowerCase())).filter(Boolean);
   if (emblem && !gear.includes(emblem)) gear.unshift(emblem);
   return gear;
 }
@@ -86,51 +86,42 @@ function tierPreviewOpener(comp) {
 function tierPreviewFlex(comp,branches) {
   const swaps = previewFlexReplacements(comp,branches);
   if (!swaps.length) return "";
-  const group = (ids,label) => '<div class="preview-swap-units" role="group" aria-label="' + label + '">' +
-    ids.map(id => tierPreviewUnit(id)).join("") + '</div>';
-  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label}) => {
-    const branchName = branch && branches.find(([id]) => id === branch)?.[1];
-    const title = branchName ? '<button type="button" class="preview-swap-open" data-tier-preview-flex="' + esc(branch) +
-      '">' + esc(branchName) + '<span aria-hidden="true">↗</span></button>' :
-      (label ? '<b class="preview-swap-label">' + esc(label) + '</b>' : '');
-    return '<li class="preview-swap-row">' + title + '<div class="preview-swap-pieces">' +
-      group(out,"Rút khỏi sân") + '<span class="preview-swap-arrow" aria-hidden="true">→</span>' +
-      group(incoming,"Đưa vào sân") + '</div></li>';
+  const portraits = ids => ids.map(id => '<span class="preview-swap-portrait">' + tierPreviewPortrait(id) + '</span>').join("");
+  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,levelNine}) => {
+    const additions = incoming.map(unitLabel).join(", ");
+    const instruction = levelNine ? "Thêm " + additions + " ở cấp 9" :
+      "Rút " + out.map(unitLabel).join(", ") + " → Thêm " + additions;
+    const detail = levelNine || branch ? label : "";
+    const corner = levelNine ? '<span class="preview-swap-level">+1</span>' :
+      '<span class="preview-swap-out">' + portraits(out) + '</span>';
+    return '<li class="preview-swap-row"><button type="button" class="preview-swap-open" data-preview-swap-tip aria-label="' +
+      esc(instruction) + '"' + sheetHintAttributes(instruction,detail) + '><span class="preview-swap-in" aria-hidden="true">' +
+      portraits(incoming) + corner + '</span></button></li>';
   }).join("");
-  return tierPreviewSection("Đổi tướng Flex",'<ul class="preview-swap-list">' + rows + '</ul>',"preview-swaps");
+  return tierPreviewSection("Flex",'<ul class="preview-swap-list">' + rows + '</ul>',"preview-swaps");
 }
 
-function tierPreviewAlternates(comp) {
-  const source = compLoadoutSources[comp.id]?.units;
-  if (!source) return "";
-  const roster = new Map(comp.roster.map(member => [member.unit,member]));
-  const holders = [...new Set([...comp.carries,...Object.keys(source)])].filter(id => source[id] && roster.has(id));
-  const buildKey = ids => [...ids].sort().join("|");
-  const choices = [];
-  for (const unit of holders) {
-    const equipped = roster.get(unit).items.map(id => referenceForBoardItem(id)?.id || id.toLowerCase());
-    const shown = new Set([buildKey(equipped)]);
-    for (const [mode,slots] of Object.entries(source[unit])) {
-      if ((mode !== "bis" && !mode.startsWith("alt")) || slots.length !== 3) continue;
-      const items = slots.map(slot => slot.map(buildRecord).find(record => record?.image || record?.original));
-      if (items.some(record => !record)) continue;
-      const artifact = items.some(record => record.kind === "artifact");
-      if (mode === "bis" && !artifact) continue;
-      const key = buildKey(items.map(record => record.id || record.original.toLowerCase()));
-      if (shown.has(key)) continue;
-      shown.add(key);
-      choices.push({unit,items,artifact,mode});
-    }
-  }
-  const ordinary = choices.find(row => !row.artifact);
-  const artifact = choices.find(row => row.artifact && row.mode !== "bis") || choices.find(row => row.artifact);
-  const otherHolder = choices.find(row => row.unit !== ordinary?.unit && row.unit !== artifact?.unit);
-  const featured = [...new Set([ordinary,artifact,otherHolder,...choices].filter(Boolean))].slice(0,3);
-  if (!featured.length) return "";
-  return tierPreviewSection("Đồ thay thế",'<ul class="preview-alt-list">' + featured.map(({unit,items,artifact}) =>
-    '<li class="preview-alt-build' + (artifact ? ' preview-alt-artifact' : '') + '">' +
-    tierPreviewUnit(unit,{items,itemLabel:artifact ? "Bộ đồ có Tạo tác" : "Bộ đồ thay thế"}) +
-    (artifact ? '<span class="preview-alt-kind">Tạo tác</span>' : '') + '</li>').join("") + '</ul>',"preview-alternates");
+document.addEventListener("click",event => {
+  const swap = event.target.closest("[data-preview-swap-tip]");
+  if (swap) showSheetHint(swap);
+});
+
+function tierPreviewAlternates(comp,emblems) {
+  const choices = compAlternateLoadouts(comp,emblems);
+  if (!choices.length) return "";
+  const card = ({unit,items,artifact,source,patch,url,suggested,sample,note}) => {
+    const label = suggested ? "Gợi ý kết hợp" : artifact ? "Bộ Tạo tác từ nguồn" : "Bộ thay thế từ nguồn";
+    const provenance = [source,patch,Number.isFinite(sample) ? viCount.format(sample) + " ván" : ""].filter(Boolean);
+    return '<li class="preview-alt-build' + (artifact ? ' preview-alt-artifact' : '') + '">' +
+      tierPreviewUnit(unit,{items,itemLabel:label}) +
+      (artifact ? '<span class="preview-alt-kind">Tạo tác' + (suggested ? ' · Gợi ý' : '') + '</span>' : '') +
+      (url && source ? '<a class="preview-alt-source" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' +
+        esc([...provenance,note].filter(Boolean).join(" · ")) + '">' + esc(provenance.slice(0,2).join(" · ")) + ' ↗</a>' : '') + '</li>';
+  };
+  const list = rows => '<ul class="preview-alt-list">' + rows.map(card).join("") + '</ul>';
+  const more = choices.length > 3 ? '<details class="preview-alt-more"><summary>Xem thêm (' + (choices.length - 3) + ')</summary>' +
+    list(choices.slice(3)) + '</details>' : '';
+  return tierPreviewSection("Alt Builds",list(choices.slice(0,3)) + more,"preview-alternates");
 }
 
 function tierPreviewAdvice(comp) {
@@ -156,7 +147,7 @@ function tierPreviewMarkup(comp) {
     esc(label) + '</button>').join("") + '</div>' : "";
   const traitsOn = report.map(trait => traitBadge(trait,{compact:true})).join("");
   const utilities = tierPreviewOpener(comp) + tierPreviewGear(comp);
-  const rail = tierPreviewFlex(comp,branches) + tierPreviewAlternates(comp);
+  const rail = tierPreviewFlex(comp,branches) + tierPreviewAlternates(comp,emblems);
   const leadGear = tierPreviewEquipped(comp.roster.find(member => member.unit === lead),emblems);
   return '<section id="tier-preview" class="tier-preview" data-rank="' + esc(comp.tier) + '" aria-labelledby="tier-preview-title">' +
     '<div class="preview-head">' + tabs + '<div class="preview-actions">' +
