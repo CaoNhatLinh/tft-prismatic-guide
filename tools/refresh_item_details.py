@@ -100,6 +100,14 @@ def build(payload):
             raise ValueError(f"Duplicate catalog entry: {item_id}")
         item = items[item_id]
         record = {"effect": description(item)}
+        if meta["release"] == "rls-19.1.0.6056524.Set19.Shipping.pbe":
+            # Apply the two 19.1c item balance changes to the original Set 19 export.
+            hotfix = {
+                "da_artifact_goldcollector": ("33% xác suất", "25% xác suất"),
+                "tft_emblem_changeme": ("mỗi 10 Năng Lượng", "mỗi 15 Năng Lượng"),
+            }.get(item_id)
+            if hotfix:
+                record["effect"] = record["effect"].replace(*hotfix)
         if bonuses := stats(item):
             record["stats"] = bonuses
         if formula := item["composition"]:

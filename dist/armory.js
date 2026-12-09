@@ -1,7 +1,7 @@
 "use strict";
 
 const referenceKinds = { gear:"Đồ ghép", artifact:"Tạo tác", emblem:"Ấn", radiant:"Ánh Sáng", augment:"Lõi" };
-const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "toc-he":"Sơ đồ tộc hệ", "dieu-kien":"Điều kiện mạnh", "xu-huong":"Xu hướng", combo:"Combo đột biến" };
+const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "toc-he":"Sơ đồ tộc hệ", "dieu-kien":"Điều kiện mạnh", "xu-huong":"Xu hướng", combo:"Combo đột biến", "phan-thuong":"Phần thưởng tộc hệ" };
 const basisLabel = {
   combo:"Combo đột biến", signature:"Gợi ý theo tướng", board:"Có trong bàn mẫu",
   alternate:"Đồ thay thế", emblem:"Chạm mốc hệ", role:"Theo vai trò"
@@ -135,6 +135,10 @@ function renderArmory(segments) {
   const next = Object.hasOwn(referenceTabs,segments[1]) ? segments[1] : "tuong";
   if (next === "toc-he") {
     renderTraitMap();
+    return;
+  }
+  if (next === "phan-thuong") {
+    renderRewards(segments[2]);
     return;
   }
   if (next === "tuong" && Object.hasOwn(units,segments[2])) {

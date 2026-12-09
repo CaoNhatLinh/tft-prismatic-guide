@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="detail-loadout.css">
   <link rel="stylesheet" href="detail-conditions.css">
   <link rel="stylesheet" href="team-tools.css">
+  <link rel="stylesheet" href="patch-view.css">
+  <link rel="stylesheet" href="rewards.css">
   <link rel="stylesheet" href="navigation.css">
   <script defer src="data.js"></script>
   <script defer src="playbook.js"></script>
@@ -47,6 +49,9 @@
   <script defer src="detail-loadout.js"></script>
   <script defer src="comp-notes.js"></script>
   <script defer src="patch-data.js"></script>
+  <script defer src="patch-view.js"></script>
+  <script defer src="rewards-data.js"></script>
+  <script defer src="rewards.js"></script>
   <script defer src="team-planner-data.js"></script>
   <script defer src="team-planner.js"></script>
   <script defer src="team-solver.js"></script>
@@ -75,6 +80,7 @@
           <div class="nav-options">
             <a href="#tra-cuu/tuong" data-nav="tuong">Đồ trấn phái</a>
             <a href="#tra-cuu/toc-he" data-nav="toc-he">Sơ đồ tộc hệ</a>
+            <a href="#tra-cuu/phan-thuong" data-nav="phan-thuong">Phần thưởng tộc hệ</a>
             <a href="#tra-cuu/dieu-kien" data-nav="dieu-kien">Điều kiện mạnh</a>
             <a href="#tra-cuu/xu-huong" data-nav="xu-huong">Xu hướng</a>
             <a href="#tra-cuu/combo" data-nav="combo">Combo đột biến</a>
@@ -84,7 +90,7 @@
         <a href="#mo-khoa" data-nav="mo-khoa">Mở khóa</a>
         <a href="#meo" data-nav="meo">Mẹo chơi</a>
       </nav>
-      <a class="patch" href="#ban-va" aria-label="Xem thông tin bản 19.1b"><i aria-hidden="true"></i>Live 19.1b</a>
+      <a class="patch" href="#ban-va/thay-doi" title="Xem thay đổi bản vá"><i aria-hidden="true"></i><span data-patch-label>Bản vá</span></a>
     </div>
   </header>
 
@@ -105,7 +111,7 @@
   </main>
 
   <footer class="shell page-footer">
-    <div><b>Prismatic Playbook</b><p>Cẩm nang cộng đồng · Mùa 19 · Live 19.1b · Kiểm tra 04/12/2026</p></div>
+    <div><b>Prismatic Playbook</b><p>Cẩm nang cộng đồng · Mùa 19 · <span data-patch-label></span> · Kiểm tra <time data-patch-date></time></p></div>
     <div class="foot-links">
       <a href="https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/" target="_blank" rel="noopener">Riot Games</a>
       <a href="https://www.datatft.com/explorer" target="_blank" rel="noopener">DataTFT Explorer</a>

@@ -74,9 +74,11 @@ const guideDetails = Object.fromEntries(playbook.guides.map(row => {
 }));
 
 function latestCompTierReview(reviews) {
-  return reviews.filter(review => review.patch === livePatch.version && !review.variant &&
+  const patches = [livePatch.version,livePatch.metaVersion].filter(Boolean);
+  return reviews.filter(review => patches.includes(review.patch) && !review.variant &&
     Object.hasOwn(grades,review.tier) && Number.isFinite(Date.parse(review.updated)))
-    .sort((a,b) => Date.parse(b.updated) - Date.parse(a.updated) || Number(b.kind === "datatft") - Number(a.kind === "datatft"))[0];
+    .sort((a,b) => patches.indexOf(a.patch) - patches.indexOf(b.patch) ||
+      Date.parse(b.updated) - Date.parse(a.updated) || Number(b.kind === "datatft") - Number(a.kind === "datatft"))[0];
 }
 
 const catalogue = [...entries.map(entry => ({...entry,family:"flow"})), ...playbook.extra.map(entry => {
@@ -258,7 +260,7 @@ function catalogueRank(comp) { return comp.requirement ? "X" : comp.tier; }
 function compTierTile(comp) {
   const lead = comp.carries.find(id => units[id]) || comp.roster[0].unit;
   const [name, ...variants] = comp.title.split(" · ");
-  const description = [comp.title, "Tier " + comp.tier, comp.requirement].filter(Boolean).join(" · ");
+  const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.patch || (comp.recentStats ? dataTft.patch : ""), comp.requirement].filter(Boolean).join(" · ");
   return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-open="' + esc(comp.id) + '" title="' + esc(description) +
     '" aria-label="Xem đội hình ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(units[lead].image) + '" loading="lazy" decoding="async" width="64" height="72" alt=""></span>' +
@@ -325,10 +327,13 @@ document.addEventListener("click",event => {
 
 function renderCatalogue() {
   const f = ui.filter;
+  const hasLiveTiers = catalogue.some(comp => comp.tierReview?.patch === livePatch.version);
+  const tierSources = hasLiveTiers ? " · Tier " + livePatch.version + " khi có" : "";
+  const fallbackTiers = livePatch.metaVersion !== livePatch.version ? " · Tham chiếu " + livePatch.metaVersion : "";
   const tierFilters = [["", "Tất cả"], ...Object.keys(grades).map(tier => [tier,tier])];
   if (conditionalCount) tierFilters.push(["X", "X · Tình huống"]);
   getView().innerHTML = '<section class="view-section venue-catalogue">' +
-    seasonHeading("Đội hình mùa 19","Nhạc Hội Muôn Màu · Live " + livePatch.version,unitId("Smeech")) +
+    seasonHeading("Đội hình mùa 19","Live " + livePatch.version + tierSources + fallbackTiers,unitId("Smeech")) +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
@@ -349,20 +354,24 @@ function renderCatalogue() {
 }
 function renderCatalogueResults() {
   const { text,tier,pace,damage,source,smeech,favorite:onlySaved } = ui.filter;
-  const terms = normalize(text.trim()).split(/\s+/).filter(Boolean);
+  const searchText = normalize(text).replace(/\b(?:tf|mf)\b/g,term => normalize(teamSearchAliases.get(term))).trim();
+  const terms = searchText.split(/\s+/).filter(Boolean);
   const candidates = catalogue.filter(comp => {
     if (damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
     if ((onlySaved && !favorite.has(compPrimary(comp.id))) || (smeech && !usesSmeech(comp))) return false;
     const matchesSource = comp.family === source || comp.tierReviews.some(review => review.kind === source) ||
       (source === "datatft" ? comp.recentStats : comp.sources.some(entry => entry.kind === source));
     if (source && !matchesSource) return false;
+    const members = compMembers(comp);
     const searchable = normalize([comp.title,comp.signal,comp.recentStats ? "DataTFT" : "",...comp.tierReviews.flatMap(review => [review.name,review.title]),...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
-      ...compMembers(comp).flatMap(row => [unitLabel(row.unit),units[row.unit].name,row.unit === "da_baronnashor19" ? "3ron" : "",
+      ...members.flatMap(row => [unitLabel(row.unit),units[row.unit].name,row.unit === "da_baronnashor19" ? "3ron" : "",
         ...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
-    return terms.every(term => searchable.includes(term));
+    return terms.every(term => searchable.includes(term) ||
+      term.length > 2 && members.some(row => teamSearchKey(unitLabel(row.unit)).includes(teamSearchKey(term))));
   });
   // Pick one qualifying board per group before applying the tier filter.
   candidates.sort((a,b) => Number(Boolean(a.requirement)) - Number(Boolean(b.requirement)) ||
+    Number(b.tierReview?.patch === livePatch.version) - Number(a.tierReview?.patch === livePatch.version) ||
     grades[a.tier] - grades[b.tier] ||
     Number(compPrimary(a.id) !== a.id) - Number(compPrimary(b.id) !== b.id));
   const comps = uniqueCompRows(candidates).filter(comp => !tier || catalogueRank(comp) === tier);
@@ -751,43 +760,6 @@ function seasonHeading(title,subtitle,id) {
     '<img src="' + esc(splashPath(id)) + '" width="900" height="400" alt="" class="season-art"></header>';
 }
 
-function patchChangeCards(changes) {
-  return changes.map(([title,description,comp]) => '<article class="guide-tip"><h4>' + esc(title) + '</h4><p>' +
-    esc(description) + '</p><a class="tip-related" href="#doi-hinh/' + esc(comp) + '">Xem đội hình liên quan ↗</a></article>').join("");
-}
-
-function renderPatchOverview() {
-  getView().innerHTML = '<section class="subview utility-route tips-route">' +
-    seasonHeading("Bản cập nhật " + livePatch.version,"Nhạc Hội Muôn Màu · Máy chủ chính thức · Đối chiếu " + livePatch.date,unitId("Gwen")) +
-    '<div class="guide-chapters"><section class="guide-chapter" id="ban-va-sap-toi"><h3>' +
-    esc(announcedPatch.version) + ' · Đã công bố ngày ' + esc(announcedPatch.date) + '</h3><div class="guide-tips">' +
-    '<article class="guide-tip"><p>Riot đã công bố các thay đổi bên dưới. Cẩm nang dùng dữ liệu ' + esc(livePatch.version) +
-    ' trong lúc chờ xác nhận bản cân bằng mới trên máy chủ.</p><a class="tip-related" href="' + esc(livePatch.source) +
-    '" target="_blank" rel="noopener">Xem thông báo Riot ↗</a></article>' +
-    patchChangeCards(announcedPatch.balance) + '<article class="guide-tip"><h4>Sửa lỗi dự kiến</h4><ul class="patch-fixes">' +
-    announcedPatch.fixes.map(note => '<li>' + esc(note) + '</li>').join("") + '</ul></article></div></section>' +
-    '<section class="guide-chapter"><h3>Cân bằng ' + esc(livePatch.version) + '</h3><div class="guide-tips">' +
-    patchChangeCards(livePatch.balance) +
-    '</div></section><section class="guide-chapter"><h3>Sửa lỗi trong trận</h3><div class="guide-tips"><article class="guide-tip">' +
-    '<ul class="patch-fixes">' + livePatch.fixes.map(note => '<li>' + esc(note) + '</li>').join("") + '</ul>' +
-    '<a class="tip-related" href="' + esc(livePatch.source) + '" target="_blank" rel="noopener">Ghi chú chính thức của Riot ↗</a>' +
-    '</article></div></section><section class="guide-chapter"><h3>Điểm mới khi ra mắt mùa 19</h3><div class="guide-tips">' +
-    '<article class="guide-tip"><h4>Mở khóa tướng</h4>' +
-    '<p>Trong số 94 tướng, 32 tướng có điều kiện mở khóa. Hoàn thành nhiệm vụ trong trận để gặp tướng đó ở lượt làm mới cửa hàng kế tiếp.</p>' +
-    '<a class="tip-related" href="#mo-khoa">Xem điều kiện mở tướng ↗</a></article>' +
-    '<article class="guide-tip"><h4>Nhiệm Vụ Kim Cương</h4>' +
-    '<p>Một số Lõi Nâng Cấp giao nhiệm vụ riêng cho tộc/hệ. Hoàn thành nhiệm vụ để mở mốc Kim Cương tương ứng.</p>' +
-    '<a class="tip-related" href="#tra-cuu/mon/augment">Tra lõi nâng cấp ↗</a></article>' +
-    '<article class="guide-tip"><h4>Đội hình phối nhạc</h4>' +
-    '<p>Nhạc nền thay đổi theo đội hình trên sân. K/DA, Pentakill, Heartsteel và True Damage trở lại cùng dàn tướng và cơ chế của mùa mới.</p>' +
-    '<a class="tip-related" href="#doi-hinh">Xem đội hình mùa 19 ↗</a></article>' +
-    '<article class="guide-tip"><h4>Dữ liệu trong cẩm nang</h4>' +
-    '<p>Cặp Đôi Hoàn Cảnh tăng chỉ số từ 25 lên 30 ở bản ra mắt. Từ cấp 7 lên cấp 8 cần 60 XP. Các bài đã kiểm tra lại có ghi nguồn và phạm vi thống kê trong mục Nguồn &amp; tier.</p>' +
-    '<a class="tip-related" href="#doi-hinh/double-trouble-flex">Xem bài Cặp Đôi Hoàn Cảnh ↗</a> · ' +
-    '<a class="tip-related" href="https://www.datatft.com/explorer" target="_blank" rel="noopener">Đối chiếu trên DataTFT Explorer ↗</a>' +
-    '</article></div></section></div></section>';
-}
-
 function renderTips() {
   const chapters = [
     {slug:"dau-tran",label:"Đầu trận",ids:[1,4]},
@@ -899,7 +871,7 @@ function route() {
     renderUnlock(segments[1] === "smeech");
   }
   if (page === "meo") renderTips();
-  if (page === "ban-va") renderPatchOverview();
+  if (page === "ban-va") renderPatchView(segments[1]);
   syncSiteNav(segments);
   if (categoryFocused) $("[data-gear-tab][aria-current]")?.focus({preventScroll:true});
   const heading = getView().querySelector("h2");
@@ -1095,6 +1067,10 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog || (link && link.hash === location.hash)) dialog.close();
 });
 window.addEventListener("hashchange",route);
+document.querySelectorAll("[data-patch-label]").forEach(label => {
+  label.textContent = "Live " + livePatch.version;
+});
+document.querySelector("[data-patch-date]").textContent = livePatch.date;
 route();
 
 

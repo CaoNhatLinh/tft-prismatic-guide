@@ -1,50 +1,123 @@
 "use strict";
 
 const livePatch = {
-  version: "19.1b",
-  date: "08/12/2026",
-  source: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
-  balance: [
-    ["Kayle", "Sát thương phép cộng thêm mỗi kiếm ở 1★/2★ tăng từ 42/63% lên 45/68% SMPT.", "pentakill"],
-    ["Yone", "Tỉ lệ nhát chém vào mục tiêu chính tăng từ 50% lên 60%. Hệ số nhát nhỏ tăng từ 40/60% lên 42/63% và cú kết liễu tăng từ 185/280% lên 200/300% ở 1★/2★.", "heartsteel-flex"],
-    ["Ahri", "Mỗi ngọn lửa hồ ly ở 1★/2★ giảm từ 28/42% xuống 27/40% SMPT.", "choreographer-ahri"],
-    ["Seraphine", "Hệ số sát thương kỹ năng ở 3★ giảm từ 1.240% xuống 1.160% SMPT.", "hyperpop-reroll"],
-    ["Sona", "Năng lượng tối đa tăng từ 220 lên 240. Năng lượng hồi mỗi nhịp nội tại 3 giây giảm từ 30 xuống 22.", "im-a-dj"],
-    ["Collab", "Phần thưởng ở giai đoạn 3–5 giảm giá trị. Ở giai đoạn 3–4, xác suất nhận tướng 3 vàng cũng giảm.", "good-collab-karthus"],
-  ],
-  fixes: [
-    "Bản sửa lỗi 07/12 xử lý giật hình do ghi log và trao bù phần thưởng trong bộ theo dõi Ionic Spark.",
-    "Smeech dùng sát thương vòng theo giá trị dự kiến và hiển thị đúng trên mô tả. Nunu thôi gây sát thương lên nhạc cụ của Baron.",
-    "Nhiệm vụ mở Lee Sin tính cả giao tranh với đội hình bóng. Sửa thứ hạng khi bị loại bởi nhiệm vụ Cổ Phong và lỗi tướng bất tử trong Cặp Đôi Hoàn Hảo.",
-    "Nội tại Thresh áp dụng Mê Hoặc đúng lên mục tiêu.",
-    "Locke và Briar bỏ qua mục tiêu không thể bị chỉ định bằng đòn đánh. Locke gây đúng sát thương kỹ năng khi đứng trong tầm.",
-    "Tượng Quỷ nhận hiệu ứng của lõi Deathbringer ngay cả khi người chơi bật Rock trước lúc chọn lõi.",
-    "Sửa hiệu ứng đòn cường hóa của Vayne, hoạt ảnh ma sương khi bị choáng và hiệu ứng đồ họa trên một số sân đấu.",
-  ]
-};
-
-const announcedPatch = {
   version: "19.1c",
-  date: "08/12/2026",
-  balance: [
-    ["K/DA và Illbeats", "K/DA mốc 3★ giảm ưu đãi năng lượng từ 10% xuống 8%. Illbeats mốc 3 tăng từ 15 lên 16 decibel, còn thưởng cường hóa ở mốc 4 giảm từ 65% xuống 50%.", "illbeats-draven"],
-    ["Ionic Spark và Pentakill", "5 Ionic Spark tăng SMCK/SMPT từ 22% lên 25%. SMCK/SMPT của Pentakill ở mốc 3/5/7 đổi từ 15/30/35% thành 15/35/40%.", "pentakill"],
-    ["Illaoi và Kai’Sa", "Illaoi nhận 3 Danh Vọng mỗi lần tung chiêu thay vì 2 và cần 175 thay vì 185. Kỹ năng Kai’Sa tăng từ 33/50/80% lên 35/53/85% SMCK.", "trickshot-draven"],
-    ["Garen và Vayne", "Lá chắn từ Synthwave của Garen giảm từ 50% xuống 40% lượng hồi máu và lá chắn đã nhận, thời gian từ 6 xuống 4 giây. Giảm sát thương của Vayne từ 50% xuống 40%.", "academy-vayne-juggernauts"],
-    ["Ngộ Không và Yone", "Ngộ Không hồi 400/500% SMPT ở 1★/2★, từ 375/450%. Đòn kết liễu của Yone tăng từ 200/300% lên 235/350% SMCK hoặc SMPT, xuyên giáp từ Heartsteel tăng từ 25% lên 30%.", "gu-feng"],
-    ["Akali True Damage, Gwen và Aphelios", "Akali tăng hệ số đơn mục tiêu từ 520/780% lên 550/835% SMPT, chống chịu khi dùng chiêu từ 25% lên 30%. Gwen tăng hệ số sát thương chia đều từ 830/1300% lên 870/1375% SMPT. Aphelios thêm 10 năng lượng đầu và sát thương Luân Xa tăng lên 9/14% SMCK.", "true-damage"],
-    ["Lee Sin và Mordekaiser", "Lee Sin thêm 100 máu, sát thương cơ bản tăng lên 200/320% SMCK và hệ số đòn thứ ba giảm còn 225% sát thương cơ bản. Mordekaiser thêm 50 máu, sát thương nện tăng lên 315/500% SMPT.", "jazz-kayle"],
-    ["Smeech, Twisted Fate và Zeri", "Sát thương diện rộng của Smeech giảm từ 315/475% xuống 225/350% SMCK và đơn mục tiêu giảm từ 215/325% xuống 200/300%. Hai mốc thưởng tứ quý của TF giảm từ 8 xuống 6 vàng và từ hai tướng 4 vàng xuống một tướng 4 vàng cùng một tướng 3 vàng. Xuyên giáp của kỹ năng Zeri giảm từ 40% xuống 35%.", "zeri-fast-9"],
-    ["Lõi và nhiệm vụ", "Lõi Cứu Hộ Sẵn Sàng giảm SMCK mỗi giây từ 12% xuống 9%. Heartsteel Kim Cương trong xếp hạng thường yêu cầu chống chịu 130.000, gây 125.000 sát thương vật lý hoặc 75.000 sát thương phép theo nhiệm vụ được chọn. Cặp Đôi Hoàn Hảo đổi ngưỡng chống chịu từ 300.000 xuống 185.000 và sát thương phép từ 50.000 lên 100.000.", "heartsteel-flex"],
-    ["Tạo tác và ấn", "Tỷ lệ rơi vàng của Đại Bác Hải Tặc giảm từ 33% xuống 25%. Ấn Phi Thường cần 15 thay vì 10 năng lượng đã dùng để cộng mỗi 1% máu.", "malzahar-reroll-3"],
+  released: "08/12/2026",
+  date: "09/12/2026",
+  source: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+  metaVersion: "19.1b",
+  next: {
+    version: "19.2",
+    date: "16/12/2026",
+    source: "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
+  },
+  changes: [
+    {id:"da_illaoi19",type:"unit",direction:"buff",changes:[
+      ["Danh Vọng cơ bản mỗi lần tung chiêu", "2", "3"],
+      ["Danh Vọng để đạt Bạch Kim", "185", "175"],
+    ]},
+    {id:"da_kaisa19",type:"unit",direction:"buff",changes:[
+      ["Hệ số sát thương kỹ năng 1★ / 2★ / 3★", "33 / 50 / 80% SMCK", "35 / 53 / 85% SMCK"],
+    ]},
+    {id:"da_garen19",type:"unit",direction:"nerf",changes:[
+      ["Tỷ lệ hồi máu và lá chắn chuyển thành lá chắn Synthwave", "50%", "40%"],
+      ["Thời gian giữ lá chắn Synthwave", "6 giây", "4 giây"],
+    ]},
+    {id:"da_vayne19",type:"unit",direction:"nerf",changes:[
+      ["Giảm sát thương khi nhào lộn", "50%", "40%"],
+    ]},
+    {id:"da_wukong19",type:"unit",direction:"buff",changes:[
+      ["Hệ số hồi máu 1★ / 2★", "375 / 450% SMPT", "400 / 500% SMPT"],
+    ]},
+    {id:"da_yone19",type:"unit",direction:"buff",changes:[
+      ["Sát thương đòn kết liễu 1★ / 2★", "200 / 300% SMCK hoặc SMPT", "235 / 350% SMCK hoặc SMPT"],
+      ["Xuyên giáp khi là tướng được chọn của Heartsteel", "25%", "30%"],
+    ]},
+    {id:"da_akali_truedamage19",type:"unit",direction:"buff",changes:[
+      ["Sát thương đơn mục tiêu 1★ / 2★", "520 / 780% SMPT", "550 / 835% SMPT"],
+      ["Chống chịu khi tung chiêu", "25%", "30%"],
+    ]},
+    {id:"da_aphelios19",type:"unit",direction:"buff",changes:[
+      ["Năng lượng đầu / tối đa", "40 / 180", "50 / 180"],
+      ["Sát thương phi luân 1★ / 2★", "8 / 12% SMCK", "9 / 14% SMCK"],
+    ]},
+    {id:"da_gwen19",type:"unit",direction:"buff",changes:[
+      ["Sát thương kỹ năng chia đều 1★ / 2★", "830 / 1.300% SMPT", "870 / 1.375% SMPT"],
+    ]},
+    {id:"da_leesin19",type:"unit",direction:"adjust",changes:[
+      ["Máu cơ bản", "1.200", "1.300", "buff"],
+      ["Sát thương cơ bản của kỹ năng 1★ / 2★", "175 / 280% SMCK", "200 / 320% SMCK", "buff"],
+      ["Hệ số sát thương của đòn thứ ba", "250% sát thương cơ bản", "225% sát thương cơ bản", "nerf"],
+    ]},
+    {id:"da_mordekaiser19",type:"unit",direction:"buff",changes:[
+      ["Máu cơ bản", "1.200", "1.250"],
+      ["Sát thương cú nện 1★ / 2★", "300 / 480% SMPT", "315 / 500% SMPT"],
+    ]},
+    {id:"da_smeech19",type:"unit",direction:"nerf",changes:[
+      ["Sát thương diện rộng 1★ / 2★", "315 / 475% SMCK", "225 / 350% SMCK"],
+      ["Sát thương đơn mục tiêu 1★ / 2★", "215 / 325% SMCK", "200 / 300% SMCK"],
+    ]},
+    {id:"da_twistedfate19",type:"unit",direction:"nerf",changes:[
+      ["Thưởng tứ quý trả tướng", "2 tướng 4 vàng", "1 tướng 4 vàng + 1 tướng 3 vàng"],
+      ["Thưởng tứ quý trả vàng", "8 vàng", "6 vàng"],
+    ]},
+    {id:"da_zeri19",type:"unit",direction:"nerf",changes:[
+      ["Xuyên giáp của kỹ năng", "40%", "35%"],
+    ]},
+    {name:"Illbeats",type:"trait",direction:"adjust",changes:[
+      ["Decibel ở mốc 3", "15", "16", "buff"],
+      ["Cường hóa hiệu ứng mốc 4", "65%", "50%", "nerf"],
+    ]},
+    {name:"Ionic Spark",type:"trait",direction:"buff",changes:[
+      ["SMCK và SMPT ở mốc 5", "22%", "25%"],
+    ]},
+    {name:"K/DA",type:"trait",direction:"nerf",changes:[
+      ["Giảm năng lượng cần dùng ở mốc tổng 3★", "10%", "8%"],
+    ]},
+    {name:"Pentakill",type:"trait",direction:"buff",changes:[
+      ["SMCK và SMPT ở mốc 5", "30%", "35%"],
+      ["SMCK và SMPT ở mốc 7", "35%", "40%"],
+    ]},
+    {id:"da_artifact_goldcollector",type:"item",direction:"nerf",changes:[
+      ["Xác suất rơi 1 vàng khi hành quyết tướng", "33%", "25%"],
+    ]},
+    {id:"tft_emblem_changeme",type:"item",direction:"nerf",changes:[
+      ["Năng lượng đã dùng để nhận 1% máu tối đa", "10", "15"],
+    ]},
+    {id:"da_renekton19_heroaugment2",type:"augment",direction:"nerf",changes:[
+      ["SMCK Renekton nhận mỗi giây từ nội tại", "12%", "9%"],
+    ]},
+    {id:"da_19_heartsteelprismatictour3",type:"augment",direction:"adjust",changes:[
+      ["Xếp hạng · Chặn sát thương", "150.000", "130.000", "buff"],
+      ["Xếp hạng · Gây sát thương vật lý", "175.000", "125.000", "buff"],
+      ["Xếp hạng · Gây sát thương phép", "100.000", "75.000", "buff"],
+      ["Cặp Đôi Hoàn Hảo · Chặn sát thương", "300.000", "185.000", "buff"],
+      ["Cặp Đôi Hoàn Hảo · Gây sát thương phép", "50.000", "100.000", "nerf"],
+    ]},
   ],
   fixes: [
-    "Sona của đội hình bóng tung chiêu đúng. Thần Búa Tiến Công không bị nhạc cụ Beach Pop làm mất hiệu lực.",
-    "Olaf bị hạ vẫn kích hoạt quỷ Pentakill của đối thủ. Không bán được tinh linh Bard giữa lúc bay.",
-    "Đồng đội Cặp Đôi Hoàn Hảo không còn mở hộ Aphelios.",
-    "Quyền Năng Khổng Lồ Ánh Sáng cộng đúng 30% máu khi đủ cộng dồn. Móng Vuốt Sterak Ánh Sáng suy giảm trong 6 giây.",
-    "Sửa chọn mục tiêu của Pháo Xương Cá, vị trí sau kỹ năng K’Sante và lỗi nhận cùng lúc cả hai hiệu ứng Mad Scientists.",
+    "Sona ở đội hình bóng tung chiêu đúng. Thần Búa Tiến Công giữ hiệu lực khi nhạc cụ Beach Pop kích hoạt.",
+    "Olaf bị hạ vẫn kích hoạt quỷ Pentakill của đối thủ. Tinh linh Bard chỉ có thể bán sau khi đáp xuống.",
+    "Mỗi người chơi phải tự hoàn thành nhiệm vụ mở Aphelios trong Cặp Đôi Hoàn Hảo.",
+    "Quyền Năng Khổng Lồ Ánh Sáng cộng đúng 30% máu khi đủ cộng dồn. Lá chắn Móng Vuốt Sterak Ánh Sáng giảm dần trong 6 giây.",
+    "Sửa cách Pháo Xương Cá chọn mục tiêu và lỗi lệch ô khi K’Sante bị khiêu khích lúc tung chiêu. Lõi Mad Scientists chỉ áp dụng một trong hai hiệu ứng lên cùng một tướng.",
   ],
+  previous: {
+    version: "19.1b",
+    changes: [
+      ["Kayle", "Sát thương phép mỗi kiếm ở 1★ / 2★ tăng từ 42 / 63% lên 45 / 68% SMPT."],
+      ["Yone", "Tỷ lệ nhát chém vào mục tiêu chính tăng từ 50% lên 60%. Hệ số nhát nhỏ ở 1★ / 2★ tăng từ 40 / 60% lên 42 / 63%. Bản 19.1c tăng tiếp hệ số kết liễu."],
+      ["Ahri", "Sát thương mỗi ngọn lửa ở 1★ / 2★ giảm từ 28 / 42% xuống 27 / 40% SMPT."],
+      ["Seraphine", "Hệ số sát thương kỹ năng 3★ giảm từ 1.240% xuống 1.160% SMPT."],
+      ["Sona", "Năng lượng tối đa tăng từ 220 lên 240. Năng lượng hồi mỗi nhịp K/DA 3 giây giảm từ 30 xuống 22."],
+      ["Collab", "Giảm giá trị quà ở giai đoạn 3, 4 và 5. Giảm thêm xác suất nhận tướng 3 vàng ở giai đoạn 3 và 4."],
+    ],
+    fixes: [
+      "Bản sửa lỗi 07/12 xử lý giật hình do ghi log và trao bù phần thưởng trong bộ theo dõi Ionic Spark.",
+      "Điều kiện mở Lee Sin tính cả giao tranh với đội hình bóng. Sửa tính thứ hạng khi bị loại bởi nhiệm vụ Cổ Phong và lỗi tướng bất tử trong Cặp Đôi Hoàn Hảo.",
+      "Locke và Briar bỏ qua mục tiêu không thể bị chọn bằng đòn đánh. Locke gây đúng sát thương kỹ năng kể cả khi đứng sẵn trong tầm.",
+    ],
+  },
 };
 
 const dataTftSource = {

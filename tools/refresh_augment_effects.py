@@ -116,6 +116,14 @@ def build(payload):
         if len(candidates) != 1:
             raise ValueError(f"{local_id}: expected one source for {title}, found {len(candidates)}")
         by_id[local_id] = effect_text(candidates[0])
+    if meta["release"] == "rls-19.1.0.6056524.Set19.Shipping.pbe":
+        # Riot 19.1c lists live balance details missing from the Vietnamese export.
+        by_id["da_renekton19_heroaugment2"] += "\nNội tại cho Renekton 9% SMCK mỗi giây."
+        heartsteel = ("\nNgưỡng nhiệm vụ xếp hạng: chặn 130.000 sát thương, gây 125.000 sát thương vật lý "
+                      "hoặc 75.000 sát thương phép, tùy nhiệm vụ được chọn. Trong Cặp Đôi Hoàn Hảo, "
+                      "hai ngưỡng thay đổi là chặn 185.000 sát thương hoặc gây 100.000 sát thương phép.")
+        for local_id in ("da_19_heartsteelprismatictour3", "da_19_heartsteelprismatictourplus3"):
+            by_id[local_id] += heartsteel
     return {"source": SOURCE, "locale": "vi_VN", "build": meta["release"],
             "generated": meta["generated"], "byId": by_id}
 

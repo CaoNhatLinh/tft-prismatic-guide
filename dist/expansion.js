@@ -167,4 +167,27 @@ window.PLAYBOOK.extra.push(
 );
 
 Object.assign(window.TFT_DATA.items, {"DA_SteadfastHeart": {"name": "Steadfast Heart", "image": "assets/items/da_steadfastheart.jpg"}, "DA_GiantSlayer": {"name": "Giant Slayer", "image": "assets/items/da_giantslayer.jpg"}, "DA_Quicksilver": {"name": "Quicksilver", "image": "assets/items/da_quicksilver.jpg"}, "DA_Artifact_StatikkShiv": {"name": "Statikk Shiv", "image": "assets/items/da_artifact_statikkshiv.jpg"}, "DA_Artifact_RapidFirecannon": {"name": "Rapid Firecannon", "image": "assets/items/da_artifact_rapidfirecannon.jpg"}});
+// La Casita publication 1123. Each selected guide's main roster matches the local board.
+window.PLAYBOOK.tierReviews ||= {};
+for (const [id,title,tier] of [
+  ["classic-vladimir","Jazz Vlad Max Cap","A"],
+  ["rb-jazz-mel-locke-duo","ALiocke","B"],
+  ["full-tanky-malzahar","Full Tanky Malzahar","B"],
+  ["juggernaut-graves","Juggernaut Graves","B"],
+  ["jhin-on-the-beach","Jhin on the Beach","B"],
+  ["juggernatu-is-back","Juggernaut Yummi","B"],
+  ["legendary-nidalee-flex","AP Fast 9","B"],
+  ["legendary-aphelios","Legendary Aphelios","A"],
+  ["camille","Good Collab Camille","D"],
+  ["illbeats-ashe","Illbeats Ashe","C"],
+  ["not-solo-evelynn","Not-So-Solo Evelynn","D"],
+  ["i-love-u-yunara","I LOVE U-NARA","D"],
+]) {
+  (window.PLAYBOOK.tierReviews[id] ||= []).push({
+    kind:"casita",name:"La Casita",patch:"19.1c",tier,title,
+    updated:"2026-12-08T18:17:06.699Z",
+    url:"https://lacasitadeltft.com/en/tierlist/comps/19/" + id,
+  });
+}
+
 window.PLAYBOOK.tankIds = ["da_alistar19", "da_amumu19", "da_annie19", "da_braum19", "da_drmundo19", "da_ekko19", "da_elise19", "da_galio19", "da_garen19", "da_gragas19", "da_illaoi19", "da_kobuko19", "da_ksante19", "da_leona19", "da_lillia19", "da_nasus19", "da_rell19", "da_renekton19", "da_sett19", "da_shyvana19", "da_swain19", "da_taric19", "da_thresh19", "da_tibbers19", "da_wukong19", "da_yorick19", "da_zac19"];
