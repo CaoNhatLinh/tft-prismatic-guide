@@ -34,13 +34,16 @@ function compBoardPicker(comp) {
       '. Thêm ' + esc(names(added)) + '.</p>' + (extra ? '<p>' + esc(extra) + '</p>' : '') +
       '<p>Sau khi mua Smeech, bày lại các cặp ở bàn cấp 9. Nếu muốn dùng Smeech, có thể đặt hắn vào ô bổ sung của cấp 9.</p>';
   }
-  return '<div class="sheet-board-picker"><div role="group" aria-label="Chọn cặp tank và chủ lực">' +
-    comp.boards.map(board => '<button type="button" data-comp-board="' + esc(board.key) +
-      '" aria-pressed="' + (board.key === comp.selectedBoard) + '">' + esc(board.label) + '</button>').join("") +
-    '</div><div class="sheet-stage-picker" role="group" aria-label="Chọn giai đoạn bàn đấu">' +
+  return '<div class="sheet-board-picker"><div class="sheet-pair-picker" role="group" aria-label="Chọn cặp tank và chủ lực">' +
+    comp.boards.map(board => {
+      const lead = board.carries[0] || board.roster[0].unit;
+      return '<button type="button" data-comp-board="' + esc(board.key) +
+        '" aria-pressed="' + (board.key === comp.selectedBoard) + '"' + sheetHintAttributes(board.label) + '>' +
+        portrait(lead,24) + '<span>' + esc(board.label) + '</span></button>';
+    }).join("") + '</div><div class="sheet-stage-picker" role="group" aria-label="Chọn giai đoạn bàn đấu">' +
     stages.map(([stage,label]) => '<button type="button" data-comp-stage="' + stage +
       '" aria-pressed="' + (stage === comp.selectedStage) + '">' + label + '</button>').join("") +
-    '</div>' + note + '</div>';
+    '</div><div class="sheet-stage-note">' + note + '</div></div>';
 }
 
 function tacticalCompBoard(comp, goals, emblems) {

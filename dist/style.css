@@ -173,13 +173,13 @@ h4{font-size:.88rem;line-height:1.4;font-weight:750}
 .tip-grid article p{color:var(--muted);margin-top:8px;font-size:.87rem}
 dialog{border:1px solid #747594;background:#12182d;color:var(--ink);padding:0;width:min(100% - 32px,1140px);max-height:calc(100dvh - 32px);box-shadow:0 22px 90px #040615b0}
 dialog::backdrop{background:#080610bb;backdrop-filter:blur(4px)}
-#detail-body{display:flex;flex-direction:column;max-height:calc(100dvh - 38px)}
+#detail-body{display:flex;flex-direction:column;min-width:0}
 .detail-head{display:flex;align-items:center;gap:12px;padding:15px 20px;background:linear-gradient(112deg,#392649,#242847 61%,#18394a);border-bottom:1px solid #636288;flex:none}
 .detail-head .eyebrow{font-size:.72rem;letter-spacing:.09em;margin-bottom:4px}
 .detail-head h2{font-size:clamp(1.3rem,4vw,1.95rem)}
 .detail-tools{display:flex;gap:5px;align-items:center;margin-left:auto}
 .close{font-size:1.6rem;min-height:36px;width:36px;padding:0}
-.detail-scroll{overflow:auto;overscroll-behavior:contain;padding:18px 20px 22px;scrollbar-color:#626481 #151a30}
+.detail-scroll{padding:18px 20px 22px;scrollbar-color:#626481 #151a30}
 .detail-intro{font-size:.91rem;margin-bottom:14px}
 .detail-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
 .detail-grid>section{min-width:0}

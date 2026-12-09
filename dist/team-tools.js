@@ -108,7 +108,8 @@ function renderTeamBuilder(mode) {
     teamSelect("jazz",collabMode ? "Jazz khi xoay" : "Mốc Jazz",collabMode ? jazzLevels : [[0,"Tùy bàn"],...jazzLevels]) +
     teamSelect("kdaStars","Sao mỗi tướng K/DA",[[1,"1★"],[2,"2★"],[3,"3★"]]) +
     teamSelect("unlock","Tướng mở khóa",[["any","Tất cả"],["available","Có sẵn"],["locked","Cần mở"]]) +
-    '</div><div class="team-slot-options">' + check("shield","Giáp Chiến Thuật +1 ô") + check("crown","Vương Miện +1 ô") + '</div></section>' +
+    '</div><div class="team-slot-options">' + check("shield","Giáp Chiến Thuật +1 ô") + check("crown","Vương Miện +1 ô") +
+    (mode === "smeech" ? smeechGuFengToggle("solver") : "") + '</div></section>' +
     '<div class="team-box team-emblem-box"><h3>Ấn đang cầm <small data-team-emblem-count>' + teamDraft.emblems.length +
     ' / 3</small></h3><div class="team-emblems">' + teamEmblemsMarkup() + '</div>' +
     '<div class="team-options team-force">' + teamSelect("forceTrait","Ép một mốc hệ",[["","Tùy bàn"],...Object.keys(traits)
@@ -126,6 +127,7 @@ function renderTeamBuilder(mode) {
     (mode === "rank" ? '<a class="text-link" href="#tra-cuu/phan-thuong/trait-ladder">Xem quà theo mốc ↗</a>' : '') +
     '</div></form>' +
     '<section id="team-results" aria-label="Phương án ghép đội"></section></section>';
+  if (mode === "smeech" && teamDraft.solved?.allowGuFeng !== smeechAllowGuFeng) teamDraft.boards = [];
   if (teamDraft.boards.length) showTeamResults(teamDraft.boards,teamDraft.solved);
 }
 
@@ -154,11 +156,13 @@ function closeTeamSuggestions(input) {
 
 function showTeamSuggestions(input) {
   const list = document.getElementById(input.getAttribute("aria-controls"));
-  const group = teamDraft.picks[input.dataset.teamUnit];
+  const picker = input.dataset.teamUnit;
+  const group = teamDraft.picks[picker];
   const query = input.value.split(/[,\n]/).at(-1).trim();
   const exact = teamSearchUnit(query);
   const key = teamSearchKey(query);
-  const options = unitList.filter(id => !group.includes(id)).map(id => {
+  const filterGuFeng = teamDraft.mode === "smeech" && !smeechAllowGuFeng && picker !== "banned";
+  const options = unitList.filter(id => !group.includes(id) && (!filterGuFeng || !isSmeechGuFengUnit(id))).map(id => {
     const label = teamSearchKey(unitLabel(id));
     const name = teamSearchKey(units[id].name);
     const score = id === exact ? 3 : label.startsWith(key) || name.startsWith(key) ? 2 :
@@ -210,7 +214,8 @@ function teamSolverInput(opts) {
   const traitsList = Object.entries(traits).filter(([,trait]) => trait.levels[0])
     .map(([id,trait]) => ({id,levels:[...new Set(trait.levels)].sort((a,b) => a - b),unique:trait.tags.includes("unique")}));
   const legal = new Set(traitsList.map(trait => trait.id));
-  const roster = unitList.map(id => {
+  const filterGuFeng = teamDraft.mode === "smeech" && !smeechAllowGuFeng;
+  const roster = unitList.filter(id => !filterGuFeng || !isSmeechGuFengUnit(id)).map(id => {
     const unit = units[id];
     const role = window.TFT_REFERENCE.roles[id] || "";
     return {id, traits:unit.traits.filter(trait => legal.has(trait)), cost:unit.cost, locked:Boolean(unit.unlock),
@@ -219,6 +224,7 @@ function teamSolverInput(opts) {
   });
   return {
     units:roster, traits:traitsList, ...teamDraft.picks, emblems:teamDraft.emblems, mode:teamDraft.mode,
+    allowGuFeng:!filterGuFeng,
     level:opts.level, slots:opts.level + Number(opts.crown) + Number(opts.shield), kdaStars:opts.kdaStars,
     tankMin:Math.max(Number(collabMode),opts.tankMin), damageMin:Math.max(Number(collabMode),opts.damageMin), unlock:opts.unlock,
     costs:[[opts.min3,opts.max3],[opts.min4,opts.max4],[opts.min5,opts.max5]],
@@ -229,9 +235,6 @@ function teamSolverInput(opts) {
 }
 
 function runTeamSolver(form) {
-  for (const input of [...form.querySelectorAll("[data-team-unit]")]) if (!addTeamPicks(input)) return;
-  const opts = teamInput(form);
-  const input = teamSolverInput(opts);
   const token = ++teamRun;
   teamWorker?.terminate();
   teamDraft.boards = [];
@@ -239,6 +242,18 @@ function runTeamSolver(form) {
   teamDraft.activeLevel = null;
   $("#team-results").innerHTML = "";
   const submit = form.querySelector("[type=submit]");
+  submit.disabled = false;
+  for (const input of [...form.querySelectorAll("[data-team-unit]")]) if (!addTeamPicks(input)) return;
+  const opts = teamInput(form);
+  const input = teamSolverInput(opts);
+  if (input.mode === "smeech" && !smeechAllowGuFeng && [...input.carry,...input.required].some(isSmeechGuFengUnit)) {
+    teamMessage("Bỏ tướng Cổ Phong khỏi nhóm Chủ lực hoặc Bắt buộc có, hoặc bật lại tùy chọn.");
+    return;
+  }
+  if (input.mode === "smeech" && !smeechAllowGuFeng && input.force.trait === traitId("Gu Feng")) {
+    teamMessage("Chọn mốc hệ khác hoặc bật lại tùy chọn tướng Cổ Phong.");
+    return;
+  }
   submit.disabled = true;
   teamMessage("Đang thử các đội hình…");
   const finish = ({boards = [],pivot,sona,progressions,error}) => {
@@ -434,6 +449,11 @@ document.addEventListener("keydown",event => {
 document.addEventListener("change",event => {
   const input = event.target;
   if (!(input instanceof HTMLElement) || input.closest("#team-builder-form") === null) return;
+  if (input.dataset.smeechGuFeng === "solver") {
+    const submit = input.form.querySelector("[type=submit]");
+    if (submit.disabled || teamDraft.boards.length) runTeamSolver(input.form);
+    return;
+  }
   if (input.name === "forceTrait") {
     const options = teamInput(input.form);
     options.forceLevel = traits[options.forceTrait]?.levels[0] || 0;

@@ -8,7 +8,7 @@ const loadoutParts = {
 
 function loadoutIcon(record) {
   const label = displayOption(record.kind,record.name);
-  return '<a class="kit-icon" href="' + itemRoute(record) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+  return '<a class="kit-icon" href="' + itemRoute(record) + '" aria-label="' + esc(label) + '"' + sheetHintItemAttributes(record) + '>' +
     optionImage(record,34) + '</a>';
 }
 
@@ -41,7 +41,8 @@ function loadoutRows(comp, member) {
   const board = member.items.map(key => referenceForBoardItem(key) || buildRecord(key.toLowerCase())).filter(Boolean);
   if (emblem && !board.includes(emblem)) board.push(emblem);
   if (source) {
-    for (const [mode,slotIds] of Object.entries(source)) {
+    const priority = mode => mode === "board" ? 0 : mode === "bis" ? 1 : 2;
+    for (const [mode,slotIds] of Object.entries(source).sort(([a],[b]) => priority(a) - priority(b))) {
       const slots = slotIds.map(ids => ids.map(buildRecord).filter(Boolean));
       if (slots.some(slot => !slot.length)) continue;
       const label = mode === "board" ? "Bộ chuẩn" : mode === "bis" ? "Trấn phái" : "Bộ thay thế " + mode.slice(3);
@@ -62,24 +63,26 @@ function loadoutRows(comp, member) {
 
 function loadoutBuild(row) {
   const flex = row.slots.filter(slot => slot.length > 1);
-  return '<div class="kit-build"><h5>' + esc(row.label) + '</h5><div class="kit-icons">' +
-    row.slots.map(slot => buildSlotIcon(slot[0])).join("") + '</div>' +
-    (flex.length ? '<details class="kit-flex"><summary>Đổi món</summary>' + flex.map(slot =>
-      '<div class="kit-flex-row"><span>' + esc(displayOption(slot[0].kind,slot[0].name)) + '</span><div class="kit-icons">' +
+  return '<div class="kit-build"><div class="kit-build-row"><h5>' + esc(row.label) + '</h5><div class="kit-icons">' +
+    row.slots.map(slot => buildSlotIcon(slot[0])).join("") + '</div></div>' +
+    (flex.length ? '<details class="kit-flex"><summary>Món thay thế</summary>' + flex.map(slot =>
+      '<div class="kit-flex-row">' + buildSlotIcon(slot[0]) + '<span aria-hidden="true">→</span><div class="kit-icons">' +
       slot.slice(1).map(buildSlotIcon).join("") + '</div></div>').join("") + '</details>' : '') + '</div>';
 }
 
-function loadoutChampion(comp, id) {
-  const unit = units[id], name = unitLabel(id);
+function loadoutChampion(comp,id) {
+  const unit = units[id];
+  const name = unitLabel(id);
   const member = comp.roster.find(row => row.unit === id);
   const rows = loadoutRows(comp,member);
   const swaps = !compLoadoutSources[comp.id]?.units[id] && (member.items.length ? compItemSwaps(id,member.items) : unitLoadouts.get(id)?.alternatives);
   const tags = unit.traits.map(traitName).join(" · ");
-  return '<div class="kit-champion cost-' + unit.cost + '"><a class="kit-hero" href="' + unitRoute(id) + '" aria-label="Xem hồ sơ ' + esc(name) + '">' +
+  return '<div class="kit-champion cost-' + unit.cost + '"><a class="kit-hero" href="' + unitRoute(id) +
+    '" aria-label="Xem hồ sơ ' + esc(name) + '">' +
     '<img src="' + esc(splashPath(id)) + '" alt="" width="900" height="400"><span class="kit-caption"><small>' + esc(tags) +
     '</small><strong>' + esc(name) + '</strong><span class="kit-cost">' + unit.cost + ' vàng</span></span></a>' +
     (rows.length ? '<div class="kit-builds">' + rows.slice(0,2).map(loadoutBuild).join("") + '</div>' : '') +
-    (rows.length > 2 ? '<details class="kit-variants"><summary>Các bộ khác (' + (rows.length - 2) + ')</summary><div class="kit-builds">' +
+    (rows.length > 2 ? '<details class="kit-variants"><summary>Bộ đồ khác (' + (rows.length - 2) + ')</summary><div class="kit-builds">' +
       rows.slice(2).map(loadoutBuild).join("") + '</div></details>' : '') +
     (swaps?.length ? '<details class="kit-variants"><summary>Nếu thiếu đồ</summary><ul class="kit-swap-list">' +
       swaps.map(({record,note}) => '<li>' + loadoutIcon(record) + '<span><b>' + esc(displayOption(record.kind,record.name)) + '</b>' +
@@ -109,39 +112,34 @@ function loadoutPriority(comp) {
 }
 
 function detailLoadout(comp) {
-  const roster = [...new Set(comp.roster.map(row => row.unit))];
-  const featured = [...new Set([...comp.carries, ...Object.keys(compLoadoutSources[comp.id]?.units || {}),
-    ...comp.roster.filter(row => row.items.length).map(row => row.unit)])].filter(id => roster.includes(id)).slice(0,4);
-  if (!featured.length && roster.length) featured.push(roster[0]);
-  if (!featured.length) return "";
-  const selected = featured[0];
-  return '<aside class="loadout-desk" data-loadout-comp="' + esc(comp.id) + '" data-board-key="' + esc(comp.selectedBoard || "") +
+  const roster = [...new Set([
+    ...comp.carries, ...Object.keys(compLoadoutSources[comp.id]?.units || {}),
+    ...comp.roster.filter(row => row.items.length).map(row => row.unit), ...comp.roster.map(row => row.unit)
+  ])].filter(id => comp.roster.some(row => row.unit === id));
+  if (!roster.length) return "";
+  const selected = roster[0];
+  return '<section class="loadout-desk kit-desk" data-loadout-comp="' + esc(comp.id) + '" data-board-key="' + esc(comp.selectedBoard || "") +
     '" data-board-stage="' + esc(comp.selectedStage || "") + '" aria-label="Trang bị đội hình"><h3>Trang bị theo tướng</h3>' +
-    '<div class="kit-picker"><div class="kit-choices" role="group" aria-label="Chọn tướng xem đồ">' + featured.map(id =>
-      '<button type="button" class="kit-pick cost-' + units[id].cost + '" data-loadout-pick="' + esc(id) + '" ' +
-      'aria-pressed="' + (id === selected) + '" aria-label="Xem đồ ' + esc(unitLabel(id)) + '" title="' + esc(unitLabel(id)) + '">' +
-      '<img src="' + esc(units[id].image) + '" width="38" height="38" alt=""></button>').join("") + '</div>' +
-    '<select class="kit-all" aria-label="Xem trang bị của tướng trong đội"><option value="" disabled selected>Cả đội</option>' +
-    roster.map(id => option(id,unitLabel(id),"")).join("") + '</select></div>' +
-    '<div class="kit-current">' + loadoutChampion(comp,selected) + '</div></aside>';
+    '<div class="kit-picker" role="group" aria-label="Chọn tướng xem đồ">' + roster.map(id =>
+      '<button type="button" class="kit-pick cost-' + units[id].cost + '" data-loadout-pick="' + esc(id) +
+      '" aria-pressed="' + (id === selected) + '" aria-label="Xem đồ ' + esc(unitLabel(id)) + '"' +
+      sheetHintAttributes(unitLabel(id),units[id].traits.map(traitName).join(" · ")) + '>' + portrait(id,33) + '</button>').join("") +
+    '</div><div class="kit-current">' + loadoutChampion(comp,selected) + '</div></section>';
 }
 
 function chooseLoadout(control,id) {
-  const aside = control.closest(".loadout-desk");
-  const base = catalogueById[aside?.dataset.loadoutComp];
+  const panel = control.closest(".loadout-desk");
+  const base = catalogueById[panel?.dataset.loadoutComp];
   if (!base) return;
-  const comp = compWithBoard(base,aside.dataset.boardKey,aside.dataset.boardStage);
+  const comp = compWithBoard(base,panel.dataset.boardKey,panel.dataset.boardStage);
   if (!comp.roster.some(row => row.unit === id)) return;
-  for (const button of aside.querySelectorAll("[data-loadout-pick]")) button.setAttribute("aria-pressed",String(button.dataset.loadoutPick === id));
-  const select = aside.querySelector(".kit-all");
-  select.value = control === select ? id : "";
-  aside.querySelector(".kit-current").innerHTML = loadoutChampion(comp,id);
+  for (const button of panel.querySelectorAll("[data-loadout-pick]")) {
+    button.setAttribute("aria-pressed",String(button.dataset.loadoutPick === id));
+  }
+  panel.querySelector(".kit-current").innerHTML = loadoutChampion(comp,id);
 }
 
 document.addEventListener("click",event => {
   const pick = event.target.closest("button[data-loadout-pick]");
   if (pick) chooseLoadout(pick,pick.dataset.loadoutPick);
-});
-document.addEventListener("change",event => {
-  if (event.target.matches(".loadout-desk .kit-all")) chooseLoadout(event.target,event.target.value);
 });

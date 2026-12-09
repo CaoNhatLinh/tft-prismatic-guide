@@ -4,6 +4,22 @@ const smeechId = "da_smeech19";
 const maxUnlockSlots = 9;
 const tankPool = new Set(window.PLAYBOOK.tankIds);
 const planCache = new Map();
+let smeechAllowGuFeng = true;
+
+function isSmeechGuFengUnit(id) {
+  return units[id]?.traits.includes(traitId("Gu Feng")) || false;
+}
+
+function smeechGuFengToggle(scope) {
+  return '<label class="team-check smeech-gu-feng"><input type="checkbox" data-smeech-gu-feng="' + scope + '"' +
+    (smeechAllowGuFeng ? ' checked' : '') + '> Cho phép tướng Cổ Phong</label>';
+}
+
+function smeechAuthoredPlan(plan, allowGuFeng = smeechAllowGuFeng) {
+  const authored = plan.smeechPlan;
+  if (!authored || !allowGuFeng && authored.roster.some(member => isSmeechGuFengUnit(member.unit))) return null;
+  return authored;
+}
 
 function usesSmeech(comp) {
   return Boolean(comp.smeech || allPresets[comp.id] || comp.boards?.some(plan => plan.smeechPlan) ||
@@ -31,25 +47,28 @@ function traitWeights(report) {
   return new Map(report.filter(trait => trait.active && !trait.unique).map(trait => [trait.id,trait.active]));
 }
 
-function smeechProposals(comp) {
+function smeechProposals(comp, allowGuFeng = smeechAllowGuFeng) {
   if (!usesSmeech(comp) || comp.boards) return [];
-  if (planCache.has(comp.id)) return planCache.get(comp.id);
+  const cacheKey = comp.id + ":" + allowGuFeng;
+  if (planCache.has(cacheKey)) return planCache.get(cacheKey);
+  const allowUnit = id => allowGuFeng || !isSmeechGuFengUnit(id);
+  const canField = id => canFieldAtNine(id) && allowUnit(id);
 
   const original = comp.roster.filter(member => member.unit !== smeechId);
   const originalIds = new Set(original.map(member => member.unit));
   const originalById = new Map(original.map(member => [member.unit,member]));
   const nativeEmblems = exampleEmblem(comp.id);
-  const presentCarries = comp.carries.filter(id => id !== smeechId && originalIds.has(id) && canFieldAtNine(id));
+  const presentCarries = comp.carries.filter(id => id !== smeechId && originalIds.has(id) && canField(id));
   const mainCarry = presentCarries[0];
   const secondCarry = presentCarries.find(id => id !== mainCarry && !tankPool.has(id) && originalById.get(id).items.length >= 2);
-  const mainTank = original.filter(member => tankPool.has(member.unit) && canFieldAtNine(member.unit))
+  const mainTank = original.filter(member => tankPool.has(member.unit) && canField(member.unit))
     .sort((a,b) => b.items.length - a.items.length || units[b.unit].cost - units[a.unit].cost)[0]?.unit;
   const protectedIds = new Set([mainCarry, secondCarry, mainTank].filter(Boolean));
-  const mustBench = original.filter(member => !canFieldAtNine(member.unit));
-  const available = original.filter(member => canFieldAtNine(member.unit));
+  const mustBench = original.filter(member => !canField(member.unit));
+  const available = original.filter(member => canField(member.unit));
   const cuttable = available.filter(member => !protectedIds.has(member.unit));
   const minimumTanks = Math.min(2,available.filter(member => tankPool.has(member.unit)).length);
-  const candidates = unitList.filter(id => !originalIds.has(id) && id !== smeechId && !units[id].unlock && units[id].cost < 7);
+  const candidates = unitList.filter(id => !originalIds.has(id) && id !== smeechId && !units[id].unlock && units[id].cost < 7 && allowUnit(id));
   const expected = traitWeights(teamTraits(comp));
 
   const regularTraits = Object.entries(traits).filter(([,trait]) => trait.levels[0] && !trait.tags.includes("unique"));
@@ -123,8 +142,8 @@ function smeechProposals(comp) {
   const matching = Object.keys(nativeEmblems).length ? findPlans(nativeEmblems).slice(0,2) : [];
   const without = findPlans({});
   const preset = allPresets[comp.id];
-  const alternatives = (preset?.alternatives || []).map(variant => smeechPresetPlan(variant,originalIds,protectedIds)).filter(Boolean);
-  const fallback = preset && smeechPresetPlan(preset,originalIds,protectedIds);
+  const alternatives = (preset?.alternatives || []).map(variant => smeechPresetPlan(variant,originalIds,protectedIds,allowUnit)).filter(Boolean);
+  const fallback = preset && smeechPresetPlan(preset,originalIds,protectedIds,allowUnit);
   const options = [...matching,...without.slice(0,matching.length ? 2 : 3)];
   const candidatesByRoster = new Map();
   for (const plan of [...(alternatives.length ? [fallback,...alternatives] : []),...options]) {
@@ -133,8 +152,8 @@ function smeechProposals(comp) {
     if (!candidatesByRoster.has(key)) candidatesByRoster.set(key,plan);
   }
   const rank = candidatesByRoster.size ? [...candidatesByRoster.values()].slice(0,3) : fallback ? [fallback] : [];
-  for (const choice of rank) choice.after = afterSmeech(comp,choice);
-  planCache.set(comp.id,rank);
+  for (const choice of rank) choice.after = afterSmeech(comp,choice,allowUnit);
+  planCache.set(cacheKey,rank);
   return rank;
 }
 
@@ -158,9 +177,9 @@ function scoreUnlockBoard(comp,expected,report,removed,added,board) {
   return score - board.reduce((sum,member) => sum + (member.star > 1 ? 2 : 0),0);
 }
 
-function smeechPresetPlan(preset,original,protectedIds) {
+function smeechPresetPlan(preset,original,protectedIds,allowUnit) {
   const board = presetBoard(preset);
-  if (boardSize(board) > maxUnlockSlots || board.some(member => member.id === smeechId || !canFieldAtNine(member.id))) return null;
+  if (boardSize(board) > maxUnlockSlots || board.some(member => member.id === smeechId || !canFieldAtNine(member.id) || !allowUnit(member.id))) return null;
   const report = evaluate(board);
   if (countOrdinary(report) < requiredTraits) return null;
   const ids = new Set(board.map(member => member.id));
@@ -170,8 +189,8 @@ function smeechPresetPlan(preset,original,protectedIds) {
   };
 }
 
-function afterSmeech(comp,plan) {
-  const full = comp.roster.map(member => member.unit);
+function afterSmeech(comp,plan,allowUnit) {
+  const full = comp.roster.map(member => member.unit).filter(allowUnit);
   const eligible = full.filter(id => id !== smeechId && canFieldAtNine(id));
   const notesAtNine = full.filter(id => id !== smeechId && !canFieldAtNine(id));
   const body = [...eligible,smeechId];
@@ -187,6 +206,13 @@ function afterSmeech(comp,plan) {
     if (!cut) break;
     body.splice(body.indexOf(cut),1);
     notesAtNine.push(cut);
+  }
+  if (full.length < comp.roster.length) {
+    for (const {id} of plan.board) {
+      if (body.includes(id)) continue;
+      if (boardSize([...body,id].map(unit => makeState(unit))) > maxUnlockSlots) continue;
+      body.push(id);
+    }
   }
   const readyIds = new Set(plan.board.map(member => member.id));
   const finalIds = new Set(body);
@@ -206,7 +232,7 @@ function describeSmeechChange(plan) {
 }
 
 function focusSmeech() {
-  const section = $("#detail-smeech",dialog);
+  const section = $("#detail-smeech");
   if (!section) return;
   section.scrollIntoView({block:"start",behavior:"auto"});
   $("#smeech-title",section)?.focus({preventScroll:true});
@@ -221,12 +247,14 @@ function portraitChip(member, temporary) {
 }
 
 function renderInlineSmeech(comp) {
-  const host = $("#detail-smeech",dialog);
+  const host = $("#detail-smeech");
   const variants = smeechProposals(comp);
   const current = variants[ui.smeechChoice];
+  const toggle = smeechGuFengToggle("inline");
   if (!current) {
-    host.innerHTML = '<h3 id="smeech-title" tabindex="-1">Bàn mở Smeech · Cấp 9</h3>' +
-      '<p class="subtitle">Khung này cần nhiều thay đổi hoặc Ấn mới đủ 9 hệ. Có thể thử thêm Ấn và Collab trong công cụ đếm.</p>' +
+    host.innerHTML = '<h3 id="smeech-title" tabindex="-1">Bàn mở Smeech · Cấp 9</h3>' + toggle +
+      '<p class="subtitle">' + (smeechAllowGuFeng ? 'Khung này cần đổi thêm tướng hoặc dùng Ấn để đủ 9 hệ.' :
+        'Chưa tìm được bàn đủ 9 hệ với các tướng được phép dùng.') + '</p>' +
       '<a class="btn" href="#mo-khoa/smeech">Mở công cụ đếm hệ</a>';
     return;
   }
@@ -246,7 +274,7 @@ function renderInlineSmeech(comp) {
     '<div class="smeech-heading"><div>' +
     '<h3 id="smeech-title" tabindex="-1">Bàn mở Smeech · Cấp 9</h3>' +
     '<p class="subtitle">' + esc(rowDescription) + ' · Giữ ' + remaining + '/' + beforeCount + ' tướng</p></div>' +
-    '<span class="smeech-count"><strong>' + traitsOn.length + '</strong> / 9 hệ</span></div>' +
+    '<span class="smeech-count"><strong>' + traitsOn.length + '</strong> / 9 hệ</span></div>' + toggle +
     (variants.length > 1 ? '<div class="pill-row smeech-tabs" aria-label="Các cách bổ sung tướng">' + variants.map((plan,i) => {
       const label = plan.usesEmblems ? "Có Ấn" + (i > 0 ? " " + (i + 1) : "") : "Không Ấn";
       return chip(label + (plan.added.length ? " · " + plan.added.map(unitLabel).join(" + ") : "") + (plan.removed.length ? " · cất " + plan.removed.map(unitLabel).join(", ") : ""), "data-smeech-variant",i,ui.smeechChoice === i);
@@ -262,3 +290,24 @@ function renderInlineSmeech(comp) {
     '<div class="smeech-copy">' + teamPlannerButton(current.board.map(member => member.id),"Sao chép bàn mở") +
     teamPlannerButton(current.after.units,"Sao chép bàn có Smeech") + '</div>';
 }
+
+document.addEventListener("change", event => {
+  const input = event.target.closest("[data-smeech-gu-feng]");
+  if (!input) return;
+  const scope = input.dataset.smeechGuFeng;
+  smeechAllowGuFeng = input.checked;
+  if (scope === "inline") {
+    ui.smeechChoice = 0;
+    renderInlineSmeech(catalogueById[ui.detail]);
+  }
+  if (scope === "authored") {
+    const branch = document.querySelector('[data-comp-board][aria-pressed="true"]');
+    renderCompPage(ui.detail,false,branch?.dataset.compBoard,"smeech");
+  }
+  if (scope === "editor") {
+    ui.builder.status = !smeechAllowGuFeng && currentBoard().some(member => isSmeechGuFengUnit(member.id)) ?
+      "Bàn còn tướng Cổ Phong. Có thể rút các tướng này bằng menu chuột phải." : "";
+    renderBuilderResults();
+  }
+  document.querySelector('[data-smeech-gu-feng="' + scope + '"]')?.focus({preventScroll:true});
+});

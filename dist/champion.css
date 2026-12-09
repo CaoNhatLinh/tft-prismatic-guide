@@ -13,14 +13,12 @@
 }
 .portrait-lock-icon {
   display: block;
-  color: #ffdf9e;
-  background: #241c32;
-  border: 1px solid #bca77e;
+  filter: drop-shadow(0 1px 2px #090619dc);
 }
 .portrait-locked > .portrait-lock-icon {
   position: absolute;
-  inset: 0 0 auto auto;
-  width: clamp(8px, 23%, 21px);
+  inset: auto -3px -3px auto;
+  width: clamp(12px, 36%, 22px);
   height: auto;
   aspect-ratio: 1;
   pointer-events: none;

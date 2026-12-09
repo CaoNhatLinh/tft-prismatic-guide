@@ -2,7 +2,7 @@
 
 [Mở cẩm nang ĐTCL mùa 19 trên Cloudflare](https://tft-prismatic-guide.caonhatlinh005.workers.dev/)
 
-Mở **Đội hình** và chọn một bài để xem bàn đấu, cách xoay quân, bộ đồ của từng tướng và nhịp dùng vàng. Muốn biết một món đồ, lõi hoặc khởi đầu giúp đánh bài nào, mở **Tra cứu → Điều kiện mạnh**. [Ví dụ Senna Reroll](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#doi-hinh/senna-reroll-4) · [Tra điều kiện mạnh](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#tra-cuu/dieu-kien)
+Mở **Đội hình** và chọn một bài trong tier để xem nhanh bàn mẫu. **Xem chi tiết** mở trang riêng có đường dẫn đến từng nhánh Flex, cách xoay quân, bộ đồ của từng tướng và nhịp dùng vàng. Muốn biết một món đồ, lõi hoặc khởi đầu giúp đánh bài nào, mở **Tra cứu → Điều kiện mạnh**. [Ví dụ Senna Reroll](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#doi-hinh/senna-reroll-4) · [Tra điều kiện mạnh](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#tra-cuu/dieu-kien)
 
 Bốn ảnh thiết kế giai đoạn đầu được lưu để tham khảo bố cục. [Đội hình](dist/design/doi-hinh.webp) · [Bàn đấu và trang bị](dist/design/ban-dau.webp) · [Tra cứu](dist/design/tra-cuu.webp) · [Xoay bài, mở khóa, mẹo chơi](dist/design/cong-cu.webp)
 
@@ -11,6 +11,8 @@ Cẩm nang tiếng Việt để tra đội hình theo tier, xoay bài theo đồ
 Khi đang làm việc trong repo TFT, nhắn **cập nhật** để rà dữ liệu hiện tại, so với website rồi thêm, sửa, hạ tier hoặc rút bài theo bằng chứng. Có thể nói rõ phạm vi như “cập nhật tạo tác và trang bị trấn phái” hoặc “cập nhật bàn mở Smeech”. [Quy tắc cho Codex](AGENTS.md) · [Skill update-tft-guide](.agents/skills/update-tft-guide/SKILL.md) · [Cách đặt skill trong repo](https://developers.openai.com/blog/skills-agents-sdk)
 
 **Ghép đội** mở ở chế độ Collab. Chọn nhóm Collab của trận và cấp đích, rồi bấm một thẻ kết quả để xem trang bị, quân thêm/rút và mã Team Planner ở từng cấp 4–9. Bàn chính chọn theo chủ lực, chống chịu, mốc hệ và chi phí. Lộ trình ưu tiên giữ quân và giới hạn giá tướng theo cấp. Cấp 4–5 có thể giữ máu trước khi đủ mốc Collab. **Chế độ khác** có Jazz để giữ mốc Jazz và Thứ Hạng Tộc Hệ để đạt mốc lõi. [Công cụ Ghép đội](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#ghep-doi/collab)
+
+Trong trang đội hình, chọn **Chỉnh bàn** để thử vị trí, tướng và trang bị trên bản sao của bàn mẫu. Kéo tướng từ danh sách vào ô trống, kéo tướng trên sân để đổi ô, hoặc kéo đồ lên tướng. Menu của tướng cho đổi sao, tháo đồ, đánh dấu Collab và rút tướng. Ở bàn mở Smeech, bỏ chọn **Cho phép tướng Cổ Phong** nếu muốn tìm hoặc thử bàn không dùng nhóm này. [Bàn mở Smeech](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#mo-khoa/smeech)
 
 **Tra cứu → Phần thưởng tộc hệ** tìm theo mốc hoặc tên quà. Bảng ghi gói quà, xác suất khi có và phiên bản dùng để đối chiếu. Khi làm mới, kiểm tra thay đổi phần thưởng trong patch notes trước khi nhập mốc từ bảng bên ngoài. Dữ liệu và giao diện nằm ở [dist/rewards-data.js](dist/rewards-data.js) và [dist/rewards.js](dist/rewards.js). [Tra mốc True Damage](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#tra-cuu/phan-thuong/true-damage) · [Nguồn TFT Flow](https://tftflow.com/tables/set19) · [Little Buddy Bot](https://www.littlebuddybot.com/vi/trait-tables/)
 

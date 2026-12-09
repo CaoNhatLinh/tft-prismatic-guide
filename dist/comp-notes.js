@@ -24,53 +24,69 @@ function sheetHeader(comp) {
     priorities.map(tag => '<li data-setup="' + esc(tag) + '">' + esc(setupNames[tag] || tag) + '</li>').join("") + '</ol></div>' : '';
   const opener = conditionOpenerMarkup(comp);
   return '<header class="sheet-head"><div class="sheet-identity"><a class="sheet-lead cost-' + units[lead].cost + '" href="' + unitRoute(lead) +
-    '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"><img alt="" src="' + esc(splashPath(lead)) + '"></a>' +
-    '<div><h2 id="detail-title">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) +
+    '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"><img alt="" src="' + esc(splashPath(lead)) + '">' +
+    (units[lead].unlock ? portraitLockIcon() : '') + '</a>' +
+    '<div><h2 id="detail-title" tabindex="-1">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) +
     '<span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span></div></div></div>' +
     setup + (opener ? '<div class="sheet-opener-slot">' + opener + '</div>' : '') +
-    '<div class="sheet-tools">' + markButton(comp) + '<button type="button" class="close" data-close aria-label="Đóng đội hình">×</button></div></header>';
+    '<div class="sheet-tools">' + markButton(comp) + '<a class="sheet-return" href="#doi-hinh">Danh sách</a></div></header>';
 }
 
-function swapPiece(id) {
-  return '<a class="swap-piece cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(unitLabel(id)) + '">' +
-    '<img src="' + esc(units[id].image) + '" alt="" loading="lazy"><span>' + esc(unitLabel(id)) + '</span></a>';
+function swapPiece(id, compact = false) {
+  const name = unitLabel(id);
+  return '<a class="swap-piece cost-' + units[id].cost + (compact ? ' swap-piece-icon' : '') + '" href="' + unitRoute(id) +
+    '" aria-label="' + esc(name) + '"' + sheetHintAttributes(name,units[id].traits.map(traitName).join(" · ")) + '>' +
+    portrait(id,34) + (compact ? '' : '<span>' + esc(name) + '</span>') + '</a>';
 }
+
 function variantName(variant) {
   if (variant.flex) return 'Ô của ' + variant.out.map(unitLabel).join(', ');
   if (variant.name.endsWith(" Emblem")) return displayOption("emblem",variant.name);
   return variationNames[variant.name] || variant.name;
 }
+
+function compFlexSelector(comp) {
+  const main = compPrimary(comp.id);
+  const related = compGroups[main];
+  if (!related?.length) return "";
+  const original = new Set(catalogueById[main].roster.map(member => member.unit));
+  return '<nav class="sheet-flex-selector" aria-label="Chọn bàn Flex"><span>Bàn Flex</span><div class="sheet-flex-boards">' +
+    [[main,"Bàn chính"],...related].map(([id,label]) => {
+      const next = catalogueById[id];
+      if (!next) return "";
+      const active = id === comp.id;
+      const level = boardSize(next.roster.map(row => makeState(row.unit)));
+      const newUnits = next.roster.map(row => row.unit).filter(unit => !original.has(unit));
+      const lead = next.carries.find(unit => units[unit]) || next.roster[0].unit;
+      const badge = '<small class="flex-rank" data-rank="' + esc(next.tier) + '">' + esc(next.tier) + '</small>';
+      const detail = 'Cấp ' + level + ' · Tier ' + next.tier + (newUnits.length ? ' · Thêm ' + newUnits.map(unitLabel).join(', ') : '');
+      return '<button type="button" class="sheet-flex-board" data-open-flex="' + esc(id) + '" aria-pressed="' + active +
+        '" aria-label="' + esc(label + ', cấp ' + level + ', tier ' + next.tier) + '"' + sheetHintAttributes(label,detail) + '>' +
+        portrait(newUnits[0] || lead,26) + '<b>' + esc(label) + '</b>' + badge + '</button>';
+    }).join("") + '</div></nav>';
+}
+
 function compVariations(comp) {
   const variants = window.COMP_NOTES[comp.id]?.variants || [];
   const main = compPrimary(comp.id);
-  const related = compGroups[main] || [];
   const pivots = uniqueCompRows(comp.pivot.map(id => catalogueById[id]).filter(next => next && compPrimary(next.id) !== main));
-  if (!related.length && !variants.length && !pivots.length) return "";
-  const tabs = related.length ? '<div class="sheet-flex-boards">' + [[main,"Bàn chính"],...related].map(([id,label]) => {
-    const next = catalogueById[id];
-    if (!next) return "";
-    const active = id === comp.id;
-    const level = boardSize(next.roster.map(row => makeState(row.unit)));
-    return '<button type="button" class="sheet-flex-board" data-open-flex="' + esc(id) + '" aria-pressed="' + active + '">' +
-      '<b>' + esc(label) + '</b><small>Cấp ' + level + ' · Tier ' + esc(next.tier) + '</small></button>';
-  }).join("") + '</div>' : '';
+  if (!variants.length && !pivots.length) return "";
   function variantCard(v) {
-    const group = (ids,label) => '<span class="swap-group" role="group" aria-label="' + label + '">' + ids.map(swapPiece).join("") + '</span>';
+    const group = (ids,label) => '<span class="swap-group" role="group" aria-label="' + label + '">' +
+      ids.map(id => swapPiece(id,true)).join("") + '</span>';
     return '<article class="sheet-swap"><h4>' + esc(variantName(v)) + '</h4><div class="swap-line">' +
       (v.out.length ? group(v.out,"Rút khỏi sân") : '') +
-      (v.in.length ? '<span class="swap-arrow" title="Đưa vào sân" aria-hidden="true">→</span>' + group(v.in,v.flex ? "Chọn tướng thay thế" : "Đưa vào sân") : '') +
-      '</div></article>';
+      (v.in.length ? '<span class="swap-arrow" aria-hidden="true">' + (v.out.length ? '→' : '+') + '</span>' +
+        group(v.in,v.flex ? "Chọn tướng thay thế" : "Đưa vào sân") : '') + '</div></article>';
   }
   const pivotLinks = pivots.map(next => {
     const lead = next.carries.find(id => units[id]) || next.roster[0].unit;
-    return '<button type="button" class="sheet-pivot" data-open="' + esc(next.id) + '">' +
-      '<img alt="" src="' + esc(units[lead].image) + '" loading="lazy">' + esc(next.title) + '</button>';
+    return '<a class="sheet-pivot" href="#doi-hinh/' + esc(next.id) + '">' + portrait(lead,25) + esc(next.title) + '</a>';
   }).join("");
-  return '<section class="sheet-panel sheet-variants"><h3>' + (related.length ? 'Bàn Flex' : variants.length ? 'Biến thể đội hình' : 'Hướng xoay bài') + '</h3>' + tabs +
+  return '<details class="sheet-panel sheet-variants"><summary>' + (variants.length ? 'Đổi tướng và xoay bài' : 'Hướng xoay bài') + '</summary>' +
     (variants.length ? '<div class="sheet-swaps">' + variants.map(variantCard).join("") + '</div>' : '') +
-    (pivots.length ? '<div class="sheet-pivots">' + (variants.length ? '<b>Xoay sang</b>' : '') + pivotLinks + '</div>' : '') + '</section>';
+    (pivots.length ? '<div class="sheet-pivots">' + (variants.length ? '<b>Xoay sang</b>' : '') + pivotLinks + '</div>' : '') + '</details>';
 }
-
 const positioningAdvice = {
   Locke:"Đặt ở hàng hai, lệch về phía chủ lực địch. Chiêu chọn mục tiêu xa nhất trong vùng 4 ô, nên soi khoảng cách rồi đổi cánh nếu góc cần bắt đang ngoài tầm.",
   Graves:"Đặt hàng hai sau Zac hoặc Taric, hướng về phía có các mục tiêu đứng gần nhau. Graves lướt tới mục tiêu và bắn hình nón. Ưu tiên một góc mà anh ta có thể kết liễu sớm để nối thêm đòn.",
@@ -146,3 +162,70 @@ function encounterPanel(comp) {
   return list.length ? '<section class="sheet-panel sheet-encounters"><h3>Vòng kỳ ngộ phù hợp</h3><ul>' +
     list.map(name => '<li title="' + esc(name) + '">' + esc(encounterNames[name] || name) + '</li>').join("") + '</ul></section>' : "";
 }
+
+function sheetHintAttributes(title, detail = "") {
+  return ' data-sheet-hint="' + esc(title) + '"' + (detail ? ' data-sheet-hint-text="' + esc(detail) + '"' : '');
+}
+
+function sheetHintItemAttributes(record) {
+  return sheetHintAttributes(displayOption(record.kind,record.name)) + ' data-sheet-hint-item="' + esc(record.id) + '"';
+}
+
+let sheetHint;
+let sheetHintAnchor;
+let sheetHintPreviousDescription;
+
+function hideSheetHint() {
+  if (!sheetHintAnchor) return;
+  if (sheetHintPreviousDescription) sheetHintAnchor.setAttribute("aria-describedby",sheetHintPreviousDescription);
+  else sheetHintAnchor.removeAttribute("aria-describedby");
+  sheetHint.hidden = true;
+  sheetHintAnchor = null;
+}
+
+function showSheetHint(anchor) {
+  if (!anchor || anchor === sheetHintAnchor) return;
+  hideSheetHint();
+  if (!sheetHint) {
+    sheetHint = document.createElement("div");
+    sheetHint.id = "sheet-hint";
+    sheetHint.className = "sheet-hint";
+    sheetHint.setAttribute("role","tooltip");
+    document.body.append(sheetHint);
+  }
+  sheetHintAnchor = anchor;
+  sheetHintPreviousDescription = anchor.getAttribute("aria-describedby");
+  anchor.setAttribute("aria-describedby",[sheetHintPreviousDescription,sheetHint.id].filter(Boolean).join(" "));
+  const {sheetHint:label,sheetHintText:detail,sheetHintItem:id} = anchor.dataset;
+  const item = window.ITEM_DETAILS?.byId[id];
+  const effect = item?.effect || window.AUGMENT_EFFECTS?.byId[id] || detail;
+  const stats = item?.stats?.length ? '<span class="sheet-hint-stats">' +
+    item.stats.map(([name,value]) => '<b>' + esc(name) + ' ' + esc(value) + '</b>').join("") + '</span>' : '';
+  sheetHint.innerHTML = '<strong>' + esc(label) + '</strong>' + stats +
+    (effect ? '<span>' + emphasizedGameText(effect).replace(/\n+/g,"<br>") + '</span>' : '');
+  sheetHint.hidden = false;
+  const trigger = anchor.getBoundingClientRect();
+  const {width,height} = sheetHint.getBoundingClientRect();
+  const left = Math.max(8,Math.min(trigger.left + (trigger.width - width) / 2,innerWidth - width - 8));
+  const top = trigger.bottom + 8 + height <= innerHeight - 8 ? trigger.bottom + 8 : Math.max(8,trigger.top - height - 8);
+  sheetHint.style.transform = 'translate(' + Math.round(left) + 'px,' + Math.round(top) + 'px)';
+}
+
+document.addEventListener("pointerover",event => {
+  if (event.pointerType !== "touch") showSheetHint(event.target.closest("[data-sheet-hint]"));
+});
+document.addEventListener("pointerout",event => {
+  if (sheetHintAnchor?.contains(event.target) && !sheetHintAnchor.contains(event.relatedTarget)) hideSheetHint();
+});
+document.addEventListener("focusin",event => {
+  if (event.target.matches(":focus-visible")) showSheetHint(event.target.closest("[data-sheet-hint]"));
+});
+document.addEventListener("focusout",event => {
+  if (sheetHintAnchor?.contains(event.target)) hideSheetHint();
+});
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") hideSheetHint();
+});
+document.addEventListener("scroll",hideSheetHint,true);
+window.addEventListener("resize",hideSheetHint);
+window.addEventListener("hashchange",hideSheetHint);

@@ -2,15 +2,12 @@
 #comp-detail {
   width: min(1320px, calc(100% - 36px));
   max-width: none;
-  max-height: calc(100dvh - 30px);
   background: #121425;
   border: 1px solid #897061;
   border-radius: 9px;
   clip-path: none;
   color: #f8f1e7;
 }
-#comp-detail::backdrop { background: #070916ce; backdrop-filter: blur(5px); }
-#detail-body { max-height: calc(100dvh - 34px); }
 #comp-detail .detail-head {
   position: relative;
   isolation: isolate;
@@ -320,8 +317,7 @@
   #comp-detail .equipment-row .gear-swaps:not([open]) { grid-column: 1; }
 }
 @media (max-width: 520px) {
-  #comp-detail { width: calc(100% - 8px); max-height: calc(100dvh - 8px); border-radius: 5px; }
-  #detail-body { max-height: calc(100dvh - 12px); }
+  #comp-detail { border-radius: 5px; }
   #comp-detail .detail-head { min-height: 118px; padding: 13px 11px; gap: 3px; }
   #comp-detail .detail-headliner-art { inset-inline: 26% 0; opacity: .7; }
   #comp-detail .detail-headline { max-width: calc(100% - 65px); }

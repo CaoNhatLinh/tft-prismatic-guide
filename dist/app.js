@@ -114,10 +114,11 @@ const requiredTraits = 9;
 function compWithBoard(comp, key, stage) {
   const plan = comp.boards?.find(board => board.key === key) || comp.boards?.[0];
   if (!plan) return comp;
-  const selectedStage = stage === "smeech" && plan.smeechPlan ? "smeech" :
+  const smeechPlan = smeechAuthoredPlan(plan);
+  const selectedStage = stage === "smeech" && smeechPlan ? "smeech" :
     (stage === "9" || stage === "smeech") && plan.levelNine ? "9" : "8";
-  const roster = selectedStage === "smeech" ? plan.smeechPlan.roster : selectedStage === "9" ? plan.levelNine.roster : plan.roster;
-  return {...comp,...plan,roster,selectedBoard:plan.key,selectedStage};
+  const roster = selectedStage === "smeech" ? smeechPlan.roster : selectedStage === "9" ? plan.levelNine.roster : plan.roster;
+  return {...comp,...plan,smeechPlan,roster,selectedBoard:plan.key,selectedStage};
 }
 
 function compDetailHash(comp) {
@@ -200,12 +201,11 @@ function readStars() {
 }
 const favorite = new Set([...readStars()].map(compPrimary));
 const ui = {
-  page:"", detail:null, smeechChoice:0, catalogueView:"tiers", filter:{ text:"",tier:"",pace:"",damage:"",source:"",favorite:false,smeech:false },
+  page:"", detail:null, smeechChoice:0, catalogueView:"tiers", preview:null, catalogueScroll:0, catalogueTracks:new Map(), filter:{ text:"",tier:"",pace:"",damage:"",source:"",favorite:false,smeech:false },
   flexKind:"gear", flexQuery:"", flexTier:"", flexRarity:"", flexChosen:new Set(), flexAll:false, builder:{ preset:playbook.smeech[0].id, board:presetBoard(playbook.smeech[0]), level:9, collab:new Set(), locked:"", status:"" },
   unlockSearch:"", unlockCost:"", armory:{unitQuery:"",cost:"",kind:"gear",itemQuery:"",tier:"",rarity:""}
 };
 const getView = () => $("#view");
-const dialog = $("#comp-detail");
 
 function favoriteToggle(id) {
   if (favorite.has(id)) favorite.delete(id); else favorite.add(id);
@@ -216,7 +216,7 @@ function favoriteToggle(id) {
     button.setAttribute("aria-label",(saved ? "Bỏ lưu " : "Lưu ") + catalogueById[id].title);
     button.textContent = saved ? "★" : "☆";
   }
-  if (ui.page === "doi-hinh" && ui.filter.favorite && dialog.open === false) renderCatalogueResults();
+  if (ui.page === "doi-hinh" && ui.filter.favorite && !ui.detail) renderCatalogueResults();
 }
 function option(value, label, current = "") {
   return '<option value="' + esc(value) + '"' + (String(current) === String(value) ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -260,10 +260,12 @@ function catalogueRank(comp) { return comp.requirement ? "X" : comp.tier; }
 function compTierTile(comp) {
   const lead = comp.carries.find(id => units[id]) || comp.roster[0].unit;
   const [name, ...variants] = comp.title.split(" · ");
-  const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.patch || (comp.recentStats ? dataTft.patch : ""), comp.requirement].filter(Boolean).join(" · ");
-  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-open="' + esc(comp.id) + '" title="' + esc(description) +
-    '" aria-label="Xem đội hình ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
+  const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.patch || (comp.recentStats ? dataTft.patch : ""), comp.requirement,
+    units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
+  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false" title="' + esc(description) +
+    '" aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(units[lead].image) + '" loading="lazy" decoding="async" width="64" height="72" alt=""></span>' +
+    (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
     '<span class="comp-tier-name">' + esc(name) + '</span>' +
     (variants.length ? '<span class="comp-tier-variant">' + esc(variants.join(" · ")) + '</span>' : '') + '</button>' + markButton(comp) + '</li>';
@@ -381,6 +383,7 @@ function renderCatalogueResults() {
   grid.className = tiers ? "comp-tier-list" : "card-grid";
   grid.innerHTML = !comps.length ? '<p class="empty">Không có đội hình khớp bộ lọc.</p>' :
     tiers ? compTierRows(comps) : comps.map(comp => compCard(comp)).join("");
+  if (tiers) renderTierPreview();
 }
 
 
@@ -396,9 +399,10 @@ function portrait(id, width = 38, imagePath) {
 
 function portraitLockIcon() {
   return '<svg class="portrait-lock-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none">' +
-    '<path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" stroke="currentColor" stroke-width="2"/>' +
-    '<rect x="4" y="8.5" width="12" height="9" rx="1.5" fill="currentColor"/>' +
-    '<path d="M10 11.5v3" stroke="#20172d" stroke-width="2" stroke-linecap="round"/></svg>';
+    '<circle cx="10" cy="10" r="8.8" fill="#191530" stroke="#b4c5ff" stroke-width="1.4"/>' +
+    '<path d="M7.1 9V7.6a2.9 2.9 0 0 1 5.8 0V9" stroke="#e4e8ff" stroke-width="1.5"/>' +
+    '<rect x="6" y="8.8" width="8" height="6.1" rx="1.25" fill="#e4e8ff"/>' +
+    '<path d="M10 10.8v1.9" stroke="#30234f" stroke-width="1.4" stroke-linecap="round"/></svg>';
 }
 function itemIcon(id) {
   const item = items[id];
@@ -450,10 +454,11 @@ function unlockRow(id) {
     '<p>' + esc(unlockText(id)) + '</p></div></article>';
 }
 
-function openDetail(id, jumpToSmeech = false, boardKey, boardStage) {
+function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
+  hideSheetHint();
   const base = catalogueById[id];
   if (!base) return;
-  const unlockBranch = jumpToSmeech && base.boards?.filter(plan => plan.smeechPlan)
+  const unlockBranch = jumpToSmeech && base.boards?.filter(plan => smeechAuthoredPlan(plan))
     .sort((a,b) => a.smeechPlan.removed.length - b.smeechPlan.removed.length)[0];
   const comp = compWithBoard(base,unlockBranch?.key || boardKey,unlockBranch ? "smeech" : boardStage);
   ui.detail = id;
@@ -468,11 +473,13 @@ function openDetail(id, jumpToSmeech = false, boardKey, boardStage) {
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
     unlocks.map(unlockRow).join("") + '</div></section>' : '';
   const nav = '<nav class="sheet-index" aria-label="Trong đội hình này">' +
-    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"]].map(([target,label]) =>
+    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-editor","Chỉnh bàn"]].map(([target,label]) =>
       '<button type="button" data-sheet-jump="' + target + '">' + label + '</button>').join("") +
     (showSmeech ? '<button type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '</nav>';
-  $("#detail-body").innerHTML = sheetHeader(comp) + '<div class="detail-scroll">' + nav +
+  getView().innerHTML = '<article class="comp-page" id="comp-detail" aria-labelledby="detail-title"><div id="detail-body">' +
+    sheetHeader(comp) + '<div class="detail-scroll">' + nav +
     '<div class="sheet-layout"><div class="sheet-main"><div id="sheet-formation" tabindex="-1">' +
+    compFlexSelector(comp) + (comp.selectedStage === "smeech" ? smeechGuFengToggle("authored") : '') +
     compBoardPicker(comp) + tacticalCompBoard(comp,goals,exampleEmblem(id)) +
     '</div><div class="sheet-board-foot">' + teamPlannerButton(comp.roster.map(row => row.unit)) +
     '<details class="team-copy-names"><summary>Danh sách tướng</summary><p>' + esc(roster) +
@@ -485,13 +492,9 @@ function openDetail(id, jumpToSmeech = false, boardKey, boardStage) {
     '<div class="loadout-desk">' + loadoutPriority(comp) + '</div>' +
     goalMarkup(goals) + encounterPanel(comp) +
     '<details class="sheet-more-items"><summary>Lõi, ấn và tạo tác gợi ý</summary>' + conditionPanel(comp) +
-    '</details></aside></div>' + referenceMarkup(comp) + '</div>';
+    '</details></aside></div>' + boardEditorPanelMarkup(comp) + referenceMarkup(comp) + '</div></div></article>';
   if (showSmeech) renderInlineSmeech(comp);
-  if (!dialog.open) dialog.showModal();
-  $(".detail-scroll").scrollTop = 0;
-  $(".close",dialog).focus({preventScroll:true});
-  if (unlockBranch) $('[data-comp-stage="smeech"]',dialog)?.focus({preventScroll:true});
-  else if (jumpToSmeech) focusSmeech();
+  mountCompBoardEditor(comp);
   return comp;
 }
 
@@ -611,32 +614,14 @@ function changePreset(id, variant = 0) {
   if (!choice) return;
   ui.builder = { board:choice.board.map(member => ({...member})), preset:id, level:9, collab:new Set(), status:"", plan:choice };
 }
-function builderUnitOptions(selection = "") {
-  const occupied = new Set(currentBoard().map(member => member.id));
-  return unitList.filter(id => !occupied.has(id) && unitLabel(id) !== "Smeech")
-    .map(id => option(id,unitLabel(id) + " · " + units[id].cost + " vàng",selection)).join("");
-}
-function builderRow(member) {
-  const id = member.id;
-  const memberName = unitLabel(id);
-  const variantTraits = emblemTraits.filter(key => !units[id].traits.includes(key));
-  const marked = ui.builder.collab.has(id);
-  return '<article class="builder-unit">' + portrait(id,45) + '<div class="builder-unit-name"><b>' + esc(memberName) + '</b><small>' +
-    units[id].traits.filter(id => traits[id]).map(traitName).map(esc).join(" · ") + '</small></div>' +
-    '<select class="field mini-select" data-member-stars="' + id + '" aria-label="Số sao của ' + esc(memberName) + '">' +
-    [1,2,3,4].map(count => option(count,count + "★",member.star)).join("") + '</select>' +
-    '<select class="field emblem-select" data-member-emblem="' + id + '" aria-label="Ấn của ' + esc(memberName) + '">' +
-    option("","Chọn ấn",member.emblem) + variantTraits.map(key => option(key,traitName(key),member.emblem)).join("") + '</select>' +
-    '<button type="button" class="text-btn" data-remove-unit="' + id + '" aria-label="Xóa ' + esc(memberName) + '">×</button>' +
-    (!units[id].traits.includes(traitId("Collab")) ? '<label class="collab-toggle"><input type="checkbox" data-member-collab="' + id + '"' + (marked ? ' checked' : '') + '> Collab trong ván</label>' : '') + '</article>';
-}
 function builderSuggestions(normal) {
   const board = currentBoard();
   const level = ui.builder.level;
   const space = level - boardSize(board);
   if (space < 1 || normal >= requiredTraits) return "";
   const seen = new Set(board.map(member => member.id));
-  const picks = unitList.filter(id => !seen.has(id) && unitLabel(id) !== "Smeech" && (space > 1 || unitLabel(id) !== "Baron Nashor"))
+  const picks = unitList.filter(id => !seen.has(id) && unitLabel(id) !== "Smeech" && (space > 1 || unitLabel(id) !== "Baron Nashor") &&
+      (smeechAllowGuFeng || !isSmeechGuFengUnit(id)))
     .map(id => ({ id, gain:countOrdinary(evaluate([...board,makeState(id)],ui.builder.collab)) - normal }))
     .filter(pick => pick.gain > 0)
     .sort((a,b) => b.gain - a.gain || Number(Boolean(units[a.id].unlock)) - Number(Boolean(units[b.id].unlock)) || units[a.id].cost - units[b.id].cost)
@@ -664,19 +649,23 @@ function smeechBoardMarkup(board,presetId) {
   return '<h4>Vị trí gợi ý</h4>' + boardMarkup(roster,stars,emblems);
 }
 function renderBuilderResults() {
+  mountBoardEditor($("#builder-board"),$("#builder-palette"),{
+    state:ui.builder,render:renderBuilderResults,
+    allowUnit:id => id !== smeechId && (smeechAllowGuFeng || !isSmeechGuFengUnit(id))
+  });
   const board = currentBoard();
   const level = ui.builder.level;
   const size = boardSize(board);
   const report = evaluate(board,ui.builder.collab);
   const normal = countOrdinary(report);
-  const ready = normal >= requiredTraits && level >= 9 && size <= level;
-  const explanation = size > level ? "Đội có nhiều ô hơn cấp đã chọn." : level < 9 ? "Cần ít nhất cấp 9 để mở Smeech." : normal >= requiredTraits ?
+  const excludedGuFeng = !smeechAllowGuFeng && board.some(member => isSmeechGuFengUnit(member.id));
+  const ready = normal >= requiredTraits && level >= 9 && size <= level && !excludedGuFeng;
+  const explanation = excludedGuFeng ? "Rút tướng Cổ Phong hoặc bật lại tùy chọn để kiểm tra bàn này." :
+    size > level ? "Đội có nhiều ô hơn cấp đã chọn." : level < 9 ? "Cần ít nhất cấp 9 để mở Smeech." : normal >= requiredTraits ?
     "Đủ điều kiện tộc/hệ và cấp. Giữ đội hình này để hoàn tất trong trận." : "Cần kích thêm " + (requiredTraits - normal) + " hệ thường.";
   const standard = report.filter(trait => !trait.unique);
   const unique = report.filter(trait => trait.unique);
-  $("#builder-board").innerHTML = smeechBoardMarkup(board,ui.builder.preset);
   $("#builder-copy").innerHTML = teamPlannerButton(board.map(member => member.id));
-  $("#builder-roster").innerHTML = board.length ? board.map(builderRow).join("") : '<p class="empty">Bàn trống. Chọn một tướng hoặc một khung mẫu.</p>';
   $("#builder-progress").innerHTML = '<div class="block-head"><h3>Số hệ tính cho Smeech</h3><span class="tag ' + (ready ? "lime" : "warn") + '">' + (ready ? "Đủ điều kiện" : "Chưa đủ") + '</span></div>' +
     '<div class="big-count"><strong>' + normal + '</strong><span> / 9</span></div><progress max="9" value="' + Math.min(normal,9) + '" aria-label="Số hệ mở Smeech"></progress><p class="subtitle">' + esc(explanation) + '</p>' +
     '<p class="subtitle board-size">' + size + ' / ' + level + ' ô trên bàn</p>' +
@@ -684,10 +673,6 @@ function renderBuilderResults() {
       esc(traitName(t.id)) + ' ' + (t.active ? t.active : t.count + "/" + t.threshold) + '</span>').join("") + '</div>' +
     (unique.length ? '<div class="unique-traits"><h4>Hệ độc nhất</h4><p class="subtitle">' + unique.map(t => esc(traitName(t.id))).join(" · ") + '</p></div>' : '') +
     builderSuggestions(normal);
-  $("#add-unit").innerHTML = option("","Chọn tướng") + builderUnitOptions();
-  $("#add-unit").disabled = size >= level;
-  $("#add-unit-button").disabled = size >= level;
-  $("#builder-status").textContent = ui.builder.status;
   const preset = allPresets[ui.builder.preset];
   $("#builder-note").textContent = ui.builder.plan ? "Mẫu của " + catalogueById[ui.builder.preset].title + ". " + describeSmeechChange(ui.builder.plan) : preset ? preset.hint : "Bạn đang thử bàn riêng. Có thể chỉnh số sao cho K/DA và đánh dấu các tướng Collab của ván.";
 }
@@ -708,9 +693,10 @@ function builderPanel() {
   '<div class="preset-list">' + playbook.smeech.map(preset => chip(preset.label,"data-preset",preset.id,ui.builder.preset === preset.id)).join("") + '</div>' +
   '<p id="builder-note" class="subtitle"></p><div class="builder-layout"><div><div class="builder-controls">' +
   '<label>Cấp<select class="field" id="board-level">' + [7,8,9,10,11].map(n => option(n,"Cấp " + n,ui.builder.level)).join("") + '</select></label>' +
-  '<form id="add-form"><label>Thêm tướng<select class="field" id="add-unit"></select></label><button type="submit" id="add-unit-button" class="btn primary">Thêm</button></form></div>' +
-  '<p id="builder-status" class="subtitle" role="status"></p><section id="builder-board"></section><div id="builder-copy"></div><div id="builder-roster" class="builder-roster"></div></div>' +
-  '<aside id="builder-progress" class="builder-progress" aria-live="polite"></aside></div></div>';
+  smeechGuFengToggle("editor") + '</div>' +
+  '<section id="builder-board" aria-label="Bàn chỉnh đội"></section><div id="builder-copy"></div></div>' +
+  '<aside id="builder-progress" class="builder-progress" aria-live="polite"></aside></div>' +
+  '<section id="builder-palette" aria-label="Kho tướng và trang bị"></section></div>';
 }
 function unlockPanel() {
   return '<section id="unit-unlocks" class="mission-desk" aria-label="Điều kiện mở tướng"><div class="mission-tools">' +
@@ -743,7 +729,8 @@ function renderUnlockList() {
     '</tr></thead><tbody>' + matches.map(missionRow).join("") + '</tbody></table>' : '<p class="empty">Không tìm thấy tướng khớp bộ lọc.</p>';
 }
 function addBoardUnit(id) {
-  if (!units[id] || currentBoard().some(member => member.id === id) || unitLabel(id) === "Smeech") return;
+  if (!units[id] || currentBoard().some(member => member.id === id) || id === smeechId ||
+      (!smeechAllowGuFeng && isSmeechGuFengUnit(id))) return;
   const newBoard = [...currentBoard(),makeState(id)];
   if (boardSize(newBoard) > ui.builder.level) {
     $("#builder-status").textContent = "Bàn không còn đủ ô cho " + unitLabel(id) + ".";
@@ -752,7 +739,7 @@ function addBoardUnit(id) {
   ui.builder.board = newBoard;
   ui.builder.status = "Đã thêm " + unitLabel(id) + ".";
   renderBuilderResults();
-  $("#add-unit").focus();
+  $("#builder-board").scrollIntoView({block:"nearest"});
 }
 
 function seasonHeading(title,subtitle,id) {
@@ -860,9 +847,16 @@ function route() {
   const segments = location.hash.replace(/^#/, "").split("/");
   const page = ["doi-hinh","xoay-bai","tra-cuu","ghep-doi","mo-khoa","meo","ban-va"].includes(segments[0]) ? segments[0] : "doi-hinh";
   ui.page = page;
-  if (dialog.open) dialog.close();
-  $("#home-hero").hidden = page !== "doi-hinh";
-  if (page === "doi-hinh") renderCatalogue();
+  const detail = page === "doi-hinh" && Object.hasOwn(catalogueById,segments[1]) ? segments[1] : null;
+  const leavingDetail = ui.detail && !detail;
+  if (getView().querySelector(".venue-catalogue") && detail) {
+    ui.catalogueScroll = window.scrollY;
+    ui.catalogueTracks = new Map([...document.querySelectorAll(".comp-tier-track")].map(track => [track.id,track.scrollLeft]));
+  }
+  if (!detail) ui.detail = null;
+  $("#home-hero").hidden = page !== "doi-hinh" || Boolean(detail);
+  if (detail) renderCompPage(detail,segments[2] === "smeech",segments[2],segments[3]);
+  else if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
   if (page === "tra-cuu") renderArmory(segments);
   if (page === "ghep-doi") renderTeamBuilder(segments[1]);
@@ -876,10 +870,14 @@ function route() {
   if (categoryFocused) $("[data-gear-tab][aria-current]")?.focus({preventScroll:true});
   const heading = getView().querySelector("h2");
   if (heading) document.title = heading.textContent + " · Prismatic Playbook";
-  window.scrollTo(0,0);
-  if (page === "doi-hinh" && Object.hasOwn(catalogueById,segments[1])) {
-    openDetail(segments[1],false,segments[2],segments[3]);
-    document.title = catalogueById[segments[1]].title + " · Prismatic Playbook";
+  const restored = leavingDetail && page === "doi-hinh";
+  window.scrollTo(0,restored ? ui.catalogueScroll : 0);
+  if (detail) {
+    if (segments[2] === "smeech") focusSmeech();
+    else $("#detail-title").focus({preventScroll:true});
+  } else if (restored) {
+    for (const track of document.querySelectorAll(".comp-tier-track")) track.scrollLeft = ui.catalogueTracks.get(track.id) || 0;
+    $('[data-tier-preview][aria-expanded="true"]')?.focus({preventScroll:true});
   }
 }
 
@@ -892,26 +890,46 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
-  if (d.open) {
-    if (dialog.open && location.hash.startsWith("#doi-hinh/")) {
-      history.replaceState(null,"","#doi-hinh/" + d.open);
-      document.title = catalogueById[d.open].title + " · Prismatic Playbook";
+  if (d.tierPreview || d.tierPreviewFlex || d.closeTierPreview !== undefined) {
+    const anchor = ui.preview?.anchor;
+    if (d.tierPreview) {
+      ui.preview = anchor === d.tierPreview ? null : {anchor:d.tierPreview,id:d.tierPreview};
+    } else if (d.tierPreviewFlex && ui.preview) {
+      ui.preview.id = d.tierPreviewFlex;
+    } else {
+      ui.preview = null;
     }
-    openDetail(d.open); return;
+    renderTierPreview();
+    if (d.tierPreview && ui.preview) {
+      const preview = $("#tier-preview");
+      const heading = $("#tier-preview-title");
+      if (e.detail === 0) heading?.focus({preventScroll:true});
+      if (heading?.getBoundingClientRect().bottom > innerHeight - 32) preview.scrollIntoView({block:"start"});
+    }
+    if (d.tierPreviewFlex) $('[data-tier-preview-flex][aria-pressed="true"]')?.focus({preventScroll:true});
+    if (d.closeTierPreview !== undefined && anchor) {
+      $('[data-tier-preview="' + anchor + '"]')?.focus({preventScroll:true});
+    }
+    return;
   }
-  if (d.openSmeech) { openDetail(d.openSmeech,true); return; }
+  if (d.open) { location.hash = "#doi-hinh/" + d.open; return; }
+  if (d.openSmeech) { location.hash = "#doi-hinh/" + d.openSmeech + "/smeech"; return; }
   if (d.openFlex) {
-    const comp = openDetail(d.openFlex);
-    if (comp && location.hash.startsWith("#doi-hinh/")) history.replaceState(null,"",compDetailHash(comp));
+    const comp = renderCompPage(d.openFlex);
+    if (comp) {
+      history.replaceState(null,"",compDetailHash(comp));
+      document.title = comp.title + " · Prismatic Playbook";
+      $('[data-open-flex][aria-pressed="true"]')?.focus({preventScroll:true});
+    }
     return;
   }
   if (d.compBoard || d.compStage) {
-    const board = d.compBoard || $('[data-comp-board][aria-pressed="true"]',dialog)?.dataset.compBoard;
-    const stage = d.compStage || $('[data-comp-stage][aria-pressed="true"]',dialog)?.dataset.compStage;
-    const comp = openDetail(ui.detail,false,board,stage);
-    if (comp && location.hash.split("/")[1] === comp.id) history.replaceState(null,"",compDetailHash(comp));
+    const board = d.compBoard || $('[data-comp-board][aria-pressed="true"]')?.dataset.compBoard;
+    const stage = d.compStage || $('[data-comp-stage][aria-pressed="true"]')?.dataset.compStage;
+    const comp = renderCompPage(ui.detail,false,board,stage);
+    if (comp) history.replaceState(null,"",compDetailHash(comp));
     const selector = d.compStage ? '[data-comp-stage][aria-pressed="true"]' : '[data-comp-board][aria-pressed="true"]';
-    $(selector,dialog)?.focus({preventScroll:true});
+    $(selector)?.focus({preventScroll:true});
     return;
   }
   if (d.useSmeech) {
@@ -922,14 +940,15 @@ document.addEventListener("click", e => {
   if (d.jumpSmeech !== undefined) { focusSmeech(); return; }
   if (d.sheetJump) {
     const target = document.getElementById(d.sheetJump);
-    target.scrollIntoView({block:"start"});
-    target.focus({preventScroll:true});
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    target?.scrollIntoView({block:"start"});
+    target?.focus({preventScroll:true});
     return;
   }
   if (d.smeechVariant !== undefined) {
     ui.smeechChoice = Number(d.smeechVariant);
     renderInlineSmeech(catalogueById[ui.detail]);
-    $("[data-smeech-variant='" + ui.smeechChoice + "']",dialog)?.focus();
+    $("[data-smeech-variant='" + ui.smeechChoice + "']")?.focus({preventScroll:true});
     return;
   }
   if (d.mark) { favoriteToggle(d.mark); return; }
@@ -939,7 +958,6 @@ document.addEventListener("click", e => {
     renderCatalogueResults();
     return;
   }
-  if (d.close !== undefined) { dialog.close(); return; }
   if (d.copy) { void copyTeam(d.copy,b); return; }
   if (d.copyLink) { void copyTeam(d.copyLink,b,true); return; }
   if (d.tier !== undefined) {
@@ -1004,13 +1022,6 @@ document.addEventListener("click", e => {
     document.querySelectorAll("[data-preset]").forEach(elem => elem.setAttribute("aria-pressed","false"));
     renderBuilderResults();
   }
-  if (d.removeUnit) {
-    ui.builder.board = currentBoard().filter(member => member.id !== d.removeUnit);
-    ui.builder.collab.delete(d.removeUnit);
-    ui.builder.status = "Đã xóa " + unitLabel(d.removeUnit) + ".";
-    renderBuilderResults();
-    $("#add-unit").focus();
-  }
   if (d.suggestUnit) addBoardUnit(d.suggestUnit);
 });
 document.addEventListener("input", e => {
@@ -1033,38 +1044,6 @@ document.addEventListener("change", e => {
   if (field.id === "flex-all") { ui.flexAll = field.checked; renderFlexResults(); }
   if (field.id === "unlock-cost") { ui.unlockCost = field.value; renderUnlockList(); }
   if (field.id === "board-level") { ui.builder.level = Number(field.value); renderBuilderResults(); }
-  const d = field.dataset;
-  const label = d.memberStars ? "stars" : d.memberEmblem ? "emblem" : d.memberCollab ? "collab" : "";
-  if (!label) return;
-  const id = d.memberStars || d.memberEmblem || d.memberCollab;
-  const member = currentBoard().find(member => member.id === id);
-  if (label === "stars") member.star = Number(field.value);
-  if (label === "emblem") member.emblem = field.value;
-  if (label === "collab") {
-    if (field.checked) ui.builder.collab.add(id); else ui.builder.collab.delete(id);
-  }
-  renderBuilderResults();
-  $('[data-member-' + label + '="' + id + '"]')?.focus();
-});
-document.addEventListener("submit", e => {
-  if (e.target.id !== "add-form") return;
-  e.preventDefault();
-  addBoardUnit($("#add-unit").value);
-});
-dialog.addEventListener("close",() => {
-  if (dialog.open) return;
-  if (ui.detail && location.hash === "#doi-hinh/" + ui.detail) {
-    history.replaceState(null,"","#doi-hinh");
-    document.title = "Đội hình mùa 19 · Prismatic Playbook";
-    const origin = Array.from(getView().querySelectorAll("[data-open]")).find(button => button.dataset.open === ui.detail);
-    origin?.focus({preventScroll:true});
-  }
-  ui.detail = null;
-  if (ui.page === "doi-hinh" && ui.filter.favorite) renderCatalogueResults();
-});
-dialog.addEventListener("click", event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (event.target === dialog || (link && link.hash === location.hash)) dialog.close();
 });
 window.addEventListener("hashchange",route);
 document.querySelectorAll("[data-patch-label]").forEach(label => {
