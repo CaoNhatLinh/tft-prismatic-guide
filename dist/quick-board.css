@@ -1,0 +1,101 @@
+/* The quick view uses the same positions and pieces without the full arena frame. */
+.tier-preview .preview-stage .tactical-stage {
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.tier-preview .preview-stage .arena-scroll {
+  overflow: visible;
+}
+
+.tier-preview .preview-stage .arena-floor {
+  min-width: 0;
+  padding: clamp(2px,.8cqw,8px) clamp(1px,1.4cqw,13px);
+  background: radial-gradient(ellipse at 48% 48%,#2c274541,transparent 72%);
+  box-shadow: none;
+}
+
+.tier-preview .preview-stage .arena-floor::before {
+  display: none;
+}
+
+.tier-preview .preview-stage .arena-rink {
+  max-width: 608px;
+  margin-inline: auto;
+  padding-block: 1px;
+}
+
+.tier-preview .preview-stage .arena-row + .arena-row {
+  margin-top: -3.35%;
+}
+
+.tier-preview .preview-stage .arena-rink .hex {
+  width: calc(100% - 4px);
+}
+
+.tier-preview .preview-stage .empty-hex::before {
+  background: linear-gradient(155deg,#514366,#3a344b);
+}
+
+.tier-preview .preview-stage .empty-hex .stage-core {
+  inset: 1px;
+  background: linear-gradient(150deg,#2e2940,#242134 70%);
+}
+
+.tier-preview .preview-stage .filled::before {
+  background: var(--cost,#c295d5);
+}
+
+.tier-preview .preview-stage .filled .stage-core {
+  inset: clamp(2px,.46cqw,3px);
+}
+
+.tier-preview .preview-stage .filled .stage-core::after {
+  background: linear-gradient(0deg,#100d1bf5 7%,#100d1b91 42%,transparent 69%);
+}
+
+.tier-preview .preview-stage .filled:is(:hover,:focus-visible) {
+  filter: drop-shadow(0 0 4px #c9a8f680);
+}
+
+.tier-preview .preview-stage .filled:is(:hover,:focus-visible)::before {
+  background: #e7d6ff;
+}
+
+.tier-preview .preview-stage .arena-rink .hex-name {
+  inset: auto 1px 25%;
+  font: 750 clamp(8px,1.76cqw,12px)/1.15 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.035em;
+}
+
+.tier-preview .preview-stage .arena-rink .hex-name.long-name {
+  font-size: clamp(7px,1.53cqw,10px);
+}
+
+.tier-preview .preview-stage .arena-rink .hex:has(> .hex-items) > .hex-name {
+  bottom: 47%;
+}
+
+.tier-preview .preview-stage .arena-rink .hex-stars {
+  top: 3%;
+  padding-inline: 4px;
+  background: #1b132dea;
+  border-radius: 4px;
+}
+
+.tier-preview .preview-stage .arena-rink .hex-items {
+  bottom: 19%;
+}
+
+.tier-preview .preview-stage .arena-rink .hex-items > :is(img,span) {
+  width: min(27%,29px);
+  border-color: #d4bbf4;
+  box-shadow: 0 1px 3px #10091eaf;
+}
+
+@container (max-width: 400px) {
+  .tier-preview .preview-stage .arena-rink .hex {
+    width: calc(100% - 2px);
+  }
+}
