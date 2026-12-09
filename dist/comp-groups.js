@@ -12,7 +12,6 @@ const compGroups = {
   "malzahar-reroll-3": [["full-tanky-malzahar","Dàn Dũng Sĩ"],["baron-phi-thuong","Baron"]],
   "renata-bodyguards": [["edm-jax","Seraphine EDM"],["jax-bard-swiftstriker","Bard Tốc Kích"],["hes-electric-kennen","Lõi Kennen"]],
   "senna-reroll-4": [["academy-senna-amumu","Amumu 5 True Damage"]],
-  "heartsteel-flex": [["punch-line-sett","Lõi Sett"]],
   "illbeats-draven": [["trickshot-draven","Xạ Thuật Sư"]],
   "true-damage": [["cn-true-heartsteel","Yasuo và Yone"],["academy-true-damage-cashout","Yasuo–Pyke sau hũ"]],
   "academy-vayne-graves": [["academy-vayne-juggernauts","4 Xạ Thuật Sư"]],
