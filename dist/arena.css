@@ -170,6 +170,18 @@
 }
 .arena-rink .filled:focus-visible { outline: none; }
 .arena-rink .filled:is(:hover,:focus-visible)::before { background: #fff5da; }
+.arena-rink .hex-instrument { z-index: 1; }
+.arena-rink .hex-instrument::before { background: linear-gradient(145deg,#e5fff7,#7ab5bd 58%,#5c8a96); }
+.arena-rink .hex-instrument .stage-core { inset: clamp(2px,.42cqw,4px); background: #203a43; pointer-events: auto; cursor: help; }
+.arena-rink .hex-instrument .stage-core img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arena-rink .hex-instrument .stage-core::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#0b2026 14%,#10202799 35%,transparent 69%);
+}
+.arena-rink .hex-instrument:is(:hover,:focus-visible) { z-index: 2; filter: drop-shadow(0 0 5px #95f5e8); outline: none; }
+.arena-rink .hex-instrument:is(:hover,:focus-visible)::before { background: #e7fff9; }
+.arena-rink .hex-instrument .hex-name { color: #eafff8; }
+.beach-board-note { margin: 6px 0 0; color: #c2ddd9; font-size: .7rem; line-height: 1.5; }
+.beach-board-note a { text-decoration: underline; text-underline-offset: 2px; }
 .stage-photo, .stage-initials { position: absolute; inset: 0; }
 .stage-photo { background-size: cover; background-position: center; background-repeat: no-repeat; }
 .stage-initials { display: grid; place-content: center; color: #d4c0a5; background: linear-gradient(140deg,#45344b,#28324c); font: 600 1.1rem Georgia,serif; }

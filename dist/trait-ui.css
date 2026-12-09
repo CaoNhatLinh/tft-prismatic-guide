@@ -92,3 +92,11 @@
 .trait-hint-portrait { display: inline-flex; }
 .trait-hint-portrait .portrait { width: 39px; max-width: 39px; }
 .trait-hint-portrait.is-off-board { opacity: .49; }
+.trait-hint-instruments { display: grid; gap: 3px; }
+.trait-hint-instrument-row { display: grid; align-items: center; grid-template-columns: 40px repeat(3,minmax(0,1fr)); gap: 4px; }
+.trait-hint-instrument-row b { color: #bfece5; font-size: .66rem; }
+.trait-hint-instrument-row span {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 4px;
+  padding: 3px; border-radius: 4px; background: #23323c; color: #e3f8f1; font-size: .61rem; text-align: center;
+}
+.trait-hint-instrument-row img { display: block; border-radius: 4px; }

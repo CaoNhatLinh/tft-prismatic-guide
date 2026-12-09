@@ -198,6 +198,13 @@ function itemSheetHintMarkup(anchor) {
     (effect ? '<span>' + emphasizedGameText(effect).replace(/\n+/g,"<br>") + '</span>' : '');
 }
 
+function beachInstrumentHintMarkup(id) {
+  const {name,image,breakpoint,description} = window.TFT_BEACH_INSTRUMENTS[id];
+  return '<div class="trait-hint-header"><img width="38" height="38" src="' + esc(image) + '" alt="">' +
+    '<div><strong>' + esc(name) + '</strong><small>Nhạc cụ Beach Pop · Mốc ' + breakpoint + '</small></div></div>' +
+    '<p class="trait-hint-description">' + emphasizedGameText(description).replace(/\n/g,"<br>") + '</p>';
+}
+
 function showSheetHint(anchor) {
   clearTimeout(sheetHintCloseTimer);
   if (!anchor || anchor === sheetHintAnchor) return;
@@ -213,8 +220,10 @@ function showSheetHint(anchor) {
   sheetHintPreviousDescription = anchor.getAttribute("aria-describedby");
   anchor.setAttribute("aria-describedby",[sheetHintPreviousDescription,sheetHint.id].filter(Boolean).join(" "));
   const trait = Boolean(anchor.dataset.sheetHintTrait);
+  const instrument = anchor.dataset.sheetHintInstrument;
   sheetHint.classList.toggle("sheet-hint--trait",trait);
-  sheetHint.innerHTML = trait ? traitHintMarkup(anchor) : itemSheetHintMarkup(anchor);
+  sheetHint.innerHTML = trait ? traitHintMarkup(anchor) :
+    instrument ? beachInstrumentHintMarkup(instrument) : itemSheetHintMarkup(anchor);
   sheetHint.style.maxHeight = "";
   sheetHint.hidden = false;
   const trigger = anchor.getBoundingClientRect();
@@ -265,13 +274,13 @@ document.addEventListener("focusout",event => {
 document.addEventListener("click",event => {
   if (event.pointerType !== "touch") return;
   if (sheetHint?.contains(event.target)) return;
-  const anchor = event.target.closest("[data-sheet-hint-trait]");
+  const anchor = event.target.closest("[data-sheet-hint-trait],[data-sheet-hint-instrument]");
   if (!anchor || anchor === sheetHintAnchor) hideSheetHint();
   else showSheetHint(anchor);
 });
 document.addEventListener("keydown",event => {
   if (event.key === "Escape" && sheetHintAnchor) {
-    if (sheetHintAnchor.dataset.sheetHintTrait) event.preventDefault();
+    if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintInstrument) event.preventDefault();
     hideSheetHint();
   }
 });

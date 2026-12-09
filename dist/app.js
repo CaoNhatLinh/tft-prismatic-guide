@@ -423,13 +423,37 @@ function arenaPortrait(id) {
     '<span class="stage-photo" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(unitAvatar(id))) + ')"></span>';
 }
 
-function boardMarkup(roster,goals,emblems,unitBadges = null) {
+function beachInstrumentCell({id},row,col) {
+  const instrument = window.TFT_BEACH_INSTRUMENTS[id];
+  const {name,image} = instrument;
+  const label = name + ' · Nhạc cụ Beach Pop · Hàng ' + (row + 1) + ', cột ' + (col + 1);
+  return '<span class="hex hex-instrument" tabindex="0" role="img" aria-label="' + esc(label) + '"' +
+    sheetHintAttributes(name) + ' data-sheet-hint-instrument="' + esc(id) + '"><span class="stage-core">' +
+    '<img width="64" height="64" alt="" src="' + esc(image) + '" loading="lazy"></span>' +
+    '<small class="hex-name' + (name.length > 9 ? ' long-name' : '') + '">' + esc(name) + '</small></span>';
+}
+
+function compBoardMarkup(comp,goals,emblems,unitBadges) {
+  const report = evaluate(teamBoard(comp,goals,emblems));
+  const {entries,suggested,source} = beachInstrumentsForComp(comp,report);
+  const note = entries.length ? '<p class="beach-board-note">' +
+    (suggested ? 'Vị trí gợi ý. ' : 'Vị trí trên bàn mẫu. ') +
+    'Dùng nhạc cụ Beach Pop xuất hiện trong ván.' +
+    (source ? ' <a href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">Đối chiếu ↗</a>' : '') + '</p>' : '';
+  return boardMarkup(comp.roster,goals,emblems,{unitBadges,instruments:entries}) + note;
+}
+
+function boardMarkup(roster,goals,emblems,{unitBadges,instruments = []} = {}) {
   const positions = new Map(roster.map(member => [member.position,member]));
+  const instrumentPositions = new Map(instruments.filter(row => window.TFT_BEACH_INSTRUMENTS?.[row.id])
+    .map(instrument => [instrument.position,instrument]));
   const stars = new Map(goals.map(row => [row.id,row]));
   return '<div class="tactical-stage"><div class="arena-scroll" role="group" aria-label="Sơ đồ xếp đội, từ hàng trước đến hàng sau">' +
     '<div class="arena-floor"><div class="arena-rink">' +
     Array.from({length:4}, (_, row) => '<div class="arena-row">' + Array.from({length:7},(_,col) => {
-      const member = positions.get(row * 7 + col);
+      const position = row * 7 + col;
+      const member = positions.get(position);
+      if (!member && instrumentPositions.has(position)) return beachInstrumentCell(instrumentPositions.get(position),row,col);
       if (!member) return '<span class="hex empty-hex" aria-hidden="true"><span class="stage-core"></span></span>';
       const id = member.unit;
       const name = unitLabel(id);

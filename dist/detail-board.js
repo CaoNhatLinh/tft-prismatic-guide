@@ -55,7 +55,7 @@ function tacticalCompBoard(comp, goals, emblems) {
     traitList(active) + (inactive.length ? '<details class="trait-inactive"><summary>Chưa đủ mốc (' +
       inactive.length + ')</summary>' + traitList(inactive) + '</details>' : '') + '</div></aside>' +
     '<section class="tactics-formation" aria-label="' + heading + '"><div class="formation-head"><h3>' + heading + '</h3>' +
-    '<span>' + slots + ' ô' + count + '</span></div>' + boardMarkup(comp.roster,goals,emblems,unitBadges) + '</section></div></section>';
+    '<span>' + slots + ' ô' + count + '</span></div>' + compBoardMarkup(comp,goals,emblems,unitBadges) + '</section></div></section>';
 }
 
 document.addEventListener("click", event => {

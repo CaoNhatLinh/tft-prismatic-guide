@@ -50,6 +50,16 @@ function traitBadge(trait,{button = false,progress = false,className = "",member
     (ratio ? '<small class="trait-chip-progress">' + esc(ratio) + '</small>' : '') + '</span></' + tag + '>';
 }
 
+function beachInstrumentLegend() {
+  const instruments = Object.values(window.TFT_BEACH_INSTRUMENTS || {});
+  if (!instruments.length) return "";
+  return '<div class="trait-hint-instruments" role="group" aria-label="Nhạc cụ có thể xuất hiện trong ván">' +
+    [3,5].map(count => '<div class="trait-hint-instrument-row"><b>Mốc ' + count + '</b>' +
+      instruments.filter(instrument => instrument.breakpoint === count).map(({name,image}) =>
+        '<span><img width="24" height="24" alt="" src="' + esc(image) + '">' + esc(name) + '</span>').join("") +
+      '</div>').join("") + '</div>';
+}
+
 function traitHintMarkup(anchor) {
   const {sheetHintTrait:id,traitCount,traitActive,traitMembers} = anchor.dataset;
   const trait = traits[id];
@@ -81,5 +91,6 @@ function traitHintMarkup(anchor) {
     '<div><strong>' + esc(traitName(id)) + '</strong><small>' + kind + '</small></div>' + current + '</div>' +
     (details?.description ? '<p class="trait-hint-description">' + effect(details.description) + '</p>' : '') +
     (breakdown ? '<ol class="trait-hint-levels" aria-label="Các mốc kích hoạt">' + breakdown + '</ol>' : '') +
+    (trait.name === "Beach Pop" ? beachInstrumentLegend() : '') +
     (roster ? '<div class="trait-hint-roster" aria-label="Tướng thuộc tộc hệ">' + roster + '</div>' : '');
 }
