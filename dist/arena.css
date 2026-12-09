@@ -339,4 +339,4 @@
   #comp-detail .detail-head h2 { font-size: 1.5rem; }
 }
 
-.arena-rink .hex-items [data-craft-item] { pointer-events: auto; }
+.arena-rink .hex-items :is([data-craft-item],[data-sheet-hint-item]) { pointer-events: auto; }

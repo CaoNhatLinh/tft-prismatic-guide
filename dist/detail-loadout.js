@@ -122,7 +122,7 @@ function detailLoadout(comp) {
     '<div class="kit-picker" role="group" aria-label="Chọn tướng xem đồ">' + roster.map(id =>
       '<button type="button" class="kit-pick cost-' + units[id].cost + '" data-loadout-pick="' + esc(id) +
       '" aria-pressed="' + (id === selected) + '" aria-label="Xem đồ ' + esc(unitLabel(id)) + '"' +
-      sheetHintAttributes(unitLabel(id),units[id].traits.map(traitName).join(" · ")) + '>' + portrait(id,33) + '</button>').join("") +
+      unitHintAttributes(id) + '>' + portrait(id,33) + '</button>').join("") +
     '</div><div class="kit-current">' + loadoutChampion(comp,selected) + '</div></section>';
 }
 

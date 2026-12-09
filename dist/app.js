@@ -265,8 +265,8 @@ function compTierTile(comp) {
   const [name, ...variants] = comp.title.split(" · ");
   const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.patch || (comp.recentStats ? dataTft.patch : ""), comp.requirement,
     units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
-  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false" title="' + esc(description) +
-    '" aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
+  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
+    unitHintAttributes(lead) + ' aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(unitAvatar(lead)) + '" loading="lazy" decoding="async" width="64" height="64" alt=""></span>' +
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
@@ -412,7 +412,7 @@ function itemIcon(id) {
   if (!item) return "";
   const label = esc(itemName(item.name));
   const record = referenceForBoardItem(id);
-  const hint = craftTooltipAttributes(record) || ' title="' + label + '"';
+  const hint = record ? sheetHintItemAttributes(record) + (craftTooltipAttributes(record) || ' title=""') : ' title="' + label + '"';
   return item.image ? '<img src="' + item.image + '" alt="' + label + '"' + hint + ' width="17" height="17">' : "";
 }
 
@@ -459,12 +459,15 @@ function boardMarkup(roster,goals,emblems,{unitBadges,instruments = []} = {}) {
       const name = unitLabel(id);
       const badge = member.copy || member.requiredStar ? {star:member.star} : stars.get(id);
       const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
-      const gear = (emblem ? optionImage(emblem,15) : "") + member.items.map(itemIcon).join("");
+      const gear = (emblem ? '<span' + sheetHintItemAttributes(emblem) + '>' + optionImage(emblem,15) + '</span>' : "") +
+        member.items.map(itemIcon).join("");
+      const equipped = [emblem,...member.items.map(key => referenceForBoardItem(key) || buildRecord(key.toLowerCase()))].filter(Boolean);
       const label = [name, "Hàng " + (row + 1) + ", cột " + (col + 1), units[id].cost + " vàng",
         units[id].unlock && "Cần mở khóa", badge && (member.copy ? "Bản sao " : badge.priority === "optional" ? "Tùy chọn " : "") + badge.star + " sao",
         emblem && displayOption(emblem.kind,emblem.name), ...member.items.filter(key => items[key]).map(key => itemName(items[key].name))
       ].filter(Boolean).join(" · ");
-      return '<a class="hex filled cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+      return '<a class="hex filled cost-' + units[id].cost + '" href="' + unitRoute(id) + '" aria-label="' + esc(label) + '"' +
+        unitHintAttributes(id,{items:equipped,star:badge?.star}) + '>' +
         '<span class="stage-core">' + arenaPortrait(id) + '</span>' + (unitBadges ? unitBadges(id) : '') +
         (badge ? '<span class="hex-stars' + (badge.priority === "optional" ? ' optional' : '') + '" aria-hidden="true">' + '★'.repeat(badge.star) + '</span>' : '') +
         (units[id].unlock ? portraitLockIcon() : '') +
@@ -583,7 +586,8 @@ function routeTeamRow(comp, matchText = "") {
   return '<article class="route-team">' +
     '<div class="route-team-top">' + tierBadge(comp.tier) + '<div><h4><button type="button" data-open="' + comp.id + '">' + esc(comp.title) + '</button></h4>' +
     '<p>' + [playbook.paces[comp.pace],comp.damage].filter(Boolean).map(esc).join(" · ") + '</p></div>' + markButton(comp) + '</div>' +
-    '<div class="route-team-roster">' + roster.map(id => '<a href="' + unitRoute(id) + '" title="Tra ' + esc(unitLabel(id)) + '">' + portrait(id,88) + '<span>' + esc(unitLabel(id)) + '</span></a>').join("") + '</div>' +
+    '<div class="route-team-roster">' + roster.map(id => '<a href="' + unitRoute(id) + '"' + unitHintAttributes(id) + '>' +
+      portrait(id,88) + '<span>' + esc(unitLabel(id)) + '</span></a>').join("") + '</div>' +
     '<p class="route-team-signal">' + esc(matchText || comp.signal) + '</p><div class="route-team-foot">' +
     selectedTraitBadges(comp) + stars.map(({id,star}) => '<span>' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
     (comp.ceiling && comp.ceiling !== comp.tier ? '<span>Trần ' + esc(comp.ceiling) + '</span>' : '') +
@@ -740,7 +744,7 @@ function missionRow(id) {
   const comps = related.length ? '<details><summary>' + related.length + ' đội hình</summary><div class="mission-links">' +
     related.map(comp => '<button type="button" data-open="' + comp.id + '">' + esc(comp.title) + '</button>').join("") +
     '</div></details>' : '<span class="no-matches">—</span>';
-  return '<tr class="unlock-row"><th scope="row"><a class="mission-unit" href="' + unitRoute(id) + '">' + portrait(id,48) +
+  return '<tr class="unlock-row"><th scope="row"><a class="mission-unit" href="' + unitRoute(id) + '"' + unitHintAttributes(id) + '>' + portrait(id,48) +
     '<span><strong>' + esc(unitLabel(id)) + '</strong><small>' + unit.cost + ' vàng</small></span></a></th><td class="mission-condition">' +
     esc(unlockText(id)) + '</td><td class="mission-level">' + (level ? 'Cấp ' + level + '+' : '<span aria-label="Không ghi mốc cấp">—</span>') +
     '</td><td class="mission-related">' + comps + '</td></tr>';

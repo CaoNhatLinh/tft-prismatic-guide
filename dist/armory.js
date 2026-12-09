@@ -197,7 +197,7 @@ function bisUnitTile(id) {
   const description = [name, unit.cost + " vàng", unit.traits.map(traitName).join(", "), build, unlock].filter(Boolean).join(". ");
   const icons = records.map((record,i) => '<span class="bis-item" title="' + esc(itemNames[i]) + '">' +
     optionImage(record,21) + '</span>').join("");
-  return '<a class="bis-unit" href="' + unitRoute(id) + '" aria-label="' + esc(description) + '" title="' + esc(description) + '">' +
+  return '<a class="bis-unit" href="' + unitRoute(id) + '" aria-label="' + esc(description) + '"' + unitHintAttributes(id) + '>' +
     '<span class="bis-avatar"><span class="bis-frame"><img src="' + esc(unitAvatar(id)) + '" alt="" width="128" height="128" loading="lazy" decoding="async"></span>' +
     (unit.unlock ? '<span class="bis-lock" title="' + esc(unlock) + '">' + portraitLockIcon() + '</span>' : '') +
     (icons ? '<span class="bis-items">' + icons + '</span>' : '') + '</span>' +

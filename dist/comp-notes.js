@@ -24,7 +24,8 @@ function sheetHeader(comp) {
     priorities.map(tag => '<li data-setup="' + esc(tag) + '">' + esc(setupNames[tag] || tag) + '</li>').join("") + '</ol></div>' : '';
   const opener = conditionOpenerMarkup(comp);
   return '<header class="sheet-head"><div class="sheet-identity"><a class="sheet-lead cost-' + units[lead].cost + '" href="' + unitRoute(lead) +
-    '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"><img alt="" width="63" height="63" src="' + esc(unitAvatar(lead)) + '">' +
+    '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"' + unitHintAttributes(lead) +
+    '><img alt="" width="63" height="63" src="' + esc(unitAvatar(lead)) + '">' +
     (units[lead].unlock ? portraitLockIcon() : '') + '</a>' +
     '<div><h2 id="detail-title" tabindex="-1">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) +
     '<span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span></div></div></div>' +
@@ -35,7 +36,7 @@ function sheetHeader(comp) {
 function swapPiece(id, compact = false) {
   const name = unitLabel(id);
   return '<a class="swap-piece cost-' + units[id].cost + (compact ? ' swap-piece-icon' : '') + '" href="' + unitRoute(id) +
-    '" aria-label="' + esc(name) + '"' + sheetHintAttributes(name,units[id].traits.map(traitName).join(" · ")) + '>' +
+    '" aria-label="' + esc(name) + '"' + unitHintAttributes(id) + '>' +
     portrait(id,34) + (compact ? '' : '<span>' + esc(name) + '</span>') + '</a>';
 }
 
@@ -221,20 +222,31 @@ function showSheetHint(anchor) {
   anchor.setAttribute("aria-describedby",[sheetHintPreviousDescription,sheetHint.id].filter(Boolean).join(" "));
   const trait = Boolean(anchor.dataset.sheetHintTrait);
   const instrument = anchor.dataset.sheetHintInstrument;
+  const unit = Boolean(anchor.dataset.sheetHintUnit);
   sheetHint.classList.toggle("sheet-hint--trait",trait);
+  sheetHint.classList.toggle("sheet-hint--unit",unit);
   sheetHint.innerHTML = trait ? traitHintMarkup(anchor) :
-    instrument ? beachInstrumentHintMarkup(instrument) : itemSheetHintMarkup(anchor);
+    instrument ? beachInstrumentHintMarkup(instrument) : unit ? unitHintMarkup(anchor) : itemSheetHintMarkup(anchor);
   sheetHint.style.maxHeight = "";
   sheetHint.hidden = false;
   const trigger = anchor.getBoundingClientRect();
   const {width,height} = sheetHint.getBoundingClientRect();
   const {clientWidth,clientHeight} = document.documentElement;
+  const right = trigger.right + 8;
+  const leftSide = trigger.left - 8 - width;
+  const side = right + width <= clientWidth - 8 ? right : leftSide >= 8 ? leftSide : null;
+  if (unit && side !== null) {
+    const top = Math.max(8,Math.min(trigger.top - 10,clientHeight - height - 8));
+    sheetHint.style.transform = 'translate(' + Math.round(side) + 'px,' + Math.round(top) + 'px)';
+    return;
+  }
   const left = Math.max(8,Math.min(trigger.left + (trigger.width - width) / 2,clientWidth - width - 8));
   const below = trigger.bottom + 8;
   const spaceBelow = clientHeight - below - 8;
   const spaceAbove = trigger.top - 16;
-  const placeBelow = height <= spaceBelow || (trait && spaceBelow >= spaceAbove);
-  const fittingHeight = trait ? Math.min(height,Math.floor(placeBelow ? spaceBelow : spaceAbove)) : height;
+  const scrollable = trait || unit;
+  const placeBelow = height <= spaceBelow || (scrollable && spaceBelow >= spaceAbove);
+  const fittingHeight = scrollable ? Math.min(height,Math.floor(placeBelow ? spaceBelow : spaceAbove)) : height;
   if (fittingHeight < height) sheetHint.style.maxHeight = Math.max(0,fittingHeight) + "px";
   const top = placeBelow ? below : Math.max(8,trigger.top - 8 - fittingHeight);
   sheetHint.style.transform = 'translate(' + Math.round(left) + 'px,' + Math.round(top) + 'px)';
@@ -260,7 +272,7 @@ document.addEventListener("pointerout",event => {
   const leftTrigger = sheetHintAnchor.contains(event.target) && !sheetHintAnchor.contains(event.relatedTarget);
   const leftTooltip = sheetHint.contains(event.target) && !sheetHint.contains(event.relatedTarget);
   if (!leftTrigger && !leftTooltip) return;
-  if (sheetHintAnchor.dataset.sheetHintTrait) {
+  if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintUnit) {
     clearTimeout(sheetHintCloseTimer);
     sheetHintCloseTimer = setTimeout(hideSheetHint,140);
   } else hideSheetHint();
@@ -280,7 +292,7 @@ document.addEventListener("click",event => {
 });
 document.addEventListener("keydown",event => {
   if (event.key === "Escape" && sheetHintAnchor) {
-    if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintInstrument) event.preventDefault();
+    if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintInstrument || sheetHintAnchor.dataset.sheetHintUnit) event.preventDefault();
     hideSheetHint();
   }
 });

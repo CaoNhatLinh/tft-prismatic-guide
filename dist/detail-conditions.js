@@ -65,7 +65,7 @@ function flowOpenerSlots(slots) {
   return '<div class="flow-slots">' + slots.map(id => {
     if (units[id]) {
       const name = unitLabel(id);
-      return '<a class="flow-slot cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(name) + '">' +
+      return '<a class="flow-slot cost-' + units[id].cost + '" href="' + unitRoute(id) + '"' + unitHintAttributes(id) + '>' +
         '<img src="' + esc(unitAvatar(id)) + '" width="32" height="32" alt="" loading="lazy"><span>' + esc(name) + '</span></a>';
     }
     const name = traitName(id);
