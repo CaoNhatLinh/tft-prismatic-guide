@@ -68,7 +68,8 @@ function compFlexSelector(comp) {
 }
 
 function compVariations(comp) {
-  const variants = window.COMP_NOTES[comp.id]?.variants || [];
+  const variants = (window.COMP_NOTES[comp.id]?.variants || []).filter(variant =>
+    !comp.boards || variant.out.every(id => comp.roster.some(member => member.unit === id)));
   const main = compPrimary(comp.id);
   const pivots = uniqueCompRows(comp.pivot.map(id => catalogueById[id]).filter(next => next && compPrimary(next.id) !== main));
   if (!variants.length && !pivots.length) return "";

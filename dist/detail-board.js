@@ -20,7 +20,7 @@ function compBoardPicker(comp) {
       '. Thêm ' + esc(names(added)) + '.</p>' + (extra ? '<p>' + esc(extra) + '</p>' : '') +
       '<p>Sau khi mua Smeech, bày lại các cặp ở bàn cấp 9. Nếu muốn dùng Smeech, có thể đặt hắn vào ô bổ sung của cấp 9.</p>';
   }
-  return '<div class="sheet-board-picker"><div class="sheet-pair-picker" role="group" aria-label="Chọn cặp tank và chủ lực">' +
+  return '<div class="sheet-board-picker"><div class="sheet-pair-picker" role="group" aria-label="Chọn bàn đấu">' +
     comp.boards.map(board => {
       const lead = board.carries[0] || board.roster[0].unit;
       return '<button type="button" data-comp-board="' + esc(board.key) +

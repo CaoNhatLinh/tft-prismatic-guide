@@ -32,7 +32,7 @@ punch-line-sett~Sett · Lõi cú đấm~AD~Sett|Aphelios|K'Sante~Có Punch Line,
 encore-ezreal~Ezreal · Encore~AD~Ezreal|Lucian|Nasus~Nhiều bản Ezreal/Lucian, đồ AD dùng kỹ năng.~Dùng Ezreal + Lucian kích Encore. Nasus/K’Sante giữ hàng trước.~Roll 6 tìm Ezreal 3★, xét số bản Lucian để đuổi carry phụ.~Lên 8 thêm Jhin/Yuumi. Dồn bộ AD phụ sang Jhin 2★ nếu ra.~Roll trượt mà còn máu thì lên cấp theo Jhin/Zeri.~classical-jhin|zeri-fast-9|heartsteel-flex
 senna-reroll-4~Senna · True Damage Illbeats~AD~Senna|Lucian|Braum~Có nhiều Senna và Chùy Bạch Ngân kèm Bùa Xanh. Bàn Flex Amumu phù hợp khi ra nhiều Amumu và có Shojin.~Dùng True Damage tích Hào Nhoáng hoặc giữ máu với Encore.~Cấp 7 kiểm tra số Senna bị giữ rồi mới đuổi 3★.~Lên 8 thêm Akali True Damage khi mở được, hoặc dùng Galio nối Jazz.~Đây là bàn Illbeats. Điều kiện Đại Bác Hải Tặc và Chùy Bạch Ngân của bàn Amumu được ghi riêng trong Bàn Flex.~true-damage|illbeats-draven|classical-jhin
 pentakill~Kayle · Mordekaiser Pentakill~Hỗn hợp~Kayle|Mordekaiser|Yorick~Có Ấn hoặc nhiều tướng Pentakill sớm.~Olaf, Gnar, Karthus kích 3. Dùng tướng tốc đánh giữ đồ.~Cấp 7 mở Kayle. Giữ đủ sao Pentakill để mở Mordekaiser.~Lên 8–9 tìm 7 Pentakill. Kayle lấy AP/tốc đánh, Mordekaiser lấy đồ đấu sĩ.~Thiếu Ấn hoặc chưa mở Mordekaiser có thể chuyển Jazz.~jazz-kayle|emo-slayers|rock
-tibbers-i-cant-see-the-stage~Annie · Tibbers~AP~Annie|Tibbers|Lux~Có I Can’t See the Stage và Annie 2★ sớm.~Annie 2★ cầm một món mở Tibbers. Elise/Yunara bật Ionic.~Roll ở 6–7 theo số bản Annie/Lux/Tibbers.~Cấp 8 tìm Shyvana, Gwen hoặc giữ K’Sante/Ekko nếu mạnh hơn.~Giữ đường xoay Jinx nếu thiếu bản sao chủ lực.~ionic-spark|ionic-jazz|bite-marks-elise~Cần lõi I Can’t See the Stage cho biến thể này.
+tibbers-i-cant-see-the-stage~Annie · Tibbers~AP~Annie|Tibbers|Gwen~Vào bài khi có lõi anh hùng, nhiều bản Annie sớm và ghép được đồ phép hoặc năng lượng. Lõi Bình Minh là Tạo Tác ưu tiên của Annie.~Lõi cho 1 Annie và mở khóa Tibbers ngay. Mua Tibbers khi thấy trong cửa hàng. Annie, Tibbers và Elise bật 3 Ionic Spark, thêm Kennen hoặc K’Sante để có Vệ Sĩ.~Lên cấp 6 ở 3-2. Bày Annie, Tibbers, Elise, Lux, Briar và K’Sante để có 5 Ionic Spark. Nâng Annie và Tibbers lên 2★ để giữ máu, rồi slow roll Annie 3★. Cấp 7 thêm Shyvana nếu có. Chỉ đuổi Tibbers 3★ khi đã có nhiều bản.~Cấp 8 hướng 7 Ionic Spark. Tích 250 lượt cổ vũ để mở Gwen. Giữ Yunara hoặc Briar lên sao trong lúc chờ. Lux giữ đồ phép dư. Có bộ AD hoặc Jinx 2★ thì cân nhắc thay Lux bằng Jinx. Cấp 9 thêm Mel để bật 2 Pháp Sư.~Cho Shyvana 2★ đứng trước nhận sát thương, Tibbers đứng cạnh hoặc lùi một hàng để Annie cưỡi lâu hơn. Khi cần thêm các tướng 2★ hoặc mốc hỗ trợ cuối trận, chuyển sang bàn 5 Ionic Spark.~ionic-spark|ionic-jazz|bite-marks-elise~Cần lõi Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu.
 hyperpop-fast-10~Teemo · Hyperpop Fast 10~AP~Teemo|Mel|Garen~Ziggs 2★ sớm, có 4 Hyperpop nhanh và giữ chuỗi hoặc có lõi kinh tế.~Ziggs 2★ mang một đồ mở Kobuko. Nếu muốn Seraphine, roll 4 lần trước chợ 2-4.~Cấp 6 dùng 4 Hyperpop + Swain/Galio. Cấp 7 thêm Lucian. Đủ 900 Phấn Khích mua Teemo ở 8.~Lv9 thêm Mel. Lv10 thêm Garen rồi thay Swain bằng Rell khi nâng được. 3.300 Phấn Khích nhận 50 vàng.~Nếu Teemo 1★ và đang thua nặng, roll ở 9. Thiếu Seraphine vẫn dùng được khung này.~hyperpop-reroll|choreographer-ahri|alistar-aurora~Biến thể cần nhiều vàng và đội ổn định sớm.
 jazz-3-an~Jinx · Jazz 3 Ấn~Hỗn hợp~Jinx|Mel|Braum~Có Ấn Ionic Spark, Hát Chính và Tốc Kích.~Ghép đồ cho Yunara. Elise + Annie + Braum cầm Ấn Ionic tạo nền.~Cấp 8 Annie cầm Hát Chính, Braum cầm Ionic Spark, Lucian cầm Tốc Kích. Bard bật 2 Tốc Kích.~Lv9 thêm Smeech để lên 4 Jazz. Lv10 có thể thêm Yone để bật Đồ Tể và Heartsteel.~Thiếu Ấn Ionic Spark thì dùng Shyvana thay Bard theo Jinx–Mel Jazz.~ionic-jazz|ionic-spark|jazz-kayle~Cần bộ ba Ấn Ionic Spark + Hát Chính + Tốc Kích để có đủ hệ.
 true-damage~Akali · True Damage~AD~Akali True Damage|Yasuo|Senna~Có True Damage sớm, dễ tích Hào Nhoáng hoặc có Ấn.~Chọn mặt A khi thắng được, mặt B khi chủ động đánh chuỗi thua.~Cấp 7 tích đủ 6 sao True Damage/Đồ Tể để mở Yasuo.~Tích 320 Hào Nhoáng mở Akali. Lucian nối Hitmaker, Galio nối Jazz.~Mỗi ván chỉ đi một dạng Akali. Nếu đã mở K/DA, ưu tiên Yasuo/Senna.~senna-reroll-4|emo-slayers|k-da-reroll
@@ -160,6 +160,29 @@ emblem~Slayer Emblem~Phù hợp khi có sẵn Viego hoặc Briar và còn nhiề
 emblem~Beach Pop Emblem~Mở mốc Beach Pop bằng ít ô hơn, giữ chỗ cho tank hoặc carry đã lên sao.~beach-pop|lifeguard-on-duty-renekton
 emblem~Classical Emblem~Dùng sớm khi có Nasus/Renata để bắt đầu tích tiến độ cho Thresh.~classical-jhin|renata-bodyguards
 `.trim().split("\n"));
+
+window.PLAYBOOK.flowBoards = {
+  "tibbers-i-cant-see-the-stage":{
+    requiredAugment:"Tibbers! I Can't See the Stage",
+    unlockNotes:{da_tibbers19:"Lõi anh hùng cho 1 Annie và mở khóa Tibbers ngay. Mua Tibbers khi hắn xuất hiện trong cửa hàng."},
+    credit:"OP.GG 19.1c · Bạch Kim trở lên · 464 ván của đội hình yêu cầu lõi Annie · Hạng TB 4,49 · Top 4 50,43%. Bàn 5 Ionic Spark của TFT Flow dùng Swain và Ekko để lấy hệ phụ. Cấp 9 thêm Mel là phương án tham khảo.",
+    boards:[
+      {
+        key:"ionic-7", label:"7 Ionic Spark", damage:"AP", carries:"Annie|Tibbers|Gwen",
+        reroll:["Annie","Tibbers"],
+        levelSeven:"Cấp 6 bày Annie, Tibbers, Elise, Lux, Briar và K’Sante. Cấp 7 thêm Shyvana khi có. Cấp 8 thêm Aurora và thay Briar bằng Gwen sau khi mở.",
+        board:"Shyvana@2:Crownguard,ProtectorsVow|K'Sante@4|Elise@5|Tibbers@9:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Gwen@10:Morellonomicon,VoidStaff|Annie@22:SpearOfShojin,JeweledGauntlet,StrikersFlail|Lux@24|Aurora@27",
+        levelNine:{add:"Mel@25",note:"Mel đi cùng Annie để bật 2 Pháp Sư. Chia đồ phép dư cho Mel hoặc Gwen đã lên sao."},
+      },
+      {
+        key:"ionic-5", label:"5 Ionic Spark", damage:"AP", carries:"Annie|Tibbers|Lux",
+        reroll:["Annie","Tibbers"],
+        levelSeven:"Dùng nhánh 5 Ionic Spark khi đã mở Gwen, Swain và Ekko lên sao, hoặc cần các hệ phụ để giữ máu.",
+        board:"Shyvana@2|K'Sante@4|Swain@6|Tibbers@9:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Gwen@10|Ekko@17|Annie@22:SpearOfShojin,JeweledGauntlet,StrikersFlail|Lux@24:Morellonomicon,VoidStaff,SpearOfShojin",
+      },
+    ],
+  },
+};
 
 const doubleTroubleGear = {
   amumu:"GargoyleStoneplate,SpiritVisage,Crownguard",

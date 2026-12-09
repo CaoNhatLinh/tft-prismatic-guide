@@ -272,7 +272,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `lifeguard-on-duty-renekton` | Renekton · Cứu Hộ Sẵn Sàng | [TFT Flow](https://tftflow.com/composition/set19/lifeguard-on-duty-renekton) |
 | `jazz-kayle` | Kayle · Yorick Jazz | [TFT Flow](https://tftflow.com/composition/set19/jazz-kayle) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
 | `pentakill` | Kayle · Mordekaiser Pentakill | [TFT Flow](https://tftflow.com/composition/set19/pentakill) |
-| `tibbers-i-cant-see-the-stage` | Annie · Tibbers | [TFT Flow](https://tftflow.com/composition/set19/tibbers-i-cant-see-the-stage) |
+| `tibbers-i-cant-see-the-stage` | Annie · Tibbers · Lõi anh hùng. Bàn chính 7 Ionic Spark, bàn phụ 5 Ionic Spark. Điều kiện Tibbers theo lõi ghi ở `PLAYBOOK.flowBoards`. | [OP.GG · 7 Ionic Spark 19.1c](https://op.gg/tft/meta-trends/comps?deckId=87233e6359a3ceeb8fc7b331f4bb05d9&region=global&runId=20261209T090628Z&tier=PLATINUM%2B&version=set19-v44&window=72) · [TFT Flow · 5 Ionic Spark](https://tftflow.com/composition/set19/tibbers-i-cant-see-the-stage) · [Mobalytics · Tiến trình cấp](https://mobalytics.gg/tft/comps-guide/annie-hero-augment-3MH9MhwH596Gwy2uwjQgJTong7d) |
 | `hyperpop-fast-10` | Teemo · Hyperpop Fast 10 | [TFT Flow](https://tftflow.com/tables/set19/hyperpop) |
 | `jazz-3-an` | Jinx · Jazz 3 Ấn | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) |
 | `true-damage` | Akali · True Damage | [Riot Games](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) |

@@ -79,7 +79,15 @@ function latestCompTierReview(reviews) {
       Date.parse(b.updated) - Date.parse(a.updated) || Number(b.kind === "datatft") - Number(a.kind === "datatft"))[0];
 }
 
-const catalogue = [...entries.map(entry => ({...entry,family:"flow"})), ...playbook.extra.map(entry => {
+const flowEntries = entries.map(entry => {
+  const guide = playbook.flowBoards?.[entry.id];
+  if (!guide) return {...entry,family:"flow"};
+  const boards = guide.boards.map(parseCompBoard);
+  const conditions = entry.conditions.map(condition => condition.name === "Required Condition Icon" ?
+    {...condition,name:guide.requiredAugment} : condition);
+  return {...entry,...guide,family:"flow",conditions,boards,roster:boards[0].roster};
+});
+const catalogue = [...flowEntries, ...playbook.extra.map(entry => {
   const boards = entry.boards?.map(parseCompBoard);
   const roster = entry.roster?.map(member => ({...member,items:member.items.map(boardItem)}));
   return {
@@ -476,13 +484,13 @@ function boardMarkup(roster,goals,emblems,{unitBadges,instruments = []} = {}) {
     }).join("") + '</div>').join("") + '</div></div></div></div>';
 }
 
-function unlockRow(id) {
+function unlockRow(id, rule) {
   const unit = units[id];
   const level = unit.unlock.level || (unit.name === "Rakan" ? 8 : 0);
   return '<article class="unlock-row">' + portrait(id,56) + '<div><div class="unlock-name"><a class="unlock-unit-link" href="' + unitRoute(id) + '">' + esc(unitLabel(id)) + '</a>' +
     '<span class="tag">' + unit.cost + ' vàng</span>' + (level ? '<span class="tag">Cấp ' + level + '+</span>' : '') +
     (unit.name === "Seraphine" ? '<span class="tag warn">Trước chợ 2-4</span>' : '') + '</div>' +
-    '<p>' + esc(unlockText(id)) + '</p></div></article>';
+    '<p>' + esc(rule || unlockText(id)) + '</p></div></article>';
 }
 
 function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
@@ -502,7 +510,7 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
     '" data-board-stage="' + esc(comp.selectedStage) + '"' : '';
   const smeech = showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '';
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
-    unlocks.map(unlockRow).join("") + '</div></section>' : '';
+    unlocks.map(id => unlockRow(id,comp.unlockNotes?.[id])).join("") + '</div></section>' : '';
   const nav = '<nav class="sheet-index" aria-label="Trong đội hình này">' +
     [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-editor","Chỉnh bàn"]].map(([target,label]) =>
       '<button type="button" data-sheet-jump="' + target + '">' + label + '</button>').join("") +

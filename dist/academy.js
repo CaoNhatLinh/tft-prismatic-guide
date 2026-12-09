@@ -82,6 +82,12 @@ window.PLAYBOOK.tierReviews["renata-bodyguards"].push({
   title:"Jax Bodyguard", url:"https://lum.gg/tft/team/jax-bodyguard",
 });
 
+window.PLAYBOOK.tierReviews["tibbers-i-cant-see-the-stage"].push({
+  kind:"opgg", name:"OP.GG", patch:"19.1c", tier:"B", updated:"2026-12-09T09:06:28Z",
+  title:"Annie Ionic Spark", variant:"7 Ionic Spark · Bạch Kim trở lên · yêu cầu lõi Annie",
+  url:"https://op.gg/tft/meta-trends/comps?deckId=87233e6359a3ceeb8fc7b331f4bb05d9&region=global&runId=20261209T090628Z&tier=PLATINUM%2B&version=set19-v44&window=72",
+});
+
 window.PLAYBOOK.extra.push(
   {"id":"senna-reroll-4","url":"https://tftflow.com/composition/set19/senna-reroll-4","tier":"D","ceiling":null,"conditions":[{"name":"Silvermere Dawn","kind":"artifact"},{"name":"Gold Collector","kind":"artifact"},{"name":"Champ Delivery+","kind":"augment"},{"name":"Heroic Grab Bag","kind":"augment"},{"name":"Heroic Grab Bag+","kind":"augment"},{"name":"Heroic Grab Bag++","kind":"augment"},{"name":"Patience Is A Virtue","kind":"augment"},{"name":"Prismatic Ticket","kind":"augment"},{"name":"Rolling For Days","kind":"augment"},{"name":"Team Building","kind":"augment"}],"title":"Senna Reroll","pace":"reroll3","paceLabel":"3","core":["Infinity Edge","Last Whisper","Gargoyle Stoneplate"],"roster":[{"unit":"da_braum19","position":3,"items":["DA_Crownguard","DA_GargoyleStoneplate","DA_WarmogsArmor"],"role":"Primary Carry"},{"unit":"da_galio19","position":16,"items":[],"role":""},{"unit":"da_akali_truedamage19","position":17,"items":[],"role":""},{"unit":"da_illaoi19","position":18,"items":[],"role":""},{"unit":"da_ekko19","position":19,"items":[],"role":"Secondary Carry"},{"unit":"da_senna19","position":21,"items":["DA_Deathblade","DA_InfinityEdge","DA_BlueBuff"],"role":"Primary Carry"},{"unit":"da_lucian19","position":22,"items":["DA_SpearOfShojin","DA_LastWhisper","DA_RedBuff"],"role":"Secondary Carry"},{"unit":"da_ezreal19","position":27,"items":[],"role":""}],"family":"flow","credit":"Bàn Illbeats của TFT Flow. Chọn nhánh Illbeats ở trang nguồn. Các điều kiện của bàn Amumu được ghi trên bàn đó."},
   {"id":"academy-swiftstriker-graves","tier":"B","family":"academy","pace":"fast8","emblems":{"Graves":"Swiftstriker"},"conditions":[{"kind":"emblem","name":"Swiftstriker Emblem"}],"roster":[
