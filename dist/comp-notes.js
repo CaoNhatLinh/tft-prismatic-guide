@@ -209,8 +209,9 @@ function showSheetHint(anchor) {
   sheetHint.hidden = false;
   const trigger = anchor.getBoundingClientRect();
   const {width,height} = sheetHint.getBoundingClientRect();
-  const left = Math.max(8,Math.min(trigger.left + (trigger.width - width) / 2,innerWidth - width - 8));
-  const top = trigger.bottom + 8 + height <= innerHeight - 8 ? trigger.bottom + 8 : Math.max(8,trigger.top - height - 8);
+  const {clientWidth,clientHeight} = document.documentElement;
+  const left = Math.max(8,Math.min(trigger.left + (trigger.width - width) / 2,clientWidth - width - 8));
+  const top = trigger.bottom + 8 + height <= clientHeight - 8 ? trigger.bottom + 8 : Math.max(8,trigger.top - height - 8);
   sheetHint.style.transform = 'translate(' + Math.round(left) + 'px,' + Math.round(top) + 'px)';
 }
 

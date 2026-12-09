@@ -4,8 +4,8 @@ function tierPreviewUnit(id, gear = []) {
   const name = unitLabel(id);
   const info = [units[id].cost + " vàng",units[id].traits.map(traitName).join(" · "),unlockText(id)].filter(Boolean).join("\n");
   return '<div class="preview-unit"><a href="' + unitRoute(id) + '"' + sheetHintAttributes(name,info) + '>' +
-    portrait(id,46) + '<span>' + esc(name) + '</span></a>' +
-    (gear.length ? '<div class="preview-unit-gear">' + gear.map(record => tierPreviewItem(record,17)).join("") + '</div>' : "") + '</div>';
+    portrait(id,52) + '<span>' + esc(name) + '</span></a>' +
+    (gear.length ? '<div class="preview-unit-gear">' + gear.map(record => tierPreviewItem(record,23)).join("") + '</div>' : "") + '</div>';
 }
 
 function tierPreviewItem(record,size) {
@@ -34,8 +34,9 @@ function tierPreviewMarkup(comp) {
   const opener = conditionOpenerMarkup(comp);
   const lineup = [...comp.roster].sort((a,b) => a.position - b.position).map(member => {
     const emblem = emblems[member.unit] && referenceItem(traits[emblems[member.unit]].name + " Emblem");
-    const gear = [...new Set([emblem,...member.items.map(referenceForBoardItem)].filter(Boolean))].slice(0,3);
-    return tierPreviewUnit(member.unit,gear);
+    const gear = member.items.map(referenceForBoardItem).filter(Boolean);
+    if (emblem && !gear.includes(emblem)) gear.unshift(emblem);
+    return tierPreviewUnit(member.unit,gear.slice(0,3));
   }).join("");
   return '<section id="tier-preview" class="tier-preview" data-rank="' + esc(comp.tier) + '" aria-labelledby="tier-preview-title">' +
     '<header class="preview-head"><a class="preview-lead" href="' + unitRoute(lead) + '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '">' +
@@ -46,12 +47,13 @@ function tierPreviewMarkup(comp) {
     '<button type="button" class="btn preview-close" data-close-tier-preview aria-label="Đóng xem nhanh">×</button></div></header>' +
     options + '<div class="preview-grid"><div class="preview-main"><div class="preview-lineup" aria-label="Tướng và đồ trên bàn mẫu">' + lineup +
     '</div><div class="preview-stage">' + boardMarkup(comp.roster,goals,emblems) + '</div></div>' +
-    '<aside class="preview-side"><div class="preview-traits" aria-label="Tộc hệ kích hoạt">' + traitsOn + '</div>' +
+    '<aside class="preview-side"><div class="preview-overview"><div class="preview-traits" aria-label="Tộc hệ kích hoạt">' + traitsOn + '</div>' +
+    (comp.signal ? '<p>' + esc(comp.signal) + '</p>' : '') + '</div>' +
     (opener || "") +
-    (priority.length ? '<div><h4>' + (core.length ? 'Đồ ưu tiên' : 'Đồ chủ lực trên bàn') +
+    (priority.length ? '<div class="preview-support"><h4>' + (core.length ? 'Đồ ưu tiên' : 'Đồ chủ lực trên bàn') +
       '</h4><div class="preview-icons">' + priority.map(record => tierPreviewItem(record,32)).join("") + '</div></div>' : "") +
-    (augments.length ? '<div><h4>Lõi phù hợp</h4><div class="preview-icons">' + augments.map(record => tierPreviewItem(record,32)).join("") + '</div></div>' : "") +
-    '<p>' + esc(comp.signal) + '</p></aside></div></section>';
+    (augments.length ? '<div class="preview-support"><h4>Lõi phù hợp</h4><div class="preview-icons">' + augments.map(record => tierPreviewItem(record,32)).join("") + '</div></div>' : "") +
+    '</aside></div></section>';
 }
 
 function renderTierPreview() {

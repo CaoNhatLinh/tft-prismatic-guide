@@ -11,11 +11,11 @@ function itemRecipeParts(id) {
   return parts?.length === 2 && parts.every(part => Object.hasOwn(loadoutParts,part)) ? parts : null;
 }
 
-function itemRecipeMarkup(id,size = 20) {
+function itemRecipeMarkup(id,size = 24) {
   const parts = itemRecipeParts(id);
   if (!parts) return "";
-  return '<div class="equipment-parts">' + parts.map(part => '<span><img src="assets/components/' + esc(part) +
-    '.webp" width="' + size + '" height="' + size + '" alt="">' + esc(loadoutParts[part]) + '</span>').join('<b>+</b>') + '</div>';
+  return '<div class="equipment-parts">' + parts.map(part => '<img src="assets/components/' + esc(part) +
+    '.webp" width="' + size + '" height="' + size + '" alt="' + esc(loadoutParts[part]) + '">').join('<b>+</b>') + '</div>';
 }
 
 function itemTooltipRecipe(id) {

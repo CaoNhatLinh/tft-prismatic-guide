@@ -425,7 +425,7 @@ function boardMarkup(roster,goals,emblems,unitBadges = null) {
   const positions = new Map(roster.map(member => [member.position,member]));
   const stars = new Map(goals.map(row => [row.id,row]));
   return '<div class="tactical-stage"><div class="arena-scroll" role="group" aria-label="Sơ đồ xếp đội, từ hàng trước đến hàng sau">' +
-    '<div class="arena-floor"><div class="stage-edge"><span>Tuyến trước</span></div><div class="arena-rink">' +
+    '<div class="arena-floor"><div class="arena-rink">' +
     Array.from({length:4}, (_, row) => '<div class="arena-row">' + Array.from({length:7},(_,col) => {
       const member = positions.get(row * 7 + col);
       if (!member) return '<span class="hex empty-hex" aria-hidden="true"><span class="stage-core"></span></span>';
@@ -444,7 +444,7 @@ function boardMarkup(roster,goals,emblems,unitBadges = null) {
         (units[id].unlock ? portraitLockIcon() : '') +
         '<small class="hex-name' + (name.length > 11 ? ' long-name' : '') + '">' + esc(name) + '</small>' +
         (gear ? '<span class="hex-items" aria-hidden="true">' + gear + '</span>' : '') + '</a>';
-    }).join("") + '</div>').join("") + '</div><div class="stage-edge"><span>Tuyến sau</span></div></div></div></div>';
+    }).join("") + '</div>').join("") + '</div></div></div></div>';
 }
 
 function unlockRow(id) {

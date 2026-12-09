@@ -84,7 +84,7 @@
 .comp-tactics .arena-floor {
   min-width: 0; padding: 0 clamp(2px,.6cqw,7px); background: transparent; box-shadow: none;
 }
-.comp-tactics .arena-floor::before,.comp-tactics .stage-edge { display: none; }
+.comp-tactics .arena-floor::before { display: none; }
 .comp-tactics .arena-rink { max-width: 800px; margin: auto; }
 .comp-tactics .arena-row + .arena-row { margin-top: -1.6%; }
 .comp-tactics .arena-rink .hex { width: calc(100% - 4px); }
@@ -118,8 +118,7 @@
 }
 .comp-tactics .hex-stars.optional { color: #d9c2a7; }
 .comp-tactics .arena-rink .portrait-lock-icon { top: 31%; right: 7%; width: clamp(10px,1.7cqw,15px); }
-.comp-tactics .hex-items { bottom: 2%; }
-.comp-tactics .hex-items > :is(img,span) { width: clamp(10px,2.55cqw,21px); border-color: #a08864; }
+.comp-tactics .hex-items > :is(img,span) { border-color: #a08864; }
 
 @container tactics (max-width: 590px) {
   .tactics-layout { grid-template-columns: minmax(0,1fr); gap: 10px; }

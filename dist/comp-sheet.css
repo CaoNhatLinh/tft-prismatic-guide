@@ -176,6 +176,6 @@
   .sheet-flex-selector > span { flex-basis: 100%; }
 }
 
-.item-tooltip-recipe { padding: 4px 6px; border-radius: 3px; background: #282039; color: #fff0d4; }
-.item-tooltip-recipe .equipment-parts { gap: 3px 5px; }
-.item-tooltip-recipe .equipment-parts span { gap: 3px; font-size: .7rem; }
+.item-tooltip-recipe { width: fit-content; padding: 4px 6px; border-radius: 6px; background: #2b233c; }
+.item-tooltip-recipe .equipment-parts { gap: 6px; }
+.item-tooltip-recipe .equipment-parts b { color: #ebd6ff; }

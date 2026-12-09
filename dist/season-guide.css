@@ -103,7 +103,6 @@ body:has(.reference-view,.flex-route)::before {
 .equipment-related { padding-left: 16px; border-left: 1px solid var(--guide-line); }
 .equipment-variant:not(:first-child) { margin-top: 14px; }
 .equipment-parts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
-.equipment-parts span { display: flex; align-items: center; gap: 6px; font-size: .77rem; }
 .equipment-parts img { border: 1px solid #b8abeb7a; border-radius: 4px; }
 .equipment-parts b { color: var(--guide-muted); }
 .match-stats { margin-top: 13px; }

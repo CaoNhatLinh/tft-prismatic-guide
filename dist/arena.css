@@ -106,11 +106,11 @@
   background: #11162b;
   overflow: hidden;
 }
-.arena-scroll { overflow-x: auto; scrollbar-color: #8d6c56 #15192b; scrollbar-width: thin; }
+.arena-scroll { container-type: inline-size; overflow-x: auto; scrollbar-color: #8d6c56 #15192b; scrollbar-width: thin; }
 .arena-floor {
   position: relative;
   min-width: 335px;
-  padding: 0 clamp(4px,1vw,15px);
+  padding: clamp(8px,2cqw,18px) clamp(4px,1vw,15px);
   background: linear-gradient(115deg,#10132a22,#11132908), url("assets/stage-floor.webp") center / 100% 100% no-repeat, #1c2136;
   box-shadow: inset 0 0 0 3px #0b1023,inset 0 0 22px 6px #080b1bd9;
 }
@@ -126,17 +126,6 @@
     radial-gradient(circle at calc(100% - 2px) calc(100% - 2px),#fdddab 0 1px,#a77e5c 1.5px,transparent 3px),
     linear-gradient(90deg,transparent,#e3ac85 15%,#9c746155 32%,transparent 56%,#ce9c78 88%,transparent) center bottom / 100% 1px no-repeat;
 }
-.stage-edge {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 7px 3px;
-  color: #dac3a6;
-  font: 650 .63rem/1.2 system-ui,sans-serif;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-.stage-edge::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg,#a17c5838,#976e4f92 65%,#b38569); }
 .arena-rink { container-type: inline-size; }
 .arena-rink .arena-row {
   display: grid;
@@ -144,7 +133,7 @@
   grid-template-columns: repeat(7,minmax(0,1fr));
   gap: 0;
 }
-.arena-rink .arena-row + .arena-row { margin-top: calc(-100% * .288675 / 7.5); }
+.arena-rink .arena-row + .arena-row { margin-top: calc(-100% * .25 / 7.5); }
 .arena-rink .arena-row:nth-child(even) { margin-inline-start: calc(100% / 15); }
 .arena-rink .hex {
   position: relative;
@@ -227,22 +216,24 @@
   height: auto;
   border-radius: 3px;
 }
+.arena-rink .hex:has(> .hex-items) > .hex-name { bottom: 45%; }
 .arena-rink .hex-items {
   position: absolute;
-  inset: auto auto 4% 50%;
-  transform: translateX(-50%);
+  inset: auto 0 19%;
   display: flex;
-  gap: 1px;
+  gap: clamp(1px,.28cqw,2px);
   justify-content: center;
 }
 .arena-rink .hex-items > :is(img,span) {
   display: grid;
   place-content: center;
-  width: clamp(9px,2.15cqw,18px);
+  width: min(27%,32px);
+  min-width: 0;
   height: auto;
   aspect-ratio: 1;
+  object-fit: cover;
   border: 1px solid #cdac78;
-  border-radius: 2px;
+  border-radius: clamp(2px,.48cqw,5px);
   background-color: #302639;
 }
 #comp-detail .roster-text { margin: 9px 1px 0; color: #cfc9cd; line-height: 1.55; }
@@ -329,7 +320,6 @@
   #comp-detail .detail-intro { font-size: .8rem; margin-bottom: 8px; }
   #comp-detail .detail-grid .block-head { padding: 8px 3px; }
   #comp-detail .equipment-row { padding-inline: 2px; }
-  .stage-edge { font-size: .58rem; padding: 5px 2px; }
   .arena-rink .hex { width: calc(100% - 1.5px); }
 }
 @media (max-height: 550px) {
