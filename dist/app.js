@@ -266,7 +266,7 @@ function compTierTile(comp) {
   const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.patch || (comp.recentStats ? dataTft.patch : ""), comp.requirement,
     units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
   return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
-    unitHintAttributes(lead) + ' aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
+    ' aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(unitAvatar(lead)) + '" loading="lazy" decoding="async" width="64" height="64" alt=""></span>' +
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
