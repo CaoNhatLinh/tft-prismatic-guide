@@ -7,8 +7,8 @@ function tierPreviewItem(record,size) {
 }
 
 function tierPreviewPortrait(id) {
-  return '<span class="preview-hex cost-' + units[id].cost + '"><img src="' + esc(units[id].image) +
-    '" alt="" loading="lazy" decoding="async"></span>' + (units[id].unlock ? portraitLockIcon() : '');
+  return '<span class="preview-hex cost-' + units[id].cost + '"><img src="' + esc(unitAvatar(id)) +
+    '" alt="" width="128" height="128" loading="lazy" decoding="async"></span>' + (units[id].unlock ? portraitLockIcon() : '');
 }
 
 function tierPreviewUnit(id) {
@@ -69,8 +69,7 @@ function tierPreviewOpener(comp) {
   const slots = opener && (opener.examples?.[comp.id] || opener.slots);
   const starter = slots?.length ? '<div class="preview-flex">' + slots.map(id => units[id] ?
     tierPreviewUnit(id) : traitBadge({id},{className:"preview-starter-trait"})).join("") + '</div>' : "";
-  return tierPreviewSection("Đầu trận",starter ||
-    (comp.early ? '<p class="preview-opener-note">' + esc(comp.early) + '</p>' : ""));
+  return tierPreviewSection("Tướng mở đầu",starter);
 }
 
 function tierPreviewFlex(comp,branches) {
@@ -80,6 +79,14 @@ function tierPreviewFlex(comp,branches) {
     .flatMap(([id]) => compWithBoard(catalogueById[id]).roster.map(member => member.unit));
   const flex = [...new Set([...replacements,...alternative])].filter(id => units[id] && !current.has(id)).slice(0,5);
   return tierPreviewSection("Tướng flex",flex.length ? '<div class="preview-flex">' + flex.map(tierPreviewUnit).join("") + '</div>' : "");
+}
+
+function tierPreviewAdvice(comp) {
+  const phases = [["Đầu trận",comp.early],["Giữa trận",comp.mid],["Cuối trận",comp.late]].filter(([,note]) => note);
+  const tip = comp.caution ? '<p class="preview-tip">' + esc(comp.caution) + '</p>' : "";
+  const roadmap = phases.length ? '<ol class="preview-roadmap" aria-label="Lộ trình trong trận">' +
+    phases.map(([stage,note]) => '<li><h5>' + stage + '</h5><p>' + esc(note) + '</p></li>').join("") + '</ol>' : "";
+  return tierPreviewSection("Mẹo chơi",tip + roadmap,"preview-advice");
 }
 
 function tierPreviewMarkup(comp) {
@@ -111,7 +118,7 @@ function tierPreviewMarkup(comp) {
     '<div class="preview-main">' + tierPreviewRoster(comp,goals,emblems) +
     (utilities ? '<div class="preview-utilities">' + utilities + '</div>' : '') +
     '<section class="preview-stage" aria-label="Bàn đấu mẫu"><div class="preview-stage-head"><h4>Xếp bàn</h4><span>' + boardSize(board) +
-    ' ô</span></div>' + boardMarkup(comp.roster,goals,emblems) + '</section></div></div></section>';
+    ' ô</span></div>' + boardMarkup(comp.roster,goals,emblems) + '</section>' + tierPreviewAdvice(comp) + '</div></div></section>';
 }
 
 function renderTierPreview() {

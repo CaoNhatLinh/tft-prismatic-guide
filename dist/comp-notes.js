@@ -24,7 +24,7 @@ function sheetHeader(comp) {
     priorities.map(tag => '<li data-setup="' + esc(tag) + '">' + esc(setupNames[tag] || tag) + '</li>').join("") + '</ol></div>' : '';
   const opener = conditionOpenerMarkup(comp);
   return '<header class="sheet-head"><div class="sheet-identity"><a class="sheet-lead cost-' + units[lead].cost + '" href="' + unitRoute(lead) +
-    '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"><img alt="" src="' + esc(splashPath(lead)) + '">' +
+    '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"><img alt="" width="63" height="63" src="' + esc(unitAvatar(lead)) + '">' +
     (units[lead].unlock ? portraitLockIcon() : '') + '</a>' +
     '<div><h2 id="detail-title" tabindex="-1">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) +
     '<span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span></div></div></div>' +

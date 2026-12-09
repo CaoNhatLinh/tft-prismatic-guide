@@ -117,9 +117,29 @@
 .preview-augment-order [data-setup="Item"] { --setup-line: #567e8c; --setup-text: #bce8f4; }
 .preview-augment-order [data-setup="Econ"] { --setup-line: #9b794f; --setup-text: #f7d9a0; }
 .preview-augment-order [data-setup="Combat"] { --setup-line: #91606e; --setup-text: #fbc7d4; }
-.preview-opener-note {
-  margin: 0; color: #d2c7dd; font-size: .68rem; line-height: 1.4;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+.preview-advice { padding: 11px; }
+.preview-advice h4 { margin-bottom: 8px; font-size: .83rem; }
+.preview-advice p { margin: 0; color: #e1d7eb; font-size: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
+.preview-advice .preview-tip {
+  padding: 7px 9px;
+  border-inline-start: 2px solid color-mix(in srgb,var(--tier-color) 56%,var(--preview-accent));
+  border-radius: 0 5px 5px 0;
+  background: color-mix(in srgb,var(--tier-color) 9%,var(--preview-panel));
+}
+.preview-tip + .preview-roadmap { margin-top: 8px; }
+.preview-roadmap {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px;
+  padding: 0; margin: 0; list-style: none;
+}
+.preview-roadmap li {
+  min-width: 0; padding: 7px 8px; border: 1px solid var(--preview-line);
+  border-radius: 6px; background: #181722;
+}
+.preview-roadmap h5 {
+  margin: 0 0 3px; color: #eddcff; font: 700 .72rem/1.3 "Be Vietnam Pro",sans-serif;
+}
+@media (max-width: 550px) {
+  .preview-roadmap { grid-template-columns: minmax(0,1fr); }
 }
 .preview-utilities .preview-hex { width: 35px; }
 .preview-utilities .portrait-lock-icon { top: 21px; }
@@ -153,7 +173,7 @@
 }
 .preview-hex img {
   position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px);
-  object-fit: cover; object-position: 78% center; clip-path: var(--preview-hex);
+  object-fit: cover; clip-path: var(--preview-hex);
 }
 .preview-unit-name {
   color: #f1e6f7; max-width: 62px; overflow-wrap: anywhere; text-align: center;

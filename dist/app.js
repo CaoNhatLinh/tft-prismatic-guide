@@ -14,8 +14,6 @@ const viReviewTime = new Intl.DateTimeFormat("vi-VN",{timeZone:"Asia/Ho_Chi_Minh
 const grades = { S:0, A:1, B:2, C:3, D:4 };
 const categories = { emblem:"Ấn", artifact:"Tạo tác", augment:"Lõi", gear:"Trang bị", radiant:"Đồ ánh sáng" };
 const unitIds = Object.keys(units);
-const unitArtWidth = 176;
-const unitArtHeight = 78;
 const unitLabel = (id) => id.includes("akalikda") ? "Akali (K/DA)" : id.includes("akali_truedamage") ? "Akali (True Damage)" : id === "da_wukong19" ? "Ngộ Không" : units[id]?.name ?? id;
 const byName = new Map(unitIds.flatMap(id => [[normalize(unitLabel(id)), id], [normalize(id), id]]));
 byName.set("wukong", unitIds.find(id => units[id].name === "Wukong"));
@@ -231,7 +229,7 @@ function chip(label, attr, value, active = false, extra = "") {
   return '<button type="button" class="chip ' + extra + '" ' + attr + '="' + esc(value) + '" aria-pressed="' + active + '">' + esc(label) + '</button>';
 }
 function cover(id) {
-  return '<span class="cover-frame">' + portrait(id,unitArtWidth) + '<small>' + esc(unitLabel(id)) + '</small></span>';
+  return '<span class="cover-frame">' + portrait(id,64) + '<small>' + esc(unitLabel(id)) + '</small></span>';
 }
 function tierBadge(tier) { return '<span class="tier ' + tier + '" data-rank="' + tier + '" aria-label="Tier ' + tier + '">' + tier + '</span>'; }
 function markButton(comp) {
@@ -241,6 +239,9 @@ function markButton(comp) {
 }
 function splashPath(id) {
   return "assets/splashes/" + id + ".webp";
+}
+function unitAvatar(id) {
+  return "assets/avatars/" + id + ".webp";
 }
 function compCard(comp, matchText = "") {
   const roster = [...new Set([...comp.carries, ...comp.roster.map(row => row.unit)])].filter(id => units[id]);
@@ -266,7 +267,7 @@ function compTierTile(comp) {
     units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
   return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false" title="' + esc(description) +
     '" aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
-    '<img src="' + esc(units[lead].image) + '" loading="lazy" decoding="async" width="64" height="72" alt=""></span>' +
+    '<img src="' + esc(unitAvatar(lead)) + '" loading="lazy" decoding="async" width="64" height="64" alt=""></span>' +
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
     '<span class="comp-tier-name">' + esc(name) + '</span>' +
@@ -391,9 +392,9 @@ function renderCatalogueResults() {
 
 function portrait(id, width = 38, imagePath) {
   const unit = units[id];
-  const height = Math.round(width * unitArtHeight / unitArtWidth);
-  const frame = "portrait cost-" + unit.cost;
-  const image = '<img class="' + (unit.unlock ? "portrait-art" : frame) + '" src="' + esc(imagePath || unit.image) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
+  const height = imagePath ? Math.round(width * 400 / 900) : width;
+  const frame = "portrait cost-" + unit.cost + (imagePath ? "" : " portrait-square");
+  const image = '<img class="' + (unit.unlock ? "portrait-art" : frame) + '" src="' + esc(imagePath || unitAvatar(id)) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy">';
   if (!unit.unlock) return image;
   return '<span class="' + frame + ' portrait-locked" style="--portrait-width:' + width + 'px" role="img" aria-label="Cần mở khóa" title="' +
     esc(unlockText(id) || "Cần mở khóa trong trận") + '">' + image + portraitLockIcon() + '</span>';
@@ -418,9 +419,8 @@ function itemIcon(id) {
 function arenaPortrait(id) {
   const name = unitLabel(id);
   const initials = name.split(/\s+/).slice(0,2).map(word => word[0]).join("");
-  const photo = units[id].image;
   return '<span class="stage-initials" aria-hidden="true">' + esc(initials) + '</span>' +
-    (photo ? '<span class="stage-photo" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(splashPath(id))) + '),url(' + esc(JSON.stringify(photo)) + ')"></span>' : '');
+    '<span class="stage-photo" aria-hidden="true" style="background-image:url(' + esc(JSON.stringify(unitAvatar(id))) + ')"></span>';
 }
 
 function boardMarkup(roster,goals,emblems,unitBadges = null) {
@@ -716,7 +716,7 @@ function missionRow(id) {
   const comps = related.length ? '<details><summary>' + related.length + ' đội hình</summary><div class="mission-links">' +
     related.map(comp => '<button type="button" data-open="' + comp.id + '">' + esc(comp.title) + '</button>').join("") +
     '</div></details>' : '<span class="no-matches">—</span>';
-  return '<tr class="unlock-row"><th scope="row"><a class="mission-unit" href="' + unitRoute(id) + '">' + portrait(id,74) +
+  return '<tr class="unlock-row"><th scope="row"><a class="mission-unit" href="' + unitRoute(id) + '">' + portrait(id,48) +
     '<span><strong>' + esc(unitLabel(id)) + '</strong><small>' + unit.cost + ' vàng</small></span></a></th><td class="mission-condition">' +
     esc(unlockText(id)) + '</td><td class="mission-level">' + (level ? 'Cấp ' + level + '+' : '<span aria-label="Không ghi mốc cấp">—</span>') +
     '</td><td class="mission-related">' + comps + '</td></tr>';

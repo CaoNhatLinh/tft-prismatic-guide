@@ -173,7 +173,7 @@
 .patch-entity-art {
   display: grid;
   place-items: center;
-  width: 58px;
+  width: 42px;
   height: 42px;
   border: 1px solid var(--patch-line);
   background: #10101a;

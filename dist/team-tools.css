@@ -105,7 +105,7 @@
 .trait-map td { padding: 5px; }
 .trait-map td > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; min-height: 35px; }
 .matrix-unit { display: grid; justify-items: center; gap: 2px; max-width: 65px; font-size: .62rem; line-height: 1.1; }
-.matrix-unit .portrait, .matrix-unit .portrait-art { width: 42px; height: 38px; object-fit: cover; }
+.matrix-unit > .portrait { width: 42px; }
 .matrix-unit:hover { color: var(--tool-accent); }
 .patch-fixes { margin: 0; padding-left: 17px; color: var(--guide-muted); line-height: 1.6; }
 @media (max-width: 860px) {
@@ -183,7 +183,7 @@
 .team-preview strong { font-size: .9rem; line-height: 1.25; }
 .team-preview small { color: #d1c3e6; font-size: .7rem; }
 .team-preview-roster { display: flex; flex-wrap: wrap; gap: 3px; }
-.team-preview-roster .portrait, .team-preview-roster .portrait-art { width: 29px; height: 25px; object-fit: cover; }
+.team-preview-roster .portrait { width: 29px; }
 #team-result-detail:not([hidden]) {
   display: grid; gap: 9px; padding: clamp(10px,2vw,16px);
   background: #171626; border: 1px solid var(--tool-border); border-top-color: #a9d8ef;

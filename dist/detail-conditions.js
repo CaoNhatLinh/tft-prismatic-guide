@@ -32,8 +32,8 @@ function flowPick(row,comp) {
   const label = flowConditionLabel(row,holder);
   const href = ref ? itemRoute(ref) : holder ? unitRoute(holder) : "";
   const holderName = ref && holder ? unitLabel(holder) : "";
-  let icon = ref ? optionImage(ref,32) : holder ? '<img src="' + esc(units[holder].image) + '" alt="">' : "";
-  if (holderName) icon += '<img class="flow-holder" src="' + esc(units[holder].image) + '" alt="">';
+  let icon = ref ? optionImage(ref,32) : holder ? '<img src="' + esc(unitAvatar(holder)) + '" alt="">' : "";
+  if (holderName) icon += '<img class="flow-holder" src="' + esc(unitAvatar(holder)) + '" alt="">';
   const inside = (icon ? '<span class="flow-pick-icon">' + icon + '</span>' : '') +
     '<span>' + esc(label) + (holderName ? '<small>' + esc(holderName) + '</small>' : '') + '</span>';
   return href ? '<a class="flow-pick" href="' + esc(href) + '" title="' + esc([...new Set([label,ref?.name,holderName].filter(Boolean))].join(" · ")) + '">' + inside + '</a>' :
@@ -66,7 +66,7 @@ function flowOpenerSlots(slots) {
     if (units[id]) {
       const name = unitLabel(id);
       return '<a class="flow-slot cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(name) + '">' +
-        '<img src="' + esc(units[id].image) + '" alt=""><span>' + esc(name) + '</span></a>';
+        '<img src="' + esc(unitAvatar(id)) + '" width="32" height="32" alt="" loading="lazy"><span>' + esc(name) + '</span></a>';
     }
     const name = traitName(id);
     return '<span class="flow-slot flow-slot-trait" data-trait-rank="neutral" tabindex="0" role="img" aria-label="Một tướng ' +

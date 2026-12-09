@@ -198,7 +198,7 @@ function bisUnitTile(id) {
   const icons = records.map((record,i) => '<span class="bis-item" title="' + esc(itemNames[i]) + '">' +
     optionImage(record,21) + '</span>').join("");
   return '<a class="bis-unit" href="' + unitRoute(id) + '" aria-label="' + esc(description) + '" title="' + esc(description) + '">' +
-    '<span class="bis-avatar"><span class="bis-frame"><img src="' + esc(unit.image) + '" alt="" width="176" height="78" loading="lazy" decoding="async"></span>' +
+    '<span class="bis-avatar"><span class="bis-frame"><img src="' + esc(unitAvatar(id)) + '" alt="" width="128" height="128" loading="lazy" decoding="async"></span>' +
     (unit.unlock ? '<span class="bis-lock" title="' + esc(unlock) + '">' + portraitLockIcon() + '</span>' : '') +
     (icons ? '<span class="bis-items">' + icons + '</span>' : '') + '</span>' +
     '<span class="bis-name">' + esc(name) + (fromRole ? '<sup class="bis-role-note" aria-hidden="true">*</sup>' : '') + '</span>' +

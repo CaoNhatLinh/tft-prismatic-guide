@@ -9,16 +9,16 @@ function rewardLookupIcon(table, trait) {
   const augment = referenceById.get(table.augment);
   if (augment) return optionImage(augment,24);
   if (trait) return compTraitIcon(trait);
-  const portrait = units[unitId(table.art)]?.image;
-  return portrait ? '<img class="reward-tab-portrait" src="' + esc(portrait) + '" width="24" height="24" alt="">' : "";
+  const unit = unitId(table.art);
+  return unit ? '<img class="reward-tab-portrait" src="' + esc(unitAvatar(unit)) + '" width="24" height="24" alt="">' : "";
 }
 
 function rewardLookupBundle(description, itemImages) {
   return description.split(" + ").map(part => {
     const name = part.replace(/^\d+ /, "").replace(/ \d★$/, "");
-    const portrait = units[unitId(name)]?.image;
-    const image = portrait || itemImages.get(normalize(name));
-    const chunk = image ? '<img src="' + esc(image) + '" width="28" height="20" alt="" loading="lazy">' : "";
+    const unit = unitId(name);
+    const image = unit ? unitAvatar(unit) : itemImages.get(normalize(name));
+    const chunk = image ? '<img src="' + esc(image) + '" width="28" height="' + (unit ? 28 : 20) + '" alt="" loading="lazy">' : "";
     return '<span class="reward-piece">' + chunk + esc(part) + '</span>';
   }).join('<span class="reward-plus" aria-label=" cùng ">+</span>');
 }

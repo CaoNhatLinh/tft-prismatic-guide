@@ -170,7 +170,7 @@
   color: #f1edf9;
 }
 .reward-piece { display: inline-flex; align-items: center; gap: 4px; }
-.reward-piece img { object-fit: cover; border: 1px solid #84729d; border-radius: 2px; }
+.reward-piece img { flex: none; object-fit: cover; border: 1px solid #84729d; border-radius: 2px; }
 .reward-plus { color: #c19eea; font-weight: 800; }
 .reward-empty { color: #cfc9da; padding: 15px 0; }
 .reward-sources {

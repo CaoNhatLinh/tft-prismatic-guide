@@ -171,7 +171,7 @@
 .arena-rink .filled:focus-visible { outline: none; }
 .arena-rink .filled:is(:hover,:focus-visible)::before { background: #fff5da; }
 .stage-photo, .stage-initials { position: absolute; inset: 0; }
-.stage-photo { background-size: cover; background-position: 76% center; background-repeat: no-repeat; }
+.stage-photo { background-size: cover; background-position: center; background-repeat: no-repeat; }
 .stage-initials { display: grid; place-content: center; color: #d4c0a5; background: linear-gradient(140deg,#45344b,#28324c); font: 600 1.1rem Georgia,serif; }
 .arena-rink .filled .stage-core::after {
   content: "";

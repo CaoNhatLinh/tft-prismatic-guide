@@ -227,7 +227,7 @@ a.item-link:hover{border-color:#a3d4e4;background:#273c54;color:#fff}
 .reference-view .unit-pick > .portrait {
   display: block;
   width: 100%;
-  aspect-ratio: 176 / 78;
+  aspect-ratio: 1;
   border: 0;
   border-radius: 0;
   object-fit: cover;
