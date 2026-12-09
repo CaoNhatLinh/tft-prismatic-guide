@@ -28,7 +28,7 @@ lifeguard-on-duty-renekton~Renekton · Lõi cứu hộ~AD~Renekton|Ashe|Illaoi~C
 juggernaut-ashe-2~Ashe · Lulu 5 Beach Pop~Hỗn hợp~Ashe|Lulu|Annie~Có nhiều Ashe và Annie, mở được Lulu trước 3-2, có đồ AD cho Ashe và đồ mana/AP cho Lulu.~Trang bị hai món cho một quân Beach Pop để mở Ashe. Cho Ziggs 2★ cầm một món mở Kobuko, rồi cho Hyperpop tung chiêu đủ lượt để mở Lulu.~Cấp 6 dùng Ashe, Lulu, Annie, Taric, Syndra, Ziggs. Roll Ashe, Lulu và Annie 2★ rồi đuổi 3★ bằng vàng dư. Ashe ưu tiên Cung Xanh, Vô Cực và Kiếm Tử Thần.~Cấp 7 thêm Renekton để bày 5 quân khác nhau thuộc Beach Pop hoặc Dũng Sĩ và mở Zac. Cấp 8 thay Renekton bằng Zac, thêm Taliyah theo bàn mẫu. Mở Taliyah bằng cách cho tướng ở từng mốc giá yêu cầu bắt đầu giao tranh trên ô Beach Pop.~Thiếu Taliyah thì thêm Yorick để bật 4 Dũng Sĩ hoặc dùng Graves nếu cần giữ 5 Beach Pop. Ashe đã có tốc đánh từ Lulu và Beach Pop nên dành cung cho Cung Xanh hoặc Diệt Khổng Lồ.~illbeats-ashe|beach-pop|lifeguard-on-duty-renekton
 hes-electric-kennen~Kennen · Lõi anh hùng~AP~Kennen|Nasus|Seraphine~Có lõi Anh Chàng Sấm Sét, nhiều Kennen hoặc Đá Hắc Hóa.~Giữ Kennen cùng Vệ Sĩ. Nếu cần Seraphine, roll trước chợ 2-4.~Roll cấp 5 cho Kennen 3★. Nasus là tank phụ.~Bổ sung Leona/K’Sante. Renata hoặc Seraphine cầm phép phụ.~Qua hạn mở Seraphine thì dùng Renata.~renata-bodyguards|true-damage~Cần lõi He’s Electric.
 axe-crescendo-olaf~Olaf · Lõi rìu~AD~Olaf|Taric|Zac~Có Axe Crescendo, Olaf nhiều bản và đồ tốc đánh.~Olaf, Taric và tank rẻ giữ máu.~Roll 5 cho Olaf 3★. Giữ Taric nếu dễ nâng rồi lên cấp.~Mở Zac ở 7. Xếp Olaf phía ít bị dồn sát thương.~Không có lõi có thể chuyển các món tốc đánh sang Kayle.~pentakill|jazz-kayle|beach-pop~Cần lõi Axe Crescendo.
-punch-line-sett~Sett · Lõi cú đấm~AD~Sett|Aphelios|K'Sante~Có Punch Line, nhiều Sett và đồ đấu sĩ.~Bật Heartsteel mốc 1. Giữ Sett và K’Sante sớm.~Roll 5 cho Sett. Sau đó ưu tiên Alune/Yone để mở Aphelios.~Lên 8–9 bổ sung Aphelios. Chọn Bias theo tướng cầm đồ.~Nếu còn thiếu Aphelios, vẫn giữ các tank 2★ trên sân.~heartsteel-flex|classical-jhin~Cần lõi Punch Line.
+punch-line-sett~Sett · Lõi Cú Chốt~AD~Sett|Aphelios|Leona~Vào bài khi có lõi Cú Chốt, nhiều bản Sett và ghép được Vô Cực Kiếm hoặc Bàn Tay Công Lý. Luôn chọn Sett làm Bias đầu.~Giữ Sett, Kayn, Ezreal và Elise để có 3 Heartsteel và 2 Hát Chính. Ghép đồ cho Sett giữ máu, giữ vàng để roll. Thêm K’Sante ở cấp 5 khi có.~Slow roll cấp 5 để chốt Sett 3★. Chỉ đuổi Kayn 3★ khi đã gần đủ bản. Cấp 6 thêm Yone nếu thấy. Từ cấp 7, bày 4 tướng Heartsteel hoặc Phi Thường khác nhau để mở Alune. Alune hoặc Yone lên 2★ sẽ mở Aphelios.~Cấp 8 chốt 7 Heartsteel cùng Leona. Bias thứ hai cho Aphelios khi có đồ, hoặc K’Sante nếu thiếu chống chịu. Ezreal giữ đồ AD trước khi có Aphelios. Lên 9 thêm Nunu hoặc Shyvana để bật 2 Hát Chính.~Đặt Sett sau dàn tank lấy nhịp. Soi bàn đối thủ, đưa Sett lên hàng hai cùng cột với tank yếu để cú hất trúng chủ lực phía sau. Có Chùy Bạch Ngân thì ghép kèm Bùa Xanh và Vô Cực Kiếm.~heartsteel-flex|classical-jhin~Cần lõi Bạc Cú Chốt.
 encore-ezreal~Ezreal · Encore~AD~Ezreal|Lucian|Nasus~Nhiều bản Ezreal/Lucian, đồ AD dùng kỹ năng.~Dùng Ezreal + Lucian kích Encore. Nasus/K’Sante giữ hàng trước.~Roll 6 tìm Ezreal 3★, xét số bản Lucian để đuổi carry phụ.~Lên 8 thêm Jhin/Yuumi. Dồn bộ AD phụ sang Jhin 2★ nếu ra.~Roll trượt mà còn máu thì lên cấp theo Jhin/Zeri.~classical-jhin|zeri-fast-9|heartsteel-flex
 senna-reroll-4~Senna · True Damage Illbeats~AD~Senna|Lucian|Braum~Có nhiều Senna và Chùy Bạch Ngân kèm Bùa Xanh. Bàn Flex Amumu phù hợp khi ra nhiều Amumu và có Shojin.~Dùng True Damage tích Hào Nhoáng hoặc giữ máu với Encore.~Cấp 7 kiểm tra số Senna bị giữ rồi mới đuổi 3★.~Lên 8 thêm Akali True Damage khi mở được, hoặc dùng Galio nối Jazz.~Đây là bàn Illbeats. Điều kiện Đại Bác Hải Tặc và Chùy Bạch Ngân của bàn Amumu được ghi riêng trong Bàn Flex.~true-damage|illbeats-draven|classical-jhin
 pentakill~Kayle · Mordekaiser Pentakill~Hỗn hợp~Kayle|Mordekaiser|Yorick~Có Ấn hoặc nhiều tướng Pentakill sớm.~Olaf, Gnar, Karthus kích 3. Dùng tướng tốc đánh giữ đồ.~Cấp 7 mở Kayle. Giữ đủ sao Pentakill để mở Mordekaiser.~Lên 8–9 tìm 7 Pentakill. Kayle lấy AP/tốc đánh, Mordekaiser lấy đồ đấu sĩ.~Thiếu Ấn hoặc chưa mở Mordekaiser có thể chuyển Jazz.~jazz-kayle|emo-slayers|rock
@@ -162,6 +162,20 @@ emblem~Classical Emblem~Dùng sớm khi có Nasus/Renata để bắt đầu tíc
 `.trim().split("\n"));
 
 window.PLAYBOOK.flowBoards = {
+  "punch-line-sett":{
+    requiredAugment:"Punch Line",
+    core:["Infinity Edge","Hand of Justice"],
+    credit:"Bàn cấp 8 và vị trí mẫu từ TFT Academy. OP.GG 19.1c ghi nhận 383 ván Bạch Kim trở lên có lõi Cú Chốt, hạng trung bình 4,23 và Top 4 57,18%. Bàn cấp 9 thêm Nunu theo TFT Flow.",
+    boards:[
+      {
+        key:"heartsteel-7",label:"7 Heartsteel",damage:"AD",carries:"Sett|Aphelios|Leona",
+        reroll:["Sett","Kayn"],
+        levelSeven:"Ở cấp 7, bày Kayn, Sett, Ezreal, K’Sante, Yone, Elise và Alune khi mở được. Ưu tiên Alune hoặc Yone lên 2★ để mở Aphelios. Cấp 8 bổ sung Aphelios và đổi Elise lấy Leona.",
+        board:"K'Sante@2|Kayn@3|Yone@4|Leona@5:ProtectorsVow,Crownguard,GargoyleStoneplate|Alune@21|Ezreal@25|Aphelios@26:GuinsoosRageblade,LastWhisper,RedBuff|Sett@27:InfinityEdge,HandOfJustice,StrikersFlail",
+        levelNine:{add:"Nunu & Willump@14",note:"Thêm Nunu & Willump hoặc Shyvana 2★ để kích 2 Hát Chính với Sett. Nếu có Dr. Mundo 2★, có thể thêm hắn ở ô thứ chín để đạt 3 Quản Lý."},
+      },
+    ],
+  },
   "tibbers-i-cant-see-the-stage":{
     requiredAugment:"Tibbers! I Can't See the Stage",
     unlockNotes:{da_tibbers19:"Lõi anh hùng cho 1 Annie và mở khóa Tibbers ngay. Mua Tibbers khi hắn xuất hiện trong cửa hàng."},
