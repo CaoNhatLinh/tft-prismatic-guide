@@ -1,0 +1,98 @@
+"use strict";
+
+// Each icon denotes a separate alternative. The source evaluates 1–3 cost champions at 3★.
+const artifactSpotlight = {
+  url:"https://www.facebook.com/kaikuntft/posts/1461854429445061",
+  source:"KaiKun TFT",
+  date:"08/12/2026",
+  byUnit:{
+    da_alistar19:["da_artifact_horizonfocus"],
+    da_graves19:["da_artifact_titanichydra","da_artifact_hellfirehatchet","da_artifact_witsend"],
+    da_locke19:["da_artifact_zhonyasparadox","da_artifact_lichbane"],
+    da_jhin19:["da_artifact_goldcollector","da_artifact_fishbones"],
+    da_jinx19:["da_artifact_goldcollector","da_artifact_gamblersblade"],
+    da_vayne19:["da_artifact_goldcollector"],
+    da_kayle19:["da_artifact_statikkshiv","da_artifact_gamblersblade","da_artifact_navoriflickerblade"],
+    da_amumu19:["da_artifact_horizonfocus"],
+    da_viego19:["da_artifact_goldcollector","da_artifact_fishbones"],
+    da_evelynn19:["da_artifact_lichbane","da_artifact_ludenstempest","da_artifact_dawncore"],
+    da_19_ahri:["da_artifact_dawncore","da_artifact_manazane","da_artifact_blightingjewel","da_artifact_eternalpact","da_artifact_lichbane"],
+    da_aurora19:["da_artifact_manazane"],
+    da_mel19:["da_artifact_blightingjewel"],
+    da_kaisa19:["da_artifact_titanichydra","da_artifact_gamblersblade"],
+    da_draven19:["da_artifact_goldcollector","da_artifact_silvermeredawn"],
+    da_senna19:["da_artifact_silvermeredawn","da_artifact_goldcollector","da_artifact_fishbones"],
+    da_malzahar19:["da_artifact_eternalpact","da_item_artifact_talismanofascension"],
+    da_jax19:["da_artifact_lichbane","da_artifact_dawncore","da_item_artifact_talismanofascension"],
+    da_qiyana19:["da_artifact_goldcollector","da_artifact_silvermeredawn","da_artifact_fishbones","da_artifact_dawncore"],
+    da_ziggs19:["da_artifact_statikkshiv","da_artifact_lichbane","da_artifact_witsend","da_artifact_navoriflickerblade","da_artifact_gamblersblade"],
+    da_neeko19:["da_artifact_lichbane","da_artifact_dawncore"],
+    da_seraphine19_indie:["da_artifact_blightingjewel","da_artifact_manazane","da_artifact_eternalpact"],
+    da_karthus19:["da_artifact_ludenstempest"],
+    da_ashe19:["da_artifact_goldcollector","da_artifact_titanichydra"],
+    da_lulu19:["da_artifact_eternalpact","da_artifact_dawncore"],
+  },
+  notes:{
+    da_alistar19:{da_artifact_horizonfocus:{note:"Kỹ năng hất tung diện rộng kích hoạt sét trên nhiều mục tiêu. Giữ hai món chống chịu để Alistar kịp dùng chiêu."}},
+    da_graves19:{
+      da_artifact_titanichydra:{note:"Các phát bắn của Graves kích hoạt sát thương đòn đánh. Ưu tiên đứng hướng vào cụm địch để tận dụng sát thương lan."},
+      da_artifact_hellfirehatchet:{note:"Hợp với Graves đấu sĩ đánh vào hàng trước nhiều Máu. Giữ một ô phòng thủ khi Graves bị dồn sát thương."},
+      da_artifact_witsend:{note:"Tốc đánh, kháng phép và sát thương trên đòn đánh. Hợp khi lobby nhiều sát thương phép."},
+    },
+    da_locke19:{da_artifact_lichbane:{note:"Cặp đồ trong ảnh có hạng trung bình kém hơn trong mẫu 19.1b. Ưu tiên Lưỡng Cực Zhonya.",sample:6129,delta:0.17}},
+    da_amumu19:{da_artifact_horizonfocus:{note:"Chiêu làm choáng nhiều mục tiêu gần Amumu. Đặt ở cụm tank đối thủ để kích hoạt nhiều tia sét."}},
+    da_evelynn19:{da_artifact_dawncore:{url:"https://tftez.gg/champions/evelynn/"}},
+    da_aurora19:{da_artifact_manazane:{note:"Dùng khi cần chuỗi kỹ năng sớm. Mẫu 19.1b có hạng trung bình kém hơn, nên chọn theo thế trận.",sample:8113,delta:0.20}},
+    da_kaisa19:{da_artifact_titanichydra:{note:"Bù sát thương lan khi Kai’Sa là chủ lực 3★ và đội đã có nguồn xuyên giáp.",url:"https://op.gg/tft/meta-trends/item/DA_Artifact_TitanicHydra?tier=ALL"}},
+    da_senna19:{
+      da_artifact_silvermeredawn:{note:"Giữ Bùa Xanh để Senna vẫn dùng chiêu đều khi tốc đánh bị khóa ở 0,5.",requires:"da_bluebuff",url:"https://tftflow.com/composition/set19/senna-reroll-4",supported:true},
+      da_artifact_goldcollector:{note:"Chơi Senna 3★ với một món năng lượng. TFT Flow dùng cùng Ngọn Giáo Shojin hoặc Bùa Xanh tùy nhánh.",url:"https://tftflow.com/champions/set19/senna",supported:true},
+      da_artifact_fishbones:{url:"https://tftez.gg/champions/senna/"},
+    },
+    da_malzahar19:{
+      da_artifact_eternalpact:{note:"Liên kết với tướng nhiều Máu nhất. Hợp khi tank chính có thể thi triển nhiều lần trong giao tranh."},
+      da_item_artifact_talismanofascension:{note:"Chỉ cân nhắc khi dàn trước sống đủ lâu để chạm mốc 22 giây. TFT Flow ghép với Găng Bảo Thạch.",url:"https://tftflow.com/champions/set19/malzahar"},
+    },
+    da_jax19:{da_artifact_dawncore:{note:"Giảm năng lượng cần cho mỗi lần dùng chiêu. Bộ tham khảo đi với Huyết Kiếm và Quyền Năng Khổng Lồ.",url:"https://tftflow.com/composition/set19/jax-seraphine-reroll",supported:true}},
+    da_qiyana19:{
+      da_artifact_fishbones:{note:"Đòn đánh chọn mục tiêu ngẫu nhiên. Chỉ dùng khi định chơi Qiyana 3★ theo hướng đổi mục tiêu và tăng tầm đánh.",url:"https://tftez.gg/champions/qiyana/"},
+      da_artifact_dawncore:{url:"https://tftez.gg/champions/qiyana/"},
+    },
+    da_seraphine19_indie:{da_artifact_blightingjewel:{note:"Hợp khi kỹ năng đánh nhiều lần. Ưu tiên cho bàn dùng Seraphine 3★ làm chủ lực phép."}},
+    da_ashe19:{da_artifact_titanichydra:{note:"Bộ TFT Flow ghép cùng Cung Xanh và Vô Cực Kiếm cho Ashe 3★.",url:"https://tftflow.com/composition/set19/juggernaut-ashe-2",supported:true}},
+    da_lulu19:{
+      da_artifact_eternalpact:{note:"Hợp khi tướng nhiều Máu nhất của đội sống lâu và dùng chiêu đều. Ưu tiên Lulu 3★.",url:"https://tftez.gg/champions/lulu/"},
+      da_artifact_dawncore:{url:"https://tftez.gg/champions/lulu/"},
+    },
+  },
+  // Tactics.tools 19.1c Diamond+, checked 09/12/2026. 1–3 cost at 3★, 4 cost all stars.
+  // Each row contains games, average placement and top-four percentage.
+  livePatch:"19.1c",
+  live:{
+    da_alistar19:{"da_artifact_horizonfocus":[78,4.31,55.13]},
+    da_graves19:{"da_artifact_hellfirehatchet":[205,3.72,67.32],"da_artifact_titanichydra":[202,3.94,65.35],"da_artifact_witsend":[61,4.33,55.74]},
+    da_jhin19:{"da_artifact_goldcollector":[394,3.85,60.66],"da_artifact_fishbones":[76,4.43,53.95]},
+    da_jinx19:{"da_artifact_goldcollector":[207,3.96,59.9],"da_artifact_gamblersblade":[66,4.52,51.52]},
+    da_vayne19:{"da_artifact_goldcollector":[392,4.01,58.93]},
+    da_kayle19:{"da_artifact_gamblersblade":[104,4.06,61.54],"da_artifact_statikkshiv":[81,4.04,59.26],"da_artifact_navoriflickerblade":[55,4.69,40]},
+    da_19_ahri:{"da_artifact_dawncore":[162,3.87,63.58],"da_artifact_manazane":[116,4.19,56.03],"da_artifact_eternalpact":[95,3.92,62.11],"da_artifact_lichbane":[67,3.67,71.64],"da_artifact_blightingjewel":[60,4.58,48.33]},
+    da_mel19:{"da_artifact_blightingjewel":[175,3.59,66.86]},
+    da_draven19:{"da_artifact_goldcollector":[78,3.46,65.38]},
+    da_senna19:{"da_artifact_goldcollector":[51,4.12,58.82]},
+    da_jax19:{"da_artifact_dawncore":[86,3.4,67.44],"da_artifact_lichbane":[79,3.49,65.82]},
+    da_qiyana19:{"da_artifact_goldcollector":[236,3.44,70.76]},
+    da_seraphine19_indie:{"da_artifact_blightingjewel":[140,2.81,80]},
+    da_ashe19:{"da_artifact_goldcollector":[52,3.35,78.85]},
+  },
+};
+
+const artifactUsageNotes = {
+  da_artifact_goldcollector:"Bản 19.1c giảm tỷ lệ rơi vàng từ 33% xuống 25%. Hiệu ứng kết liễu vẫn còn.",
+  da_artifact_fishbones:"Đòn đánh đổi mục tiêu ngẫu nhiên. Dùng khi đội hình chấp nhận mất khả năng tập trung một mục tiêu.",
+  da_artifact_gamblersblade:"Hợp khi còn thời gian tích vàng và có thể giữ tiền để lấy tốc đánh.",
+  da_artifact_lichbane:"Cần tung chiêu đều để đòn đánh kế tiếp liên tục gây thêm sát thương.",
+  da_artifact_dawncore:"Ưu tiên cho nhịp dùng chiêu liên tục trong giao tranh.",
+  da_artifact_eternalpact:"Tận dụng hồi năng lượng từ kỹ năng của đồng minh nhiều Máu nhất.",
+  da_artifact_manazane:"Dùng để tăng tốc các lần thi triển ngay sau kỹ năng đầu tiên.",
+  da_artifact_silvermeredawn:"Tốc đánh bị khóa ở 0,5 đòn mỗi giây. Dùng trong bộ đồ thiên về kỹ năng.",
+};

@@ -109,12 +109,12 @@ document.addEventListener("click",event => {
 function tierPreviewAlternates(comp,emblems) {
   const choices = compAlternateLoadouts(comp,emblems);
   if (!choices.length) return "";
-  const card = ({unit,items,artifact,source,patch,url,suggested,sample,note}) => {
+  const card = ({unit,items,artifact,source,patch,url,suggested,situational,sample,note,minStar}) => {
     const label = suggested ? "Gợi ý kết hợp" : artifact ? "Bộ Tạo tác từ nguồn" : "Bộ thay thế từ nguồn";
     const provenance = [source,patch,Number.isFinite(sample) ? viCount.format(sample) + " ván" : ""].filter(Boolean);
     return '<li class="preview-alt-build' + (artifact ? ' preview-alt-artifact' : '') + '">' +
-      tierPreviewUnit(unit,{items,itemLabel:label}) +
-      (artifact ? '<span class="preview-alt-kind">Tạo tác' + (suggested ? ' · Gợi ý' : '') + '</span>' : '') +
+      tierPreviewUnit(unit,{items,itemLabel:label,goal:minStar ? {star:minStar} : undefined}) +
+      (artifact ? '<span class="preview-alt-kind">Tạo tác' + (situational ? ' · Tình huống' : suggested ? ' · Gợi ý' : '') + '</span>' : '') +
       (url && source ? '<a class="preview-alt-source" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' +
         esc([...provenance,note].filter(Boolean).join(" · ")) + '">' + esc(provenance.slice(0,2).join(" · ")) + ' ↗</a>' : '') + '</li>';
   };

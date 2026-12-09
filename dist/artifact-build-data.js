@@ -1,5 +1,5 @@
 // Set 19 artifact holder samples checked 09/12/2026.
-// TFT Ninja only displayed 19.1b and 19.1 samples when checked; 19.1c is the live balance patch.
+// TFT Ninja has a 19.1c filter, but its holder samples were too small when checked. Keep the 19.1b snapshot.
 // Keep source rows with at least 500 observed boards and lower average placement with the artifact.
 // Delta compares placement with the artifact against placement without it. These are associations, not causal effects or complete three-item builds.
 window.TFT_ARTIFACT_BUILDS = {

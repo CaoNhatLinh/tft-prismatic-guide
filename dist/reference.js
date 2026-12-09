@@ -50,7 +50,7 @@ function matchingItemLinks(unit, equipment, grade, basis, note = "", comp = "") 
   if (!equipment) return;
   const unitIdRoles = itemTargets.get(equipment.key) || new Map();
   const current = unitIdRoles.get(unit) || { unit,record:equipment,grade:"B",note:"",basis:"role",comps:new Set() };
-  const strengths = { role:0, emblem:1, alternate:2, board:3, signature:4, combo:5 };
+  const strengths = { role:0, emblem:1, alternate:2, artifact:3, board:4, signature:5, combo:6 };
   if (strengths[basis] >= strengths[current.basis]) {
     current.basis = basis;
     if (note) current.note = note;
@@ -180,6 +180,12 @@ function buildLoadouts() {
     const id = unitId(combo.unit);
     for (const record of split(combo.equipment).map(referenceItem)) {
       matchingItemLinks(id,record,combo.tier,"combo","Dùng trong combo " + combo.title + ".",combo.comp);
+    }
+  }
+  for (const id of Object.keys(artifactSpotlight.byUnit)) {
+    const context = units[id].cost <= 3 ? "Đối chiếu khi tướng lên 3★. " : "";
+    for (const row of artifactSpotlightRows(id)) {
+      if (row.recommended) matchingItemLinks(id,row.record,"A","artifact",context + row.note);
     }
   }
   suggestEmblems();

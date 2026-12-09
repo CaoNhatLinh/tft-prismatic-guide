@@ -13,6 +13,30 @@ const gravesDefensiveArtifact = {
   note:"Lựa chọn phòng thủ khi Graves cần sống qua sát thương dồn.", preferredSlot:"da_handofjustice",
 };
 
+function artifactSpotlightRows(unit) {
+  const snapshot = window.TFT_ARTIFACT_BUILDS;
+  const entries = artifactSpotlight.byUnit[unit] || [];
+  return entries.map(id => {
+    const details = artifactSpotlight.notes[unit]?.[id];
+    const itemSamples = snapshot.byItem[id];
+    const measured = itemSamples?.holders.find(holder => holder.unit === unit);
+    const sample = details?.sample || measured?.sample;
+    const delta = details?.delta ?? measured?.delta;
+    const live = artifactSpotlight.live[unit]?.[id];
+    const caution = sample >= 500 && delta > 0;
+    const recommended = !caution && (details?.supported || (sample >= 500 && delta < 0));
+    const note = details?.note || artifactUsageNotes[id] || "Đối chiếu cách lên đồ của KaiKun TFT cho tướng này.";
+    return {
+      record:referenceById.get(id), note, sample, delta, caution, recommended, live,
+      url:details?.url || (sample ? itemSamples.url : artifactSpotlight.url),
+      source:details?.url ? (details.url.includes("tftflow.com") ? "TFT Flow" : details.url.includes("op.gg") ? "OP.GG" : "tftez") :
+        sample ? "TFT Ninja" : artifactSpotlight.source,
+      patch:sample || details?.supported ? snapshot.statsPatch : "",
+    };
+  }).filter(row => row.record?.kind === "artifact").sort((a,b) => Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)) ||
+    Number(a.caution) - Number(b.caution));
+}
+
 function artifactLoadoutKey(records) {
   return records.map(record => record.id || record.original.toLowerCase()).sort().join("|");
 }
@@ -21,7 +45,9 @@ function artifactLoadoutHolders(comp) {
   const roster = new Map(comp.roster.map(member => [member.unit,member]));
   const primaryTank = [...roster.values()].filter(member => roleKey(member.unit) === "Tank" && member.items.length >= 2)
     .sort((a,b) => b.items.length - a.items.length || units[b.unit].cost - units[a.unit].cost)[0];
-  return [...new Set([...comp.carries,primaryTank?.unit])].filter(id => roster.has(id)).map(id => roster.get(id));
+  const itemizedSpotlights = [...roster.values()].filter(member => member.items.length >= 2 && artifactSpotlight.byUnit[member.unit]);
+  return [...new Set([...comp.carries,primaryTank?.unit,...itemizedSpotlights.map(member => member.unit)])]
+    .filter(id => roster.has(id)).map(id => roster.get(id));
 }
 
 function artifactProtectedItem(record) {
@@ -64,6 +90,17 @@ function artifactHolderEvidence(comp,unit) {
   if (comp.id === "juggernaut-graves" && unit === "da_graves19") {
     best.set("da_artifact_deathsdefiance",gravesDefensiveArtifact);
   }
+  const threeStar = units[unit].cost <= 3;
+  const fitsBoard = !threeStar || compStars(comp).some(goal => goal.id === unit && goal.star >= 3);
+  const scope = threeStar ? "Dùng khi " + unitLabel(unit) + " lên 3★. " : "";
+  if (fitsBoard) {
+    for (const {record,caution,recommended,...pick} of artifactSpotlightRows(unit)) {
+      if (caution) continue;
+      const previous = best.get(record.id);
+      best.set(record.id,{...pick,...previous,minStar:threeStar ? 3 : undefined,
+        spotlight:true,situational:!recommended && !previous,note:scope + pick.note});
+    }
+  }
   const statistical = [];
   for (const [id,{holders,url,note}] of Object.entries(evidence?.byItem || {})) {
     if (best.has(id)) continue;
@@ -97,9 +134,15 @@ function derivedArtifactLoadouts(comp,member,equipped) {
   return [...artifactHolderEvidence(comp,member.unit)].flatMap(([id,evidence]) => {
     const artifact = referenceById.get(id);
     if (artifact?.kind !== "artifact" || base.some(item => item.id === id)) return [];
+    const requires = artifactSpotlight.notes[member.unit]?.[id]?.requires;
+    if (requires && !base.some(item => item.id === requires)) return [];
     const items = [...base];
     const preferredSlot = base.findIndex(item => item.kind === "gear" && item.id === evidence.preferredSlot);
-    items[preferredSlot >= 0 ? preferredSlot : slot] = artifact;
+    const target = preferredSlot >= 0 ? preferredSlot : slot;
+    const targetSlot = requires && base[target]?.id === requires ? base.findLastIndex(item =>
+      item.id !== requires && !artifactProtectedItem(item)) : target;
+    if (targetSlot < 0) return [];
+    items[targetSlot] = artifact;
     return [{unit:member.unit,items,artifact,...evidence,suggested:true}];
   });
 }
@@ -124,5 +167,6 @@ function compAlternateLoadouts(comp,emblems) {
   }
   const exactArtifacts = authored.filter(row => row.artifact);
   const ordinary = authored.filter(row => !row.artifact);
-  return [...exactArtifacts,...suggested,...ordinary];
+  const priority = row => !row.spotlight ? 1 : row.situational ? 2 : 0;
+  return [...exactArtifacts,...suggested.sort((a,b) => priority(a) - priority(b)),...ordinary];
 }

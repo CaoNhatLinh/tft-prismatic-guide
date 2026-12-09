@@ -4,7 +4,7 @@ const referenceKinds = { gear:"Đồ ghép", artifact:"Tạo tác", emblem:"Ấn
 const referenceTabs = { tuong:"Tướng", mon:"Trang bị & lõi", "toc-he":"Sơ đồ tộc hệ", "dieu-kien":"Điều kiện mạnh", "xu-huong":"Xu hướng", combo:"Combo đột biến", "phan-thuong":"Phần thưởng tộc hệ" };
 const basisLabel = {
   combo:"Combo đột biến", signature:"Gợi ý theo tướng", board:"Có trong bàn mẫu",
-  alternate:"Đồ thay thế", emblem:"Chạm mốc hệ", role:"Theo vai trò"
+  alternate:"Đồ thay thế", artifact:"Tạo tác đã đối chiếu", emblem:"Chạm mốc hệ", role:"Theo vai trò"
 };
 
 function itemTierLabel(rank) {
@@ -283,7 +283,37 @@ function loadoutList(rows, limit = 5) {
   const result = rows.slice(0,limit);
   if (!result.length) return '<p class="subtle">Chưa có gợi ý cụ thể cho tướng này.</p>';
   return '<ul class="loadout-list">' + result.map(row => '<li><div>' + itemLink(row.record,31) +
-    (row.grade ? tierBadge(row.grade) : '') + '</div><p>' + esc(row.note || basisLabel[row.basis]) + '</p></li>').join("") + '</ul>';
+    (row.grade ? tierBadge(row.grade) : '') + (row.status ? '<small class="subtle">' + esc(row.status) + '</small>' : '') +
+    '</div><p>' + esc(row.note || basisLabel[row.basis]) + '</p>' +
+    (row.url ? '<a class="text-link" href="' + esc(row.url) + '" target="_blank" rel="noopener">' +
+      esc([row.source,row.patch].filter(Boolean).join(" · ")) + ' ↗</a>' : '') +
+    (row.live ? '<p class="subtle"><a class="text-link" href="' + esc(row.liveUrl) +
+      '" target="_blank" rel="noopener">Tactics.tools ' + esc(artifactSpotlight.livePatch) + ' ↗</a> · ' +
+      viCount.format(row.live[0]) + ' ván · Hạng TB ' + viMetric.format(row.live[1]) + ' · Top 4 ' + viMetric.format(row.live[2]) + '%</p>' : '') +
+    '</li>').join("") + '</ul>';
+}
+
+function unitArtifactPicks(id) {
+  const spotlight = artifactSpotlightRows(id);
+  const remaining = picksForUnit(id,"artifact");
+  if (!spotlight.length) return loadoutList(remaining);
+  const highlighted = new Set(spotlight.map(row => row.record.id));
+  const threeStar = units[id].cost <= 3;
+  const liveUrl = "https://tactics.tools/units/" + id + (threeStar ? "/3" : "");
+  const rows = spotlight.map(row => ({
+    ...row,
+    status:row.recommended ? "Ưu tiên" : "Tình huống",
+    note:row.note + (Number.isFinite(row.sample) ? " Mẫu 19.1b có " + viCount.format(row.sample) + " ván." : ""),
+    liveUrl,
+  }));
+  const source = '<p class="subtle"><a class="text-link" href="' + esc(artifactSpotlight.url) +
+    '" target="_blank" rel="noopener">' + esc(artifactSpotlight.source + " · " + artifactSpotlight.date) + ' ↗</a>' +
+    (threeStar ? ' · Xét khi tướng lên 3★.' : '') + '</p>';
+  const more = remaining.filter(row => !highlighted.has(row.record.id));
+  const scope = spotlight.some(row => row.live) ? '<p class="subtle">Mẫu ' + esc(artifactSpotlight.livePatch) +
+    ' từ Kim Cương trở lên, ' + (threeStar ? 'chỉ xét 3★.' : 'gộp mọi mốc sao.') + '</p>' : '';
+  return source + scope + loadoutList(rows,rows.length) +
+    (more.length ? '<details class="alternate-build"><summary>Tạo tác khác</summary>' + loadoutList(more) + '</details>' : '');
 }
 
 const championNumber = new Intl.NumberFormat("vi-VN", {maximumFractionDigits:3});
@@ -343,7 +373,7 @@ function unitDetail(id) {
     (unit.unlock ? '<p class="unlock-tip">' + portraitLockIcon() + '<strong>Mở khóa</strong><span>' + esc(unlockText(id)) + '</span></p>' : '') + '</header>' +
     championCombat(id,build) + '<div class="unit-detail-grid">' +
     '<section class="module"><h3>Trang bị thay thế</h3>' + loadoutList(profile.alternatives,5) + '</section>' +
-    '<section class="module"><h3>Tạo tác hợp</h3>' + loadoutList(picksForUnit(id,"artifact")) + '</section>' +
+    '<section class="module"><h3>Tạo tác hợp</h3>' + unitArtifactPicks(id) + '</section>' +
     '<section class="module"><h3>Ấn hợp</h3>' + loadoutList(picksForUnit(id,"emblem")) + '</section></div>' +
     (spotlight.length ? '<section class="module detail-section"><h3>Combo đột biến</h3><div class="compact-links">' +
       spotlight.map(combo => '<a class="btn" href="' + comboRoute(combo) + '">' + esc(combo.title) + '</a>').join("") + '</div></section>' : '') +
