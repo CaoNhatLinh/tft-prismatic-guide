@@ -6,6 +6,27 @@ const loadoutParts = {
   spatula:"Xẻng Vàng", fryingpan:"Chảo Vàng"
 };
 
+function itemRecipeParts(id) {
+  const parts = window.ITEM_DETAILS?.byId[id]?.parts || compLoadoutRecipes[id];
+  return parts?.length === 2 && parts.every(part => Object.hasOwn(loadoutParts,part)) ? parts : null;
+}
+
+function itemRecipeMarkup(id,size = 20) {
+  const parts = itemRecipeParts(id);
+  if (!parts) return "";
+  return '<div class="equipment-parts">' + parts.map(part => '<span><img src="assets/components/' + esc(part) +
+    '.webp" width="' + size + '" height="' + size + '" alt="">' + esc(loadoutParts[part]) + '</span>').join('<b>+</b>') + '</div>';
+}
+
+function itemTooltipRecipe(id) {
+  const parts = itemRecipeMarkup(id);
+  return parts ? '<div class="item-tooltip-recipe">' + parts + '</div>' : "";
+}
+
+function craftTooltipAttributes(record) {
+  return record && itemRecipeParts(record.id) ? ' data-craft-item="' + esc(record.id) + '" title=""' : "";
+}
+
 function loadoutIcon(record) {
   const label = displayOption(record.kind,record.name);
   return '<a class="kit-icon" href="' + itemRoute(record) + '" aria-label="' + esc(label) + '"' + sheetHintItemAttributes(record) + '>' +
@@ -87,28 +108,6 @@ function loadoutChampion(comp,id) {
     (swaps?.length ? '<details class="kit-variants"><summary>Nếu thiếu đồ</summary><ul class="kit-swap-list">' +
       swaps.map(({record,note}) => '<li>' + loadoutIcon(record) + '<span><b>' + esc(displayOption(record.kind,record.name)) + '</b>' +
       (note ? '<small>' + esc(note) + '</small>' : '') + '</span></li>').join("") + '</ul></details>' : '') + '</div>';
-}
-
-function loadoutPriority(comp) {
-  const core = comp.core.map(referenceItem).filter(Boolean);
-  const good = (compLoadoutSources[comp.id]?.good || []).map(id => referenceById.get(id)).filter(record => record && !core.includes(record));
-  const equipped = [...new Set(comp.roster.flatMap(row => row.items.map(referenceForBoardItem)).filter(record => record?.kind === "gear" && !core.includes(record)))];
-  const other = compLoadoutSources[comp.id] ? good : equipped;
-  const craftable = [...core,...other].filter(record => compLoadoutRecipes[record.id]);
-  if (!core.length && !other.length) return "";
-  const group = (label,records) => records.length ? '<div class="kit-priority-group"><h5>' + label + '</h5><div class="kit-icons">' +
-    records.map(loadoutIcon).join("") + '</div></div>' : "";
-  const recipes = craftable.map(record => {
-    const ingredients = compLoadoutRecipes[record.id];
-    return '<li><span class="kit-recipe-parts">' + ingredients.map(id =>
-      '<img src="assets/components/' + id + '.webp" width="24" height="24" alt="' + esc(loadoutParts[id]) + '" title="' + esc(loadoutParts[id]) + '">').join('<span aria-hidden="true">+</span>') +
-      '</span><span aria-hidden="true">→</span>' + itemLink(record,26) + '</li>';
-  });
-  return '<section class="kit-priority"><h4>' + (core.length || good.length ? 'Ưu tiên trang bị' : 'Trang bị trên bàn mẫu') + '</h4>' +
-    group("Đồ chủ chốt",core) + group(good.length ? "Đồ nên ghép" : "Có trên bàn",other) +
-    (recipes.length ? '<details class="kit-recipes"><summary>Công thức ghép (' + recipes.length + ')</summary><ul>' + recipes.join("") +
-      '</ul><a class="kit-source" href="https://beta.tft.tools/info/items" target="_blank" rel="noopener noreferrer">Công thức mùa 19 ↗</a></details>' : '') +
-    '</section>';
 }
 
 function detailLoadout(comp) {

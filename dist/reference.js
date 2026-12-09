@@ -301,11 +301,13 @@ function comboRoute(combo) { return "#tra-cuu/combo/" + combo.id; }
 
 function optionImage(record, size = 40) {
   const facet = record.rarity ? " rarity-" + record.rarity : "";
-  if (record.image) return '<img class="loot-icon' + facet + '" src="' + esc(record.image) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">';
+  if (record.image) return '<img class="loot-icon' + facet + '" src="' + esc(record.image) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async"' +
+    craftTooltipAttributes(record) + '>';
   return '<span class="loot-icon loot-fallback' + facet + '" aria-hidden="true" style="--icon-size:' + size + 'px">' + (record.kind === "augment" ? "✦" : "◇") + '</span>';
 }
 
 function itemLink(record, size = 25) {
   const label = displayOption(record.kind,record.name);
-  return '<a class="item-link" href="' + itemRoute(record) + '" title="' + esc(label) + '">' + optionImage(record,size) + '<span>' + esc(label) + '</span></a>';
+  const hint = itemRecipeParts(record.id) ? sheetHintItemAttributes(record) : ' title="' + esc(label) + '"';
+  return '<a class="item-link" href="' + itemRoute(record) + '"' + hint + '>' + optionImage(record,size) + '<span>' + esc(label) + '</span></a>';
 }

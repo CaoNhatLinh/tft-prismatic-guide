@@ -196,12 +196,15 @@ function showSheetHint(anchor) {
   sheetHintAnchor = anchor;
   sheetHintPreviousDescription = anchor.getAttribute("aria-describedby");
   anchor.setAttribute("aria-describedby",[sheetHintPreviousDescription,sheetHint.id].filter(Boolean).join(" "));
-  const {sheetHint:label,sheetHintText:detail,sheetHintItem:id} = anchor.dataset;
+  const {sheetHint:hintLabel,sheetHintText:detail,sheetHintItem,craftItem} = anchor.dataset;
+  const id = sheetHintItem || craftItem;
+  const record = referenceById.get(id);
+  const label = hintLabel || displayOption(record.kind,record.name);
   const item = window.ITEM_DETAILS?.byId[id];
   const effect = item?.effect || window.AUGMENT_EFFECTS?.byId[id] || detail;
   const stats = item?.stats?.length ? '<span class="sheet-hint-stats">' +
     item.stats.map(([name,value]) => '<b>' + esc(name) + ' ' + esc(value) + '</b>').join("") + '</span>' : '';
-  sheetHint.innerHTML = '<strong>' + esc(label) + '</strong>' + stats +
+  sheetHint.innerHTML = '<strong>' + esc(label) + '</strong>' + itemTooltipRecipe(id) + stats +
     (effect ? '<span>' + emphasizedGameText(effect).replace(/\n+/g,"<br>") + '</span>' : '');
   sheetHint.hidden = false;
   const trigger = anchor.getBoundingClientRect();
@@ -211,14 +214,21 @@ function showSheetHint(anchor) {
   sheetHint.style.transform = 'translate(' + Math.round(left) + 'px,' + Math.round(top) + 'px)';
 }
 
+function sheetHintTarget(target) {
+  if (target.closest("[data-board-editor]")) return null;
+  const hint = target.closest("[data-sheet-hint]");
+  const item = target.closest("[data-craft-item]");
+  return item && item.dataset.craftItem !== hint?.dataset.sheetHintItem ? item : hint;
+}
+
 document.addEventListener("pointerover",event => {
-  if (event.pointerType !== "touch") showSheetHint(event.target.closest("[data-sheet-hint]"));
+  if (event.pointerType !== "touch") showSheetHint(sheetHintTarget(event.target));
 });
 document.addEventListener("pointerout",event => {
   if (sheetHintAnchor?.contains(event.target) && !sheetHintAnchor.contains(event.relatedTarget)) hideSheetHint();
 });
 document.addEventListener("focusin",event => {
-  if (event.target.matches(":focus-visible")) showSheetHint(event.target.closest("[data-sheet-hint]"));
+  if (event.target.matches(":focus-visible")) showSheetHint(sheetHintTarget(event.target));
 });
 document.addEventListener("focusout",event => {
   if (sheetHintAnchor?.contains(event.target)) hideSheetHint();

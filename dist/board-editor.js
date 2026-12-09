@@ -449,7 +449,7 @@ function editorRenderTooltip(control) {
     const stats = detail?.stats?.map(([label,value]) => '<span>' + esc(label + " " + value) + '</span>').join("") || "";
     const holders = rankedHolders(record).slice(0,3);
     info = '<strong>' + esc(displayOption(record.kind,record.name)) + '</strong><span class="editor-tip-detail">' +
-      esc(categories[record.kind]) + '</span>' + (stats ? '<div class="editor-tip-stats">' + stats + '</div>' : '') +
+      esc(categories[record.kind]) + '</span>' + itemTooltipRecipe(record.id) + (stats ? '<div class="editor-tip-stats">' + stats + '</div>' : '') +
       (detail?.effect ? '<p>' + emphasizedGameText(detail.effect) + '</p>' : '') +
       (holders.length ? '<div class="editor-tip-holders"><small>Tướng dùng tốt</small>' + holders.map(row =>
         '<span aria-label="' + esc(unitLabel(row.unit)) + '">' + portrait(row.unit,29) + '</span>').join("") + '</div>' : '');

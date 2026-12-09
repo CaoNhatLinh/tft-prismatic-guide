@@ -408,7 +408,9 @@ function itemIcon(id) {
   const item = items[id];
   if (!item) return "";
   const label = esc(itemName(item.name));
-  return item.image ? '<img src="' + item.image + '" alt="' + label + '" title="' + label + '" width="17" height="17">' : "";
+  const record = referenceForBoardItem(id);
+  const hint = craftTooltipAttributes(record) || ' title="' + label + '"';
+  return item.image ? '<img src="' + item.image + '" alt="' + label + '"' + hint + ' width="17" height="17">' : "";
 }
 
 function arenaPortrait(id) {
@@ -489,8 +491,7 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
     smeech + unlockPanel + '</div><aside class="sheet-sidebar" aria-label="Trang bị và cách chọn bài">' +
     '<div id="sheet-build" tabindex="-1">' + detailLoadout(comp) + '</div>' +
     '<section class="sheet-panel sheet-signal"><h3>Khi nào nên chơi?</h3><p>' + esc(comp.signal) + '</p></section>' +
-    '<div class="loadout-desk">' + loadoutPriority(comp) + '</div>' +
-    goalMarkup(goals) + encounterPanel(comp) +
+    encounterPanel(comp) +
     '<details class="sheet-more-items"><summary>Lõi, ấn và tạo tác gợi ý</summary>' + conditionPanel(comp) +
     '</details></aside></div>' + boardEditorPanelMarkup(comp) + referenceMarkup(comp) + '</div></div></article>';
   if (showSmeech) renderInlineSmeech(comp);

@@ -66,10 +66,10 @@
 .team-copy-names p { margin: 4px 0; }
 .sheet-board-foot > button { border-color: #424347; font-size: .72rem; padding: 3px 7px; }
 #copy-status { font-size: .77rem; overflow-wrap: anywhere; }
-.sheet-panel,.sheet-more-items,#comp-detail .sheet-sidebar .goal-box {
+.sheet-panel,.sheet-more-items {
   border: 1px solid var(--sheet-line); border-radius: 6px; background: var(--sheet-panel); min-width: 0; margin: 0;
 }
-.sheet-panel > h3,.sheet-panel > summary,#comp-detail .sheet-sidebar .goal-box > h4,.sheet-more-items > summary {
+.sheet-panel > h3,.sheet-panel > summary,.sheet-more-items > summary {
   margin: 0; padding: 9px 13px; color: var(--sheet-gold); background: var(--sheet-surface);
   border-bottom: 1px solid var(--sheet-line); border-radius: 5px 5px 0 0;
   font: 650 .96rem/1.4 "Be Vietnam Pro",sans-serif;
@@ -104,16 +104,12 @@
 .sheet-economy li b { color: #ffce88; font-size: .8rem; }
 .sheet-encounters ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 10px; list-style: none; }
 .sheet-encounters li { color: #e8ded3; font-size: .73rem; background: #292828; border: 1px solid #48423c; border-radius: 4px; padding: 4px 7px; }
-#comp-detail .sheet-sidebar .goal-box { padding: 0 0 9px; }
-.sheet-sidebar .goal-line { padding: 0 11px; }
-.sheet-sidebar .goal-token { color: #eee; background: #29292c; border-color: #454448; }
 .sheet-more-items > summary { cursor: pointer; font-size: .83rem; }
 .sheet-more-items:not([open]) > summary { border-bottom: 0; border-radius: 5px; }
 .sheet-more-items .comp-conditions { margin: 0; padding: 8px; display: grid; grid-template-columns: minmax(0,1fr); }
 .sheet-unlocks .unlock-list { padding: 9px; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); }
 .sheet-unlocks .unlock-row { background: #222326; border: 1px solid #404044; border-radius: 4px; }
 #comp-detail :is(button,a,summary,select,[tabindex="-1"]):focus-visible { outline: 2px solid #ffd99e; outline-offset: 2px; }
-.sheet-sidebar .kit-priority { margin: 0; }
 @media (max-width: 1050px) {
   .sheet-head { gap: 13px; }
   .sheet-layout { grid-template-columns: minmax(0,2.3fr) minmax(247px,1fr); }
@@ -179,3 +175,7 @@
 @media (max-width: 760px) {
   .sheet-flex-selector > span { flex-basis: 100%; }
 }
+
+.item-tooltip-recipe { padding: 4px 6px; border-radius: 3px; background: #282039; color: #fff0d4; }
+.item-tooltip-recipe .equipment-parts { gap: 3px 5px; }
+.item-tooltip-recipe .equipment-parts span { gap: 3px; font-size: .7rem; }

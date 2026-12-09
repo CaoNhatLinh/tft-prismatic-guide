@@ -49,13 +49,14 @@ function recordedItemCard(entry, isPick = false) {
   else if (entry.matches.size) extra.push(uniqueCompRows([...entry.matches].map(id => catalogueById[id]).filter(Boolean)).length + " bài");
   else if (entry.rank) extra.push("Theo tướng");
   const info = esc(extra.join(" · "));
+  const hint = itemRecipeParts(entry.id) ? sheetHintItemAttributes(entry) : "";
   if (isPick) {
     const content = optionImage(entry,39) + '<span class="loot-card-text"><b>' + esc(name) + '</b>' +
       (info ? '<small>' + info + '</small>' : '') + '</span>' + (entry.rank ? tierBadge(entry.rank) : '');
-    return '<button class="loot-card" type="button" data-flex-option="' + esc(entry.key) + '" aria-label="' + esc(name) + '" aria-pressed="' + ui.flexChosen.has(entry.key) + '">' + content + '</button>';
+    return '<button class="loot-card" type="button" data-flex-option="' + esc(entry.key) + '" aria-label="' + esc(name) + '" aria-pressed="' + ui.flexChosen.has(entry.key) + '"' + hint + '>' + content + '</button>';
   }
   return '<a class="item-tier-choice" href="' + itemRoute(entry) + '" aria-label="' + esc(name) + '"' +
-    (info ? ' aria-description="' + info + '"' : '') + '>' + optionImage(entry,52) +
+    (info ? ' aria-description="' + info + '"' : '') + hint + '>' + optionImage(entry,52) +
     '<span class="item-tier-caption">' + esc(name) + (info ? '<small>' + info + '</small>' : '') + '</span></a>';
 }
 
@@ -104,18 +105,6 @@ function conditionPanel(comp) {
         list.slice(4).join("") + '</ul></details>' : '') + '</section>';
   });
   return '<section class="detail-section comp-conditions" aria-label="Lõi, ấn và tạo tác">' + blocks.join("") + '</section>';
-}
-
-function goalMarkup(goals) {
-  if (!goals.length) return "";
-  const counts = [
-    [goals.filter(e => e.priority === "main"),"Ưu tiên 3★","goal-high"],
-    [goals.filter(e => e.priority === "optional" || e.priority === "sample"),"Nếu gần đủ bản sao","goal-high"],
-    [goals.filter(e => e.priority === "upgrade"),"Mốc nâng 2★","goal-low"]
-  ];
-  return '<section class="goal-box"><h4>Mục tiêu lên sao</h4>' + counts.filter(([targets]) => targets.length).map(([targets,label,tone]) =>
-    '<div class="goal-line"><small>' + label + '</small><div class="goal-tags">' +
-    targets.map(({id,star}) => '<a href="' + unitRoute(id) + '" class="goal-token ' + tone + '">' + portrait(id,22) + esc(unitLabel(id)) + ' <strong>' + star + '★</strong></a>').join("") + '</div></div>').join("") + '</section>';
 }
 
 function librarySeasonHeading(page) {
@@ -390,9 +379,8 @@ function equipmentInfo(record) {
     '</dl>' : "";
   const effect = '<div class="equipment-effect"><h3>Hiệu ứng</h3>' + detail.effect.split("\n")
     .map(line => '<p>' + emphasizedGameText(line) + '</p>').join("") + '</div>';
-  const recipe = detail.parts?.length ? '<div class="equipment-recipe"><h3>Công thức ghép</h3><div class="equipment-parts">' +
-    detail.parts.map(part => '<span><img src="assets/components/' + esc(part) + '.webp" width="30" height="30" alt="">' +
-      esc(loadoutParts[part]) + '</span>').join('<b aria-hidden="true">+</b>') + '</div></div>' : "";
+  const parts = itemRecipeMarkup(record.id,30);
+  const recipe = parts ? '<div class="equipment-recipe"><h3>Công thức ghép</h3>' + parts + '</div>' : "";
   const variant = referenceById.get(detail.radiant || detail.base);
   const version = variant ? '<div class="equipment-variant"><h3>' +
     (detail.radiant ? 'Bản Ánh Sáng' : 'Bản thường') + '</h3>' + itemLink(variant,24) + '</div>' : "";

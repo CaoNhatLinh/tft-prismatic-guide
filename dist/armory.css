@@ -89,14 +89,7 @@ a.item-link:hover{border-color:#a3d4e4;background:#273c54;color:#fff}
 .condition-list .tier{height:19px;min-width:19px;font-size:.66rem}
 .more-items{font-size:.72rem;margin-top:7px}
 .more-items[open] summary{margin-bottom:5px}
-.goal-box{display:grid;gap:7px;background:linear-gradient(115deg,#3a2935,#211e34);border-left:2px solid #ffd5ac;padding:11px 13px;margin-top:15px}
-.goal-box h4{color:#ffd5dd}
-.goal-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.goal-line>small{color:var(--muted);font-size:.72rem;min-width:126px}
-.goal-tags{display:flex;flex-wrap:wrap;gap:4px}
-.goal-token{display:flex;align-items:center;gap:4px;color:var(--soft);font-size:.75rem;border:1px solid #5e4662;background:#292037;padding:2px 5px 2px 2px}
-.goal-token:hover{border-color:#ffa7bd}
-.goal-token strong,.star-tag{color:var(--warm)}
+.star-tag{color:var(--warm)}
 .star-tag{background:#4c3429}
 .goal-low strong{color:var(--cool)}
 .hex-stars{flex:none;padding:0 2px;line-height:1.1;font-size:clamp(.48rem,1vw,.64rem);font-weight:800;background:#3d252d;color:#ffdf9b;border:1px solid #b98759}
