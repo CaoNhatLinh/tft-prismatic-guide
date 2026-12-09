@@ -24,16 +24,6 @@
 }
 .editor-comp-actions .btn { padding: 6px 10px; min-height: 0; font-size: .75rem; }
 #sheet-editor-stats { display: flex; flex-wrap: wrap; flex: 1 1 16rem; align-items: center; gap: 5px; font-size: .75rem; }
-#sheet-editor-stats > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 5px;
-  background: #233b3e;
-  color: #bce7d9;
-  border-radius: 3px;
-}
-#sheet-editor-stats > span img { width: 13px; height: 13px; }
 #sheet-editor-copy { margin-block: 8px; }
 .editor-board-bar {
   display: flex;

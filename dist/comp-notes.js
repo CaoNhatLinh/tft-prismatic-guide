@@ -174,8 +174,10 @@ function sheetHintItemAttributes(record) {
 let sheetHint;
 let sheetHintAnchor;
 let sheetHintPreviousDescription;
+let sheetHintCloseTimer;
 
 function hideSheetHint() {
+  clearTimeout(sheetHintCloseTimer);
   if (!sheetHintAnchor) return;
   if (sheetHintPreviousDescription) sheetHintAnchor.setAttribute("aria-describedby",sheetHintPreviousDescription);
   else sheetHintAnchor.removeAttribute("aria-describedby");
@@ -183,7 +185,21 @@ function hideSheetHint() {
   sheetHintAnchor = null;
 }
 
+function itemSheetHintMarkup(anchor) {
+  const {sheetHint:hintLabel,sheetHintText:detail,sheetHintItem,craftItem} = anchor.dataset;
+  const id = sheetHintItem || craftItem;
+  const record = referenceById.get(id);
+  const label = hintLabel || displayOption(record.kind,record.name);
+  const item = window.ITEM_DETAILS?.byId[id];
+  const effect = item?.effect || window.AUGMENT_EFFECTS?.byId[id] || detail;
+  const stats = item?.stats?.length ? '<span class="sheet-hint-stats">' +
+    item.stats.map(([name,value]) => '<b>' + esc(name) + ' ' + esc(value) + '</b>').join("") + '</span>' : '';
+  return '<strong>' + esc(label) + '</strong>' + itemTooltipRecipe(id) + stats +
+    (effect ? '<span>' + emphasizedGameText(effect).replace(/\n+/g,"<br>") + '</span>' : '');
+}
+
 function showSheetHint(anchor) {
+  clearTimeout(sheetHintCloseTimer);
   if (!anchor || anchor === sheetHintAnchor) return;
   hideSheetHint();
   if (!sheetHint) {
@@ -196,37 +212,49 @@ function showSheetHint(anchor) {
   sheetHintAnchor = anchor;
   sheetHintPreviousDescription = anchor.getAttribute("aria-describedby");
   anchor.setAttribute("aria-describedby",[sheetHintPreviousDescription,sheetHint.id].filter(Boolean).join(" "));
-  const {sheetHint:hintLabel,sheetHintText:detail,sheetHintItem,craftItem} = anchor.dataset;
-  const id = sheetHintItem || craftItem;
-  const record = referenceById.get(id);
-  const label = hintLabel || displayOption(record.kind,record.name);
-  const item = window.ITEM_DETAILS?.byId[id];
-  const effect = item?.effect || window.AUGMENT_EFFECTS?.byId[id] || detail;
-  const stats = item?.stats?.length ? '<span class="sheet-hint-stats">' +
-    item.stats.map(([name,value]) => '<b>' + esc(name) + ' ' + esc(value) + '</b>').join("") + '</span>' : '';
-  sheetHint.innerHTML = '<strong>' + esc(label) + '</strong>' + itemTooltipRecipe(id) + stats +
-    (effect ? '<span>' + emphasizedGameText(effect).replace(/\n+/g,"<br>") + '</span>' : '');
+  const trait = Boolean(anchor.dataset.sheetHintTrait);
+  sheetHint.classList.toggle("sheet-hint--trait",trait);
+  sheetHint.innerHTML = trait ? traitHintMarkup(anchor) : itemSheetHintMarkup(anchor);
+  sheetHint.style.maxHeight = "";
   sheetHint.hidden = false;
   const trigger = anchor.getBoundingClientRect();
   const {width,height} = sheetHint.getBoundingClientRect();
   const {clientWidth,clientHeight} = document.documentElement;
   const left = Math.max(8,Math.min(trigger.left + (trigger.width - width) / 2,clientWidth - width - 8));
-  const top = trigger.bottom + 8 + height <= clientHeight - 8 ? trigger.bottom + 8 : Math.max(8,trigger.top - height - 8);
+  const below = trigger.bottom + 8;
+  const spaceBelow = clientHeight - below - 8;
+  const spaceAbove = trigger.top - 16;
+  const placeBelow = height <= spaceBelow || (trait && spaceBelow >= spaceAbove);
+  const fittingHeight = trait ? Math.min(height,Math.floor(placeBelow ? spaceBelow : spaceAbove)) : height;
+  if (fittingHeight < height) sheetHint.style.maxHeight = Math.max(0,fittingHeight) + "px";
+  const top = placeBelow ? below : Math.max(8,trigger.top - 8 - fittingHeight);
   sheetHint.style.transform = 'translate(' + Math.round(left) + 'px,' + Math.round(top) + 'px)';
 }
 
 function sheetHintTarget(target) {
-  if (target.closest("[data-board-editor]")) return null;
   const hint = target.closest("[data-sheet-hint]");
+  if (target.closest("[data-board-editor]") && !hint?.dataset.sheetHintTrait) return null;
   const item = target.closest("[data-craft-item]");
   return item && item.dataset.craftItem !== hint?.dataset.sheetHintItem ? item : hint;
 }
 
 document.addEventListener("pointerover",event => {
-  if (event.pointerType !== "touch") showSheetHint(sheetHintTarget(event.target));
+  if (event.pointerType === "touch") return;
+  if (sheetHint?.contains(event.target)) clearTimeout(sheetHintCloseTimer);
+  else {
+    const anchor = sheetHintTarget(event.target);
+    if (anchor) showSheetHint(anchor);
+  }
 });
 document.addEventListener("pointerout",event => {
-  if (sheetHintAnchor?.contains(event.target) && !sheetHintAnchor.contains(event.relatedTarget)) hideSheetHint();
+  if (!sheetHintAnchor) return;
+  const leftTrigger = sheetHintAnchor.contains(event.target) && !sheetHintAnchor.contains(event.relatedTarget);
+  const leftTooltip = sheetHint.contains(event.target) && !sheetHint.contains(event.relatedTarget);
+  if (!leftTrigger && !leftTooltip) return;
+  if (sheetHintAnchor.dataset.sheetHintTrait) {
+    clearTimeout(sheetHintCloseTimer);
+    sheetHintCloseTimer = setTimeout(hideSheetHint,140);
+  } else hideSheetHint();
 });
 document.addEventListener("focusin",event => {
   if (event.target.matches(":focus-visible")) showSheetHint(sheetHintTarget(event.target));
@@ -234,9 +262,21 @@ document.addEventListener("focusin",event => {
 document.addEventListener("focusout",event => {
   if (sheetHintAnchor?.contains(event.target)) hideSheetHint();
 });
-document.addEventListener("keydown",event => {
-  if (event.key === "Escape") hideSheetHint();
+document.addEventListener("click",event => {
+  if (event.pointerType !== "touch") return;
+  if (sheetHint?.contains(event.target)) return;
+  const anchor = event.target.closest("[data-sheet-hint-trait]");
+  if (!anchor || anchor === sheetHintAnchor) hideSheetHint();
+  else showSheetHint(anchor);
 });
-document.addEventListener("scroll",hideSheetHint,true);
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape" && sheetHintAnchor) {
+    if (sheetHintAnchor.dataset.sheetHintTrait) event.preventDefault();
+    hideSheetHint();
+  }
+});
+document.addEventListener("scroll",event => {
+  if (event.target !== sheetHint) hideSheetHint();
+},true);
 window.addEventListener("resize",hideSheetHint);
 window.addEventListener("hashchange",hideSheetHint);

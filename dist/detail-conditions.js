@@ -68,15 +68,20 @@ function flowOpenerSlots(slots) {
       return '<a class="flow-slot cost-' + units[id].cost + '" href="' + unitRoute(id) + '" title="' + esc(name) + '">' +
         '<img src="' + esc(units[id].image) + '" alt=""><span>' + esc(name) + '</span></a>';
     }
-    return '<span class="flow-slot flow-slot-trait" title="Một tướng ' + esc(traitName(id)) + '">' +
-      compTraitIcon(id) + '<span>' + esc(traitName(id)) + '</span></span>';
+    const name = traitName(id);
+    return '<span class="flow-slot flow-slot-trait" data-trait-rank="neutral" tabindex="0" role="img" aria-label="Một tướng ' +
+      esc(name) + '"' + traitHintAttributes(id) + '>' + compTraitIcon(id) + '<span>' + esc(name) + '</span></span>';
   }).join("") + '</div>';
 }
 
-function conditionOpenerMarkup(comp) {
+function compOpener(comp) {
   const {rows,primaryOpeners} = window.TFT_FLOW_CONDITIONS;
   const openers = rows.filter(row => row.category === "opener" && row.teams[comp.id]);
-  const opener = openers.find(row => row.id === primaryOpeners[comp.id]) || openers[0];
+  return openers.find(row => row.id === primaryOpeners[comp.id]) || openers[0];
+}
+
+function conditionOpenerMarkup(comp) {
+  const opener = compOpener(comp);
   if (!opener) return "";
   const sample = opener.examples?.[comp.id];
   return '<section class="flow-opener" aria-label="Đội mở đầu"><h3>Mở đầu · ' + esc(flowConditionLabel(opener)) + '</h3>' +

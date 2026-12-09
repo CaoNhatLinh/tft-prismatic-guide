@@ -336,7 +336,7 @@ function unitDetail(id) {
     unitList.map(key => option(key,unitLabel(key),id)).join("") + '</select></label></div>' +
     '<header class="unit-feature champion-feature cost-' + unit.cost + '"><div class="champion-intro"><p class="profile-label">Hồ sơ tướng</p><h2>' + esc(unitLabel(id)) + '</h2>' +
     '<p class="profile-role">' + unit.cost + ' vàng · ' + esc(roleLabel(id)) + '</p><ul class="profile-traits">' +
-    unit.traits.map(key => '<li>' + esc(traitName(key)) + '</li>').join("") + '</ul></div>' +
+    unit.traits.map(id => '<li>' + traitBadge({id}) + '</li>').join("") + '</ul></div>' +
     '<div class="champion-screen">' + portrait(id,740,splashPath(id)) + '</div>' +
     (unit.unlock ? '<p class="unlock-tip">' + portraitLockIcon() + '<strong>Mở khóa</strong><span>' + esc(unlockText(id)) + '</span></p>' : '') + '</header>' +
     championCombat(id,build) + '<div class="unit-detail-grid">' +

@@ -6,27 +6,80 @@ function tierPreviewItem(record,size) {
     sheetHintItemAttributes(record) + '>' + optionImage(record,size) + '</a>';
 }
 
-function tierPreviewGear(comp,emblems) {
-  const core = [...new Set(comp.core.map(referenceItem).filter(Boolean))].slice(0,5);
-  if (core.length) {
-    return '<section class="preview-section"><h4>Đồ ưu tiên</h4><div class="preview-icons">' +
-      core.map(record => tierPreviewItem(record,29)).join("") + '</div></section>';
-  }
-  const equipped = comp.roster.filter(member => member.items.length || emblems[member.unit]);
-  const holders = [...new Set([...comp.carries,...equipped.map(member => member.unit)])]
-    .map(id => equipped.find(member => member.unit === id)).filter(Boolean).slice(0,3);
-  if (!holders.length) return "";
-  return '<section class="preview-section"><h4>Đồ chủ lực</h4><div class="preview-builds">' +
-    holders.map(({unit,items}) => {
-      const gear = items.map(referenceForBoardItem).filter(Boolean);
-      const emblem = emblems[unit] && referenceItem(traits[emblems[unit]].name + " Emblem");
-      if (emblem && !gear.includes(emblem)) gear.unshift(emblem);
-      if (!gear.length) return "";
-      const name = unitLabel(unit);
-      return '<div class="preview-build"><a href="' + unitRoute(unit) + '"' + sheetHintAttributes(name) + '>' +
-        portrait(unit,38) + '<b>' + esc(name) + '</b></a><div class="preview-icons">' +
-        gear.slice(0,3).map(record => tierPreviewItem(record,26)).join("") + '</div></div>';
-    }).join("") + '</div></section>';
+function tierPreviewPortrait(id) {
+  return '<span class="preview-hex cost-' + units[id].cost + '"><img src="' + esc(units[id].image) +
+    '" alt="" loading="lazy" decoding="async"></span>' + (units[id].unlock ? portraitLockIcon() : '');
+}
+
+function tierPreviewUnit(id) {
+  const name = unitLabel(id);
+  const needsUnlock = units[id].unlock ? " · Cần mở khóa" : "";
+  return '<a class="preview-unit-link" href="' + unitRoute(id) + '" aria-label="' + esc(name + needsUnlock) + '"' +
+    sheetHintAttributes(name,unlockText(id)) + '>' + tierPreviewPortrait(id) +
+    '<span class="preview-unit-name">' + esc(name) + '</span></a>';
+}
+
+function tierPreviewSection(title,content,className = "") {
+  return content ? '<section class="preview-section ' + className + '"><h4>' + title + '</h4>' + content + '</section>' : "";
+}
+
+function tierPreviewGear(comp) {
+  const boardGear = comp.roster.flatMap(member => member.items.map(referenceForBoardItem));
+  const core = comp.core.map(referenceItem).filter(Boolean);
+  const priority = [...new Set(core.length ? core : boardGear.filter(Boolean))].slice(0,5);
+  return tierPreviewSection("Đồ ưu tiên",priority.length ? '<div class="preview-icons">' +
+    priority.map(record => tierPreviewItem(record,30)).join("") + '</div>' : "");
+}
+
+function tierPreviewAugments(comp) {
+  const linked = window.TFT_FLOW_CONDITIONS.rows.filter(row => row.category === "augment" && row.teams[comp.id])
+    .sort((a,b) => flowConditionRanks.indexOf(a.teams[comp.id][0]) - flowConditionRanks.indexOf(b.teams[comp.id][0]))
+    .map(row => referenceById.get(row.id));
+  const curated = comp.conditions.map(tag => referenceItem(tag.name));
+  const icons = [...new Set([...linked,...curated].filter(record => record?.kind === "augment"))].slice(0,8);
+  const setup = window.COMP_NOTES[comp.id]?.setup || [];
+  const order = setup.length ? '<ol class="preview-augment-order" aria-label="Thứ tự chọn lõi">' +
+    setup.map(tag => '<li data-setup="' + esc(tag) + '">' + esc(setupNames[tag] || tag) + '</li>').join("") + '</ol>' : "";
+  return tierPreviewSection(icons.length ? "Lõi phù hợp" : "Ưu tiên lõi",
+    (icons.length ? '<div class="preview-icons">' + icons.map(record => tierPreviewItem(record,33)).join("") + '</div>' : "") +
+    order,"preview-augments");
+}
+
+function tierPreviewRoster(comp,goals,emblems) {
+  const stars = new Map(goals.map(goal => [goal.id,goal]));
+  const current = new Set(comp.roster.map(member => member.unit));
+  const levelUp = comp.levelNine?.roster.filter(member => !current.has(member.unit)) || [];
+  return '<ul class="preview-roster" aria-label="Tướng trên bàn">' + comp.roster.map(member => {
+    const {unit,items,copy,requiredStar} = member;
+    const goal = copy || requiredStar ? {star:member.star} : stars.get(unit);
+    const emblem = emblems[unit] && referenceItem(traits[emblems[unit]].name + " Emblem");
+    const gear = items.map(referenceForBoardItem).filter(Boolean);
+    if (emblem && !gear.includes(emblem)) gear.unshift(emblem);
+    return '<li class="preview-roster-unit">' + tierPreviewUnit(unit) +
+      (goal ? '<b class="preview-stars' + (goal.priority === "optional" ? " optional" : "") + '" aria-label="' + goal.star +
+        ' sao">' + '★'.repeat(goal.star) + '</b>' : '') +
+      (gear.length ? '<div class="preview-unit-gear">' + gear.slice(0,3).map(record => tierPreviewItem(record,22)).join("") +
+        '</div>' : '') + '</li>';
+  }).join("") + (levelUp.length ? '<li class="preview-level-up" aria-label="Thêm ở cấp 9"><b>Cấp 9</b>' +
+    levelUp.map(member => tierPreviewUnit(member.unit)).join("") + '</li>' : '') + '</ul>';
+}
+
+function tierPreviewOpener(comp) {
+  const opener = compOpener(comp);
+  const slots = opener && (opener.examples?.[comp.id] || opener.slots);
+  const starter = slots?.length ? '<div class="preview-flex">' + slots.map(id => units[id] ?
+    tierPreviewUnit(id) : traitBadge({id},{className:"preview-starter-trait"})).join("") + '</div>' : "";
+  return tierPreviewSection("Đầu trận",starter ||
+    (comp.early ? '<p class="preview-opener-note">' + esc(comp.early) + '</p>' : ""));
+}
+
+function tierPreviewFlex(comp,branches) {
+  const current = new Set((comp.levelNine?.roster || comp.roster).map(member => member.unit));
+  const replacements = (window.COMP_NOTES[comp.id]?.variants || []).filter(variant => variant.flex).flatMap(variant => variant.in);
+  const alternative = branches.filter(([id]) => id !== comp.id && catalogueById[id])
+    .flatMap(([id]) => compWithBoard(catalogueById[id]).roster.map(member => member.unit));
+  const flex = [...new Set([...replacements,...alternative])].filter(id => units[id] && !current.has(id)).slice(0,5);
+  return tierPreviewSection("Tướng flex",flex.length ? '<div class="preview-flex">' + flex.map(tierPreviewUnit).join("") + '</div>' : "");
 }
 
 function tierPreviewMarkup(comp) {
@@ -38,30 +91,27 @@ function tierPreviewMarkup(comp) {
   const board = teamBoard(comp,goals,emblems);
   const report = evaluate(board).filter(trait => trait.active)
     .sort((a,b) => Number(a.unique) - Number(b.unique) || b.active - a.active);
-  const options = branches.length > 1 ? '<div class="preview-tabs" role="group" aria-label="Các bàn Flex">' + branches.map(([id,label]) =>
+  const tabs = branches.length > 1 ? '<div class="preview-tabs" role="group" aria-label="Các bàn Flex">' + branches.map(([id,label]) =>
     '<button type="button" data-tier-preview-flex="' + esc(id) + '" aria-pressed="' + (id === comp.id) + '">' +
     esc(label) + '</button>').join("") + '</div>' : "";
-  const traitsOn = report.map(({id,active,count}) => '<span tabindex="0"' +
-    sheetHintAttributes(traitName(id),id === kda ? count + "★ trên bàn" : "Mốc " + active) +
-    '>' + compTraitIcon(id) + '<span>' + esc(traitName(id)) + '</span><b>' + active + '</b></span>').join("");
-  const augments = [...new Set(comp.conditions.map(tag => referenceItem(tag.name)).filter(record => record?.kind === "augment"))].slice(0,6);
+  const traitsOn = report.map(trait => traitBadge(trait,{compact:true})).join("");
+  const utilities = tierPreviewOpener(comp) + tierPreviewGear(comp) + tierPreviewFlex(comp,branches);
   return '<section id="tier-preview" class="tier-preview" data-rank="' + esc(comp.tier) + '" aria-labelledby="tier-preview-title">' +
-    '<header class="preview-head"><a class="preview-lead" href="' + unitRoute(lead) + '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '">' +
-    portrait(lead,60) + '</a><div class="preview-title"><h3 id="tier-preview-title" tabindex="-1">' + esc(comp.title) + '</h3>' +
-    '<div>' + tierBadge(comp.tier) + '<span>' + esc(playbook.paces[comp.pace]) + ' · ' + esc(comp.damage) + '</span></div></div>' +
-    '<div class="preview-actions">' + teamPlannerButton(comp.roster.map(member => member.unit),"Sao chép mã") +
+    '<div class="preview-head">' + tabs + '<div class="preview-actions">' +
+    teamPlannerButton(comp.roster.map(member => member.unit),"Sao chép mã") +
     '<a class="btn primary" href="' + compDetailHash(comp) + '">Xem chi tiết <span aria-hidden="true">↗</span></a>' +
-    '<button type="button" class="btn preview-close" data-close-tier-preview aria-label="Đóng xem nhanh">×</button></div></header>' +
-    options + '<div class="preview-grid"><section class="preview-stage" aria-label="Bàn đấu mẫu">' +
-    '<div class="preview-stage-head"><h4>Bàn đấu</h4><span>' + boardSize(board) + ' ô</span></div>' +
-    boardMarkup(comp.roster,goals,emblems) + '</section><aside class="preview-side" aria-label="Thông tin đội hình">' +
-    (comp.signal ? '<p class="preview-signal">' + esc(comp.signal) + '</p>' : '') +
-    (traitsOn ? '<section class="preview-section"><h4>Tộc hệ</h4><div class="preview-traits">' + traitsOn + '</div></section>' : '') +
-    tierPreviewGear(comp,emblems) +
-    (conditionOpenerMarkup(comp) || "") +
-    (augments.length ? '<section class="preview-section"><h4>Lõi phù hợp</h4><div class="preview-icons">' +
-      augments.map(record => tierPreviewItem(record,27)).join("") + '</div></section>' : "") +
-    '</aside></div></section>';
+    '<button type="button" class="btn preview-close" data-close-tier-preview aria-label="Đóng xem nhanh">×</button></div></div>' +
+    '<div class="preview-grid"><aside class="preview-side" aria-label="Thông tin đội hình"><div class="preview-feature">' +
+    '<span class="preview-tier-mark" aria-hidden="true">' + esc(comp.tier) + '</span>' +
+    '<a class="preview-lead" href="' + unitRoute(lead) + '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '">' +
+    tierPreviewPortrait(lead) + '</a><div class="preview-title"><h3 id="tier-preview-title" tabindex="-1">' + esc(comp.title) + '</h3>' +
+    '<div class="preview-meta">' + tierBadge(comp.tier) + '<span>' + esc(playbook.paces[comp.pace]) + ' · ' + esc(comp.damage) + '</span></div></div>' +
+    (traitsOn ? '<div class="preview-traits" aria-label="Tộc hệ kích hoạt">' + traitsOn + '</div>' : '') + '</div>' +
+    tierPreviewAugments(comp) + (comp.signal ? '<p class="preview-signal">' + esc(comp.signal) + '</p>' : '') + '</aside>' +
+    '<div class="preview-main">' + tierPreviewRoster(comp,goals,emblems) +
+    (utilities ? '<div class="preview-utilities">' + utilities + '</div>' : '') +
+    '<section class="preview-stage" aria-label="Bàn đấu mẫu"><div class="preview-stage-head"><h4>Xếp bàn</h4><span>' + boardSize(board) +
+    ' ô</span></div>' + boardMarkup(comp.roster,goals,emblems) + '</section></div></div></section>';
 }
 
 function renderTierPreview() {
@@ -82,7 +132,7 @@ function renderTierPreview() {
 }
 
 document.addEventListener("keydown",event => {
-  if (event.key !== "Escape" || !event.target.closest("#tier-preview")) return;
+  if (event.defaultPrevented || event.key !== "Escape" || !event.target.closest("#tier-preview")) return;
   event.preventDefault();
   $("#tier-preview [data-close-tier-preview]")?.click();
 });

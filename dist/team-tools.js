@@ -315,8 +315,7 @@ function teamResultMarkup(result,settings,title,open,notes = "", interim = false
     '<span>' + level + result.active + ' hệ · ' + result.tank + ' đỡ đòn · ' + result.damage + ' gây sát thương</span>' +
     '<small>' + (result.missing ? 'Còn thiếu yêu cầu' : interim ? 'Bàn chuyển tiếp' : 'Đạt yêu cầu') + '</small></summary>' + notes + '<div class="team-result-body">' +
     '<div class="team-result-board">' + smeechBoardMarkup(planned,"") + '</div><div class="team-result-info">' +
-    '<div class="pill-row">' + labels.map(t => '<span class="tag lime">' + esc(traitName(t.id)) + ' ' + t.active +
-      (t.id === kda ? ' · ' + t.count + '★' : '') + '</span>').join("") + '</div>' +
+    '<div class="pill-row" aria-label="Tộc hệ đã kích hoạt">' + labels.map(t => traitBadge(t,{progress:t.id === kda})).join("") + '</div>' +
     '<div class="team-result-champions">' + result.units.map(id => '<a href="' + unitRoute(id) + '" class="team-result-unit">' +
       portrait(id,32) + '<span>' + esc(unitLabel(id)) +
       (id === teamSonaId && result.featuredBand ? '<small>Chọn ' + esc(traitName(result.featuredBand)) + '</small>' : '') +
@@ -564,8 +563,18 @@ function updateTraitMap() {
   }
   const availableRows = rows.filter(origin => columns.some(role => cells.has(origin + "/" + role)));
   const availableColumns = columns.filter(role => availableRows.some(origin => cells.has(origin + "/" + role)) || (!query && !cost));
-  const heading = (id,empty) => id ? compTraitIcon(id) + '<strong>' + esc(traitName(id)) + '</strong><small>' +
-    (traits[id].tags.includes("unique") ? 'Độc nhất' : [...new Set(traits[id].levels)].join(" / ")) + '</small>' : '<strong>' + empty + '</strong>';
+  const heading = (id,empty) => {
+    if (!id) return '<strong>' + empty + '</strong>';
+    const trait = traits[id];
+    const levels = window.TFT_TRAIT_DETAILS.byId[id]?.levels || [];
+    const tiers = trait.tags.includes("unique") ? '<small>Độc nhất</small>' :
+      '<div class="matrix-trait-levels" aria-label="Các mốc kích hoạt">' +
+      levels.map(({count,tone,quest}) => '<span class="trait-chip matrix-trait-level" data-trait-rank="' + tone + '"' +
+        (quest ? ' aria-label="' + traitCounter(id,count) + ', nhiệm vụ Kim Cương"' : '') + '>' +
+        traitCounter(id,count) + '</span>').join("") + '</div>';
+    return '<div class="matrix-trait-heading" tabindex="0"' + traitHintAttributes(id) + '>' +
+      compTraitIcon(id) + '<strong>' + esc(traitName(id)) + '</strong>' + tiers + '</div>';
+  };
   $("#trait-map").innerHTML = availableRows.length ? '<table class="trait-map" aria-label="Tướng theo cặp tộc và hệ">' +
     '<thead><tr><th scope="col">Tộc / Hệ</th>' + availableColumns.map(id => '<th scope="col">' + heading(id,"Không hệ") + '</th>').join("") +
     '</tr></thead><tbody>' + availableRows.map(origin => '<tr><th scope="row">' + heading(origin,"Không tộc") + '</th>' +

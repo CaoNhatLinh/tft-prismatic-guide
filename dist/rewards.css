@@ -57,6 +57,16 @@
   letter-spacing: -.045em;
   color: var(--reward-accent);
 }
+
+.reward-lookup-heading .trait-chip {
+  font: inherit;
+  padding: 4px 9px;
+  gap: 8px;
+  color: var(--reward-accent);
+  border-color: var(--reward-edge);
+}
+
+.reward-lookup-heading .trait-chip .comp-trait-icon { width: 22px; height: 22px; }
 .reward-lookup-heading p { color: #d7d1e5; font-size: .86rem; margin-top: 5px; }
 .reward-lookup-heading .reward-version { flex: 0 0 auto; font-size: .74rem; color: #c5bfda; }
 

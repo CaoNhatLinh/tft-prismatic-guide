@@ -16,7 +16,7 @@ function patchEntity(change) {
   }
   if (change.type === "trait") {
     const id = traitId(change.name);
-    return {title:id ? traitName(id) : change.name,image:compTraitIcon(id),type:patchTypes.trait};
+    return {title:id ? traitName(id) : change.name,trait:id,image:"",type:patchTypes.trait};
   }
   const record = referenceById.get(change.id);
   return {title:record.vi || record.name,image:optionImage(record,48),route:itemRoute(record),type:patchTypes[change.type]};
@@ -24,13 +24,15 @@ function patchEntity(change) {
 
 function renderPatchCard(change, entity) {
   const kind = patchDirections[change.direction];
-  const title = entity.route ? '<a href="' + esc(entity.route) + '">' + esc(entity.title) + '</a>' : esc(entity.title);
+  const title = entity.trait ? traitBadge({id:entity.trait}) :
+    entity.route ? '<a href="' + esc(entity.route) + '">' + esc(entity.title) + '</a>' : esc(entity.title);
+  const art = entity.image ? '<span class="patch-entity-art">' + entity.image + '</span>' : "";
   const rows = change.changes.map(([label,before,after,direction = change.direction]) =>
     '<div class="patch-delta" data-tone="' + direction + '"><dt>' + esc(label) + '</dt>' +
     '<dd><span class="patch-value-before">' + esc(before) + '</span><span aria-label="đổi thành">→</span>' +
     '<strong class="patch-value-after">' + esc(after) + '</strong></dd></div>').join("");
   return '<article class="patch-card" data-tone="' + change.direction + '">' +
-    '<header class="patch-card-heading"><span class="patch-entity-art">' + entity.image + '</span><div><span>' +
+    '<header class="patch-card-heading' + (art ? '' : ' patch-card-heading--text') + '">' + art + '<div><span>' +
     esc(entity.type) + '</span><h3>' + title + '</h3></div><span class="patch-polarity"><i aria-hidden="true">' +
     kind.symbol + '</i> ' + kind.title + '</span></header><dl>' + rows + '</dl></article>';
 }

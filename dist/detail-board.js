@@ -6,20 +6,6 @@ function compTraitIcon(id) {
     '" width="18" height="18" alt="">';
 }
 
-function compTraitButton(trait, board) {
-  const {id,count,active} = trait;
-  const members = board.filter(member => units[member.id].traits.includes(id) || member.emblem === id);
-  const next = traits[id].levels.find(level => level > count);
-  const progress = active ? (next ? active + ' › ' + next : active + ' · Mốc cuối') : count + ' / ' + trait.threshold;
-  const name = traitName(id);
-  const memberNames = [...new Set(members.map(member => unitLabel(member.id)))].join(", ");
-  return '<li><button class="tactics-trait" type="button" data-board-trait="' + esc(id) + '" aria-pressed="false" title="' +
-    esc(memberNames) + '" aria-label="' + esc(name + ", " + count + " điểm. Tướng đóng góp: " + memberNames) + '">' +
-    '<span class="trait-medal' + (trait.unique ? ' unique' : '') + '">' + compTraitIcon(id) + '</span>' +
-    '<b class="trait-count">' + count + '</b><span class="trait-label"><strong>' + esc(name) + '</strong>' +
-    '<small>' + (trait.unique ? 'Độc nhất' : progress) + '</small></span></button></li>';
-}
-
 function compBoardPicker(comp) {
   if (!comp.boards?.length) return "";
   const stages = [["8","Cấp 8"]];
@@ -55,12 +41,14 @@ function tacticalCompBoard(comp, goals, emblems) {
   const heading = comp.selectedStage === "smeech" ? "Bàn mở Smeech" : comp.selectedStage ? "Bàn cấp " + comp.selectedStage : "Bàn đấu cuối";
   const count = comp.selectedStage === "smeech" ? ' · ' + countOrdinary(report) + '/9 hệ' : "";
   function traitList(rows) {
-    return '<ul class="tactics-trait-list">' + rows.map(trait => compTraitButton(trait,board)).join("") + '</ul>';
+    return '<ul class="tactics-trait-list">' + rows.map(trait =>
+      '<li>' + traitBadge(trait,{button:true,progress:true,className:"tactics-trait",highlight:true}) + '</li>').join("") + '</ul>';
   }
   function unitBadges(id) {
-    const ids = [...new Set([...units[id].traits,emblems[id]])].filter(key => traits[key]?.levels[0]);
-    return '<span class="hex-traits" aria-hidden="true" data-unit-traits="' + esc(ids.join(" ")) + '">' +
-      ids.map(trait => '<span title="' + esc(traitName(trait)) + '">' + compTraitIcon(trait) + '</span>').join("") + '</span>';
+    const contributions = report.filter(trait => trait.members.includes(id));
+    return '<span class="hex-traits" aria-hidden="true" data-unit-traits="' + esc(contributions.map(trait => trait.id).join(" ")) + '">' +
+      contributions.map(trait => '<span title="" data-trait-rank="' + traitTier(trait) + '"' +
+        traitHintAttributes(trait.id,trait) + '>' + compTraitIcon(trait.id) + '</span>').join("") + '</span>';
   }
   return '<section class="comp-tactics" aria-label="Tộc hệ và bàn đấu"><div class="tactics-layout">' +
     '<aside class="tactics-traits" aria-label="Tộc hệ của đội hình"><h3>Tộc hệ</h3><div class="trait-scroll">' +
@@ -71,7 +59,11 @@ function tacticalCompBoard(comp, goals, emblems) {
 }
 
 document.addEventListener("click", event => {
-  const button = event.target.closest("[data-board-trait]");
+  if (event.pointerType === "touch" && event.target.closest(".comp-tactics .hex-traits [data-sheet-hint-trait]")) {
+    event.preventDefault();
+    return;
+  }
+  const button = event.target.closest(".comp-tactics [data-board-trait]");
   if (!button) return;
   const board = button.closest(".comp-tactics");
   const selected = button.getAttribute("aria-pressed") !== "true";

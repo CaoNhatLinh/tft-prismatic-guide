@@ -281,7 +281,7 @@ function renderInlineSmeech(comp) {
     }).join("") + '</div>' : '') +
     '<p class="smeech-change"><strong>Trước khi mở</strong> ' + esc(describeSmeechChange(current)) + '</p>' +
     '<ul class="smeech-roster" aria-label="Tướng trên bàn trước khi mở">' + current.board.map(member => portraitChip(member,borrow.has(member.id))).join("") + '</ul>' +
-    '<div class="pill-row" aria-label="Các tộc hệ được tính">' + traitsOn.map(t => '<span class="tag lime">' + esc(traitName(t.id)) + ' ' + t.active + '</span>').join("") + '</div>' +
+    '<div class="pill-row" aria-label="Các tộc hệ được tính">' + traitsOn.map(t => traitBadge(t)).join("") + '</div>' +
     (textAfter ? '<p class="smeech-change"><strong>Sau khi mua Smeech</strong> ' + esc(textAfter) +
     (current.after.later.length ? ' <span class="subtitle">Cấp cao hơn mới thêm ' + esc(current.after.later.map(unitLabel).join(", ")) + '.</span>' : '') + '</p>' : '') +
     '<div class="smeech-footer"><p class="subtitle">' + (names.length ? 'Nòng cốt giữ lại gồm ' + esc(names.join(", ")) + '. ' : '') +

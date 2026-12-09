@@ -156,6 +156,9 @@
   color: var(--patch-paper);
 }
 
+.patch-card-heading--text { grid-template-columns: minmax(0,1fr) auto; }
+.patch-card-heading--text .trait-chip { font-size: .9rem; }
+
 .patch-card-heading div > span {
   display: block;
   color: var(--patch-muted);
@@ -183,7 +186,6 @@
 }
 
 .patch-entity-art .portrait-locked { width: 100%; height: 100%; }
-.patch-entity-art img.comp-trait-icon { width: 29px; height: 29px; object-fit: contain; }
 .patch-entity-art img.loot-icon { width: 34px; height: 34px; object-fit: contain; }
 
 .patch-polarity {
@@ -250,6 +252,8 @@
   .patch-changes { grid-template-columns: 1fr; }
   .patch-card-heading { grid-template-columns: auto minmax(0,1fr); }
   .patch-polarity { grid-column: 2; justify-self: start; }
+  .patch-card-heading--text { grid-template-columns: minmax(0,1fr) auto; }
+  .patch-card-heading--text .patch-polarity { justify-self: end; }
 }
 
 @media (max-width: 430px) {

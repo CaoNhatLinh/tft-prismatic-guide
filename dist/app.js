@@ -159,14 +159,17 @@ function evaluate(board, collab = []) {
       const key = member.id + ":" + id;
       if (counted.has(key)) continue;
       counted.add(key);
-      tally.set(id, (tally.get(id) || 0) + (id === kda ? member.star : 1));
+      const entry = tally.get(id) || {count:0,members:[]};
+      entry.count += id === kda ? member.star : 1;
+      entry.members.push(member.id);
+      tally.set(id,entry);
     }
   }
-  return [...tally.entries()].map(([id, count]) => {
+  return [...tally.entries()].map(([id,{count,members}]) => {
     const trait = traits[id];
     const threshold = trait.levels[0];
     const active = [...trait.levels].reverse().find(level => level <= count) ?? 0;
-    return { id, count, threshold, active, unique:trait.tags.includes("unique") };
+    return {id,count,threshold,active,members,unique:trait.tags.includes("unique")};
   }).sort((a,b) => Number(a.unique) - Number(b.unique) || Number(Boolean(b.active)) - Number(Boolean(a.active)) || b.count - a.count || traitName(a.id).localeCompare(traitName(b.id),"vi"));
 }
 const countOrdinary = (report) => report.filter(trait => trait.active && !trait.unique).length;
@@ -181,10 +184,10 @@ function teamBoard(comp, goals = compStars(comp), emblems = exampleEmblem(comp.i
 }
 const teamTraits = comp => evaluate(teamBoard(comp));
 
-function selectedTraitLabels(comp) {
+function selectedTraitBadges(comp) {
   return teamTraits(comp).filter(t => t.active && !t.unique)
-    .sort((a,b) => (keyTraits.includes(b.id) ? 1 : 0) - (keyTraits.includes(a.id) ? 1 : 0) || b.active - a.active)
-    .map(t => t.active + " " + traitName(t.id));
+    .sort((a,b) => Number(keyTraits.includes(b.id)) - Number(keyTraits.includes(a.id)) || b.active - a.active)
+    .slice(0,2).map(trait => traitBadge(trait)).join("");
 }
 function activeUnlocks(comp) {
   return [...new Set(comp.roster.filter(row => units[row.unit].unlock).map(row => row.unit))];
@@ -241,7 +244,6 @@ function splashPath(id) {
 }
 function compCard(comp, matchText = "") {
   const roster = [...new Set([...comp.carries, ...comp.roster.map(row => row.unit)])].filter(id => units[id]);
-  const tags = selectedTraitLabels(comp).slice(0,2);
   const goals = compStars(comp).filter(row => row.priority === "main").slice(0,2);
   const hasSmeech = usesSmeech(comp);
   const art = roster[0] ? splashPath(roster[0]) : "assets/venue.webp";
@@ -250,7 +252,7 @@ function compCard(comp, matchText = "") {
     '<span class="album-label"><span class="card-title">' + esc(comp.title) + '</span><span class="card-meta"><span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span>' +
     (comp.ceiling && comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span>' +
     '<span class="card-desc">' + esc(matchText || comp.signal) + '</span><span class="comp-cover">' + roster.slice(0,5).map(cover).join("") + '</span></span></button>' +
-    '<div class="card-foot"><div class="card-tags">' + tags.map(tag => '<span class="tag">' + esc(tag) + '</span>').join("") +
+    '<div class="card-foot"><div class="card-tags">' + selectedTraitBadges(comp) +
     goals.map(({id,star}) => '<span class="tag star-tag">' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
     (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech ↗</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
 }
@@ -556,10 +558,10 @@ function routeTeamRow(comp, matchText = "") {
   const source = comp.sources[0];
   return '<article class="route-team">' +
     '<div class="route-team-top">' + tierBadge(comp.tier) + '<div><h4><button type="button" data-open="' + comp.id + '">' + esc(comp.title) + '</button></h4>' +
-    '<p>' + [playbook.paces[comp.pace],comp.damage,...selectedTraitLabels(comp).slice(0,2)].filter(Boolean).map(esc).join(" · ") + '</p></div>' + markButton(comp) + '</div>' +
+    '<p>' + [playbook.paces[comp.pace],comp.damage].filter(Boolean).map(esc).join(" · ") + '</p></div>' + markButton(comp) + '</div>' +
     '<div class="route-team-roster">' + roster.map(id => '<a href="' + unitRoute(id) + '" title="Tra ' + esc(unitLabel(id)) + '">' + portrait(id,88) + '<span>' + esc(unitLabel(id)) + '</span></a>').join("") + '</div>' +
     '<p class="route-team-signal">' + esc(matchText || comp.signal) + '</p><div class="route-team-foot">' +
-    stars.map(({id,star}) => '<span>' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
+    selectedTraitBadges(comp) + stars.map(({id,star}) => '<span>' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
     (comp.ceiling && comp.ceiling !== comp.tier ? '<span>Trần ' + esc(comp.ceiling) + '</span>' : '') +
     (comp.requirement ? '<span>Có điều kiện</span>' : '') +
     (source ? '<span>' + esc(source.kind === "cn" ? source.platform + " · Trung Quốc" : source.name.split(" · ")[0]) + '</span>' : '') +
@@ -670,9 +672,9 @@ function renderBuilderResults() {
   $("#builder-progress").innerHTML = '<div class="block-head"><h3>Số hệ tính cho Smeech</h3><span class="tag ' + (ready ? "lime" : "warn") + '">' + (ready ? "Đủ điều kiện" : "Chưa đủ") + '</span></div>' +
     '<div class="big-count"><strong>' + normal + '</strong><span> / 9</span></div><progress max="9" value="' + Math.min(normal,9) + '" aria-label="Số hệ mở Smeech"></progress><p class="subtitle">' + esc(explanation) + '</p>' +
     '<p class="subtitle board-size">' + size + ' / ' + level + ' ô trên bàn</p>' +
-    '<div class="computed-traits">' + standard.map(t => '<span class="tag ' + (t.active ? "lime" : "inactive") + '">' +
-      esc(traitName(t.id)) + ' ' + (t.active ? t.active : t.count + "/" + t.threshold) + '</span>').join("") + '</div>' +
-    (unique.length ? '<div class="unique-traits"><h4>Hệ độc nhất</h4><p class="subtitle">' + unique.map(t => esc(traitName(t.id))).join(" · ") + '</p></div>' : '') +
+    '<div class="computed-traits">' + standard.map(t => traitBadge(t,{progress:true})).join("") + '</div>' +
+    (unique.length ? '<div class="unique-traits"><h4>Hệ độc nhất</h4><div class="computed-traits">' +
+      unique.map(t => traitBadge(t)).join("") + '</div></div>' : '') +
     builderSuggestions(normal);
   const preset = allPresets[ui.builder.preset];
   $("#builder-note").textContent = ui.builder.plan ? "Mẫu của " + catalogueById[ui.builder.preset].title + ". " + describeSmeechChange(ui.builder.plan) : preset ? preset.hint : "Bạn đang thử bàn riêng. Có thể chỉnh số sao cho K/DA và đánh dấu các tướng Collab của ván.";

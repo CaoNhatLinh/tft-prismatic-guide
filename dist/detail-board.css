@@ -42,39 +42,14 @@
   padding: 4px 2px 6px 6px;
 }
 .tactics-trait-list { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
-.tactics-trait {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 26px minmax(11px,max-content) minmax(0,1fr);
-  gap: 5px;
-  align-items: center;
-  min-height: 35px;
-  padding: 3px 5px 3px 1px;
-  border: 1px solid transparent;
-  background: none;
-  text-align: left;
-  color: #f5f2ef;
-  border-radius: 3px;
-}
-.tactics-trait:hover { background: #2a2926; }
-.tactics-trait[aria-pressed="true"] { background: #3a3023; border-color: #947448; }
-.tactics-trait:focus-visible,.trait-inactive summary:focus-visible { outline: 2px solid #ffe1ab; outline-offset: -2px; }
-.trait-medal,.hex-traits > span {
-  display: grid; place-items: center;
-  background: linear-gradient(155deg,#967444,#59412c 80%);
-  clip-path: polygon(50% 0,96% 23%,96% 75%,50% 100%,4% 75%,4% 23%);
-}
-.trait-medal { width: 26px; height: 28px; }
-.trait-medal.unique { background: linear-gradient(155deg,#cc9360,#92502c 80%); }
+.tactics-trait-list .tactics-trait { width: 100%; min-height: 35px; text-align: left; }
+.tactics-trait .trait-chip-text { flex: 1; min-width: 0; }
+.tactics-trait .trait-chip-name { white-space: normal; overflow-wrap: anywhere; }
+.tactics-trait[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--trait-ink,#ffe1ab); }
+.trait-inactive summary:focus-visible { outline: 2px solid #ffe1ab; outline-offset: -2px; }
 .comp-trait-icon { display: block; width: 65%; height: 65%; object-fit: contain; }
-.trait-count { font-size: .85rem; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
-.trait-label { min-width: 0; }
-.trait-label strong,.trait-label small { display: block; overflow-wrap: anywhere; }
-.trait-label strong { font: 650 .76rem/1.25 "Be Vietnam Pro",sans-serif; }
-.trait-label small { color: #c8bcab; font-size: .65rem; line-height: 1.35; margin-top: 1px; }
 .trait-inactive { margin-top: 6px; padding-top: 3px; border-top: 1px solid #393837; }
 .trait-inactive summary { cursor: pointer; color: #c7c4bf; padding: 5px 3px; font-size: .68rem; }
-.trait-inactive .trait-medal { background: #434448; }
 .tactics-formation { min-width: 0; align-self: start; }
 .formation-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 5px; }
 .formation-head::after { content: ""; flex: 1; height: 1px; background: #4a443c; }
@@ -110,8 +85,16 @@
   top: 0; left: 50%; transform: translateX(-50%); display: flex;
   justify-content: center; pointer-events: none; gap: 1px;
 }
-.hex-traits > span { width: clamp(9px,2.21cqw,17px); aspect-ratio: 1; background: #5b4935; }
-.hex-traits .comp-trait-icon { width: 70%; height: 70%; }
+.hex-traits > span {
+  display: grid;
+  place-items: center;
+  width: clamp(9px,2.21cqw,17px);
+  aspect-ratio: 1;
+  background: var(--trait-line,#5b4935);
+  clip-path: polygon(50% 0,96% 23%,96% 75%,50% 100%,4% 75%,4% 23%);
+  pointer-events: auto;
+}
+.hex-traits .comp-trait-icon { width: 70%; height: 70%; filter: brightness(0) saturate(100%); }
 .comp-tactics .hex-stars {
   color: #ffda73; background: #1a160dd4; top: 16%; padding: 0 2px 1px;
   font-size: clamp(9px,1.74cqw,14px);

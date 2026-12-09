@@ -39,7 +39,7 @@
 .flow-slots { display:flex; flex-wrap:wrap; gap:3px; }
 .flow-slot { display:inline-flex; flex-direction:column; align-items:center; min-width:0; width:35px; gap:3px; }
 .flow-slot > img { display:block; width:32px; height:29px; object-fit:cover; border:1px solid var(--cost,#777); border-radius:3px; background:#222629; }
-.flow-slot-trait > .comp-trait-icon { padding:3px; object-fit:contain; }
+.flow-slot-trait > .comp-trait-icon { padding:3px; object-fit:contain; border-color:var(--trait-line,#777); background:var(--trait-bg,#222629); }
 .flow-slot > span { font-size:.61rem; text-align:center; line-height:1.12; color:#d6d5d2; overflow-wrap:anywhere; }
 .flow-opener details { margin-top:4px; width:fit-content; }
 .flow-opener summary { cursor:pointer; font-size:.68rem; color:var(--flow-accent); }

@@ -95,6 +95,10 @@
 .trait-map th { padding: 7px; background: #242039; color: #f5edff; font-size: .75rem; line-height: 1.25; }
 .trait-map th small { color: #bfb3d5; display: block; margin-top: 3px; }
 .trait-map th img { display: block; width: 23px; height: 23px; margin: 0 auto 4px; }
+.matrix-trait-heading { border-radius: 4px; }
+.matrix-trait-heading:focus-visible { outline: 2px solid #d4b3ff; outline-offset: 3px; }
+.matrix-trait-levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 5px; }
+.matrix-trait-levels .matrix-trait-level { justify-content: center; min-width: 1.1rem; min-height: 1rem; padding: 1px 3px; font-size: .62rem; }
 .trait-map thead th { position: sticky; top: 0; z-index: 2; min-width: 65px; }
 .trait-map tbody th { position: sticky; left: 0; z-index: 1; min-width: 98px; }
 .trait-map thead th:first-child { left: 0; z-index: 3; min-width: 98px; }

@@ -231,7 +231,7 @@ function mountCompBoardEditor(comp) {
     const excludesGuFeng = comp.selectedStage === "smeech" && !smeechAllowGuFeng && state.board.some(member => isSmeechGuFengUnit(member.id));
     $("#sheet-editor-stats",panel).innerHTML = '<b>' + boardSize(state.board) + ' / ' + state.level + ' ô</b>' +
       (excludesGuFeng ? '<small>Rút tướng Cổ Phong để thử bàn theo bộ lọc đã chọn.</small>' : '') +
-      active.map(entry => '<span>' + compTraitIcon(entry.id) + ' ' + esc(traitName(entry.id)) + ' ' + entry.active + '</span>').join("");
+      active.map(entry => traitBadge(entry)).join("");
     $("#sheet-editor-copy",panel).innerHTML = teamPlannerButton(state.board.map(member => member.id));
   };
   $('[data-editor-restore]',panel).onclick = () => {

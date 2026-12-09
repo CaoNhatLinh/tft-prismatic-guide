@@ -1,10 +1,14 @@
 "use strict";
 
-function rewardLookupIcon(table) {
+function rewardLookupTrait(table) {
+  const id = traitId(table.trait || table.title);
+  return id && traits[id]?.levels[0] ? id : "";
+}
+
+function rewardLookupIcon(table, trait) {
   const augment = referenceById.get(table.augment);
   if (augment) return optionImage(augment,24);
-  const id = traitId(table.trait || table.title);
-  if (id && traits[id]?.levels[0]) return compTraitIcon(id);
+  if (trait) return compTraitIcon(trait);
   const portrait = units[unitId(table.art)]?.image;
   return portrait ? '<img class="reward-tab-portrait" src="' + esc(portrait) + '" width="24" height="24" alt="">' : "";
 }
@@ -42,9 +46,14 @@ function rewardLookupRows(table, query, itemImages) {
 function renderRewards(sub = "true-damage") {
   const mode = Object.hasOwn(TFT_REWARD_TABLES, sub) ? sub : "true-damage";
   const table = TFT_REWARD_TABLES[mode];
-  const tabs = Object.entries(TFT_REWARD_TABLES).map(([key, data]) =>
-    '<a href="#tra-cuu/phan-thuong/' + esc(key) + '"' + (key === mode ? ' aria-current="page"' : "") + '>' +
-    rewardLookupIcon(data) + '<span>' + esc(data.title) + '</span></a>').join("");
+  const trait = rewardLookupTrait(table);
+  const title = trait ? traitBadge({id:trait}) : esc(table.title);
+  const tabs = Object.entries(TFT_REWARD_TABLES).map(([key, data]) => {
+    const tabTrait = rewardLookupTrait(data);
+    return '<a href="#tra-cuu/phan-thuong/' + esc(key) + '"' + (key === mode ? ' aria-current="page"' : "") +
+      (tabTrait ? traitHintAttributes(tabTrait) : "") + '>' +
+      rewardLookupIcon(data,tabTrait) + '<span>' + esc(data.title) + '</span></a>';
+  }).join("");
   const links = [
     [TFT_REWARD_SOURCE + (table.source || mode), "TFT Flow"],
     [TFT_REWARD_LOCALIZATION, "Little Buddy Bot"]
@@ -60,7 +69,7 @@ function renderRewards(sub = "true-damage") {
     seasonHeading("Quà tộc hệ", "Mốc nhận quà, gói thưởng và tỉ lệ của Mùa 19", unitId(table.art)) +
     '<nav class="reward-lookup-tabs" aria-label="Bảng quà theo tộc hệ">' + tabs + '</nav>' +
     '<section class="reward-lookup-main" aria-labelledby="reward-lookup-title">' +
-    '<header class="reward-lookup-heading"><div><h3 id="reward-lookup-title">' + esc(table.title) + '</h3><p>' + esc(table.headline) + '</p></div>' +
+    '<header class="reward-lookup-heading"><div><h3 id="reward-lookup-title">' + title + '</h3><p>' + esc(table.headline) + '</p></div>' +
     '<p class="reward-version">Bảng gốc 19.1–19.1b' + (table.patch ? ' · Có đối chiếu 19.1c' : '') + '</p></header>' +
     '<div class="reward-mechanics">' + table.mechanics.map(([heading, body]) => '<p><strong>' + esc(heading) + '</strong>' +
       '<span>' + esc(body) + '</span></p>').join("") + '</div>' +
