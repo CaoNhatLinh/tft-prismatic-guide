@@ -13,17 +13,19 @@ function rewardLookupIcon(table, trait) {
   return unit ? '<img class="reward-tab-portrait" src="' + esc(unitAvatar(unit)) + '" width="24" height="24" alt="">' : "";
 }
 
-function rewardLookupBundle(description, itemImages) {
+function rewardLookupBundle(description, itemRecords) {
   return description.split(" + ").map(part => {
     const name = part.replace(/^\d+ /, "").replace(/ \d★$/, "");
     const unit = unitId(name);
-    const image = unit ? unitAvatar(unit) : itemImages.get(normalize(name));
+    const record = unit ? null : itemRecords.get(normalize(name));
+    const image = unit ? unitAvatar(unit) : record?.image;
     const chunk = image ? '<img src="' + esc(image) + '" width="28" height="' + (unit ? 28 : 20) + '" alt="" loading="lazy">' : "";
-    return '<span class="reward-piece">' + chunk + esc(part) + '</span>';
+    const hint = record && image ? ' tabindex="0"' + sheetHintItemAttributes(record) : '';
+    return '<span class="reward-piece"' + hint + '>' + chunk + esc(part) + '</span>';
   }).join('<span class="reward-plus" aria-label=" cùng ">+</span>');
 }
 
-function rewardLookupRows(table, query, itemImages) {
+function rewardLookupRows(table, query, itemRecords) {
   const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
   const number = /^[\d., ]+$/.test(query) ? Number(query.replace(/\D/g, "")) : null;
   return table.rows.filter(([threshold, outcomes]) => {
@@ -38,7 +40,7 @@ function rewardLookupRows(table, query, itemImages) {
     return '<article class="reward-milestone"><header class="reward-milestone-head"><h4>' + esc(label) + '</h4>' + unit + '</header>' +
       '<ul class="reward-outcomes">' + options.map(([odds, reward]) => {
         const chance = odds === null ? "" : '<b class="reward-odds">' + viCount.format(odds) + '%</b>';
-        return '<li>' + chance + '<span class="reward-bundle">' + rewardLookupBundle(reward, itemImages) + '</span></li>';
+        return '<li>' + chance + '<span class="reward-bundle">' + rewardLookupBundle(reward, itemRecords) + '</span></li>';
       }).join("") + '</ul></article>';
   });
 }
@@ -84,9 +86,10 @@ function renderRewards(sub = "true-damage") {
   const search = $(".reward-search input", view);
   const results = $(".reward-milestones", view);
   const resultCount = $(".reward-result-count", view);
-  const itemImages = new Map([...referenceByItemName.values()].map(item => [normalize(item.vi || item.name), item.image]));
+  const itemRecords = new Map([...referenceByItemName.values()].flatMap(record =>
+    [record.name,record.vi].filter(Boolean).map(name => [normalize(name),record])));
   const update = () => {
-    const cards = rewardLookupRows(table, search.value, itemImages);
+    const cards = rewardLookupRows(table, search.value, itemRecords);
     resultCount.textContent = cards.length + " / " + table.rows.length + " mốc";
     results.innerHTML = cards.join("") || '<p class="reward-empty">Không tìm thấy mốc hoặc phần thưởng phù hợp.</p>';
   };

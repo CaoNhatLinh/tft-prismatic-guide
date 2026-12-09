@@ -441,18 +441,12 @@ function editorRenderTooltip(control) {
   const context = editorFindContext(control);
   if (!context) return;
   const action = editorActionFrom(context,control);
+  const isEquipment = action?.type === "item";
   let info;
-  if (action?.type === "item") {
-    const record = referenceForBoardItem(action.id);
+  if (isEquipment) {
+    const record = referenceForBoardItem(action.id) || buildRecord(action.id.toLowerCase());
     if (!record) return;
-    const detail = window.ITEM_DETAILS?.byId[record.id];
-    const stats = detail?.stats?.map(([label,value]) => '<span>' + esc(label + " " + value) + '</span>').join("") || "";
-    const holders = rankedHolders(record).slice(0,3);
-    info = '<strong>' + esc(displayOption(record.kind,record.name)) + '</strong><span class="editor-tip-detail">' +
-      esc(categories[record.kind]) + '</span>' + itemTooltipRecipe(record.id) + (stats ? '<div class="editor-tip-stats">' + stats + '</div>' : '') +
-      (detail?.effect ? '<p>' + emphasizedGameText(detail.effect) + '</p>' : '') +
-      (holders.length ? '<div class="editor-tip-holders"><small>Tướng dùng tốt</small>' + holders.map(row =>
-        '<span aria-label="' + esc(unitLabel(row.unit)) + '">' + portrait(row.unit,29) + '</span>').join("") + '</div>' : '');
+    info = equipmentHintMarkup(record);
   } else {
     const member = action?.type === "move" ? editorMember(context,action.position) : null;
     const id = member?.id || control.dataset.editorUnit;
@@ -470,7 +464,7 @@ function editorRenderTooltip(control) {
   const tip = document.createElement("div");
   tip.id = "board-editor-tooltip";
   tip.setAttribute("role","tooltip");
-  tip.className = "editor-tooltip";
+  tip.className = "editor-tooltip" + (isEquipment ? " editor-tooltip--equipment" : "");
   tip.innerHTML = info;
   document.body.append(tip);
   editorPlacePopup(tip,control.getBoundingClientRect());

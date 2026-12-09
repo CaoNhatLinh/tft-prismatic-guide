@@ -411,7 +411,7 @@ function itemIcon(id) {
   const item = items[id];
   if (!item) return "";
   const label = esc(itemName(item.name));
-  const record = referenceForBoardItem(id);
+  const record = referenceForBoardItem(id) || buildRecord(id.toLowerCase());
   const hint = record ? sheetHintItemAttributes(record) + (craftTooltipAttributes(record) || ' title=""') : ' title="' + label + '"';
   return item.image ? '<img src="' + item.image + '" alt="' + label + '"' + hint + ' width="17" height="17">' : "";
 }

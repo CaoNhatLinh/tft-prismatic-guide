@@ -11,15 +11,20 @@ function itemRecipeParts(id) {
   return parts?.length === 2 && parts.every(part => Object.hasOwn(loadoutParts,part)) ? parts : null;
 }
 
-function itemRecipeMarkup(id,size = 24) {
+function itemRecipeMarkup(id,size = 24,interactive = true) {
   const parts = itemRecipeParts(id);
   if (!parts) return "";
-  return '<div class="equipment-parts">' + parts.map(part => '<img src="assets/components/' + esc(part) +
-    '.webp" width="' + size + '" height="' + size + '" alt="' + esc(loadoutParts[part]) + '">').join('<b>+</b>') + '</div>';
+  const icons = parts.map(part => {
+    const record = interactive ? itemComponentRecord(part) : null;
+    const hint = record ? ' tabindex="0"' + sheetHintItemAttributes(record) : '';
+    return '<img src="assets/components/' + esc(part) + '.webp" width="' + size + '" height="' + size +
+      '" alt="' + esc(loadoutParts[part]) + '"' + hint + '>';
+  });
+  return '<div class="equipment-parts">' + icons.join('<b>+</b>') + '</div>';
 }
 
 function itemTooltipRecipe(id) {
-  const parts = itemRecipeMarkup(id);
+  const parts = itemRecipeMarkup(id,24,false);
   return parts ? '<div class="item-tooltip-recipe">' + parts + '</div>' : "";
 }
 
@@ -37,20 +42,25 @@ function buildRecord(id) {
   const record = referenceById.get(id);
   if (record) return record;
   if (id === "da_heavenscale19_dangerousitem") {
-    return {id,kind:"board",name:"Scroll of The Beast",image:"assets/items/da_heavenscale19_dangerousitem.webp",
-      source:"https://tftflow.com/items/set19/scroll-of-the-beast"};
+    return {id,kind:"board",name:"Cuộn Quái Thú",image:"assets/items/da_heavenscale19_dangerousitem.webp",
+      source:"https://tftflow.com/items/set19/scroll-of-the-beast",
+      stats:[["Sức mạnh công kích","+20%"],["Sức mạnh phép thuật","+20%"],["Hút máu toàn phần","+15%"],["Hồi năng lượng","+3"]],
+      effect:"Nhận ngay XP bằng 20% Máu người chơi hiện tại. Thắng giao tranh người chơi để nhận thêm XP, tăng khi đạt Cấp 10. Tích lũy 999 XP để lên Cấp 11.\nThua 2 giao tranh người chơi liên tiếp sẽ bị loại. Chỉ tướng Cổ Phong có thể trang bị."};
   }
   if (id === "da_heavenscale19_heavenlyprayer") {
-    return {id,kind:"board",...items.DA_Heavenscale19_HeavenlyPrayer,source:"https://tftflow.com/items/set19/scroll-of-heavenly-prayer"};
+    return {id,kind:"board",...items.DA_Heavenscale19_HeavenlyPrayer,name:"Cuộn Thỉnh Nguyện Thiên Giới",
+      source:"https://tftflow.com/items/set19/scroll-of-heavenly-prayer",
+      effect:"Mỗi vòng, nhận một trang bị đề xuất ngẫu nhiên cho tướng đang cầm cuộn. Chỉ tướng Cổ Phong có thể trang bị."};
   }
   const original = Object.keys(items).find(key => key.toLowerCase() === id);
-  return original ? { kind:"board", name:items[original].name, original } : null;
+  return original ? { id,kind:"board",...items[original],original } : null;
 }
 
 function buildSlotIcon(record) {
   if (record.source) return '<a class="kit-icon" href="' + record.source + '" target="_blank" rel="noopener noreferrer" ' +
-    'title="' + esc(record.name) + '" aria-label="' + esc(record.name) + '">' + optionImage(record,34) + '</a>';
-  return record.original ? '<span class="kit-icon kit-static">' + itemIcon(record.original) + '</span>' : loadoutIcon(record);
+    'aria-label="' + esc(record.name) + '"' + sheetHintItemAttributes(record) + '>' + optionImage(record,34) + '</a>';
+  return record.original ? '<span class="kit-icon kit-static" tabindex="0" role="img" aria-label="' + esc(record.name) + '"' +
+    sheetHintItemAttributes(record) + '>' + itemIcon(record.original) + '</span>' : loadoutIcon(record);
 }
 
 function loadoutRows(comp, member) {

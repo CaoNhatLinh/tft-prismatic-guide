@@ -1,0 +1,220 @@
+.equipment-profile {
+  --item-detail-accent: var(--equipment-accent,#e0c7fb);
+  --item-detail-panel: #1d1b2a;
+  --item-detail-line: #4a405b;
+  --item-detail-text: #f0e9fa;
+  --item-detail-muted: #d1c6e0;
+}
+.equipment-profile .item-profile-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(14px,2.5vw,33px);
+  padding: clamp(15px,2.85vw,35px);
+  border: 1px solid var(--item-detail-line);
+  border-top-color: color-mix(in srgb,var(--item-detail-accent) 62%,var(--item-detail-line));
+  border-radius: 14px 4px 14px 4px;
+  color: var(--item-detail-text);
+  background: linear-gradient(122deg,color-mix(in srgb,var(--item-detail-accent) 19%,#171522),#191729 45%,#242036);
+}
+.equipment-profile .item-profile-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(127deg,transparent 23%,#c5b4f013 23.1%,transparent 23.45%,transparent 30%,#efd4de18 30.1%,transparent 30.45%);
+}
+.item-profile-wash {
+  position: absolute;
+  z-index: -2;
+  width: min(53%,550px);
+  aspect-ratio: 1;
+  left: -8%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .56;
+  filter: blur(28px) saturate(1.22) brightness(.6);
+  pointer-events: none;
+}
+.item-profile-icon {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  background: #15121fd9;
+  border: 1px solid color-mix(in srgb,var(--item-detail-accent) 70%,#352a48);
+  border-radius: 9px;
+  box-shadow: 0 8px 25px #0a071d6b, 0 0 20px color-mix(in srgb,var(--item-detail-accent) 20%,transparent);
+}
+.item-profile-icon .loot-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(62px,8vw,96px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.item-profile-identity { min-width: 0; align-self: center; }
+.item-profile-meta,.item-profile-rank { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.item-profile-meta {
+  gap: 9px;
+  color: var(--item-detail-accent);
+  font-size: .74rem;
+  font-weight: 720;
+}
+.item-profile-rank { color: #f5dfed; }
+.item-profile-rank .tier { width: 22px; min-width: 22px; height: 22px; font-size: .75rem; }
+.equipment-profile .item-profile-identity h2 {
+  margin: 5px 0 4px;
+  color: var(--item-detail-text);
+  font: 820 clamp(1.9rem,4vw,3rem)/1.12 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.item-profile-identity :is(.subtitle,.item-note) {
+  margin: 0;
+  color: var(--item-detail-muted);
+  font-size: .87rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.item-profile-identity .item-note { margin-top: 6px; max-inline-size: 64ch; }
+.item-profile-construction {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #584966;
+  border-radius: 5px 11px 5px 11px;
+  background: #181526cf;
+}
+.equipment-profile .item-profile-construction h3 {
+  margin: 0 0 6px;
+  color: var(--item-detail-accent);
+  font: 700 .81rem/1.35 "Be Vietnam Pro",sans-serif;
+}
+.item-profile-construction .equipment-parts { gap: 6px; }
+.item-profile-construction .equipment-parts img {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #9a83b9;
+  border-radius: 5px;
+}
+.item-profile-construction .equipment-parts b { color: var(--item-detail-text); }
+.item-profile-variant .item-link { padding: 4px 6px; font-size: .75rem; }
+.item-profile-variant .item-link span { overflow-wrap: anywhere; }
+.item-profile-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 11px;
+  margin-top: 11px;
+}
+.item-profile-body:has(>.item-profile-properties) {
+  grid-template-columns: minmax(0,1fr) minmax(13.5rem,.46fr);
+}
+.item-profile-properties { display: grid; gap: 11px; min-width: 0; }
+.equipment-profile .item-profile-body :is(.item-profile-stats,.item-profile-effect,.item-profile-holders),
+.equipment-profile .item-profile-holder-details {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(12px,2vw,20px);
+  border: 1px solid var(--item-detail-line);
+  border-radius: 5px 11px 5px 11px;
+  background: var(--item-detail-panel);
+}
+.equipment-profile .item-profile-body h3 {
+  margin: 0 0 9px;
+  color: var(--item-detail-accent);
+  font: 720 .88rem/1.35 "Be Vietnam Pro",sans-serif;
+}
+.equipment-profile .item-profile-stats :is(.equipment-stats,.equipment-stat-list) { margin: 0; }
+.equipment-profile .item-profile-stats [data-stat-tone] dt {
+  color: var(--equipment-tone,var(--item-detail-muted));
+  font-size: .86rem;
+}
+.equipment-profile .item-profile-stats [data-stat-tone] dd { font-size: 1rem; }
+.equipment-profile .item-profile-body .item-profile-effect {
+  border-inline-start: 2px solid var(--item-detail-accent);
+  background: linear-gradient(105deg,color-mix(in srgb,var(--item-detail-accent) 10%,#1b1827),#1d1b2a 62%);
+}
+.equipment-profile .item-profile-effect p {
+  color: var(--item-detail-text);
+  font-size: .91rem;
+  line-height: 1.65;
+}
+.equipment-profile .item-profile-effect :is(strong,mark) { color: var(--equipment-tone,var(--item-detail-accent)); }
+.item-profile-holders .equipment-holder-faces {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px;
+  margin-block: 5px 0;
+}
+.item-profile-holders .equipment-holder-faces a { max-width: none; width: 100%; }
+.item-profile-holders .equipment-holder-faces a > span:last-child { overflow-wrap: anywhere; }
+.item-profile-holders .equipment-holder-faces .portrait { width: 40px; height: 40px; }
+.item-profile-holders .subtle { margin: 0; color: var(--item-detail-muted); }
+.item-profile-more {
+  margin-top: 10px;
+  color: var(--item-detail-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+  font-size: .76rem;
+}
+.item-profile-more:hover { color: #fff3fa; }
+.equipment-profile .item-profile-holder-details { margin-top: 11px; scroll-margin-top: 90px; }
+.item-profile-holder-details summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  list-style: none;
+  color: var(--item-detail-text);
+  font-size: .88rem;
+  font-weight: 710;
+}
+.item-profile-holder-details summary::-webkit-details-marker { display: none; }
+.item-profile-holder-details summary::before { content: "›"; margin-inline-end: 4px; color: var(--item-detail-accent); }
+.item-profile-holder-details[open] summary::before { transform: rotate(90deg); }
+.item-profile-holder-details summary > span { flex: 1; }
+.item-profile-holder-details summary small { color: var(--item-detail-muted); font-weight: 500; }
+.item-profile-holder-details .holder-grid { margin-top: 10px; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); }
+.item-profile-holder-details .holder-link > .portrait {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: cover;
+}
+.equipment-profile .item-detail-actions {
+  margin-top: 11px;
+  border: 1px solid var(--item-detail-line);
+  border-radius: 5px 11px 5px 11px;
+  background: #181624;
+}
+@media (max-width: 740px) {
+  .equipment-profile .item-profile-hero { grid-template-columns: auto minmax(0,1fr); }
+  .item-profile-construction {
+    grid-column: 1 / -1;
+    align-items: start;
+    grid-template-columns: repeat(auto-fit,minmax(min(132px,100%),1fr));
+  }
+  .item-profile-body:has(>.item-profile-properties) { grid-template-columns: minmax(0,1fr); }
+  .item-profile-holders .equipment-holder-faces { grid-template-columns: repeat(auto-fit,minmax(min(54px,100%),1fr)); }
+}
+@media (max-width: 480px) {
+  .equipment-profile .item-profile-hero { gap: 10px; align-items: start; }
+  .item-profile-icon { padding: 4px; }
+  .item-profile-icon .loot-icon { width: 55px; }
+  .equipment-profile .item-profile-identity h2 { font-size: clamp(1.3rem,6.3vw,1.85rem); }
+  .item-profile-identity :is(.subtitle,.item-note) { font-size: .74rem; }
+  .item-profile-meta { gap: 5px 7px; }
+  .item-profile-construction { padding: 9px 10px; gap: 8px; }
+  .item-profile-construction .item-link { max-width: 100%; }
+  .item-profile-stats .equipment-stat-list { grid-template-columns: minmax(0,1fr); }
+  .equipment-profile .item-profile-effect p { font-size: .84rem; }
+}

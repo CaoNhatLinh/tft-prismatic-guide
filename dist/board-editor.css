@@ -207,13 +207,9 @@
   pointer-events: none;
 }
 .editor-tooltip > strong { color: #fff1db; font-size: .88rem; }
-.editor-tip-detail, .editor-tip-holders small { color: #c8bada; }
+.editor-tip-detail { color: #c8bada; }
 .editor-tooltip p { margin: 0; line-height: 1.45; white-space: pre-line; }
 .editor-tooltip p b, .editor-tooltip p strong { color: #ffe2ad; }
-.editor-tip-stats { display: flex; flex-wrap: wrap; gap: 3px; }
-.editor-tip-stats span { padding: 2px 4px; background: #30324a; border-radius: 3px; color: #d7f3ff; font-size: .69rem; }
-.editor-tip-holders { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
-.editor-tip-holders small { margin-right: 4px; }
 @media (max-width: 570px) {
   .board-editor-palette { grid-template-columns: minmax(0,1fr); }
   .editor-pool-grid { max-height: 160px; }

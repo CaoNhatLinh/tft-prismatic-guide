@@ -169,7 +169,8 @@ function sheetHintAttributes(title, detail = "") {
 }
 
 function sheetHintItemAttributes(record) {
-  return sheetHintAttributes(displayOption(record.kind,record.name)) + ' data-sheet-hint-item="' + esc(record.id) + '"';
+  const id = record.id || record.original?.toLowerCase();
+  return sheetHintAttributes(displayOption(record.kind,record.name)) + (id ? ' data-sheet-hint-item="' + esc(id) + '"' : '');
 }
 
 let sheetHint;
@@ -186,16 +187,11 @@ function hideSheetHint() {
   sheetHintAnchor = null;
 }
 
-function itemSheetHintMarkup(anchor) {
-  const {sheetHint:hintLabel,sheetHintText:detail,sheetHintItem,craftItem} = anchor.dataset;
-  const id = sheetHintItem || craftItem;
-  const record = referenceById.get(id);
-  const label = hintLabel || displayOption(record.kind,record.name);
-  const item = window.ITEM_DETAILS?.byId[id];
-  const effect = item?.effect || window.AUGMENT_EFFECTS?.byId[id] || detail;
-  const stats = item?.stats?.length ? '<span class="sheet-hint-stats">' +
-    item.stats.map(([name,value]) => '<b>' + esc(name) + ' ' + esc(value) + '</b>').join("") + '</span>' : '';
-  return '<strong>' + esc(label) + '</strong>' + itemTooltipRecipe(id) + stats +
+function itemSheetHintMarkup(anchor,record) {
+  const {sheetHint:hintLabel,sheetHintText:detail} = anchor.dataset;
+  const label = hintLabel || (record && displayOption(record.kind,record.name)) || "";
+  const effect = window.AUGMENT_EFFECTS?.byId[record?.id] || detail;
+  return '<strong>' + esc(label) + '</strong>' +
     (effect ? '<span>' + emphasizedGameText(effect).replace(/\n+/g,"<br>") + '</span>' : '');
 }
 
@@ -223,10 +219,14 @@ function showSheetHint(anchor) {
   const trait = Boolean(anchor.dataset.sheetHintTrait);
   const instrument = anchor.dataset.sheetHintInstrument;
   const unit = Boolean(anchor.dataset.sheetHintUnit);
+  const record = equipmentRecordForId(anchor.dataset.sheetHintItem || anchor.dataset.craftItem);
+  const equipment = Boolean(record && record.kind !== "augment");
   sheetHint.classList.toggle("sheet-hint--trait",trait);
   sheetHint.classList.toggle("sheet-hint--unit",unit);
+  sheetHint.classList.toggle("sheet-hint--equipment",equipment);
   sheetHint.innerHTML = trait ? traitHintMarkup(anchor) :
-    instrument ? beachInstrumentHintMarkup(instrument) : unit ? unitHintMarkup(anchor) : itemSheetHintMarkup(anchor);
+    instrument ? beachInstrumentHintMarkup(instrument) : unit ? unitHintMarkup(anchor) :
+    equipment ? equipmentHintMarkup(record,anchor.dataset.sheetHintText) : itemSheetHintMarkup(anchor,record);
   sheetHint.style.maxHeight = "";
   sheetHint.hidden = false;
   const trigger = anchor.getBoundingClientRect();
@@ -235,7 +235,7 @@ function showSheetHint(anchor) {
   const right = trigger.right + 8;
   const leftSide = trigger.left - 8 - width;
   const side = right + width <= clientWidth - 8 ? right : leftSide >= 8 ? leftSide : null;
-  if (unit && side !== null) {
+  if ((unit || equipment) && side !== null) {
     const top = Math.max(8,Math.min(trigger.top - 10,clientHeight - height - 8));
     sheetHint.style.transform = 'translate(' + Math.round(side) + 'px,' + Math.round(top) + 'px)';
     return;
@@ -244,7 +244,7 @@ function showSheetHint(anchor) {
   const below = trigger.bottom + 8;
   const spaceBelow = clientHeight - below - 8;
   const spaceAbove = trigger.top - 16;
-  const scrollable = trait || unit;
+  const scrollable = trait || unit || equipment;
   const placeBelow = height <= spaceBelow || (scrollable && spaceBelow >= spaceAbove);
   const fittingHeight = scrollable ? Math.min(height,Math.floor(placeBelow ? spaceBelow : spaceAbove)) : height;
   if (fittingHeight < height) sheetHint.style.maxHeight = Math.max(0,fittingHeight) + "px";
@@ -253,10 +253,11 @@ function showSheetHint(anchor) {
 }
 
 function sheetHintTarget(target) {
-  const hint = target.closest("[data-sheet-hint]");
+  const hint = target.closest("[data-sheet-hint],[data-craft-item]");
   if (target.closest("[data-board-editor]") && !hint?.dataset.sheetHintTrait) return null;
-  const item = target.closest("[data-craft-item]");
-  return item && item.dataset.craftItem !== hint?.dataset.sheetHintItem ? item : hint;
+  const id = hint?.dataset.sheetHintItem || hint?.dataset.craftItem;
+  const parent = id && hint.parentElement?.closest("[data-sheet-hint-item]");
+  return parent && parent.dataset.sheetHintItem === id ? parent : hint;
 }
 
 document.addEventListener("pointerover",event => {
@@ -272,7 +273,7 @@ document.addEventListener("pointerout",event => {
   const leftTrigger = sheetHintAnchor.contains(event.target) && !sheetHintAnchor.contains(event.relatedTarget);
   const leftTooltip = sheetHint.contains(event.target) && !sheetHint.contains(event.relatedTarget);
   if (!leftTrigger && !leftTooltip) return;
-  if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintUnit) {
+  if (sheetHint.matches(".sheet-hint--trait,.sheet-hint--unit,.sheet-hint--equipment")) {
     clearTimeout(sheetHintCloseTimer);
     sheetHintCloseTimer = setTimeout(hideSheetHint,140);
   } else hideSheetHint();
@@ -286,13 +287,17 @@ document.addEventListener("focusout",event => {
 document.addEventListener("click",event => {
   if (event.pointerType !== "touch") return;
   if (sheetHint?.contains(event.target)) return;
-  const anchor = event.target.closest("[data-sheet-hint-trait],[data-sheet-hint-instrument]");
+  const equipment = event.target.closest(".hex-items [data-sheet-hint-item],.equipment-parts img[data-sheet-hint-item]");
+  const canInspect = equipment && !equipment.closest("[data-board-editor]");
+  if (canInspect) event.preventDefault();
+  const anchor = canInspect ? sheetHintTarget(equipment) : event.target.closest("[data-sheet-hint-trait],[data-sheet-hint-instrument]");
   if (!anchor || anchor === sheetHintAnchor) hideSheetHint();
   else showSheetHint(anchor);
 });
 document.addEventListener("keydown",event => {
   if (event.key === "Escape" && sheetHintAnchor) {
-    if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintInstrument || sheetHintAnchor.dataset.sheetHintUnit) event.preventDefault();
+    if (sheetHintAnchor.dataset.sheetHintTrait || sheetHintAnchor.dataset.sheetHintInstrument || sheetHintAnchor.dataset.sheetHintUnit ||
+        sheetHint.classList.contains("sheet-hint--equipment")) event.preventDefault();
     hideSheetHint();
   }
 });

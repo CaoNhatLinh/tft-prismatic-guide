@@ -36,7 +36,8 @@ function flowPick(row,comp) {
   if (holderName) icon += '<img class="flow-holder" src="' + esc(unitAvatar(holder)) + '" alt="">';
   const inside = (icon ? '<span class="flow-pick-icon">' + icon + '</span>' : '') +
     '<span>' + esc(label) + (holderName ? '<small>' + esc(holderName) + '</small>' : '') + '</span>';
-  return href ? '<a class="flow-pick" href="' + esc(href) + '" title="' + esc([...new Set([label,ref?.name,holderName].filter(Boolean))].join(" · ")) + '">' + inside + '</a>' :
+  return href ? '<a class="flow-pick" href="' + esc(href) + '"' +
+    (ref ? sheetHintItemAttributes(ref) : unitHintAttributes(holder)) + '>' + inside + '</a>' :
     '<span class="flow-pick">' + inside + '</span>';
 }
 

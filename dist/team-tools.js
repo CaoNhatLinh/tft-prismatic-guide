@@ -65,7 +65,7 @@ function teamEmblemsMarkup() {
     const id = traitForEmblem(record);
     const label = displayOption("emblem",record.name);
     return '<button type="button" class="team-emblem" data-team-emblem="' + esc(id) + '" aria-pressed="' +
-      teamDraft.emblems.includes(id) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+      teamDraft.emblems.includes(id) + '" aria-label="' + esc(label) + '"' + sheetHintItemAttributes(record) + '>' +
       optionImage(record,35) + '</button>';
   }).join("");
 }

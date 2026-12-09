@@ -161,8 +161,6 @@
 }
 .sheet-hint:not([hidden]) { display: grid; gap: 4px; }
 .sheet-hint > strong { color: #fff7ff; font-size: .79rem; }
-.sheet-hint-stats { display: flex; flex-wrap: wrap; gap: 3px; color: #bceaf6; }
-.sheet-hint-stats b { padding: 1px 4px; background: #283045; border-radius: 3px; }
 .sheet-hint span strong { color: #ffce99; }
 .sheet-positioning ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 9px 16px; padding: 0; margin: 10px 0 0; list-style: none; }
 .sheet-positioning li { display: grid; grid-template-columns: auto 1fr; gap: 7px; align-items: start; }
