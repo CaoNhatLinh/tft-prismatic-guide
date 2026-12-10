@@ -18,7 +18,34 @@ jax-bard-swiftstriker~Jax · Bard Tốc Kích~Hỗn hợp~Jax|Nasus|Zeri|Bard~Ja
 edm-jax~Jax · Seraphine EDM~AP~Jax|Nasus|Seraphine~Có nhiều Jax, Nasus và đã mở Seraphine. Jax cần Shojin và đồ đấu sĩ, Seraphine dùng đồ phép diện rộng.~Roll 4 lần trước chợ 2-4 để mở Seraphine. Chơi Kennen, Lillia và 2 Vệ Sĩ. Ghép đồ cho Jax khi đã lên 2★.~Roll cấp 6 cho Jax, Nasus và Seraphine. Ưu tiên Jax 3★ và tank đã nâng sao. Chỉ giữ thêm Kennen hoặc Lillia để đuổi 3★ khi có nhiều bản.~Cấp 8 tìm Leona và Vi để bật 6 Vệ Sĩ, 2 EDM. Dùng Tibbers thế Kennen nếu đã mở và Tibbers có chất lượng cao hơn.~Xếp Nasus đón sát thương trước, Jax lệch một hàng. Seraphine dùng Quỷ Thư và Trượng Hư Vô. Lỡ hạn mở Seraphine thì chơi nhánh Renata.~renata-bodyguards|jax-bard-swiftstriker|zeri-fast-9
 not-solo-evelynn~Evelynn · Kai’Sa K/DA~Hỗn hợp~Evelynn|Kai'Sa|Ekko~Có đôi Evelynn và Kai’Sa, đồ cho cả cận chiến và đánh xa.~Bày 3 quân K/DA hoặc Ngoại Đạo khác nhau để mở Evelynn.~Roll cấp 7 đủ hai chủ lực 2★ và Ekko cầm tank; xem số bản trước khi chọn 3★.~Cấp 8–9 thêm Leona và Akali K/DA nếu đủ sao. Samira là một cách nối thêm Xạ Thuật Sư.~Khi người chơi khác đang giữ cả hai carry, dừng roll và hướng Ahri hoặc Akali.~choreographer-ahri|k-da-reroll|true-damage
 i-love-u-yunara~Yunara · Ziggs tốc đánh~Hỗn hợp~Yunara|Ziggs|Elise~Nhiều Yunara và Ziggs tự nhiên, có đồ tốc đánh. Xếp tier thử nghiệm thấp.~Bật Ionic Spark và cho Ziggs 2★ cầm món để mở Kobuko.~Roll cấp 5 chỉ khi số bản sao đủ tốt. Elise là tank cầm đồ trong khung rẻ.~Nếu giữ được máu, thêm Shyvana/Zeri theo số vàng. Khi không ra 3★, chuyển đồ sang Jinx.~Tránh ôm hai bộ reroll nếu đang bị tranh Hyperpop.~hyperpop-reroll|ionic-spark|ionic-jazz
+evelynn-kaisa-bodyguard~Evelynn · Kai’Sa 4 Vệ Sĩ~Hỗn hợp~Evelynn|Kai'Sa|K'Sante~Có Ấn Vệ Sĩ và nhiều bản Evelynn hoặc Kai’Sa. Quân Đoàn 3 Sao buff cả hai carry lẫn K’Sante.~Cho Nasus cầm hai món để mở Samira. Đưa Lillia, Gragas và Samira lên sân mở Evelynn. Cấp 6 dựng Lillia, Nasus, K’Sante, Evelynn cầm Ấn, Kai’Sa và Samira.~Roll cấp 7 cho hai carry và K’Sante 2★. Thêm Gragas. Thay Nasus bằng Leona khi Leona đã đủ mạnh. Giữ vàng đuổi 3★ cho carry có nhiều bản hơn.~Cấp 8 thêm Ekko để bật 2 Dũng Sĩ. Khi K’Sante và Leona đã đủ tank, dùng Ekko giữ đồ tank dư.~Evelynn cầm Nanh Nashor và Bàn Tay Công Lý cùng Ấn. Đặt cô lệch về phía carry địch. Kai’Sa cầm đồ tốc đánh và cần giảm giáp trên bàn.~not-solo-evelynn|renata-bodyguards|academy-samira-qiyana~Cần Ấn Vệ Sĩ cho Evelynn.
+kaisa-titanic-hydra~Kai’Sa · Rìu Đại Mãng Xà~AD~Kai'Sa|Draven|Braum~Có Rìu Đại Mãng Xà, đồ tốc đánh và nhiều bản Kai’Sa hoặc Draven.~Dùng Gnar hoặc một Xạ Thuật Sư 2★ giữ bộ đồ đánh xa. Giữ Lillia và Gragas để nối K/DA.~Cấp 7 tìm Kai’Sa, Draven và Braum 2★ trước. Đuổi Kai’Sa 3★ khi còn đủ bản trong bể tướng. Draven cầm Cung Xanh để cả hai hưởng giảm giáp.~Bổ sung Vayne và Twisted Fate để đạt 4 Xạ Thuật Sư. Dùng Gnar trong lúc chưa mở Vayne hoặc chưa tìm thấy Twisted Fate.~Kai’Sa dùng Rìu cùng Cuồng Đao và Thịnh Nộ Thủy Quái. Draven bổ sung Bùa Xanh và Vô Cực. Braum nhận cả bộ tank.~trickshot-draven|illbeats-draven|draven-viego~Cần Rìu Đại Mãng Xà cho Kai’Sa ở nhánh này.
+ashe-lulu-juggernauts~Ashe · Lulu 4 Dũng Sĩ~Hỗn hợp~Ashe|Lulu|Annie~Mở Ashe và Lulu sớm, ra nhiều bản một trong hai carry và có trang bị cho Annie.~Cho tướng Beach Pop cầm hai món để mở Ashe. Dùng Ziggs 2★ cầm đồ mở Kobuko. Bật Hyperpop và tích lượt tung chiêu để mở Lulu.~Cấp 6 bày Ashe, Lulu, Annie, Taric, Syndra và Ziggs. Roll lấy hai carry cùng Annie 2★ rồi đuổi 3★. Lên 7 thêm Renekton để đủ năm tướng Beach Pop hoặc Dũng Sĩ khác nhau mở Zac.~Cấp 8 thay Renekton bằng Zac, thêm Yorick để lên 4 Dũng Sĩ. Nếu mở được Taliyah và muốn mốc 5 Beach Pop, xem bàn Flex còn lại.~Annie nhận bộ tank trước. Ashe cần Cung Xanh hoặc nguồn giảm giáp trên bàn. Chỉ giữ Ziggs hoặc Taric lên 3★ khi sát mốc và còn đủ vàng lên cấp.~juggernaut-ashe-2|illbeats-ashe|beach-pop
 `.trim().split("\n"));
+
+window.PLAYBOOK.extra.push({
+  id:"evelynn-kaisa-bodyguard", tier:"C", pace:"reroll3",
+  url:"https://www.reddit.com/r/CompetitiveTFT/comments/1ycyf0i/191_kaisante_lv_7_reroll_guide/",
+  credit:"Biến thể biên soạn theo khung reroll cấp 7 của Evelynn, Kai’Sa và K’Sante. Mốc 4 Vệ Sĩ tính với Ấn trên Evelynn. Tier tham khảo chưa có mẫu trận riêng.",
+  emblems:{Evelynn:"Bodyguard"},
+  conditions:[{kind:"emblem",name:"Bodyguard Emblem"},{kind:"augment",name:"Legion Of Threes"}],
+  board:"K'Sante@2:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Leona@3|Gragas@4|Lillia@7|Ekko@12|Evelynn@17:Bodyguard19_Emblem,NashorsTooth,HandOfJustice|Kai'Sa@21:GuinsoosRageblade,KrakensFury,LastWhisper|Samira@25",
+});
+
+window.PLAYBOOK.extra.push({
+  id:"kaisa-titanic-hydra", tier:"B", pace:"reroll3", reroll:["Kai'Sa","Draven|Braum"],
+  url:"https://tftflex.com/vi/meta/set-19/draven-viego-kaisa-reroll",
+  credit:"TFT Flex liệt kê Rìu Đại Mãng Xà trong bộ đồ của Kai’Sa. Bàn này chọn riêng phương án cầm Rìu và giao Cung Xanh cho Draven. Tier tham khảo của nhánh chưa có mẫu trận riêng.",
+  conditions:[{kind:"artifact",name:"Titanic Hydra"}],
+  board:"Braum@4:Crownguard,GargoyleStoneplate,WarmogsArmor|Leona@7|Lillia@8|Gragas@13|Vayne@21|Kai'Sa@25:GuinsoosRageblade,KrakensFury,Artifact_TitanicHydra|Draven@26:InfinityEdge,LastWhisper,BlueBuff|Twisted Fate@27",
+});
+
+window.PLAYBOOK.extra.push({
+  id:"ashe-lulu-juggernauts", tier:"A", pace:"reroll2", reroll:["Ashe|Lulu|Annie","Taric"],
+  url:"https://mobalytics.gg/tft/comps-guide/pop-and-volley-3N108JDdlk0GTPcFsKurUhRxpFd",
+  credit:"Bàn cấp 8 dùng Yorick để chốt 4 Dũng Sĩ. OP.GG 19.1c ghi nhận hạng trung bình 4,15 và Top 4 58,57% qua 15.273 ván Bạch Kim trở lên, trong mẫu 10/12/2026.",
+  board:"Annie@3:Crownguard,GargoyleStoneplate,WarmogsArmor|Taric@8|Zac@10|Yorick@11|Syndra@16|Ashe@21:LastWhisper,InfinityEdge,Deathblade|Lulu@22:SpearOfShojin,ArchangelsStaff,BlueBuff|Ziggs@26",
+});
 
 window.PLAYBOOK.guides.push(...`
 cn-mel-arcanist~Mel · 4 Pháp Sư Cổ Điển~AP~Mel|Vladimir|Thresh~Lối xoay khi Renata reroll không ra nhưng đã tích Cổ Điển và còn đồ mana/AP.~Chơi Renata + Nasus để giữ máu và tích mở Thresh.~Cấp 8 tìm Mel. Dùng 7 quân lõi, ô thứ tám ưu tiên Rell nếu đã có hoặc Nunu.~Cấp 9 dùng cả Rell và Nunu nếu ra. Thresh/Shyvana ai lên 2★ trước cầm tank, Vladimir dùng đồ hiệu ứng.~Ở vòng mở Vladimir, chỉ để đúng một tướng trong hai hàng đầu.~renata-bodyguards|classical-jhin|alistar-aurora

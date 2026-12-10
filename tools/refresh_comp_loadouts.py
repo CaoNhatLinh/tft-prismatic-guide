@@ -32,7 +32,9 @@ def read_page(url, cache, name):
 def parse_loadouts(html, comp, units, known):
     page = BeautifulSoup(html, "html.parser")
     profiles = {}
-    roster = [row["unit"] for row in comp["roster"]]
+    roster = {row["unit"] for row in comp["roster"]}
+    roster.update(node["data-champion-apiname"].lower() for node in
+                  page.select(".comp-diff-after [data-champion-apiname]"))
     for panel in page.select(".comp-profile-builds-container"):
         card = panel.find_parent(class_="champion-tooltip-border")
         name = card.select_one(".champion-rarity-banner > span").get_text(strip=True)

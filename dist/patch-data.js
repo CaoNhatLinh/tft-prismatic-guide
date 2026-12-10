@@ -3,7 +3,7 @@
 const livePatch = {
   version: "19.1c",
   released: "08/12/2026",
-  date: "09/12/2026",
+  date: "10/12/2026",
   source: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
   metaVersion: "19.1b",
   next: {

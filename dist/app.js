@@ -6,7 +6,10 @@ const $ = (selector, parent = document) => parent.querySelector(selector);
 const normalize = (value = "") => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[’']/g, "'");
 const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
 const split = (value = "") => value ? value.split("|") : [];
-const sourceFilters = { datatft:"DataTFT", academy:"TFT Academy", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", casita:"La Casita", flow:"TFT Flow", raptor:"Demacian Raptor" };
+const sourceFilters = {
+  datatft:"DataTFT", academy:"TFT Academy", tftflex:"TFT Flex", flow:"TFT Flow", casita:"La Casita",
+  opgg:"OP.GG", tftninja:"TFT Ninja", mobalytics:"Mobalytics", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
+};
 const dataTft = window.DATATFT_STATS;
 const viCount = new Intl.NumberFormat("vi-VN");
 const viMetric = new Intl.NumberFormat("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -268,18 +271,29 @@ function compCard(comp, matchText = "") {
 function isReroll(comp) { return comp.pace.startsWith("reroll"); }
 function catalogueRank(comp) { return comp.requirement ? "X" : comp.tier; }
 
+function compRequirements(comp) {
+  const requirements = new Set((playbook.requiredConditions?.[comp.id] || []).map(id => referenceById.get(id)).filter(Boolean));
+  const requiredAugment = comp.requiredAugment && referenceEntry("augment",comp.requiredAugment);
+  if (requiredAugment) requirements.add(requiredAugment);
+  return [...requirements];
+}
+
 function compTierTile(comp) {
   const lead = comp.carries.find(id => units[id]) || comp.roster[0].unit;
   const [name, ...variants] = comp.title.split(" · ");
+  const requirements = compRequirements(comp);
+  const badges = requirements.length ? '<div class="comp-tier-conditions" role="group" aria-label="Điều kiện cần có cho ' +
+    esc(comp.title) + '">' + requirements.map(record => tierPreviewItem(record,24)).join("") + '</div>' : "";
   const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.patch || (comp.recentStats ? dataTft.patch : ""), comp.requirement,
     units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
-  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
+  const buttonId = "tier-preview-open-" + esc(comp.id);
+  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" id="' + buttonId + '" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
     ' aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(unitAvatar(lead)) + '" loading="lazy" decoding="async" width="64" height="64" alt=""></span>' +
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
-    '<span class="comp-tier-name">' + esc(name) + '</span>' +
-    (variants.length ? '<span class="comp-tier-variant">' + esc(variants.join(" · ")) + '</span>' : '') + '</button>' + markButton(comp) + '</li>';
+    '</button>' + badges + '<label class="comp-tier-caption" for="' + buttonId + '"><span class="comp-tier-name">' + esc(name) + '</span>' +
+    (variants.length ? '<span class="comp-tier-variant">' + esc(variants.join(" · ")) + '</span>' : '') + '</label>' + markButton(comp) + '</li>';
 }
 function compTierRows(comps) {
   const groups = new Map([...Object.keys(grades), "X"].map(rank => [rank, []]));
@@ -369,21 +383,29 @@ function renderCatalogueResults() {
   const { text,tier,pace,damage,source,smeech,favorite:onlySaved } = ui.filter;
   const searchText = normalize(text).replace(/\b(?:tf|mf)\b/g,term => normalize(teamSearchAliases.get(term))).trim();
   const terms = searchText.split(/\s+/).filter(Boolean);
+  const requiredMatches = new Set();
   const candidates = catalogue.filter(comp => {
+    if (tier === "X" && !comp.requirement) return false;
     if (damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
     if ((onlySaved && !favorite.has(compPrimary(comp.id))) || (smeech && !usesSmeech(comp))) return false;
     const matchesSource = comp.family === source || comp.tierReviews.some(review => review.kind === source) ||
       (source === "datatft" ? comp.recentStats : comp.sources.some(entry => entry.kind === source));
     if (source && !matchesSource) return false;
     const members = compMembers(comp);
-    const searchable = normalize([comp.title,comp.signal,comp.recentStats ? "DataTFT" : "",...comp.tierReviews.flatMap(review => [review.name,review.title]),...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
+    const conditionNames = compRequirements(comp).flatMap(record => [record.name,displayOption(record.kind,record.name)]);
+    if (searchText && (!tier || tier === catalogueRank(comp)) && conditionNames.some(name => normalize(name) === searchText)) {
+      requiredMatches.add(comp.id);
+    }
+    const searchable = normalize([comp.title,comp.signal,comp.requirement,comp.recentStats ? "DataTFT" : "",...comp.tierReviews.flatMap(review => [review.name,review.title]),...comp.conditions.map(tag => tag.name),...comp.sources.map(source => source.name),
+      ...conditionNames,
       ...members.flatMap(row => [unitLabel(row.unit),units[row.unit].name,row.unit === "da_baronnashor19" ? "3ron" : "",
         ...units[row.unit].traits.map(id => traitName(id)),...units[row.unit].traits.map(id => traits[id]?.name)])].join(" "));
     return terms.every(term => searchable.includes(term) ||
       term.length > 2 && members.some(row => teamSearchKey(unitLabel(row.unit)).includes(teamSearchKey(term))));
   });
-  // Pick one qualifying board per group before applying the tier filter.
-  candidates.sort((a,b) => Number(Boolean(a.requirement)) - Number(Boolean(b.requirement)) ||
+  // Keep a single representative per family, including when looking for a conditional variant.
+  candidates.sort((a,b) => Number(requiredMatches.has(b.id)) - Number(requiredMatches.has(a.id)) ||
+    Number(Boolean(a.requirement)) - Number(Boolean(b.requirement)) ||
     Number(b.tierReview?.patch === livePatch.version) - Number(a.tierReview?.patch === livePatch.version) ||
     grades[a.tier] - grades[b.tier] ||
     Number(compPrimary(a.id) !== a.id) - Number(compPrimary(b.id) !== b.id));
@@ -1112,7 +1134,9 @@ function referenceMarkup(comp) {
   const rankText = comp.family ? baseName + " · Tier " + comp.baseTier : "Tier tham khảo do trang xếp";
   const sourceReviews = comp.tierReviews.map(review => {
     const time = Number.isFinite(Date.parse(review.updated)) ? viReviewTime.format(new Date(review.updated)) : "";
-    const suffix = [review.variant,review.patch,time].filter(Boolean).join(" · ");
+    const patch = review.guidePatch && review.guidePatch !== review.patch ?
+      "Xếp hạng " + review.patch + " · Hướng dẫn " + review.guidePatch : review.patch;
+    const suffix = [review.variant,patch,time].filter(Boolean).join(" · ");
     return '<div class="reference-row"><a href="' + esc(review.url) + '" target="_blank" rel="noopener">' +
       esc(review.name + " · " + review.title) + '</a><span>' + esc(review.tier === "X" ? "Tình huống" : "Tier " + review.tier) +
       '</span>' + (comp.tierReview === review ? '<span class="tag">Đang dùng tier này</span>' : '') +
