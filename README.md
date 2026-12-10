@@ -22,7 +22,7 @@ Trong trang đội hình, chọn **Chỉnh bàn** để thử vị trí, tướn
 
 TFT Flex có hướng dẫn 19.1c và 34 đối chiếu dẫn tới trang bài. Lúc kiểm tra, nguồn còn hiển thị tier 19.1. DataTFT đã có bộ lọc 19.1c nhưng báo lỗi tải, nên mẫu trang bị và đội hình trong cẩm nang vẫn là **19.1b · Ngọc Lục Bảo+** và tier lõi vẫn mang nhãn **19.1**. [TFT Flex](https://tftflex.com/vi/meta) · [DataTFT Explorer](https://www.datatft.com/explorer)
 
-Thêm bàn **Ashe–Lulu 4 Dũng Sĩ** dùng Yorick, cùng nhóm với bàn 5 Beach Pop. OP.GG 19.1c xếp S cho bàn này và ghi nhận hạng trung bình 4,15, Top 4 58,57% qua 15.273 ván Bạch Kim trở lên. Tier S cho khung K/DA có Akali được lưu riêng theo đúng biến thể. [OP.GG](https://op.gg/tft/meta-trends/comps?deckId=c24e8c1a24b4d60060ebe6b568c87c3a&region=global&runId=20261210T051046Z&tier=PLATINUM%2B&version=set19-v44&window=72) · [Mobalytics](https://mobalytics.gg/tft/guides/best-tft-comps)
+Thêm bàn **Ashe–Lulu 4 Dũng Sĩ** dùng Yorick, cùng nhóm với bàn 5 Beach Pop. OP.GG 19.1c xếp S theo hạng trung bình. Mẫu lúc 14:14 ngày 10/12 ghi hạng 4,14, Top 4 58,63% qua 15.414 ván Bạch Kim trở lên của nhóm Ashe Dũng Sĩ. Tier S cho khung K/DA có Akali được lưu riêng theo đúng biến thể. [OP.GG](https://op.gg/tft/meta-trends/comps?deckId=c24e8c1a24b4d60060ebe6b568c87c3a&region=global&runId=20261210T051046Z&tier=PLATINUM%2B&version=set19-v44&window=72) · [Mobalytics](https://mobalytics.gg/tft/guides/best-tft-comps)
 
 Biểu tượng bên dưới chân dung cho biết điều kiện cần có để đánh đúng nhánh đang xem. Rê chuột hoặc đưa tiêu điểm bàn phím tới biểu tượng để đọc hiệu ứng. Bàn Flex có thêm Kai’Sa cầm Rìu Đại Mãng Xà và Evelynn cầm Ấn Vệ Sĩ. [TFT Flex · Draven–Kai’Sa](https://tftflex.com/vi/meta/set-19/draven-viego-kaisa-reroll) · [Khung reroll Evelynn–Kai’Sa–K’Sante](https://www.reddit.com/r/CompetitiveTFT/comments/1ycyf0i/191_kaisante_lv_7_reroll_guide/)
 
@@ -67,6 +67,8 @@ Bản đầu của tài liệu ghi theo commit [5b979bc](https://github.com/CaoN
 2. Tách nhánh cấp đấu hay cách flex thực sự khác vào cùng trang. Chỉ tạo mục đội hình riêng khi khác cách chơi, chẳng hạn một bài reroll có nhóm tướng cần lên 3★ riêng hoặc cặp chủ lực cần bộ đồ và khung khác.
 3. Với các đánh giá cùng nhánh và đúng bản vá, chọn mốc chỉnh sửa mới nhất. Dùng thời gian `updated` của từng guide hoặc mốc ghi rõ trên trang bài. Khi ngang thời điểm, chọn mẫu sát bàn đang đăng và ưu tiên dữ liệu trận DataTFT nếu cùng phạm vi. Hiển thị riêng đánh giá chỉ dành cho biến thể và số liệu gộp qua nhiều bản.
 4. Ghi `patch`, `tier`, `updated` ở dạng ISO và địa chỉ bài vào `PLAYBOOK.tierReviews`. Gắn nhãn `variant` cho nguồn tham chiếu một bàn phụ. `app.js` lấy tier mới nhất trong các nguồn khớp bản vá và khung. Lần cập nhật tiếp theo, làm mới các record ấy trước khi xét tạo bài mới.
+
+Tên nguồn được chọn hiện cạnh tier ở phần xem nhanh và trang đội hình. Các nguồn còn lại nằm trong **Nguồn đối chiếu**. Mẫu DataTFT được đưa vào chọn tier khi danh sách tướng khớp bàn mẫu của bài.
 
 Danh sách hiển thị bàn hợp bộ lọc có tier cao nhất của mỗi nhóm. Ưu tiên bàn chơi thường trước bàn có điều kiện, rồi chọn bàn chính nếu đồng hạng. Cả hàng tổng và bộ lọc tier dùng chung bàn đại diện. Các nhánh còn lại xem trong **Bàn Flex**.
 

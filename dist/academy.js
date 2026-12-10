@@ -112,16 +112,16 @@ for (const [id,title,tier] of [
 
 // OP.GG's default "Average placement tiers" and its optional "OP Score" give
 // different grades. Use the default badge and the update time of the ranked slice.
-for (const [id,deck,title,tier] of [
-  ["ashe-lulu-juggernauts","c24e8c1a24b4d60060ebe6b568c87c3a","Juggernaut Ashe","S"],
+for (const [id,deck,title,tier,updated = "2026-12-10T07:03:08.448Z"] of [
+  ["ashe-lulu-juggernauts","c24e8c1a24b4d60060ebe6b568c87c3a","Juggernaut Ashe","S","2026-12-10T07:14:13.428Z"],
   ["classical-jhin","6c1e36df25bbe645af06b1c4532b4e13","Classical Jhin","A"],
   ["edm-jax","c387c44930c6586cd02366c296a9a43c","Bodyguard Jax","B"],
   ["ionic-jazz","414a4880cd13089247dd214ccedafd71","Jazz Jinx","B"],
   ["rb-jazz-mel-locke-duo","4a67b55fa08c4f3dadf8007cde02eb16","Arcanist Aurora","B"],
 ]) {
   (window.PLAYBOOK.tierReviews[id] ||= []).push({
-    kind:"opgg", name:"OP.GG · hạng trung bình, Bạch Kim+", patch:"19.1c",
-    tier, title, updated:"2026-12-10T07:03:08.448Z",
+    kind:"opgg", name:"OP.GG", patch:"19.1c", tier, title, updated,
+    scope:"Hạng trung bình · Bạch Kim+ toàn cầu",
     url:"https://op.gg/tft/meta-trends/comps?deckId=" + deck +
       "&region=global&tier=PLATINUM%2B&window=72&version=set19-v44&runId=20261210T051046Z",
   });

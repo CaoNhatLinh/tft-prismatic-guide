@@ -27,7 +27,7 @@ function sheetHeader(comp) {
     '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"' + unitHintAttributes(lead) +
     '><img alt="" width="63" height="63" src="' + esc(unitAvatar(lead)) + '">' +
     (units[lead].unlock ? portraitLockIcon() : '') + '</a>' +
-    '<div><h2 id="detail-title" tabindex="-1">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) +
+    '<div><h2 id="detail-title" tabindex="-1">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) + compTierSourceMarkup(comp) +
     '<span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span></div></div></div>' +
     setup + (opener ? '<div class="sheet-opener-slot">' + opener + '</div>' : '') +
     '<div class="sheet-tools">' + markButton(comp) + '<a class="sheet-return" href="#doi-hinh">Danh sách</a></div></header>';
@@ -46,13 +46,17 @@ function variantName(variant) {
   return variationNames[variant.name] || variant.name;
 }
 
+function compBranchOptions(id) {
+  const main = compPrimary(id);
+  return [[main,catalogueById[main].title],...(compGroups[main] || [])];
+}
+
 function compFlexSelector(comp) {
-  const main = compPrimary(comp.id);
-  const related = compGroups[main];
-  if (!related?.length) return "";
-  const original = new Set(catalogueById[main].roster.map(member => member.unit));
-  return '<nav class="sheet-flex-selector" aria-label="Chọn bàn Flex"><span>Bàn Flex</span><div class="sheet-flex-boards">' +
-    [[main,"Bàn chính"],...related].map(([id,label]) => {
+  const branches = compBranchOptions(comp.id);
+  if (branches.length < 2) return "";
+  const original = new Set(catalogueById[compPrimary(comp.id)].roster.map(member => member.unit));
+  return '<nav class="sheet-flex-selector" aria-label="Chọn đội hình"><span>Đội hình</span><div class="sheet-flex-boards">' +
+    branches.map(([id,label]) => {
       const next = catalogueById[id];
       if (!next) return "";
       const active = id === comp.id;
@@ -60,10 +64,11 @@ function compFlexSelector(comp) {
       const newUnits = next.roster.map(row => row.unit).filter(unit => !original.has(unit));
       const lead = next.carries.find(unit => units[unit]) || next.roster[0].unit;
       const badge = '<small class="flex-rank" data-rank="' + esc(next.tier) + '">' + esc(next.tier) + '</small>';
-      const detail = 'Cấp ' + level + ' · Tier ' + next.tier + (newUnits.length ? ' · Thêm ' + newUnits.map(unitLabel).join(', ') : '');
+      const detail = [label !== next.title && label,'Cấp ' + level,'Tier ' + next.tier,
+        newUnits.length && 'Thêm ' + newUnits.map(unitLabel).join(', ')].filter(Boolean).join(' · ');
       return '<button type="button" class="sheet-flex-board" data-open-flex="' + esc(id) + '" aria-pressed="' + active +
-        '" aria-label="' + esc(label + ', cấp ' + level + ', tier ' + next.tier) + '"' + sheetHintAttributes(label,detail) + '>' +
-        portrait(newUnits[0] || lead,26) + '<b>' + esc(label) + '</b>' + badge + '</button>';
+        '" aria-label="' + esc(next.title + ', cấp ' + level + ', tier ' + next.tier) + '"' + sheetHintAttributes(next.title,detail) + '>' +
+        portrait(newUnits[0] || lead,26) + '<b>' + esc(next.title) + '</b>' + badge + '</button>';
     }).join("") + '</div></nav>';
 }
 

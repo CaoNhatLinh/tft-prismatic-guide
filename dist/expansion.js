@@ -43,7 +43,7 @@ window.PLAYBOOK.extra.push({
 window.PLAYBOOK.extra.push({
   id:"ashe-lulu-juggernauts", tier:"A", pace:"reroll2", reroll:["Ashe|Lulu|Annie","Taric"],
   url:"https://mobalytics.gg/tft/comps-guide/pop-and-volley-3N108JDdlk0GTPcFsKurUhRxpFd",
-  credit:"Bàn cấp 8 dùng Yorick để chốt 4 Dũng Sĩ. OP.GG 19.1c ghi nhận hạng trung bình 4,15 và Top 4 58,57% qua 15.273 ván Bạch Kim trở lên, trong mẫu 10/12/2026.",
+  credit:"OP.GG xếp S theo hạng trung bình. Mẫu lúc 14:14 ngày 10/12/2026 ghi hạng TB 4,14, Top 4 58,63% và thắng 9,69% qua 15.414 ván của nhóm Ashe Dũng Sĩ, gồm các bàn cùng hướng. Bàn cấp 8 dùng Yorick để chốt 4 Dũng Sĩ.",
   board:"Annie@3:Crownguard,GargoyleStoneplate,WarmogsArmor|Taric@8|Zac@10|Yorick@11|Syndra@16|Ashe@21:LastWhisper,InfinityEdge,Deathblade|Lulu@22:SpearOfShojin,ArchangelsStaff,BlueBuff|Ziggs@26",
 });
 

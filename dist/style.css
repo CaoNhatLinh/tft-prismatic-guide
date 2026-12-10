@@ -248,6 +248,9 @@ dialog::backdrop{background:#080610bb;backdrop-filter:blur(4px)}
 .references{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}
 .reference-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:6px;font-size:.78rem;color:var(--muted)}
 .reference-row a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+.comp-tier-source{color:var(--purple);font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.comp-reference-list{margin-top:9px;font-size:.78rem}
+.comp-reference-list>summary{cursor:pointer;color:var(--muted)}
 @media(max-width:640px){.field.source-filter{margin-left:0}.smeech-footer{align-items:start;flex-direction:column}}
 
 /* The Prismatic Tour surface uses cut corners and short, iridescent trim. */

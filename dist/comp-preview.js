@@ -135,17 +135,18 @@ function tierPreviewAdvice(comp) {
 
 function tierPreviewMarkup(comp) {
   const lead = comp.carries.find(id => comp.roster.some(member => member.unit === id)) || comp.roster[0].unit;
-  const primary = compPrimary(comp.id);
-  const branches = [[primary,"Bàn chính"],...(compGroups[primary] || [])];
+  const branches = compBranchOptions(comp.id);
   const goals = compStars(comp);
   const stars = new Map(goals.map(goal => [goal.id,goal]));
   const emblems = exampleEmblem(comp.id);
   const board = teamBoard(comp,goals,emblems);
   const report = evaluate(board).filter(trait => trait.active)
     .sort((a,b) => Number(a.unique) - Number(b.unique) || b.active - a.active);
-  const tabs = branches.length > 1 ? '<div class="preview-tabs" role="group" aria-label="Các bàn Flex">' + branches.map(([id,label]) =>
-    '<button type="button" data-tier-preview-flex="' + esc(id) + '" aria-pressed="' + (id === comp.id) + '">' +
-    esc(label) + '</button>').join("") + '</div>' : "";
+  const tabs = branches.length > 1 ? '<div class="preview-tabs" role="group" aria-label="Chọn đội hình">' + branches.map(([id,label]) => {
+    const title = catalogueById[id].title;
+    return '<button type="button" data-tier-preview-flex="' + esc(id) + '" aria-pressed="' + (id === comp.id) + '"' +
+      (label !== title ? sheetHintAttributes(title,label) : '') + '>' + esc(title) + '</button>';
+  }).join("") + '</div>' : "";
   const traitsOn = report.map(trait => traitBadge(trait,{compact:true})).join("");
   const utilities = tierPreviewOpener(comp) + tierPreviewGear(comp);
   const rail = tierPreviewFlex(comp,branches) + tierPreviewAlternates(comp,emblems);
@@ -159,7 +160,7 @@ function tierPreviewMarkup(comp) {
     '<span class="preview-tier-mark" aria-hidden="true">' + esc(comp.tier) + '</span>' +
     tierPreviewUnit(lead,{items:leadGear,goal:stars.get(lead),lead:true}) +
     '<div class="preview-title"><h3 id="tier-preview-title" tabindex="-1">' + esc(comp.title) + '</h3>' +
-    '<div class="preview-meta">' + tierBadge(comp.tier) + '<span>' + esc(playbook.paces[comp.pace]) + ' · ' + esc(comp.damage) + '</span></div></div>' +
+    '<div class="preview-meta">' + tierBadge(comp.tier) + compTierSourceMarkup(comp) + '<span>' + esc(playbook.paces[comp.pace]) + ' · ' + esc(comp.damage) + '</span></div></div>' +
     (traitsOn ? '<div class="preview-traits" aria-label="Tộc hệ kích hoạt">' + traitsOn + '</div>' : '') + '</div>' +
     tierPreviewAugments(comp) + (comp.signal ? '<p class="preview-signal">' + esc(comp.signal) + '</p>' : '') + '</aside>' +
     '<div class="preview-main">' + tierPreviewRoster(comp,stars,emblems) +

@@ -10,7 +10,7 @@ const compGroups = {
   "gu-feng": [["wukong-co-phong-lv8","Ngộ Không cấp 8"],["academy-xayah-flex","Xayah và Yuumi"],["cn-gu-feng-jazz","Jazz Cổ Điển"]],
   "k-da-reroll": [["dancin-n-prancin-lillia","Lõi Lillia"],["not-solo-evelynn","Evelynn và Kai’Sa"],["evelynn-kaisa-bodyguard","Evelynn 4 Vệ Sĩ"]],
   "malzahar-reroll-3": [["full-tanky-malzahar","Dàn Dũng Sĩ"],["baron-phi-thuong","Baron"]],
-  "renata-bodyguards": [["edm-jax","Seraphine EDM"],["jax-bard-swiftstriker","Bard Tốc Kích"],["hes-electric-kennen","Lõi Kennen"]],
+  "renata-bodyguards": [["edm-jax","Seraphine EDM"],["jax-bard-swiftstriker","Bard Tốc Kích"]],
   "senna-reroll-4": [["academy-senna-amumu","Amumu 5 True Damage"]],
   "illbeats-draven": [["draven-viego","Viego Pentakill"],["trickshot-draven","Xạ Thuật Sư"],["kaisa-titanic-hydra","Kai’Sa · Rìu Đại Mãng Xà"]],
   "true-damage": [["cn-true-heartsteel","Yasuo và Yone"],["academy-true-damage-cashout","Yasuo–Pyke sau hũ"]],
