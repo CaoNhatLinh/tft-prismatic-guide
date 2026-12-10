@@ -12,7 +12,7 @@ const compGroups = {
   "malzahar-reroll-3": [["full-tanky-malzahar","Dàn Dũng Sĩ"],["baron-phi-thuong","Baron"]],
   "renata-bodyguards": [["edm-jax","Seraphine EDM"],["jax-bard-swiftstriker","Bard Tốc Kích"],["hes-electric-kennen","Lõi Kennen"]],
   "senna-reroll-4": [["academy-senna-amumu","Amumu 5 True Damage"]],
-  "illbeats-draven": [["trickshot-draven","Xạ Thuật Sư"],["kaisa-titanic-hydra","Kai’Sa · Rìu Đại Mãng Xà"]],
+  "illbeats-draven": [["draven-viego","Viego Pentakill"],["trickshot-draven","Xạ Thuật Sư"],["kaisa-titanic-hydra","Kai’Sa · Rìu Đại Mãng Xà"]],
   "true-damage": [["cn-true-heartsteel","Yasuo và Yone"],["academy-true-damage-cashout","Yasuo–Pyke sau hũ"]],
   "academy-vayne-graves": [["academy-vayne-juggernauts","4 Xạ Thuật Sư"]],
   "special-qiyana-rng": [["academy-samira-qiyana","Qiyana và Evelynn"]],
@@ -22,6 +22,7 @@ const compGroups = {
 
 const compPrimaryIds = new Map(Object.entries(compGroups).flatMap(([main,branches]) => branches.map(([id]) => [id,main])));
 const compPrimary = id => compPrimaryIds.get(id) || id;
+const preferredCatalogueBoards = new Set(["illbeats-draven"]);
 
 function uniqueCompRows(rows, getComp = comp => comp) {
   const seen = new Set();

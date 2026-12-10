@@ -409,7 +409,10 @@ function renderCatalogueResults() {
     Number(b.tierReview?.patch === livePatch.version) - Number(a.tierReview?.patch === livePatch.version) ||
     grades[a.tier] - grades[b.tier] ||
     Number(compPrimary(a.id) !== a.id) - Number(compPrimary(b.id) !== b.id));
-  const comps = uniqueCompRows(candidates).filter(comp => !tier || catalogueRank(comp) === tier);
+  const preferredBoards = new Map(candidates.filter(comp => preferredCatalogueBoards.has(comp.id) &&
+    (!tier || catalogueRank(comp) === tier)).map(comp => [comp.id,comp]));
+  const comps = uniqueCompRows(candidates).map(comp => requiredMatches.has(comp.id) ? comp :
+    preferredBoards.get(compPrimary(comp.id)) || comp).filter(comp => !tier || catalogueRank(comp) === tier);
   $("#catalogue-count").innerHTML = '<strong>' + comps.length + '</strong> / ' + primaryCatalogue.length + ' đội hình';
   const grid = $("#catalogue-grid");
   const tiers = ui.catalogueView === "tiers";
