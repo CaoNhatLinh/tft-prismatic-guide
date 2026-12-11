@@ -18,6 +18,8 @@ Trong trang đội hình, chọn **Chỉnh bàn** để thử vị trí, tướn
 
 ## Mốc bàn giao
 
+**Mordekaiser được đối chiếu riêng ngày 11/12/2026.** Mục `pentakill` hiện có hai bàn cấp 8, thường và có Ấn Pentakill, cùng quân thêm ở cấp 9. Mordekaiser là chủ lực cận chiến, Kayle nhận đồ phép đánh xa và Yorick chống chịu. Hướng dẫn ghi cách mở Kayle, tổng 9 sao Pentakill để mở Mordekaiser, tướng giữ đồ và bộ Đại Bác Liên Thanh. Bàn 8 có Ấn theo TFT Academy sửa lúc 04:06 ngày 11/12 giờ Việt Nam, còn mang nhãn 19.1b và tier B. Bàn thường dựa trên TFT Flow 19.1c, tier C và lên A khi có Ấn theo bảng điều kiện của nguồn. [Bàn Pentakill TFT Flow](https://tftflow.com/composition/set19/pentakill) · [PentaKayle TFT Academy](https://tftacademy.com/tierlist/comps/set-19-pentakayle) · [Mordekaiser và điều kiện mở](https://tftflow.com/champions/set19/mordekaiser)
+
 **Live 19.1c · Đối chiếu 10/12/2026.** Nhật ký TFT Flow ngày 09/12 cập nhật Kennen lõi Anh Chàng Sấm Sét từ B xuống C, đổi bàn Kennen và Renekton, đổi đồ Garen, cùng điều kiện mạnh của Senna và Malzahar. Hướng dẫn TFT Academy vẫn mang nhãn 19.1b. Bài Xayah–Ngộ Không Jazz nằm trong Bàn Flex của Cổ Phong. [Bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) · [Nhật ký TFT Flow](https://tftflow.com/change-log/set19) · [TFT Academy](https://tftacademy.com/tierlist/comps/19)
 
 TFT Flex có hướng dẫn 19.1c và 34 đối chiếu dẫn tới trang bài. Lúc kiểm tra, nguồn còn hiển thị tier 19.1. DataTFT đã có bộ lọc 19.1c nhưng báo lỗi tải, nên mẫu trang bị và đội hình trong cẩm nang vẫn là **19.1b · Ngọc Lục Bảo+** và tier lõi vẫn mang nhãn **19.1**. [TFT Flex](https://tftflex.com/vi/meta) · [DataTFT Explorer](https://www.datatft.com/explorer)
@@ -280,7 +282,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `trickshot-draven` | Draven · Xạ Thuật Sư | [TFT Flow](https://tftflow.com/composition/set19/trickshot-draven) |
 | `lifeguard-on-duty-renekton` | Renekton · Cứu Hộ Sẵn Sàng | [TFT Flow](https://tftflow.com/composition/set19/lifeguard-on-duty-renekton) |
 | `jazz-kayle` | Kayle · Yorick Jazz | [TFT Flow](https://tftflow.com/composition/set19/jazz-kayle) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
-| `pentakill` | Kayle · Mordekaiser Pentakill | [TFT Flow](https://tftflow.com/composition/set19/pentakill) |
+| `pentakill` | Mordekaiser · Kayle Pentakill, hai bàn cấp 8 và hướng lên cấp 9 | [TFT Flow](https://tftflow.com/composition/set19/pentakill) · [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-pentakayle) · [Build Mordekaiser](https://tftflow.com/champions/set19/mordekaiser) |
 | `tibbers-i-cant-see-the-stage` | Annie · Tibbers · Lõi anh hùng. Bàn chính 7 Ionic Spark, bàn phụ 5 Ionic Spark. Điều kiện Tibbers theo lõi ghi ở `PLAYBOOK.flowBoards`. | [OP.GG · 7 Ionic Spark 19.1c](https://op.gg/tft/meta-trends/comps?deckId=87233e6359a3ceeb8fc7b331f4bb05d9&region=global&runId=20261209T090628Z&tier=PLATINUM%2B&version=set19-v44&window=72) · [TFT Flow · 5 Ionic Spark](https://tftflow.com/composition/set19/tibbers-i-cant-see-the-stage) · [Mobalytics · Tiến trình cấp](https://mobalytics.gg/tft/comps-guide/annie-hero-augment-3MH9MhwH596Gwy2uwjQgJTong7d) |
 | `hyperpop-fast-10` | Teemo · Hyperpop Fast 10 | [TFT Flow](https://tftflow.com/tables/set19/hyperpop) |
 | `jazz-3-an` | Jinx · Jazz 3 Ấn | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) |

@@ -34,6 +34,7 @@ const previewAcademyOpeners = {
   "set-19-tibbers-i-cant-see-the-stage-annie":[["da_elise19"],["da_yunara19"],["da_annie19","DA_JeweledGauntlet","DA_SpearOfShojin"],["da_taric19"]],
   "set-19-foxtrot-ahri":[["da_taric19"],["da_zoe19","DA_SpearOfShojin","DA_JeweledGauntlet"],["da_renekton19"],["da_annie19"]],
   "set-19-jazz-pentakill":[["da_kobuko19"],["da_zoe19"],["da_ziggs19","DA_JeweledGauntlet","DA_RedBuff"],["da_renekton19"]],
+  "set-19-pentakayle":[["da_olaf19"],["da_gnar19","DA_GuinsoosRageblade"],["da_annie19"],["da_karthus19"]],
   "set-19-draven-kaisa":[["da_olaf19"],["da_taric19"],["da_gnar19","DA_GuinsoosRageblade","DA_InfinityEdge"],["da_draven19"]],
   "set-19-vlad-romance":[["da_taric19"],["da_zoe19","DA_BlueBuff","DA_JeweledGauntlet"],["da_annie19"],["da_renekton19"]],
   "set-19-malzahar-prodigy":[["da_kennen19"],["da_neeko19"],["da_lillia19","DA_GargoyleStoneplate"],["da_malzahar19","DA_RabadonsDeathcap","DA_JeweledGauntlet"]],

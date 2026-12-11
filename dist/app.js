@@ -201,7 +201,12 @@ function exampleEmblem(id) {
 function teamBoard(comp, goals = compStars(comp), emblems = exampleEmblem(comp.id)) {
   const levels = new Map(goals.filter(goal => goal.priority === "main" || goal.priority === "upgrade")
     .map(goal => [goal.id,goal.star]));
-  return comp.roster.map(row => makeState(row.unit,row.copy ? row.star : levels.get(row.unit) || row.star,emblems[row.unit]));
+  return comp.roster.map(row => {
+    const member = makeState(row.unit,row.copy ? row.star : levels.get(row.unit) || row.star,emblems[row.unit]);
+    member.extraEmblems = row.items.map(referenceForBoardItem).filter(record => record?.kind === "emblem")
+      .map(traitForEmblem).filter(Boolean);
+    return member;
+  });
 }
 const teamTraits = comp => evaluate(teamBoard(comp));
 

@@ -16,7 +16,7 @@ const academyReviews = [
   ["k-da-reroll","set-19-kda-reroll","K/DA RE/ROLL","A","2026-12-09T22:13:00.940Z"],
   ["hyperpop-reroll","set-19-hyperpop-reroll","Hyperpop Reroll","A","2026-12-09T16:04:05.200Z"],
   ["emo-slayers","set-19-slayer-viego","Slayer Viego","B","2026-12-09T16:03:41.014Z"],
-  ["pentakill","set-19-pentakayle","PentaKayle","B","2026-12-09T22:13:00.939Z"],
+  ["pentakill","set-19-pentakayle","PentaKayle","B","2026-12-10T21:06:29.561Z","Cấp 8 có Ấn Pentakill trên Locke"],
   ["heartsteel-flex","set-19-heartsteel","Heartsteel","C","2026-12-09T22:13:02.030Z"],
   ["rb-jazz-mel-locke-duo","set-19-backstage-access","Backstage Access","A","2026-12-09T16:04:01.938Z"],
   ["alistar-aurora","set-19-backstage-access","Backstage Access","A","2026-12-09T16:04:01.938Z"],
