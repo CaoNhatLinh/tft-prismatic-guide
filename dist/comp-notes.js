@@ -103,7 +103,7 @@ const positioningAdvice = {
   Ahri:"Đặt hàng cuối, cùng phía hàng chống chịu mạnh nhất. Đổi cánh với Alune hoặc Mel khi cần tránh kỹ năng nhắm một góc.",
   Vladimir:"Khi làm nhiệm vụ mở khóa ở cấp 8, để đúng một tướng trong hai hàng đầu. Sau khi hoàn thành, đưa hàng chống chịu trở lại vị trí trước trận.",
   Amumu:"Đặt một mình ở hàng đầu và chừa trống tất cả ô liền kề để nhận thêm kháng từ Emo.",
-  Jax:"Xếp lệch sau Nasus để tank nhận đòn trước. Chọn cánh ít khống chế để Jax có thời gian tích tốc đánh.",
+  Jax:"Xếp lệch sau tank chính để đồng đội nhận đòn trước. Chọn cánh ít khống chế để Jax có thời gian tích tốc đánh.",
   Bard:"Đặt ở hàng cuối. Nếu Bard cầm đồ chính, xếp lệch cánh chủ lực địch để tăng cơ hội thổi qua tuyến sau.",
   Alistar:"Đặt ở hàng đầu để nhận sát thương sớm. Để Locke và Aurora ở cánh muốn đánh, dịch tuyến trước khi cần dẫn đường kỹ năng Aurora vào góc đó.",
   Jinx:"Đứng hàng cuối để tích nhịp đánh. Khi giữ thêm Mel hoặc Gwen, chia hai cánh nếu đối phương có sát thương diện rộng mạnh.",
@@ -111,7 +111,7 @@ const positioningAdvice = {
   Xayah:"Đặt hàng cuối và dùng Ngộ Không hoặc Leona chắn đường tiếp cận cùng cánh. Đổi cánh nếu chủ lực địch có thể chạm Xayah sớm.",
   Yorick:"Cho đứng ở phía nhận giao tranh đầu tiên khi Yorick đã đủ đồ. Để một ô cạnh chủ lực trống khi cần tách sát thương diện rộng.",
   Senna:"Để Senna ở hàng cuối, cách carry phụ vài ô để tránh sát thương diện rộng. Đổi góc nếu đối thủ có kỹ năng bắt chủ lực.",
-  Zac:"Đặt ở hàng đầu, cạnh nhạc cụ Beach Pop nếu giữ được góc tốt cho Graves. Cho Taric nhận sát thương cùng cánh khi Zac còn 1★.",
+  Zac:"Đặt ở hàng đầu để Nỏ Sét hoặc Áo Choàng Lửa chạm được nhiều mục tiêu. Khi Zac còn 1★, cho một tank đã nâng sao cùng cánh nhận đòn trước; không để Zac bị cả bàn đối thủ tập trung quá sớm.",
   "Twisted Fate":"Cho đứng hàng sau. Nếu cầm món giảm hồi máu, giữ góc có nhiều mục tiêu để trải hiệu ứng trong giao tranh kéo dài.",
 };
 
