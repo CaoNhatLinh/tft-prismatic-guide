@@ -1,6 +1,6 @@
 "use strict";
 
-// TFT Academy Set 19 earlyComp examples for linked guides, verified 09/12/2026.
+// TFT Academy Set 19 earlyComp examples for linked guides, verified 13/12/2026.
 // https://tftacademy.com/tierlist/comps
 const previewAcademyOpeners = {
   "set-19-jaxdd":[["da_kennen19"],["da_yunara19"],["da_annie19"],["da_jax19","DA_SpearOfShojin","DA_TitansResolve","DA_Bloodthirster"]],
@@ -24,7 +24,7 @@ const previewAcademyOpeners = {
   "set-19-sad-sax":[["da_sett19"],["da_yunara19"],["da_elise19","DA_GargoyleStoneplate"],["da_bard19","DA_JeweledGauntlet","DA_NashorsTooth"]],
   "set-19-ionic-spark":[["da_sett19"],["da_elise19","DA_GargoyleStoneplate"],["da_yunara19","DA_GuinsoosRageblade","DA_InfinityEdge"],["da_annie19"]],
   "set-19-rock-idol":[["da_olaf19"],["da_varus19","DA_GuinsoosRageblade","DA_InfinityEdge"],["da_ezreal19"],["da_swain19","DA_GargoyleStoneplate"]],
-  "set-19-lifeguard-on-duty-renekton":[["da_taric19","DA_GargoyleStoneplate","DA_Crownguard"],["da_ashe19"],["da_renekton19","DA_SteraksGage"],["da_sett19"]],
+  "set-19-lifeguard-on-duty-renekton":[["da_sett19"],["da_taric19","DA_GargoyleStoneplate","DA_Crownguard"],["da_ashe19"],["da_renekton19","DA_SteraksGage"]],
   "set-19-punch-line-sett":[["da_kayn19"],["da_sett19","DA_InfinityEdge","DA_HandOfJustice"],["da_ezreal19"],["da_elise19"]],
   "set-19-axe-crescendo-olaf":[["da_gnar19"],["da_olaf19"],["da_annie19"],["da_karthus19"]],
   "set-19-gu-feng":[["da_elise19"],["da_sett19"],["da_lucian19"],["da_ezreal19","DA_SpearOfShojin","DA_InfinityEdge"]],
@@ -35,7 +35,7 @@ const previewAcademyOpeners = {
   "set-19-foxtrot-ahri":[["da_taric19"],["da_zoe19","DA_SpearOfShojin","DA_JeweledGauntlet"],["da_renekton19"],["da_annie19"]],
   "set-19-jazz-pentakill":[["da_kobuko19"],["da_zoe19"],["da_ziggs19","DA_JeweledGauntlet","DA_RedBuff"],["da_renekton19"]],
   "set-19-pentakayle":[["da_olaf19"],["da_gnar19","DA_GuinsoosRageblade"],["da_annie19"],["da_karthus19"]],
-  "set-19-draven-kaisa":[["da_olaf19"],["da_taric19"],["da_gnar19","DA_GuinsoosRageblade","DA_InfinityEdge"],["da_draven19"]],
+  "set-19-draven-kaisa":[["da_olaf19","DA_IllBeats19_Emblem"],["da_taric19"],["da_gnar19"],["da_draven19","DA_InfinityEdge","DA_SpearOfShojin"]],
   "set-19-vlad-romance":[["da_taric19"],["da_zoe19","DA_BlueBuff","DA_JeweledGauntlet"],["da_annie19"],["da_renekton19"]],
   "set-19-malzahar-prodigy":[["da_kennen19"],["da_neeko19"],["da_lillia19","DA_GargoyleStoneplate"],["da_malzahar19","DA_RabadonsDeathcap","DA_JeweledGauntlet"]],
   "set-19-senna-steel":[["da_kennen19"],["da_lillia19"],["da_qiyana19"],["da_senna19","DA_SpearOfShojin","DA_InfinityEdge"]],
@@ -50,7 +50,11 @@ const previewAcademyOpeners = {
   "set-19-firestarter":[["da_lillia19"],["da_neeko19","DA_SpearOfShojin","DA_JeweledGauntlet"],["da_gragas19"],["da_ekko19"]],
   "set-19-gu-damage":[["da_kennen19"],["da_ekko19"],["da_qiyana19"],["da_lillia19"]],
   "set-19-kaynarina":[["da_elise19"],["da_katarina19"],["da_sett19"],["da_kayn19","DA_InfinityEdge","DA_SteraksGage"]],
-  "set-19-jugg-karthus":[["da_gnar19"],["da_olaf19"],["da_karthus19"],["da_seraphine19_indie"]]
+  "set-19-jugg-karthus":[["da_gnar19"],["da_olaf19"],["da_karthus19"],["da_seraphine19_indie"]],
+  "set-19-classic-rock":[],
+  "set-19-ap-juggs-kayle":[["da_olaf19"],["da_taric19"],["da_gnar19","DA_GuinsoosRageblade","DA_HextechGunblade"],["da_karthus19"]],
+  "set-19-r-and-b-arcanist":[["da_annie19"],["da_taric19"],["da_zoe19","DA_BlueBuff","DA_ArchangelsStaff"],["da_renekton19"]],
+  "set-19-ap-juggs-yuumi":[["da_taric19"],["da_zoe19","DA_BlueBuff","DA_ArchangelsStaff"],["da_annie19"],["da_renekton19"]]
 };
 
 function previewAcademyOpener(comp) {

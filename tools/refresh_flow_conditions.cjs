@@ -16,6 +16,12 @@ require(path.join(dist,"catalog-data.js"));
 const { units, entries:comps } = window.TFT_DATA;
 const names = value => value.toLowerCase().replace(/[^a-z0-9+]/g,"");
 
+// The December 11, 2026 19.1c changelog names the holder in the guide tip,
+// while the condition tile itself has no champion overlay.
+const confirmedConditionHolders = {
+  "edm-jax": {"da_bodyguard19_emblem":"da_seraphine19_indie"},
+};
+
 async function page(url, file) {
   const local = cache && path.join(cache,file);
   let html;
@@ -111,7 +117,9 @@ async function main() {
         const rank = link.querySelector("[data-value]").dataset.value;
         const detail = comp.details.get(node.dataset.identifier.toLowerCase());
         if (detail) assert.equal(rank,detail.tier,slug + " " + row.id);
-        row.teams[comp.id] = detail?.unit ? [rank,detail.unit] : [rank];
+        const holder = detail?.unit || (patch === "19.1c" && confirmedConditionHolders[comp.id]?.[row.id]);
+        if (holder) assert(units[holder],"Unknown condition holder " + holder);
+        row.teams[comp.id] = holder ? [rank,holder] : [rank];
         if (row.slots) {
           const sample = comp.examples.get(row.id);
           if (sample?.length && sample.join("|") !== row.slots.join("|")) (row.examples ??= {})[comp.id] = sample;

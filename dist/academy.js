@@ -1,62 +1,62 @@
 "use strict";
 
-// TFT Academy Set 19 patch 19.1b tier list and linked variants, checked on 10/12/2026.
+// TFT Academy Set 19 patch 19.1c tier list and linked variants, checked on 13/12/2026.
 const academyReviews = [
-  ["academy-xayah-flex","set-19-xayah-flex","Xayah Flex","B","2026-12-09T22:13:01.923Z"],
-  ["edm-jax","set-19-jaxdd","JAXDD","A","2026-12-09T22:03:44.610Z"],
-  ["academy-senna-amumu","set-19-sad-senna","Sad Senna","B","2026-12-09T22:13:00.943Z"],
-  ["academy-swiftstriker-graves","set-19-swiftstriker-graves","Swiftstriker Graves","A","2026-12-09T16:03:57.338Z"],
-  ["ahri-lv8","set-19-ahri-alune","Ahri Alune","A","2026-12-09T16:03:52.810Z"],
-  ["choreographer-ahri","set-19-ahri-alune","Ahri Alune","A","2026-12-09T16:03:52.810Z"],
-  ["im-a-dj","set-19-sona-max-cap","Sona Max Cap","X","2026-12-09T16:04:17.033Z"],
-  ["zeri-fast-9","set-19-goth-baddie","Goth Baddie","A","2026-12-09T22:13:00.935Z"],
-  ["ionic-jazz","set-19-ionic-spazz","Jazz Jinx Yuumi","B","2026-12-09T22:13:01.560Z"],
-  ["classical-jhin","set-19-jhin-flex","Jazz Jhin","A","2026-12-09T16:03:55.091Z"],
-  ["beach-pop","set-19-beach-rock","Beach Beats","A","2026-12-09T22:13:00.924Z"],
-  ["k-da-reroll","set-19-kda-reroll","K/DA RE/ROLL","A","2026-12-09T22:13:00.940Z"],
-  ["hyperpop-reroll","set-19-hyperpop-reroll","Hyperpop Reroll","A","2026-12-09T16:04:05.200Z"],
-  ["emo-slayers","set-19-slayer-viego","Slayer Viego","B","2026-12-09T16:03:41.014Z"],
+  ["academy-xayah-flex","set-19-xayah-flex","Xayah Flex","B","2026-12-10T21:06:18.354Z"],
+  ["edm-jax","set-19-jaxdd","JAXDD","A","2026-12-10T21:06:29.563Z"],
+  ["academy-senna-amumu","set-19-sad-senna","Sad Senna","B","2026-12-10T21:06:29.620Z"],
+  ["academy-swiftstriker-graves","set-19-swiftstriker-graves","Swiftstriker Graves","A","2026-12-10T20:56:18.144Z"],
+  ["ahri-lv8","set-19-ahri-alune","Ahri Alune","A","2026-12-10T21:06:13.812Z"],
+  ["choreographer-ahri","set-19-ahri-alune","Ahri Alune","A","2026-12-10T21:06:13.812Z"],
+  ["im-a-dj","set-19-sona-max-cap","Sona Max Cap","X","2026-12-10T21:06:18.698Z"],
+  ["zeri-fast-9","set-19-goth-baddie","Goth Baddie","A","2026-12-10T21:06:29.560Z"],
+  ["ionic-jazz","set-19-ionic-spazz","Jazz Jinx Yuumi","B","2026-12-10T21:06:18.321Z"],
+  ["classical-jhin","set-19-jhin-flex","Jazz Jhin","A","2026-12-10T21:06:29.578Z"],
+  ["beach-pop","set-19-beach-rock","Beach Beats","A","2026-12-10T21:06:29.561Z"],
+  ["k-da-reroll","set-19-kda-reroll","K/DA RE/ROLL","B","2026-12-10T21:06:29.574Z"],
+  ["hyperpop-reroll","set-19-hyperpop-reroll","Hyperpop Reroll","A","2026-12-10T21:06:29.550Z"],
+  ["emo-slayers","set-19-slayer-viego","Slayer Viego","B","2026-12-10T21:06:18.320Z"],
   ["pentakill","set-19-pentakayle","PentaKayle","B","2026-12-10T21:06:29.561Z","Cấp 8 có Ấn Pentakill trên Locke"],
-  ["heartsteel-flex","set-19-heartsteel","Heartsteel","C","2026-12-09T22:13:02.030Z"],
-  ["rb-jazz-mel-locke-duo","set-19-backstage-access","Backstage Access","A","2026-12-09T16:04:01.938Z"],
-  ["alistar-aurora","set-19-backstage-access","Backstage Access","A","2026-12-09T16:04:01.938Z"],
-  ["draven-viego","set-19-draven-viego","DIEGO","B","2026-12-09T16:04:05.523Z"],
-  ["renata-bodyguards","set-19-renata-guards","Renata Guards","B","2026-12-09T16:04:06.238Z","Cấp 7 có Ấn Vệ Sĩ"],
-  ["encore-ezreal","set-19-lucian-ez","Encore Ezreal","B","2026-12-09T22:13:01.556Z"],
-  ["bardxophone","set-19-sad-sax","Sad Sax","C","2026-12-09T22:13:00.947Z"],
-  ["ionic-spark","set-19-ionic-spark","Ionic Spark","C","2026-12-09T22:13:01.889Z"],
-  ["rock","set-19-rock-idol","Rock Idol","C","2026-12-09T22:13:01.991Z"],
-  ["lifeguard-on-duty-renekton","set-19-lifeguard-on-duty-renekton","Lifeguard on Duty Renekton","X","2026-12-09T16:04:23.475Z"],
-  ["punch-line-sett","set-19-punch-line-sett","Punch Line Sett","X","2026-12-09T22:13:00.956Z"],
-  ["axe-crescendo-olaf","set-19-axe-crescendo-olaf","Axe Crescendo Olaf","X","2026-12-09T16:04:24.755Z"],
-  ["gu-feng","set-19-gu-feng","BEAST Gu Feng","X","2026-12-09T22:13:00.956Z"],
-  ["dancin-n-prancin-lillia","set-19-dancin-n-prancin-lillia","Dancin N Prancin Lillia","X","2026-12-09T16:04:27.037Z"],
-  ["hes-electric-kennen","set-19-hes-electric-kennen","He's Electric Kennen","X","2026-12-09T16:04:22.200Z"],
-  ["bite-marks-elise","set-19-bite-marks-elise","Bite Marks Elise","X","2026-12-09T16:04:27.676Z"],
-  ["tibbers-i-cant-see-the-stage","set-19-tibbers-i-cant-see-the-stage-annie","Tibbers, I Can't See the Stage Annie","X","2026-12-09T22:13:00.959Z"],
-  ["kda-flex-duo","set-19-foxtrot-ahri","Foxtrot Ahri","B","2026-12-09T16:03:52.810Z"],
-  ["jazz-kayle","set-19-jazz-pentakill","Lucky Kayle","A","2026-12-09T22:13:00.940Z"],
-  ["trickshot-draven","set-19-draven-kaisa","Draven Kai'Sa","B","2026-12-09T16:04:01.917Z"],
-  ["classic-vladimir","set-19-vlad-romance","Goth Vladdies","B","2026-12-09T22:13:00.923Z"],
-  ["malzahar-reroll-3","set-19-malzahar-prodigy","Malzahar Prodigy","B","2026-12-09T22:13:01.561Z","Nhánh Amumu"],
-  ["senna-reroll-4","set-19-senna-steel","Senna Steel","C","2026-12-09T22:13:01.714Z","Biến thể Heartsteel"],
-  ["illbeats-ashe","set-19-ashe-reroll","Ashe Strikers","C","2026-12-09T16:04:16.876Z","Nhánh Tốc Kích"],
-  ["juggernaut-graves","set-19-graves-juggs","ReneGraves","B","2026-12-09T16:03:56.690Z","Nhánh Ngoại Đạo"],
-  ["malou-ahri","set-19-ahri-yuumi","Ahri Yuumi","C","2026-12-09T16:03:40.995Z","Nhánh Ahri–Yuumi"],
-  ["data-vayne-rock-jazz","set-19-jazz-vayne","Jazz Vayne","A","2026-12-09T22:13:00.960Z","Nhánh có Rell"],
-  ["academy-vayne-graves","set-19-vayne-graves","Vayne Graves","A","2026-12-09T22:13:00.850Z"],
-  ["academy-vayne-juggernauts","set-19-ad-juggs-vayne","AD Juggs (Vayne)","A","2026-12-09T22:13:00.910Z"],
-  ["academy-samira-qiyana","set-19-samira-qiyana","Renegade Reroll","A","2026-12-09T16:03:55.408Z"],
-  ["academy-ashe-lulu","set-19-ashe-lulu","Ashe Lulu","B","2026-12-09T22:13:04.307Z"],
-  ["academy-ahri-kda","set-19-firestarter","FIRE/STARTER","C","2026-12-09T22:13:01.974Z"],
-  ["academy-true-damage-cashout","set-19-gu-damage","True Damage Cashout","C","2026-12-09T22:13:04.309Z"],
-  ["academy-kayn-katarina","set-19-kaynarina","Kaynarina","C","2026-12-09T22:13:00.943Z"],
-  ["academy-karthus-juggernaut","set-19-jugg-karthus","Karthus Juggs","C","2026-12-09T16:04:22.200Z"],
+  ["heartsteel-flex","set-19-heartsteel","Heartsteel","C","2026-12-10T21:06:29.622Z"],
+  ["rb-jazz-mel-locke-duo","set-19-backstage-access","Backstage Access","A","2026-12-12T08:58:52.440Z"],
+  ["alistar-aurora","set-19-backstage-access","Backstage Access","A","2026-12-12T08:58:52.440Z"],
+  ["draven-viego","set-19-draven-viego","DIEGO","B","2026-12-10T21:06:18.251Z"],
+  ["renata-bodyguards","set-19-renata-guards","Renata Guards","B","2026-12-10T21:06:50.510Z","Cấp 7 có Ấn Vệ Sĩ"],
+  ["encore-ezreal","set-19-lucian-ez","Encore Ezreal","B","2026-12-10T21:06:18.499Z"],
+  ["bardxophone","set-19-sad-sax","Sad Sax","C","2026-12-10T21:06:29.613Z"],
+  ["ionic-spark","set-19-ionic-spark","Ionic Spark","C","2026-12-10T21:06:18.616Z"],
+  ["rock","set-19-rock-idol","Rock Idol","C","2026-12-10T21:06:29.622Z"],
+  ["lifeguard-on-duty-renekton","set-19-lifeguard-on-duty-renekton","Lifeguard on Duty Renekton","X","2026-12-10T21:06:46.227Z"],
+  ["punch-line-sett","set-19-punch-line-sett","Punch Line Sett","X","2026-12-10T21:06:29.619Z"],
+  ["axe-crescendo-olaf","set-19-axe-crescendo-olaf","Axe Crescendo Olaf","X","2026-12-10T21:06:18.652Z"],
+  ["gu-feng","set-19-gu-feng","BEAST Gu Feng","X","2026-12-10T21:06:29.620Z"],
+  ["dancin-n-prancin-lillia","set-19-dancin-n-prancin-lillia","Dancin N Prancin Lillia","X","2026-12-10T21:06:14.088Z"],
+  ["hes-electric-kennen","set-19-hes-electric-kennen","He's Electric Kennen","X","2026-12-10T21:06:14.125Z"],
+  ["bite-marks-elise","set-19-bite-marks-elise","Bite Marks Elise","X","2026-12-10T21:06:18.726Z"],
+  ["tibbers-i-cant-see-the-stage","set-19-tibbers-i-cant-see-the-stage-annie","Tibbers, I Can't See the Stage Annie","X","2026-12-10T21:06:52.790Z"],
+  ["kda-flex-duo","set-19-foxtrot-ahri","Foxtrot Ahri","B","2026-12-10T21:06:18.174Z"],
+  ["jazz-kayle","set-19-jazz-pentakill","Lucky Kayle","A","2026-12-10T21:06:29.562Z"],
+  ["trickshot-draven","set-19-draven-kaisa","Draven Kai'Sa","B","2026-12-10T21:06:18.191Z"],
+  ["classic-vladimir","set-19-vlad-romance","Goth Vladdies","B","2026-12-10T21:06:29.550Z"],
+  ["malzahar-reroll-3","set-19-malzahar-prodigy","Malzahar Prodigy","B","2026-12-10T21:06:29.613Z","Nhánh Amumu"],
+  ["senna-reroll-4","set-19-senna-steel","Senna Steel","C","2026-12-10T21:06:29.620Z","Biến thể Heartsteel"],
+  ["illbeats-ashe","set-19-ashe-reroll","Ashe Strikers","C","2026-12-10T21:06:18.381Z","Nhánh Tốc Kích"],
+  ["juggernaut-graves","set-19-graves-juggs","ReneGraves","B","2026-12-10T21:06:18.095Z","Nhánh Ngoại Đạo"],
+  ["malou-ahri","set-19-ahri-yuumi","Ahri Yuumi","C","2026-12-10T21:06:18.283Z","Nhánh Ahri–Yuumi"],
+  ["data-vayne-rock-jazz","set-19-jazz-vayne","Jazz Vayne","B","2026-12-10T21:06:29.562Z","Nhánh có Rell"],
+  ["academy-vayne-graves","set-19-vayne-graves","Vayne Graves","A","2026-12-10T21:06:29.495Z"],
+  ["academy-vayne-juggernauts","set-19-ad-juggs-vayne","AD Juggs (Vayne)","A","2026-12-10T21:06:29.548Z"],
+  ["academy-samira-qiyana","set-19-samira-qiyana","Renegade Reroll","A","2026-12-10T21:06:29.561Z"],
+  ["academy-ashe-lulu","set-19-ashe-lulu","Ashe Lulu","A","2026-12-12T01:05:52.997Z"],
+  ["academy-ahri-kda","set-19-firestarter","FIRE/STARTER","C","2026-12-10T21:06:29.622Z"],
+  ["academy-true-damage-cashout","set-19-gu-damage","True Damage Cashout","C","2026-12-10T21:06:41.786Z"],
+  ["academy-kayn-katarina","set-19-kaynarina","Kaynarina","C","2026-12-10T21:06:29.627Z"],
+  ["academy-karthus-juggernaut","set-19-jugg-karthus","Karthus Juggs","C","2026-12-10T21:06:18.653Z"],
 ];
 window.PLAYBOOK.tierReviews ||= {};
 for (const [id,slug,title,tier,updated,variant] of academyReviews) {
   (window.PLAYBOOK.tierReviews[id] ||= []).push({
-    kind:"academy", name:"TFT Academy", patch:"19.1b", tier, updated, title, variant,
+    kind:"academy", name:"TFT Academy", patch:"19.1c", tier, updated, title, variant,
     url:"https://tftacademy.com/tierlist/comps/" + slug,
   });
 }
@@ -155,14 +155,14 @@ for (const [id,slug,title,tier,variant] of [
 
 window.PLAYBOOK.extra.push(
   {"id":"senna-reroll-4","url":"https://tftflow.com/composition/set19/senna-reroll-4","tier":"D","ceiling":null,"conditions":[{"name":"Silvermere Dawn","kind":"artifact"},{"name":"Gold Collector","kind":"artifact"},{"name":"Champ Delivery+","kind":"augment"},{"name":"Heroic Grab Bag","kind":"augment"},{"name":"Heroic Grab Bag+","kind":"augment"},{"name":"Heroic Grab Bag++","kind":"augment"},{"name":"Patience Is A Virtue","kind":"augment"},{"name":"Prismatic Ticket","kind":"augment"},{"name":"Rolling For Days","kind":"augment"},{"name":"Team Building","kind":"augment"}],"title":"Senna Reroll","pace":"reroll3","paceLabel":"3","core":["Infinity Edge","Last Whisper","Gargoyle Stoneplate"],"roster":[{"unit":"da_braum19","position":3,"items":["DA_Crownguard","DA_GargoyleStoneplate","DA_WarmogsArmor"],"role":"Primary Carry"},{"unit":"da_galio19","position":16,"items":[],"role":""},{"unit":"da_akali_truedamage19","position":17,"items":[],"role":""},{"unit":"da_illaoi19","position":18,"items":[],"role":""},{"unit":"da_ekko19","position":19,"items":[],"role":"Secondary Carry"},{"unit":"da_senna19","position":21,"items":["DA_Deathblade","DA_InfinityEdge","DA_BlueBuff"],"role":"Primary Carry"},{"unit":"da_lucian19","position":22,"items":["DA_SpearOfShojin","DA_LastWhisper","DA_RedBuff"],"role":"Secondary Carry"},{"unit":"da_ezreal19","position":27,"items":[],"role":""}],"family":"flow","credit":"Bàn Illbeats của TFT Flow. Chọn nhánh Illbeats ở trang nguồn. Các điều kiện của bàn Amumu được ghi trên bàn đó."},
-  {"id":"academy-swiftstriker-graves","tier":"B","family":"academy","pace":"fast8","emblems":{"Graves":"Swiftstriker"},"conditions":[{"kind":"emblem","name":"Swiftstriker Emblem"}],"roster":[
+  {"id":"academy-swiftstriker-graves","tier":"A","family":"academy","pace":"fast8","emblems":{"Graves":"Swiftstriker"},"conditions":[{"kind":"emblem","name":"Swiftstriker Emblem"}],"roster":[
     {"unit":"da_locke19","position":2,"star":2,"items":[]},
     {"unit":"da_pyke19","position":7,"star":2,"items":["DA_ThiefsGloves"]},
-    {"unit":"da_zac19","position":1,"star":2,"items":["DA_ProtectorsVow","DA_WarmogsArmor","DA_Evenshroud"]},
+    {"unit":"da_zac19","position":1,"star":1,"items":["DA_ProtectorsVow","DA_WarmogsArmor","DA_Evenshroud"]},
     {"unit":"da_kayle19","position":21,"star":2,"items":["DA_RedBuff"]},
     {"unit":"da_olaf19","position":6,"star":2,"items":[]},
     {"unit":"da_yorick19","position":5,"star":2,"items":[]},
-    {"unit":"da_graves19","position":15,"star":2,"items":["DA_HandOfJustice","DA_Swiftstriker19_Emblem","DA_EdgeOfNight"]},
+    {"unit":"da_graves19","position":15,"star":1,"items":["DA_HandOfJustice","DA_Swiftstriker19_Emblem","DA_EdgeOfNight"]},
     {"unit":"da_taric19","position":16,"star":2,"items":[]}
   ]},
   {"id":"academy-vayne-graves","tier":"A","family":"academy","pace":"fast8","conditions":[{"kind":"augment","name":"Gilded Steel"},{"kind":"augment","name":"Focused Fire"}],"roster":[
@@ -186,7 +186,7 @@ window.PLAYBOOK.extra.push(
     {"unit":"da_pyke19","position":23,"star":2,"items":[]},
     {"unit":"da_twistedfate19","position":27,"star":2,"items":[]}
   ]},
-  {"id":"academy-ashe-lulu","tier":"C","family":"academy","pace":"reroll2","reroll":["Ashe|Lulu|Annie"],"conditions":[{"kind":"augment","name":"Death by a Thousand Cuts"},{"kind":"augment","name":"Trade Sector"}],"roster":[
+  {"id":"academy-ashe-lulu","tier":"A","family":"academy","pace":"reroll2","reroll":["Ashe|Lulu|Annie"],"conditions":[{"kind":"augment","name":"Death by a Thousand Cuts"},{"kind":"augment","name":"Trade Sector"}],"roster":[
     {"unit":"da_annie19","position":3,"star":3,"items":["DA_GargoyleStoneplate","DA_Crownguard","DA_GargoyleStoneplate"]},
     {"unit":"da_ziggs19","position":27,"star":2,"items":[]},
     {"unit":"da_ashe19","position":21,"star":3,"items":["DA_Deathblade","DA_LastWhisper","DA_InfinityEdge"]},
@@ -234,7 +234,7 @@ window.PLAYBOOK.extra.push(
     {"unit":"da_yone19","position":24,"star":2,"items":[]},
     {"unit":"da_smeech19","position":23,"star":2,"items":[]},
     {"unit":"da_illaoi19","position":3,"star":2,"items":[]},
-    {"unit":"da_galio19","position":4,"star":2,"items":[]},
+    {"unit":"da_galio19","position":4,"star":2,"items":[]}
   ]},
 );
 
@@ -250,4 +250,37 @@ academy-true-damage-cashout~Yasuo · Akali True Damage nổ hũ~AD~Yasuo|Akali T
 academy-kayn-katarina~Kayn · Katarina reroll~Hỗn hợp~Kayn|Katarina|Sett~Có nhiều bản Kayn, Katarina hoặc Sett đầu trận. Có đồ đánh gần và hồi phục.~Chơi Kayn, Katarina, Sett và Elise. Giữ vàng mua bản sao và lên bàn bằng quân 2★.~Có thể roll bớt ở cấp 4 vòng 3-1 khi nhiều đôi. Sau đó roll ở cấp 5 để tìm Kayn, Katarina và Sett 3★.~Khi đã xong chủ lực, lên cấp bổ sung Camille, Nasus, Briar và K’Sante theo các ô còn thiếu.~Nếu Elise lên 3★ trước, có thể dùng Elise cầm đồ tank. Đưa hai đấu sĩ lệch cánh khi đối thủ có sát thương diện rộng.~punch-line-sett|emo-slayers|heartsteel-flex
 academy-karthus-juggernaut~Karthus · Annie Dũng Sĩ~AP~Karthus|Annie|Seraphine~Có nhiều Karthus và Annie, đồ AP và chống chịu. Nhánh chính dùng Seraphine.~Roll 4 lần trước chợ 2-4 để mở Seraphine. Có thể dùng Zoe cầm đồ đến khi Karthus 2★.~Cấp 6 vòng 3-2 bày Karthus, Annie, Seraphine, Gragas, Olaf và Taric. Roll Karthus và Annie 2★ rồi dùng vàng dư tìm bản 3★. Giữ Seraphine nếu ra đều.~Cấp 7 thêm Yorick để mở Zac. Cấp 8 thêm Zac và thay Taric bằng Braum khi có Braum 2★, hoặc giữ Taric nếu sắp lên 3★. Cấp 9 thêm Graves nếu đang dùng Taric để bật 3 Beach Pop.~Karthus ưu tiên Shojin, Găng Bảo Thạch và Diệt Khổng Lồ. Annie chống chịu. Seraphine dùng Trượng Hư Vô và Quỷ Thư, có thể cầm Đá Hắc Hóa. Lỡ hạn Seraphine thì chuyển sang nhánh Zoe.~good-collab-karthus|axe-crescendo-olaf|malzahar-reroll-3
 academy-xayah-flex~Xayah · Ngộ Không Jazz~Hỗn hợp~Xayah|Ngộ Không|Yuumi~Có khung giữ máu tốt với đồ AD, tìm Xayah sớm để mở Ngộ Không trước khi roll lớn.~Ghép Shojin và Vô Cực Kiếm cho Samira giữ hộ. Dùng Nasus, Gnar và Jax giữ máu nếu đã có tướng lên sao.~Lên 6 ở 3-2, lên 7 ở 3-5 nếu kinh tế cho phép. Bày Xayah ngay khi mua được để đồng minh tích đủ 25.000 sát thương mở Ngộ Không.~Roll cấp 8 lấy Xayah 2★ và Ngộ Không 2★. Lên 9 thêm Kayn vào ô còn trống để kích Đồ Tể và đủ 9 hệ. Khi mua được Smeech, thay Kayn bằng Smeech để kích 3 Jazz.~Yuumi dùng đồ hiệu ứng. Nếu nhiều kiếm và đã mở Thresh, dùng Jhin thay Yuumi và Thresh thay Illaoi để bật Cổ Điển. Có thể giữ 2 Cổ Phong khi chưa mở Janna và Lee Sin.~gu-feng|cn-gu-feng-jazz|classical-jhin
+`.trim().split("\n"));
+
+// Source modifications recorded by the 19.1c changelog, checked 13/12/2026.
+for (const {id,...review} of [{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"A","updated":"2026-12-09","title":"Choreographer Ahri","url":"https://tftflow.com/composition/set19/choreographer-ahri","id":"choreographer-ahri"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-12","title":"Illbeats Draven","url":"https://tftflow.com/composition/set19/illbeats-draven","id":"illbeats-draven"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-09","title":"Malzahar Reroll","url":"https://tftflow.com/composition/set19/malzahar-reroll-3","id":"malzahar-reroll-3"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"C","updated":"2026-12-09","title":"He's Electric Kennen","url":"https://tftflow.com/composition/set19/hes-electric-kennen","id":"hes-electric-kennen"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-12","title":"Trickshot Draven","url":"https://tftflow.com/composition/set19/trickshot-draven","id":"trickshot-draven"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-10","title":"Lifeguard on Duty Renekton","url":"https://tftflow.com/composition/set19/lifeguard-on-duty-renekton","id":"lifeguard-on-duty-renekton"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-09","title":"Senna Reroll","url":"https://tftflow.com/composition/set19/senna-reroll-4","id":"academy-senna-amumu"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-10","title":"Renegade Reroll","url":"https://tftflow.com/composition/set19/renegade-reroll","id":"academy-samira-qiyana"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"A","updated":"2026-12-11","title":"Jax Seraphine Reroll","url":"https://tftflow.com/composition/set19/jax-seraphine-reroll","id":"edm-jax"},{"kind":"flow","name":"TFT Flow","patch":"19.1c","tier":"B","updated":"2026-12-12","title":"Juggernaut Ashe","url":"https://tftflow.com/composition/set19/juggernaut-ashe-2","id":"juggernaut-ashe-2"}]) {
+  (window.PLAYBOOK.tierReviews[id] ||= []).push(review);
+}
+
+// Additional distinct 19.1c frames; existing Mel/Yuumi IDs are reused.
+window.PLAYBOOK.extra.push(
+  {"id":"academy-classic-rock","tier":"B","family":"academy","pace":"fast8","url":"https://tftacademy.com/tierlist/comps/set-19-classic-rock","roster":[
+    {"unit":"da_varus19","position":21,"star":1,"items":[]},
+    {"unit":"da_samira19","position":23,"star":1,"items":[]},
+    {"unit":"da_jhin19","position":27,"star":1,"items":["DA_Deathblade","DA_InfinityEdge","DA_LastWhisper"]},
+    {"unit":"da_thresh19","position":4,"star":1,"items":["DA_SpiritVisage","DA_Crownguard","DA_GargoyleStoneplate"]},
+    {"unit":"da_vayne19","position":26,"star":1,"items":["DA_GuinsoosRageblade","DA_KrakensFury","DA_KrakensFury"]},
+    {"unit":"da_pyke19","position":24,"star":1,"items":[]},
+    {"unit":"da_vladimir19","position":18,"star":1,"items":["DA_VoidStaff","DA_Morellonomicon","DA_AdaptiveHelm"]},
+    {"unit":"da_swain19","position":16,"star":1,"items":[]}
+  ]},
+  {"id":"academy-kayle-juggernauts","tier":"B","family":"academy","pace":"fast8","url":"https://tftacademy.com/tierlist/comps/set-19-ap-juggs-kayle","roster":[{"unit":"da_jax19","position":20,"star":2,"items":[]},{"unit":"da_braum19","position":2,"star":2,"items":[]},{"unit":"da_yorick19","position":0,"star":2,"items":[]},{"unit":"da_kayle19","position":27,"star":2,"items":["DA_GuinsoosRageblade","DA_HextechGunblade","DA_ArchangelsStaff"]},{"unit":"da_zac19","position":5,"star":2,"items":["DA_SunfireCape","DA_IonicSpark","DA_ProtectorsVow"]},{"unit":"da_vi19","position":4,"star":2,"items":["DA_ThiefsGloves"]},{"unit":"da_annie19","position":1,"star":2,"items":[]},{"unit":"da_olaf19","position":3,"star":2,"items":[]}]}
+);
+for (const [id,slug,title,tier,updated] of [
+  ["academy-classic-rock","set-19-classic-rock","Classic Rock","B","2026-12-10T21:06:29.576Z"],
+  ["academy-kayle-juggernauts","set-19-ap-juggs-kayle","AP Juggs (Kayle)","B","2026-12-10T21:06:46.069Z"],
+  ["cn-mel-arcanist","set-19-r-and-b-arcanist","R&B Arcanist","B","2026-12-10T21:06:18.360Z"],
+  ["juggernatu-is-back","set-19-ap-juggs-yuumi","AP Juggs (Yuumi)","B","2026-12-10T21:06:18.455Z"],
+  ["not-solo-evelynn","set-19-kda-eve-kaisa","K/DA Kai'Sa","B","2026-12-10T21:06:41.466Z"]
+]) {
+  (window.PLAYBOOK.tierReviews[id] ||= []).push({kind:"academy",name:"TFT Academy",patch:"19.1c",title,tier,updated,url:"https://tftacademy.com/tierlist/comps/"+slug});
+}
+window.PLAYBOOK.guides.push(...`
+academy-classic-rock~Jhin · Vayne Cổ Điển Rock~AD~Jhin|Vayne|Thresh~Có hai bộ AD cho Jhin và Vayne, cùng tank Cổ Điển đã nâng. Không cần Ấn để dùng bàn mẫu.~Samira giữ đồ Jhin. Dùng Nasus và Renata giữ máu, tích quân Cổ Điển để mở Thresh.~Cấp 7 mở Vayne bằng các tướng Xạ Thuật Sư hoặc Dũng Sĩ khác nhau. Tích tiền kết thúc một giao tranh với 85 vàng để mở Pyke rồi mới roll lớn.~Cấp 8 dùng Varus, Samira, Jhin, Thresh, Vayne, Pyke, Vladimir và Swain. Ưu tiên Jhin, Vayne và Thresh 2★. Bàn bật 4 Cổ Điển, 4 Rock, 2 Xạ Thuật Sư và 2 Encore.~Thresh đứng đón đòn, Swain ở hàng hai. Tách Jhin và Vayne sang hai cánh khi gặp sát thương diện rộng. Chưa mở Pyke thì dùng một tank 2★, chấp nhận chưa đủ Rock.~classical-jhin|academy-vayne-graves|rock
+academy-kayle-juggernauts~Kayle · 6 Dũng Sĩ~AP~Kayle|Zac|Vi~Có Cuồng Đao và đồ AP, mở Kayle/Zac đúng nhịp. Dàn Dũng Sĩ đã lên sao để kéo dài giao tranh.~Dùng Annie, Olaf và quân Pentakill hoặc Beach Pop đã nâng. Ziggs hay Zoe giữ đồ AP, tank 2★ cầm đồ Zac.~Cấp 7 bày bốn quân Pentakill hoặc Tốc Kích khác nhau mở Kayle; bày năm quân Beach Pop hoặc Dũng Sĩ khác nhau mở Zac. Giữ Dũng Sĩ đã nâng để thay dần khi tìm được các quân đắt tiền.~Cấp 8 dùng Jax, Braum, Yorick, Kayle, Zac, Vi, Annie và Olaf. Roll Kayle cùng Zac 2★ và hoàn thiện 6 Dũng Sĩ. Cấp 9 thêm Zeri theo nguồn để có 3 Tốc Kích, hoặc Vladimir nếu cần thêm Pháp Sư.~Kayle cầm Cuồng Đao, Kiếm Súng và Quyền Trượng Thiên Thần; Zac dùng đồ giảm hồi máu, giảm kháng phép và Lời Thề. Vi nhận đồ AD dư. Vi là tướng 5 vàng: chưa tìm được thì dùng tank 2★ tạm, chấp nhận chưa đủ 6 Dũng Sĩ.~jazz-kayle|pentakill|juggernatu-is-back
 `.trim().split("\n"));

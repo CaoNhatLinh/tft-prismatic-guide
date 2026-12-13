@@ -18,11 +18,19 @@ Trong trang đội hình, chọn **Chỉnh bàn** để thử vị trí, tướn
 
 ## Mốc bàn giao
 
+**Live 19.1c · Đối chiếu 13/12/2026.** Rà 32 trang bài TFT Flow, 54 hướng dẫn công khai TFT Academy và bảng meta TFT Flex. Academy và TFT Flex đều đã chuyển tier sang 19.1c. Giữ thời gian sửa của từng bài; ngày tải trang không dùng để nâng độ ưu tiên nguồn. Jax–Seraphine hiện chọn **S từ TFT Flex**, sửa 11:56 ngày 12/12 giờ Việt Nam. Ashe–Lulu reroll chọn **A từ TFT Academy**, sửa 08:05 ngày 12/12. Neeko K/DA xuống B. Các tier dành cho khung khác, như Kennen True Damage hoặc Qiyana cầm Ấn K/DA, vẫn được ghi riêng. [TFT Flex Jax](https://tftflex.com/vi/meta/set-19/jax-reroll) · [TFT Academy Ashe–Lulu](https://tftacademy.com/tierlist/comps/set-19-ashe-lulu) · [Nhật ký TFT Flow](https://tftflow.com/change-log/set19)
+
+Thêm **Jhin–Vayne Cổ Điển Rock** và **Kayle 6 Dũng Sĩ**, cả hai tier B theo Academy. Bàn đầu có 4 Cổ Điển, 4 Rock, 2 Encore và 2 Xạ Thuật Sư; bàn sau có 6 Dũng Sĩ, 3 Pentakill, 2 EDM và 2 Tốc Kích. Làm mới Mel R&B Pháp Sư và Yuumi Dũng Sĩ trên ID cũ. Danh mục có **42 nhóm, 86 bàn/biến thể**, không thêm bản sao của bài cũ. MF–Zeri chỉ có tiêu đề, chưa có roster công khai nên chưa nhập. Bàn Beach Spark có lời hướng dẫn 7 Beach Pop nhưng roster công khai chỉ đủ 5, cũng chưa nhập để tránh ghi sai mốc. [Classic Rock](https://tftacademy.com/tierlist/comps/set-19-classic-rock) · [AP Juggs Kayle](https://tftacademy.com/tierlist/comps/set-19-ap-juggs-kayle) · [Mel R&B](https://tftacademy.com/tierlist/comps/set-19-r-and-b-arcanist)
+
+Làm mới **177 điều kiện mạnh**, 32 hồ sơ trang bị và 36 công thức ghép đồ. Kai’Sa có bộ Rìu Đại Mãng Xà + Cuồng Đao + Thịnh Nộ Thủy Quái; Ashe ưu tiên bộ Rìu + Cung Xanh + Vô Cực khi có tạo tác. Thêm hướng dẫn Ấn Vệ Sĩ cho Seraphine ở cấp 6, chuyển Ấn khi đã đủ sáu quân gốc và có món thứ ba. DataTFT Explorer và trang đồ đã có bộ lọc 19.1c nhưng lỗi tải dữ liệu trong lần kiểm tra này; giữ nguyên thống kê **19.1b · Ngọc Lục Bảo+**, tier lõi **19.1**, và ngày mẫu cũ. Nguồn Trung Quốc TFT Analytics vẫn gộp nhãn 19.1 nên dùng đối chiếu, không ghi đè tier 19.1c.
+
+Các mốc dưới đây ghi nhận những lần đối chiếu trước:
+
 **Mordekaiser được đối chiếu riêng ngày 11/12/2026.** Mục `pentakill` hiện có hai bàn cấp 8, thường và có Ấn Pentakill, cùng quân thêm ở cấp 9. Mordekaiser là chủ lực cận chiến, Kayle nhận đồ phép đánh xa và Yorick chống chịu. Hướng dẫn ghi cách mở Kayle, tổng 9 sao Pentakill để mở Mordekaiser, tướng giữ đồ và bộ Đại Bác Liên Thanh. Bàn 8 có Ấn theo TFT Academy sửa lúc 04:06 ngày 11/12 giờ Việt Nam, còn mang nhãn 19.1b và tier B. Bàn thường dựa trên TFT Flow 19.1c, tier C và lên A khi có Ấn theo bảng điều kiện của nguồn. [Bàn Pentakill TFT Flow](https://tftflow.com/composition/set19/pentakill) · [PentaKayle TFT Academy](https://tftacademy.com/tierlist/comps/set-19-pentakayle) · [Mordekaiser và điều kiện mở](https://tftflow.com/champions/set19/mordekaiser)
 
 **Live 19.1c · Đối chiếu 10/12/2026.** Nhật ký TFT Flow ngày 09/12 cập nhật Kennen lõi Anh Chàng Sấm Sét từ B xuống C, đổi bàn Kennen và Renekton, đổi đồ Garen, cùng điều kiện mạnh của Senna và Malzahar. Hướng dẫn TFT Academy vẫn mang nhãn 19.1b. Bài Xayah–Ngộ Không Jazz nằm trong Bàn Flex của Cổ Phong. [Bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/) · [Nhật ký TFT Flow](https://tftflow.com/change-log/set19) · [TFT Academy](https://tftacademy.com/tierlist/comps/19)
 
-TFT Flex có hướng dẫn 19.1c và 34 đối chiếu dẫn tới trang bài. Lúc kiểm tra, nguồn còn hiển thị tier 19.1. DataTFT đã có bộ lọc 19.1c nhưng báo lỗi tải, nên mẫu trang bị và đội hình trong cẩm nang vẫn là **19.1b · Ngọc Lục Bảo+** và tier lõi vẫn mang nhãn **19.1**. [TFT Flex](https://tftflex.com/vi/meta) · [DataTFT Explorer](https://www.datatft.com/explorer)
+Tại lần kiểm tra 10/12, TFT Flex có hướng dẫn 19.1c và 34 đối chiếu dẫn tới trang bài, nhưng nguồn còn hiển thị tier 19.1. DataTFT đã có bộ lọc 19.1c nhưng báo lỗi tải, nên mẫu trang bị và đội hình vẫn là **19.1b · Ngọc Lục Bảo+**, tier lõi **19.1**. [TFT Flex](https://tftflex.com/vi/meta) · [DataTFT Explorer](https://www.datatft.com/explorer)
 
 Thêm bàn **Ashe–Lulu 4 Dũng Sĩ** dùng Yorick, cùng nhóm với bàn 5 Beach Pop. OP.GG 19.1c xếp S theo hạng trung bình. Mẫu lúc 14:14 ngày 10/12 ghi hạng 4,14, Top 4 58,63% qua 15.414 ván Bạch Kim trở lên của nhóm Ashe Dũng Sĩ. Tier S cho khung K/DA có Akali được lưu riêng theo đúng biến thể. [OP.GG](https://op.gg/tft/meta-trends/comps?deckId=c24e8c1a24b4d60060ebe6b568c87c3a&region=global&runId=20261210T051046Z&tier=PLATINUM%2B&version=set19-v44&window=72) · [Mobalytics](https://mobalytics.gg/tft/guides/best-tft-comps)
 
@@ -322,6 +330,8 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `wukong-co-phong-lv8` | Xayah – Ngộ Không · Cổ Phong cấp 8 | [TFT Flow](https://tftflow.com/composition/set19/gu-feng) |
 | `rakan-bien-dao` | Rakan – Ahri · Biên Đạo | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
 | `baron-phi-thuong` | Baron Nashor · Phi Thường | [TFT Flow](https://tftflow.com/champions/set19/baron-nashor) |
+| `academy-classic-rock` | Jhin · Vayne Cổ Điển Rock | [TFT Academy 19.1c](https://tftacademy.com/tierlist/comps/set-19-classic-rock) |
+| `academy-kayle-juggernauts` | Kayle · 6 Dũng Sĩ | [TFT Academy 19.1c](https://tftacademy.com/tierlist/comps/set-19-ap-juggs-kayle) |
 
 <!-- END TFT COMP SOURCES -->
 

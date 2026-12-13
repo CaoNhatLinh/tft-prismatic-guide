@@ -346,8 +346,9 @@ const compLoadoutSources = {
       },
       "da_kaisa19": {
         board: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_redbuff","da_krakensfury","da_giantslayer","da_deathblade"]],
+        bis: [["da_artifact_titanichydra"],["da_guinsoosrageblade"],["da_krakensfury"]],
         alt1: [["da_guinsoosrageblade"],["da_krakensfury"],["da_krakensfury","da_giantslayer","da_deathblade"]],
-        alt2: [["da_artifact_gamblersblade"],["da_guinsoosrageblade","da_krakensfury"],["da_deathblade","da_krakensfury"]],
+        alt2: [["da_artifact_gamblersblade"],["da_guinsoosrageblade","da_krakensfury"],["da_krakensfury","da_deathblade"]],
       },
     }
   },
@@ -589,9 +590,10 @@ const compLoadoutSources = {
         alt2: [["da_infinityedge"],["da_deathblade"],["da_bluebuff","da_spearofshojin"]],
       },
       "da_kaisa19": {
+        bis: [["da_artifact_titanichydra"],["da_guinsoosrageblade"],["da_krakensfury"]],
         alt1: [["da_guinsoosrageblade"],["da_krakensfury"],["da_krakensfury","da_giantslayer","da_deathblade"]],
         board: [["da_guinsoosrageblade"],["da_lastwhisper"],["da_redbuff","da_krakensfury","da_giantslayer","da_deathblade"]],
-        alt2: [["da_artifact_gamblersblade"],["da_guinsoosrageblade","da_krakensfury"],["da_deathblade","da_krakensfury"]],
+        alt2: [["da_artifact_gamblersblade"],["da_guinsoosrageblade","da_krakensfury"],["da_krakensfury","da_deathblade"]],
       },
       "da_braum19": {
         board: [["da_crownguard"],["da_gargoylestoneplate"],["da_warmogsarmor","da_spiritvisage","da_steadfastheart","da_protectorsvow"]],
@@ -623,11 +625,11 @@ const compLoadoutSources = {
         alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
       },
       "da_ashe19": {
-        bis: [["da_artifact_goldcollector"],["da_lastwhisper"],["da_infinityedge"]],
+        bis: [["da_artifact_titanichydra"],["da_lastwhisper"],["da_infinityedge"]],
         alt1: [["da_krakensfury"],["da_lastwhisper"],["da_redbuff","da_infinityedge"]],
         board: [["da_lastwhisper"],["da_infinityedge"],["da_deathblade","da_krakensfury","da_giantslayer","da_strikersflail"]],
-        alt2: [["da_artifact_witsend"],["da_lastwhisper"],["da_infinityedge"]],
-        alt3: [["da_artifact_titanichydra"],["da_lastwhisper"],["da_infinityedge"]],
+        alt2: [["da_artifact_goldcollector"],["da_lastwhisper"],["da_infinityedge"]],
+        alt3: [["da_artifact_witsend"],["da_lastwhisper"],["da_infinityedge"]],
       },
     }
   },
@@ -788,10 +790,10 @@ const compLoadoutSources = {
     units: {
       "da_ashe19": {
         board: [["da_lastwhisper"],["da_infinityedge"],["da_deathblade","da_krakensfury","da_giantslayer","da_strikersflail"]],
-        bis: [["da_artifact_goldcollector"],["da_lastwhisper"],["da_infinityedge"]],
+        bis: [["da_artifact_titanichydra"],["da_lastwhisper"],["da_infinityedge"]],
         alt1: [["da_krakensfury"],["da_lastwhisper"],["da_redbuff","da_infinityedge"]],
-        alt2: [["da_artifact_witsend"],["da_lastwhisper"],["da_infinityedge"]],
-        alt3: [["da_artifact_titanichydra"],["da_lastwhisper"],["da_infinityedge"]],
+        alt2: [["da_artifact_goldcollector"],["da_lastwhisper"],["da_infinityedge"]],
+        alt3: [["da_artifact_witsend"],["da_lastwhisper"],["da_infinityedge"]],
       },
       "da_lulu19": {
         board: [["da_archangelsstaff","da_rabadonsdeathcap"],["da_spearofshojin"],["da_bluebuff","da_adaptivehelm"]],
