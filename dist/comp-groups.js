@@ -8,7 +8,9 @@ const compGroups = {
   "ionic-jazz": [["ionic-spark","Gwen Ionic Spark"],["jazz-3-an","Jazz có 3 ấn"]],
   "hyperpop-reroll": [["cn-hyper-singer","4 Hát Chính"],["hyperpop-fast-10","Teemo Fast 10"]],
   "gu-feng": [["wukong-co-phong-lv8","Ngộ Không cấp 8"],["academy-xayah-flex","Xayah và Yuumi"],["cn-gu-feng-jazz","Jazz Cổ Điển"]],
-  "k-da-reroll": [["dancin-n-prancin-lillia","Lõi Lillia"],["not-solo-evelynn","Evelynn và Kai’Sa"],["evelynn-kaisa-bodyguard","Evelynn 4 Vệ Sĩ"]],
+  // Shared traits alone do not make the same strategy: Neeko, Lillia hero,
+  // and Evelynn/Kai'Sa have different primary carries and reroll plans.
+  "not-solo-evelynn": [["evelynn-kaisa-bodyguard","Evelynn 4 Vệ Sĩ"]],
   "malzahar-reroll-3": [["full-tanky-malzahar","Dàn Dũng Sĩ"],["baron-phi-thuong","Baron"]],
   "renata-bodyguards": [["edm-jax","Seraphine EDM"],["jax-bard-swiftstriker","Bard Tốc Kích"]],
   "senna-reroll-4": [["academy-senna-amumu","Amumu 5 True Damage"]],
