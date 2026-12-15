@@ -46,13 +46,17 @@ function tierPreviewGear(comp) {
       tierPreviewItem(record,30) + '</li>').join("") + '</ol>' : "");
 }
 
-function tierPreviewAugments(comp) {
+function compAugmentRecords(comp) {
   const linked = window.TFT_FLOW_CONDITIONS.rows.filter(row => row.category === "augment" && row.teams[comp.id])
     .sort((a,b) => flowConditionRanks.indexOf(a.teams[comp.id][0]) - flowConditionRanks.indexOf(b.teams[comp.id][0]))
     .map(row => referenceById.get(row.id));
   const required = comp.requiredAugment && referenceEntry("augment",comp.requiredAugment);
-  const curated = comp.conditions.map(tag => referenceItem(tag.name));
-  const icons = [...new Set([required,...linked,...curated].filter(record => record?.kind === "augment"))].slice(0,8);
+  const curated = comp.conditions.map(tag => referenceEntry(tag.kind,tag.name) || referenceItem(tag.name));
+  return [...new Map([required,...linked,...curated].filter(record => record?.kind === "augment").map(record => [record.id,record])).values()];
+}
+
+function tierPreviewAugments(comp) {
+  const icons = compAugmentRecords(comp).slice(0,8);
   const setup = window.COMP_NOTES[comp.id]?.setup || [];
   const order = setup.length ? '<ol class="preview-augment-order" aria-label="Thứ tự chọn lõi">' +
     setup.map(tag => '<li data-setup="' + esc(tag) + '">' + esc(setupNames[tag] || tag) + '</li>').join("") + '</ol>' : "";

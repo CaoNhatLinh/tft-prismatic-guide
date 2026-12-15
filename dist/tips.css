@@ -1,76 +1,76 @@
-#tip-library .tip-library-meta { display:flex; flex-wrap:wrap; gap:7px 17px; padding:13px 2px 0; color:#b9b5cf; font-size:.74rem; }
-#tip-library .chapter-tabs a { border-radius:8px; }
-#tip-library .tip-library-tools { display:grid; grid-template-columns:minmax(15rem,1fr) minmax(10rem,.42fr) minmax(11rem,.46fr) auto; align-items:end; gap:10px; padding:14px; border:1px solid var(--guide-line); border-radius:12px; background:#1a192a; }
-#tip-library .tip-library-tools label { min-width:0; }
-#tip-library .tip-library-tools label > span { display:block; margin-bottom:6px; color:#ccc3df; font-size:.75rem; font-weight:650; }
-#tip-library .tip-library-tools .field { width:100%; min-height:41px; border-radius:8px; border-color:#5c526f; background:#121320; color:#eee8fa; }
-#tip-library .tip-library-tools button { min-height:41px; border:1px solid #79678f; border-radius:8px; padding:7px 12px; background:#30253e; color:#ede3f9; }
-#tip-library .tip-library-tools button:hover { background:#40314f; }
-#tip-library .tip-result-count { margin:13px 2px 18px; color:#b9ddea; font-size:.76rem; font-variant-numeric:tabular-nums; }
-#tip-library .tip-section-heading { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-#tip-library .tip-section-heading h3 { margin:0; }
-#tip-library .tip-section-heading h3 > span { display:inline-grid; place-items:center; min-width:26px; padding:3px 6px; margin-left:5px; border-radius:7px; background:#352947; color:#d5c6f1; font:650 .72rem/1.4 "Be Vietnam Pro",sans-serif; }
-#tip-library .tip-section-heading > a { color:#a9deee; font-size:.76rem; }
-#tip-library .tip-library-note { margin:10px 0 13px; max-width:90ch; color:#b9b3cc; font-size:.78rem; line-height:1.7; }
-#tip-library .datatft-tip-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:14px; border:0; background:none; overflow:visible; }
-#tip-library .datatft-tip { display:flex; flex-direction:column; align-items:flex-start; padding:18px; border:1px solid #423a53; border-radius:12px; background:linear-gradient(140deg,#211e30,#171824 72%); }
-#tip-library .datatft-tip:last-child:nth-child(odd) { grid-column:auto; }
-#tip-library .datatft-tip h4 { font-size:.99rem; line-height:1.6; letter-spacing:-.02em; margin-bottom:3px; }
-#tip-library .datatft-tip > p { font-size:.85rem; line-height:1.85; color:#d1c8df; }
-#tip-library .tip-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; }
-#tip-library .tip-state,#tip-library .tip-important { --tip-tone:#b5aff4; display:inline-block; padding:3px 7px; border:1px solid color-mix(in srgb,var(--tip-tone) 35%,#393347); border-radius:6px; color:var(--tip-tone); background:color-mix(in srgb,var(--tip-tone) 10%,#191824); font-size:.64rem; line-height:1.5; font-weight:650; }
-#tip-library [data-tip-status="fixed"] { --tip-tone:#9adfb9; }
-#tip-library [data-tip-status="platform"] { --tip-tone:#90c9ec; }
-#tip-library [data-tip-status="rumor"] { --tip-tone:#e4b4dd; }
-#tip-library [data-tip-status="watch"] { --tip-tone:#f1c283; }
-#tip-library [data-tip-status="historical"] { --tip-tone:#b9bccd; }
-#tip-library .tip-important { --tip-tone:#e5d58e; }
-#tip-library .tip-entities { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:8px 0; }
-#tip-library .tip-entity { display:inline-flex; gap:6px; align-items:center; min-height:30px; padding:3px 7px 3px 3px; border:1px solid #55475f; border-radius:7px; background:#2a2336; color:#dfd4eb; font-size:.66rem; line-height:1.5; }
-#tip-library a.tip-entity:hover { border-color:#b6a2d3; background:#3c3049; }
-#tip-library .tip-entity :is(img,.portrait) { width:24px; height:24px; flex:none; border-radius:4px; object-fit:cover; }
-#tip-library .tip-entity .portrait-art { width:100%; height:100%; }
-#tip-library .tip-entity-text { padding-inline:7px; }
-#tip-library .tip-trait { min-height:31px; padding:4px 7px; border-radius:7px; font-size:.66rem; }
-#tip-library .tip-trait img { width:16px; height:16px; }
-#tip-library .datatft-tip .tip-scope-note { border-left:2px solid #a18cba; padding:8px 10px; margin-top:11px; background:#392b414d; border-radius:0 6px 6px 0; color:#cfc0dc; font-size:.74rem; line-height:1.75; }
-#tip-library .tip-card-source { display:flex; align-items:center; flex-wrap:wrap; gap:6px 13px; width:100%; padding-top:13px; margin-top:auto; color:#a99bb8; font-size:.65rem; line-height:1.5; }
-#tip-library .tip-card-source a { color:#addcea; text-underline-offset:3px; }
-#tip-library .tip-card-source a:hover { text-decoration:underline; }
-#tip-library .tip-permalink { margin-left:auto; padding:3px 7px; border:1px solid #564863; border-radius:6px; }
-#tip-library .tips-empty { border:1px dashed #6a567d; border-radius:10px; }
-#tip-library .tip-library-tools[hidden] { display:none; }
-#tip-library .tip-card-header { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; margin-bottom:10px; }
-#tip-library .tip-card-header .tip-entities { margin:0; }
-#tip-library .tip-relative { flex:none; white-space:nowrap; color:#aaa6ba; font-size:.65rem; font-style:italic; }
-#tip-library .tip-relative > span { font-style:normal; margin-right:3px; }
-#tip-library .tip-compact { min-height:223px; padding:14px; transition:border-color .18s,box-shadow .18s,transform .18s; }
-#tip-library .tip-compact:hover,#tip-library .tip-compact:focus-within { border-color:#bcb1db; box-shadow:0 4px 20px #100a273b; transform:translateY(-2px); }
-#tip-library .tip-compact .tip-entities { flex-wrap:nowrap; gap:5px; }
-#tip-library .tip-compact .tip-entity { min-height:25px; padding:0; border:0; background:transparent; }
-#tip-library .tip-compact .tip-entity > span:not(.portrait-locked),#tip-library .tip-compact .trait-chip-text { display:none; }
-#tip-library .tip-compact .tip-entity-text > span { display:block !important; min-width:24px; text-align:center; color:#d3c4e7; }
-#tip-library .tip-compact .tip-trait { width:25px; height:25px; min-height:25px; padding:3px; justify-content:center; border:0; background:#373144; }
-#tip-library .tip-card-open { display:block; width:100%; color:inherit; }
-#tip-library .tip-card-open h4 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.84rem; line-height:1.55; }
-#tip-library .tip-card-open .tip-body { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
-#tip-library .tip-card-open p { margin-top:7px; font-size:.79rem; line-height:1.7; color:#c2bad1; }
-#tip-library .tip-read-hint { margin-left:auto; font-size:.61rem; color:#aaa3c0; }
-#tip-library .tip-reader { max-width:850px; margin-inline:auto; }
-#tip-library .tip-back { display:inline-block; margin:0 0 12px; padding:6px 0; color:#b7e6ef; font-size:.81rem; }
-#tip-library .tip-expanded { padding:24px; }
-#tip-library .tip-expanded h4 { margin:5px 0 9px; font-size:1.4rem; line-height:1.5; }
-#tip-library .tip-expanded .tip-body p { font-size:.95rem; color:#e0d7eb; line-height:1.9; }
-#tip-library .tip-expanded .tip-card-source { margin-top:16px; }
+:is(#tip-library,#sheet-related-tips) .tip-library-meta { display:flex; flex-wrap:wrap; gap:7px 17px; padding:13px 2px 0; color:#b9b5cf; font-size:.74rem; }
+:is(#tip-library,#sheet-related-tips) .chapter-tabs a { border-radius:8px; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools { display:grid; grid-template-columns:minmax(15rem,1fr) minmax(10rem,.42fr) minmax(11rem,.46fr) auto; align-items:end; gap:10px; padding:14px; border:1px solid var(--guide-line); border-radius:12px; background:#1a192a; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools label { min-width:0; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools label > span { display:block; margin-bottom:6px; color:#ccc3df; font-size:.75rem; font-weight:650; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools .field { width:100%; min-height:41px; border-radius:8px; border-color:#5c526f; background:#121320; color:#eee8fa; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools button { min-height:41px; border:1px solid #79678f; border-radius:8px; padding:7px 12px; background:#30253e; color:#ede3f9; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools button:hover { background:#40314f; }
+:is(#tip-library,#sheet-related-tips) .tip-result-count { margin:13px 2px 18px; color:#b9ddea; font-size:.76rem; font-variant-numeric:tabular-nums; }
+:is(#tip-library,#sheet-related-tips) .tip-section-heading { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+:is(#tip-library,#sheet-related-tips) .tip-section-heading h3 { margin:0; }
+:is(#tip-library,#sheet-related-tips) .tip-section-heading h3 > span { display:inline-grid; place-items:center; min-width:26px; padding:3px 6px; margin-left:5px; border-radius:7px; background:#352947; color:#d5c6f1; font:650 .72rem/1.4 "Be Vietnam Pro",sans-serif; }
+:is(#tip-library,#sheet-related-tips) .tip-section-heading > a { color:#a9deee; font-size:.76rem; }
+:is(#tip-library,#sheet-related-tips) .tip-library-note { margin:10px 0 13px; max-width:90ch; color:#b9b3cc; font-size:.78rem; line-height:1.7; }
+:is(#tip-library,#sheet-related-tips) .datatft-tip-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:14px; border:0; background:none; overflow:visible; }
+:is(#tip-library,#sheet-related-tips) .datatft-tip { display:flex; flex-direction:column; align-items:flex-start; padding:18px; border:1px solid #423a53; border-radius:12px; background:linear-gradient(140deg,#211e30,#171824 72%); }
+:is(#tip-library,#sheet-related-tips) .datatft-tip:last-child:nth-child(odd) { grid-column:auto; }
+:is(#tip-library,#sheet-related-tips) .datatft-tip h4 { font-size:.99rem; line-height:1.6; letter-spacing:-.02em; margin-bottom:3px; }
+:is(#tip-library,#sheet-related-tips) .datatft-tip > p { font-size:.85rem; line-height:1.85; color:#d1c8df; }
+:is(#tip-library,#sheet-related-tips) .tip-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; }
+:is(#tip-library,#sheet-related-tips) .tip-state,:is(#tip-library,#sheet-related-tips) .tip-important { --tip-tone:#b5aff4; display:inline-block; padding:3px 7px; border:1px solid color-mix(in srgb,var(--tip-tone) 35%,#393347); border-radius:6px; color:var(--tip-tone); background:color-mix(in srgb,var(--tip-tone) 10%,#191824); font-size:.64rem; line-height:1.5; font-weight:650; }
+:is(#tip-library,#sheet-related-tips) [data-tip-status="fixed"] { --tip-tone:#9adfb9; }
+:is(#tip-library,#sheet-related-tips) [data-tip-status="platform"] { --tip-tone:#90c9ec; }
+:is(#tip-library,#sheet-related-tips) [data-tip-status="rumor"] { --tip-tone:#e4b4dd; }
+:is(#tip-library,#sheet-related-tips) [data-tip-status="watch"] { --tip-tone:#f1c283; }
+:is(#tip-library,#sheet-related-tips) [data-tip-status="historical"] { --tip-tone:#b9bccd; }
+:is(#tip-library,#sheet-related-tips) .tip-important { --tip-tone:#e5d58e; }
+:is(#tip-library,#sheet-related-tips) .tip-entities { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:8px 0; }
+:is(#tip-library,#sheet-related-tips) .tip-entity { display:inline-flex; gap:6px; align-items:center; min-height:30px; padding:3px 7px 3px 3px; border:1px solid #55475f; border-radius:7px; background:#2a2336; color:#dfd4eb; font-size:.66rem; line-height:1.5; }
+:is(#tip-library,#sheet-related-tips) a.tip-entity:hover { border-color:#b6a2d3; background:#3c3049; }
+:is(#tip-library,#sheet-related-tips) .tip-entity :is(img,.portrait) { width:24px; height:24px; flex:none; border-radius:4px; object-fit:cover; }
+:is(#tip-library,#sheet-related-tips) .tip-entity .portrait-art { width:100%; height:100%; }
+:is(#tip-library,#sheet-related-tips) .tip-entity-text { padding-inline:7px; }
+:is(#tip-library,#sheet-related-tips) .tip-trait { min-height:31px; padding:4px 7px; border-radius:7px; font-size:.66rem; }
+:is(#tip-library,#sheet-related-tips) .tip-trait img { width:16px; height:16px; }
+:is(#tip-library,#sheet-related-tips) .datatft-tip .tip-scope-note { border-left:2px solid #a18cba; padding:8px 10px; margin-top:11px; background:#392b414d; border-radius:0 6px 6px 0; color:#cfc0dc; font-size:.74rem; line-height:1.75; }
+:is(#tip-library,#sheet-related-tips) .tip-card-source { display:flex; align-items:center; flex-wrap:wrap; gap:6px 13px; width:100%; padding-top:13px; margin-top:auto; color:#a99bb8; font-size:.65rem; line-height:1.5; }
+:is(#tip-library,#sheet-related-tips) .tip-card-source a { color:#addcea; text-underline-offset:3px; }
+:is(#tip-library,#sheet-related-tips) .tip-card-source a:hover { text-decoration:underline; }
+:is(#tip-library,#sheet-related-tips) .tip-permalink { margin-left:auto; padding:3px 7px; border:1px solid #564863; border-radius:6px; }
+:is(#tip-library,#sheet-related-tips) .tips-empty { border:1px dashed #6a567d; border-radius:10px; }
+:is(#tip-library,#sheet-related-tips) .tip-library-tools[hidden] { display:none; }
+:is(#tip-library,#sheet-related-tips) .tip-card-header { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; margin-bottom:10px; }
+:is(#tip-library,#sheet-related-tips) .tip-card-header .tip-entities { margin:0; }
+:is(#tip-library,#sheet-related-tips) .tip-relative { flex:none; white-space:nowrap; color:#aaa6ba; font-size:.65rem; font-style:italic; }
+:is(#tip-library,#sheet-related-tips) .tip-relative > span { font-style:normal; margin-right:3px; }
+:is(#tip-library,#sheet-related-tips) .tip-compact { min-height:223px; padding:14px; transition:border-color .18s,box-shadow .18s,transform .18s; }
+:is(#tip-library,#sheet-related-tips) .tip-compact:hover,:is(#tip-library,#sheet-related-tips) .tip-compact:focus-within { border-color:#bcb1db; box-shadow:0 4px 20px #100a273b; transform:translateY(-2px); }
+:is(#tip-library,#sheet-related-tips) .tip-compact .tip-entities { flex-wrap:nowrap; gap:5px; }
+:is(#tip-library,#sheet-related-tips) .tip-compact .tip-entity { min-height:25px; padding:0; border:0; background:transparent; }
+:is(#tip-library,#sheet-related-tips) .tip-compact .tip-entity > span:not(.portrait-locked),:is(#tip-library,#sheet-related-tips) .tip-compact .trait-chip-text { display:none; }
+:is(#tip-library,#sheet-related-tips) .tip-compact .tip-entity-text > span { display:block !important; min-width:24px; text-align:center; color:#d3c4e7; }
+:is(#tip-library,#sheet-related-tips) .tip-compact .tip-trait { width:25px; height:25px; min-height:25px; padding:3px; justify-content:center; border:0; background:#373144; }
+:is(#tip-library,#sheet-related-tips) .tip-card-open { display:block; width:100%; color:inherit; }
+:is(#tip-library,#sheet-related-tips) .tip-card-open h4 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.84rem; line-height:1.55; }
+:is(#tip-library,#sheet-related-tips) .tip-card-open .tip-body { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+:is(#tip-library,#sheet-related-tips) .tip-card-open p { margin-top:7px; font-size:.79rem; line-height:1.7; color:#c2bad1; }
+:is(#tip-library,#sheet-related-tips) .tip-read-hint { margin-left:auto; font-size:.61rem; color:#aaa3c0; }
+:is(#tip-library,#sheet-related-tips) .tip-reader { max-width:850px; margin-inline:auto; }
+:is(#tip-library,#sheet-related-tips) .tip-back { display:inline-block; margin:0 0 12px; padding:6px 0; color:#b7e6ef; font-size:.81rem; }
+:is(#tip-library,#sheet-related-tips) .tip-expanded { padding:24px; }
+:is(#tip-library,#sheet-related-tips) .tip-expanded h4 { margin:5px 0 9px; font-size:1.4rem; line-height:1.5; }
+:is(#tip-library,#sheet-related-tips) .tip-expanded .tip-body p { font-size:.95rem; color:#e0d7eb; line-height:1.9; }
+:is(#tip-library,#sheet-related-tips) .tip-expanded .tip-card-source { margin-top:16px; }
 @media (max-width:900px) {
-  #tip-library .datatft-tip-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #tip-library .tip-library-tools { grid-template-columns:1fr 1fr auto; }
-  #tip-library .tip-search { grid-column:1/-1; }
+  :is(#tip-library,#sheet-related-tips) .datatft-tip-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  :is(#tip-library,#sheet-related-tips) .tip-library-tools { grid-template-columns:1fr 1fr auto; }
+  :is(#tip-library,#sheet-related-tips) .tip-search { grid-column:1/-1; }
 }
 @media (max-width:620px) {
-  #tip-library .datatft-tip-grid { grid-template-columns:1fr; }
-  #tip-library .tip-library-tools { grid-template-columns:1fr 1fr; }
-  #tip-library .tip-library-tools button { grid-column:1/-1; }
-  #tip-library .datatft-tip { padding:15px; }
-  #tip-library .tip-library-meta { font-size:.67rem; gap:6px 11px; }
+  :is(#tip-library,#sheet-related-tips) .datatft-tip-grid { grid-template-columns:1fr; }
+  :is(#tip-library,#sheet-related-tips) .tip-library-tools { grid-template-columns:1fr 1fr; }
+  :is(#tip-library,#sheet-related-tips) .tip-library-tools button { grid-column:1/-1; }
+  :is(#tip-library,#sheet-related-tips) .datatft-tip { padding:15px; }
+  :is(#tip-library,#sheet-related-tips) .tip-library-meta { font-size:.67rem; gap:6px 11px; }
 }

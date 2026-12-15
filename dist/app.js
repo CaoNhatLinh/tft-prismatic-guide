@@ -565,7 +565,7 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
     unlocks.map(id => unlockRow(id,comp.unlockNotes?.[id])).join("") + '</div></section>' : '';
   const nav = '<nav class="sheet-index" aria-label="Trong đội hình này">' +
-    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-editor","Chỉnh bàn"],["sheet-sources","Nguồn"]].map(([target,label],index) =>
+    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-related-tips","Mẹo liên quan"],["sheet-editor","Chỉnh bàn"],["sheet-sources","Nguồn"]].map(([target,label],index) =>
       '<button type="button" data-sheet-jump="' + target + '"' + (index === 0 ? ' aria-current="location"' : '') + '>' + label + '</button>').join("") +
     (showSmeech ? '<button type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '</nav>';
   getView().innerHTML = '<article class="comp-page" id="comp-detail" aria-labelledby="detail-title"><div id="detail-body">' +
@@ -579,6 +579,7 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
     '<button type="button" data-copy-link="' + id + '"' + boardAttribute + '>Sao chép liên kết</button><span id="copy-status" role="status"></span></div>' +
     '<div class="sheet-preparation">' + tierPreviewOpener(comp) + tierPreviewGear(comp) + '</div>' +
     '<div id="sheet-advice" tabindex="-1">' + notesPanels(comp) + positioningPanel(comp) + compVariations(comp) + '</div>' +
+    compRelatedTipsMarkup(comp) +
     smeech + unlockPanel + '</div><aside class="sheet-sidebar" aria-label="Trang bị và cách chọn bài">' +
     '<div id="sheet-build" tabindex="-1">' + detailLoadout(comp) + '</div>' +
     '<div class="sheet-support-grid">' + tierPreviewFlex(comp,compBranchOptions(comp.id)) + tierPreviewAlternates(comp,exampleEmblem(id)) + '</div>' +

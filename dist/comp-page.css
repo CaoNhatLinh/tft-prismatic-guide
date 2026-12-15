@@ -34,7 +34,7 @@ body:has(.comp-page)::before { background: radial-gradient(ellipse at 85% 8%,#29
 #comp-detail .sheet-index { gap:5px; padding:13px 0; margin:0 0 17px; border-bottom:1px solid var(--sheet-line); }
 #comp-detail .sheet-index button { min-height:38px; padding:8px 13px; border-radius:8px; color:#c9c4dd; border:1px solid transparent; font-size:.78rem; }
 #comp-detail .sheet-index button:is(:hover,[aria-current]) { border-color:#81719d; background:#2a253c; color:#f5eeff; }
-#comp-detail :is(#sheet-formation,#sheet-build,#sheet-advice,#sheet-editor,#sheet-sources,#detail-smeech) { scroll-margin-top:82px; }
+#comp-detail :is(#sheet-formation,#sheet-build,#sheet-advice,#sheet-related-tips,#sheet-editor,#sheet-sources,#detail-smeech) { scroll-margin-top:82px; }
 #comp-detail .sheet-flex-selector { padding:10px 12px; margin-bottom:16px; background:#171723; border-radius:11px; border-color:var(--sheet-line); }
 #comp-detail .sheet-flex-board { min-height:36px; padding:4px 9px 4px 5px; border-radius:8px; font-size:.72rem; }
 #comp-detail .sheet-flex-board[aria-pressed=true] { border-color:#b0e0ee; background:#353047; }
@@ -120,6 +120,20 @@ body:has(.comp-page)::before { background: radial-gradient(ellipse at 85% 8%,#29
 #comp-detail .sheet-source-tips li + li { margin-top:12px; }
 #comp-detail .sheet-source-tips p { font-size:.79rem; color:#d5cde1; }
 #comp-detail .sheet-source-tips a { display:inline-block; margin-top:5px; color:#a8ddec; font-size:.7rem; text-decoration:underline; text-underline-offset:3px; }
+#comp-detail .comp-related-tips { min-width:0; padding:17px; border:1px solid var(--sheet-line); border-radius:13px; background:var(--sheet-panel); }
+#comp-detail #sheet-related-tips .tip-section-heading h3 { font:750 1rem/1.5 "Be Vietnam Pro",sans-serif; color:#eee7fa; }
+#comp-detail #sheet-related-tips .tip-library-note { font-size:.74rem; }
+#comp-detail #sheet-related-tips .datatft-tip-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:0; }
+#comp-detail #sheet-related-tips .tip-compact { min-height:244px; }
+#comp-detail #sheet-related-tips .tip-match-reason { margin:0 0 8px; color:#aedbe8; font-size:.62rem; line-height:1.6; }
+#comp-detail #sheet-related-tips .comp-tip-filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:13px; }
+#comp-detail #sheet-related-tips .comp-tip-filters button { display:flex; align-items:center; gap:7px; min-height:34px; padding:6px 10px; border:1px solid #54465f; border-radius:8px; background:#231e31; color:#cfc4df; font-size:.71rem; }
+#comp-detail #sheet-related-tips .comp-tip-filters button[aria-pressed="true"] { background:#30374a; border-color:#addce9; color:#e6f8ff; }
+#comp-detail #sheet-related-tips .comp-tip-filters button:disabled { opacity:.45; cursor:default; }
+#comp-detail #sheet-related-tips .comp-tip-filters span { padding:1px 5px; border-radius:5px; background:#12121c66; font-size:.61rem; }
+#comp-detail #sheet-related-tips .comp-tips-more > summary { margin-top:12px; padding:8px 0; color:#b7e1ee; font-size:.74rem; }
+#comp-detail #sheet-related-tips .comp-tips-more[open] > summary { margin-bottom:8px; }
+#comp-detail #sheet-related-tips .comp-tips-empty { color:#b9afca; font-size:.78rem; line-height:1.7; }
 #comp-detail .sheet-swaps { padding:12px; }
 #comp-detail .sheet-swap { background:#211d2e; border-color:#494052; border-radius:9px; }
 #comp-detail .sheet-pivots { padding:11px; }
@@ -179,6 +193,8 @@ body:has(.comp-page)::before { background: radial-gradient(ellipse at 85% 8%,#29
   #comp-detail .sheet-roadmap ol { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (max-width:580px) {
+  #comp-detail .comp-related-tips { padding:13px; }
+  #comp-detail #sheet-related-tips .datatft-tip-grid { grid-template-columns:1fr; }
   #comp-detail.comp-page { margin-top:13px; }
   #comp-detail .sheet-breadcrumb { font-size:.68rem; }
   #comp-detail .sheet-head { padding:20px 16px; gap:15px; border-radius:12px; }

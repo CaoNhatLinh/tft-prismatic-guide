@@ -49,7 +49,7 @@ function tipRelativeDate(value) {
   return age === 0 ? "Hôm nay" : age === 1 ? "Hôm qua" : age < 7 ? age + " ngày trước" : age < 14 ? "1 tuần trước" : tipDate(value);
 }
 
-function dataTipCard(tip,expanded = false) {
+function dataTipCard(tip,expanded = false,context = "") {
   const source = window.TFT_DATATFT_TIPS.source + "#" + tip.id;
   const route = "#meo/datatft-" + tip.id;
   const entities = [...new Map(tip.entities.map(entity => [entity.key,entity])).values()];
@@ -58,7 +58,7 @@ function dataTipCard(tip,expanded = false) {
     esc(tip.sourceUpdated.slice(0,10)) + '" title="Nguồn sửa ' + tipDate(tip.sourceUpdated) + '"><span aria-hidden="true">◷</span> ' + tipRelativeDate(tip.sourceUpdated) + '</time></div>';
   const contents = '<h4 tabindex="-1">' + esc(tip.title) + '</h4><div class="tip-body">' +
     tip.body.map(text => '<p>' + tipHighlighted(text) + '</p>').join("") + '</div>';
-  return '<article class="guide-tip datatft-tip' + (expanded ? ' tip-expanded' : ' tip-compact') + '" id="tip-datatft-' + tip.id + '">' + header +
+  return '<article class="guide-tip datatft-tip' + (expanded ? ' tip-expanded' : ' tip-compact') + '" id="tip-datatft-' + tip.id + '">' + header + context +
     (expanded ? contents : '<a class="tip-card-open" href="' + route + '" aria-label="Đọc mẹo: ' + esc(tip.title) + '">' + contents + '</a>') +
     (expanded && tip.note ? '<p class="tip-scope-note">' + tipHighlighted(tip.note) + '</p>' : '') +
     '<footer class="tip-card-source"><span class="tip-state" data-tip-status="' + tip.status + '">' + tipStatuses[tip.status] + '</span>' +
@@ -66,6 +66,86 @@ function dataTipCard(tip,expanded = false) {
     (expanded ? '<a href="' + source + '" target="_blank" rel="noopener">DataTFT · ' + tipDate(tip.sourceUpdated) + ' ↗</a>' :
       '<span class="tip-read-hint" aria-hidden="true">Đọc mẹo ↗</span>') + '</footer></article>';
 }
+
+function compTipContext(comp) {
+  const context = new Map();
+  const add = (id,kind,basis,weight) => {
+    if (id && (!context.has(id) || context.get(id).weight < weight)) context.set(id,{kind,basis,weight});
+  };
+  const addRecord = (record,basis,weight) => {
+    if (record) add(record.id,record.kind === "augment" ? "augment" : "item",basis,weight);
+  };
+  for (const member of comp.roster) {
+    add(member.unit,"unit","Trên bàn",comp.carries.includes(member.unit) ? 120 : 100);
+    for (const id of member.items) addRecord(referenceForBoardItem(id) || buildRecord(id.toLowerCase()),"Trên bàn",40);
+    // Only item holders use build suggestions; unitemized supports must not pull in every role template.
+    if (member.items.length || comp.carries.includes(member.unit) || compLoadoutSources[comp.id]?.units[member.unit]) {
+      for (const row of loadoutRows(comp,member)) for (const slot of row.slots) {
+        for (const record of slot) addRecord(record,"Đồ gợi ý",15);
+      }
+    }
+  }
+  for (const name of comp.core) addRecord(referenceItem(name),"Đồ ưu tiên",30);
+  for (const build of compAlternateLoadouts(comp,exampleEmblem(comp.id))) {
+    for (const record of build.items) addRecord(record,"Alt Builds",15);
+  }
+  for (const record of compAugmentRecords(comp)) addRecord(record,"Lõi gợi ý",20);
+  for (const record of flexOptions.values()) {
+    if (record.kind === "augment" && record.matches.has(comp.id)) addRecord(record,"Lõi gợi ý",20);
+  }
+  return context;
+}
+
+function relatedCompTips(comp) {
+  const context = compTipContext(comp);
+  return (window.TFT_DATATFT_TIPS?.entries || []).flatMap(tip => {
+    const entities = [...new Map(tip.entities.map(entity => [entity.key,tipEntity(entity)])).values()];
+    const namedUnits = entities.filter(entity => entity.kind === "unit");
+    // A named champion interaction is not relevant just because another holder uses the same item.
+    if (namedUnits.length && !namedUnits.some(entity => context.has(entity.id))) return [];
+    const matches = entities.filter(entity => context.has(entity.id)).map(entity => ({...entity,...context.get(entity.id)}));
+    if (!matches.length) return [];
+    const kinds = [...new Set(matches.map(entity => entity.kind))];
+    const score = matches.reduce((sum,entity) => sum + entity.weight,0) + Number(tip.important) * 5;
+    return [{tip,matches,kinds,score}];
+  }).sort((a,b) => b.score - a.score || b.tip.sourceUpdated.localeCompare(a.tip.sourceUpdated));
+}
+
+function compRelatedTipsMarkup(comp,category = "") {
+  const related = relatedCompTips(comp);
+  const selected = category ? related.filter(row => row.kinds.includes(category)) : related;
+  const labels = {unit:"Tướng",item:"Trang bị",augment:"Lõi"};
+  const filters = [["","Tất cả"],...Object.entries(labels)].map(([key,label]) => {
+    const count = key ? related.filter(row => row.kinds.includes(key)).length : related.length;
+    return '<button type="button" data-comp-tip-filter="' + key + '" aria-pressed="' + (key === category) +
+      '"' + (count ? '' : ' disabled') + '>' + label + '<span>' + count + '</span></button>';
+  }).join("");
+  const card = ({tip,matches}) => {
+    const reasons = [...new Set(matches.map(entity => entity.basis + ': ' + entity.name))];
+    const context = '<p class="tip-match-reason">' + reasons.map(esc).join(' · ') + '</p>';
+    return dataTipCard(tip,false,context);
+  };
+  const grid = rows => '<div class="guide-tips datatft-tip-grid">' + rows.map(card).join("") + '</div>';
+  return '<section id="sheet-related-tips" class="comp-related-tips" tabindex="-1" aria-labelledby="comp-tips-title" data-comp="' +
+    esc(comp.id) + '" data-board="' + esc(comp.selectedBoard || '') + '" data-stage="' + esc(comp.selectedStage || '') +
+    '"><div class="tip-section-heading"><h3 id="comp-tips-title">Mẹo liên quan</h3><a href="#meo/datatft">Tất cả mẹo ↗</a></div>' +
+    '<p class="tip-library-note">Theo tướng trên bàn và đồ/lõi gợi ý của nhánh đang xem. Tương tác cần đúng món hoặc lõi nêu trong mẹo.</p>' +
+    '<div class="comp-tip-filters" role="group" aria-label="Lọc mẹo liên quan">' + filters + '</div>' +
+    (selected.length ? grid(selected.slice(0,4)) + (selected.length > 4 ? '<details class="comp-tips-more"><summary>Thêm ' +
+      (selected.length - 4) + ' mẹo liên quan</summary>' + grid(selected.slice(4)) + '</details>' : '') :
+      '<p class="comp-tips-empty">Chưa có mẹo đã đối chiếu khớp với nhánh này.</p>') + '</section>';
+}
+
+document.addEventListener("click",event => {
+  const button = event.target.closest('[data-comp-tip-filter]');
+  if (!button) return;
+  const section = button.closest('#sheet-related-tips');
+  const comp = compWithBoard(catalogueById[section.dataset.comp],section.dataset.board,section.dataset.stage);
+  const category = button.dataset.compTipFilter;
+  hideSheetHint();
+  section.outerHTML = compRelatedTipsMarkup(comp,category);
+  document.querySelector('[data-comp-tip-filter="' + category + '"]').focus({preventScroll:true});
+});
 
 function basicTipCard(id) {
   const [title,note] = playbook.tips[id-1];
