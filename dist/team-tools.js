@@ -25,6 +25,11 @@ const teamSearchAliases = new Map(Object.entries({
   "ngo khong":"Ngộ Không", "yas":"Yasuo", "renata":"Renata Glasc"
 }));
 const teamSearchKey = value => normalize(value).replace(/[^a-z0-9]/g,"");
+const teamCollabPool = new Set(window.TFT_COLLAB_POOL.units);
+
+function teamPickAllowed(key,id) {
+  return Boolean(units[id]) && (key !== "collab" || teamCollabPool.has(id));
+}
 
 function teamSearchUnit(text) {
   const name = text.trim();
@@ -163,7 +168,7 @@ function showTeamSuggestions(input) {
   const exact = teamSearchUnit(query);
   const key = teamSearchKey(query);
   const filterGuFeng = teamDraft.mode === "smeech" && !smeechAllowGuFeng && picker !== "banned";
-  const options = unitList.filter(id => !group.includes(id) && (!filterGuFeng || !isSmeechGuFengUnit(id))).map(id => {
+  const options = unitList.filter(id => teamPickAllowed(picker,id) && !group.includes(id) && (!filterGuFeng || !isSmeechGuFengUnit(id))).map(id => {
     const label = teamSearchKey(unitLabel(id));
     const name = teamSearchKey(units[id].name);
     const score = id === exact ? 3 : label.startsWith(key) || name.startsWith(key) ? 2 :
@@ -192,6 +197,11 @@ function addTeamPicks(input,selected) {
     return false;
   }
   const key = input.dataset.teamUnit;
+  const excluded = ids.filter(id => !teamPickAllowed(key,id));
+  if (excluded.length) {
+    teamMessage(excluded.map(unitLabel).join(", ") + " không thuộc nhóm Collab ngẫu nhiên. Sona luôn có Collab sau khi mở khóa, không cần chọn trong nhóm này.");
+    return false;
+  }
   const next = [...new Set([...teamDraft.picks[key],...ids])];
   const changed = next.length !== teamDraft.picks[key].length;
   teamDraft.picks[key] = next;

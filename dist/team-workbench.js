@@ -29,7 +29,7 @@ function teamChoiceButtons(name,options,label) {
 
 function teamRosterMarkup() {
   const exact = teamSearchUnit(teamRosterFilter.query);
-  const filtered = unitList.filter(id => (!teamRosterFilter.cost || (teamRosterFilter.cost === 5 ? units[id].cost >= 5 : units[id].cost === teamRosterFilter.cost)) &&
+  const filtered = unitList.filter(id => teamPickAllowed("collab",id) && (!teamRosterFilter.cost || (teamRosterFilter.cost === 5 ? units[id].cost >= 5 : units[id].cost === teamRosterFilter.cost)) &&
     (!teamRosterFilter.query || teamSearchKey(unitLabel(id)).includes(teamSearchKey(teamRosterFilter.query)) ||
       teamSearchKey(units[id].name).includes(teamSearchKey(teamRosterFilter.query)) || id === exact));
   return filtered.map(id => '<button type="button" class="team-roster-unit cost-' + units[id].cost + '" data-team-roster-unit="' + id +
@@ -45,6 +45,7 @@ function updateTeamPoolSummary() {
 
 function renderTeamBuilder(mode) {
   mode = Object.hasOwn(teamModes,mode) ? mode : "collab";
+  teamDraft.picks.collab = teamDraft.picks.collab.filter(id => teamPickAllowed("collab",id));
   if (mode !== "collab") return renderTeamBuilderLegacy(mode);
   if (teamDraft.mode !== mode) {
     ++teamRun; teamWorker?.terminate(); teamWorker = null;
@@ -59,7 +60,7 @@ function renderTeamBuilder(mode) {
     '<details class="team-mode-more"><summary>Chế độ khác</summary><div><a href="#ghep-doi/jazz"><b>Jazz</b><small>Giữ Jazz và nối hệ hữu ích</small></a><a href="#ghep-doi/rank"><b>Thứ Hạng Tộc Hệ</b><small>Đạt số hệ theo yêu cầu lõi</small></a></div></details></nav>' +
     '<form id="team-builder-form" class="team-form team-workbench-form" aria-label="Ghép đội Collab"><div class="team-workbench-layout"><div class="team-workbench-main">' +
     '<section class="team-setup-card team-collab-step"><div class="team-step-label"><span>01</span><div><h3>Nhóm Collab của trận</h3><p data-team-pool-summary></p></div></div>' +
-    teamPickMarkup("collab") + '<details class="team-face-picker"><summary>Chọn bằng ảnh tướng</summary><div class="team-roster-toolbar"><label><span>Tìm trong danh sách</span><input type="search" class="field" id="team-roster-search" value="' + esc(teamRosterFilter.query) + '" placeholder="Tên tướng…"></label>' +
+    teamPickMarkup("collab") + '<p class="team-field-note">Một số tướng Collab vẫn cần mở khóa. Sona luôn có Collab sau khi mở, không cần chọn ở đây.</p><details class="team-face-picker"><summary>Chọn bằng ảnh tướng</summary><div class="team-roster-toolbar"><label><span>Tìm trong danh sách</span><input type="search" class="field" id="team-roster-search" value="' + esc(teamRosterFilter.query) + '" placeholder="Tên tướng…"></label>' +
     '<div class="team-roster-costs" role="group" aria-label="Lọc giá tướng">' + [0,1,2,3,4,5].map(cost => '<button type="button" data-team-roster-cost="' + cost + '" aria-pressed="' + (teamRosterFilter.cost === cost) + '">' + (cost === 5 ? '5+' : cost || 'Tất cả') + '</button>').join("") + '</div></div><div class="team-roster-grid">' + teamRosterMarkup() + '</div></details></section>' +
     '<section class="team-setup-card"><div class="team-step-label"><span>02</span><div><h3>Bạn đang có gì?</h3><p>Có thể để trống để xem nhiều hướng chủ lực khác nhau.</p></div></div><div class="team-owned-grid">' +
     teamPickMarkup("carry") + teamPickMarkup("required") + '</div><details class="team-banned-panel"><summary>Tướng không muốn dùng</summary>' + teamPickMarkup("banned") + '</details></section>' +
@@ -172,7 +173,7 @@ document.addEventListener("click",event => {
     for (const choice of document.querySelectorAll('[data-team-roster-cost]')) choice.setAttribute('aria-pressed',String(choice === button));
     document.querySelector('.team-roster-grid').innerHTML = teamRosterMarkup();
   }
-  if (data.teamRosterUnit) {
+  if (data.teamRosterUnit && teamPickAllowed("collab",data.teamRosterUnit)) {
     invalidateTeamResults();
     const id = data.teamRosterUnit;
     teamDraft.picks.collab = teamDraft.picks.collab.includes(id) ? teamDraft.picks.collab.filter(member => member !== id) : [...teamDraft.picks.collab,id];
