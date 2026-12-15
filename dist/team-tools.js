@@ -15,8 +15,8 @@ function teamDefaults(mode) {
   return {
     level:mode === "smeech" ? 9 : 8, tankMin:2, damageMin:2, kdaStars:2,
     unlock:"any", target:7, jazz:mode === "jazz" || mode === "collab" ? 2 : 0, collabTarget:3,
-    forceTrait:"", forceLevel:0, crown:false, shield:false,
-    min3:0, min4:0, min5:0, max3:10, max4:10, max5:10
+    forceTrait:"", forceLevel:0, crown:false, shield:false, damageType:"any", resultCount:8,
+    min3:0, min4:0, min5:0, max3:10, max4:mode === "collab" ? 5 : 10, max5:mode === "collab" ? 1 : 10
   };
 }
 
@@ -56,7 +56,7 @@ function teamInteger(name,label,min,max) {
 }
 
 function teamSelect(name,label,choices) {
-  return '<label class="team-number"><span>' + label + '</span><select class="field" name="' + name + '">' +
+  return '<label class="team-number"><span>' + label + '</span><select class="field" name="' + name + '" aria-label="' + esc(label) + '">' +
     choices.map(([value,text]) => option(value,text,String(teamDraft.options[name]))).join("") + '</select></label>';
 }
 
@@ -70,7 +70,7 @@ function teamEmblemsMarkup() {
   }).join("");
 }
 
-function renderTeamBuilder(mode) {
+function renderTeamBuilderLegacy(mode) {
   mode = Object.hasOwn(teamModes,mode) ? mode : "collab";
   if (mode !== teamDraft.mode) {
     ++teamRun;
@@ -99,6 +99,7 @@ function renderTeamBuilder(mode) {
     seasonHeading("Ghép đội theo tộc hệ",description,unitId(mode === "smeech" ? "Smeech" : "Galio")) +
     '<nav class="team-mode-nav" aria-label="Chế độ ghép đội">' + nav + '</nav>' +
     '<form id="team-builder-form" aria-label="' + title + '" class="team-form">' +
+    '<input type="hidden" name="damageType" value="' + prefs.damageType + '"><input type="hidden" name="resultCount" value="' + prefs.resultCount + '">' +
     '<div class="team-picks">' + Object.keys(teamPickLabels).map(teamPickMarkup).join("") + '</div>' +
     '<div class="team-controls"><section class="team-box"><h3>Yêu cầu · ' + esc(title) + '</h3><div class="team-options">' +
     teamSelect("level",collabMode ? "Cấp đích" : "Cấp",Array.from({length:7},(_,i) => i + 4).filter(n => mode !== "smeech" || n >= 9).map(n => [n,n])) +
@@ -191,11 +192,15 @@ function addTeamPicks(input,selected) {
     return false;
   }
   const key = input.dataset.teamUnit;
-  teamDraft.picks[key] = [...new Set([...teamDraft.picks[key],...ids])];
+  const next = [...new Set([...teamDraft.picks[key],...ids])];
+  const changed = next.length !== teamDraft.picks[key].length;
+  teamDraft.picks[key] = next;
   input.value = "";
   input.closest(".team-picker").querySelector(".team-picked").innerHTML = teamPickedMarkup(key);
   closeTeamSuggestions(input);
   teamMessage("");
+  updateTeamPoolSummary();
+  if (changed) invalidateTeamResults();
   return true;
 }
 
@@ -220,7 +225,8 @@ function teamSolverInput(opts) {
     const role = window.TFT_REFERENCE.roles[id] || "";
     return {id, traits:unit.traits.filter(trait => legal.has(trait)), cost:unit.cost, locked:Boolean(unit.unlock),
       minLevel:unit.unlock?.level || (unit.name === "Rakan" ? 8 : 0), slots:unit.name === "Baron Nashor" ? 2 : 1,
-      tank:/tank/i.test(role), damage:/caster|marksman|assassin|fighter/i.test(role), metaPower:meta.get(id) || 0};
+      tank:/tank/i.test(role), damage:/caster|marksman|assassin|fighter/i.test(role),
+      damageType:/^Attack/i.test(role) ? "physical" : /^Magic/i.test(role) ? "magic" : "hybrid", metaPower:meta.get(id) || 0};
   });
   return {
     units:roster, traits:traitsList, ...teamDraft.picks, emblems:teamDraft.emblems, mode:teamDraft.mode,
@@ -229,7 +235,7 @@ function teamSolverInput(opts) {
     tankMin:Math.max(Number(collabMode),opts.tankMin), damageMin:Math.max(Number(collabMode),opts.damageMin), unlock:opts.unlock,
     costs:[[opts.min3,opts.max3],[opts.min4,opts.max4],[opts.min5,opts.max5]],
     target:teamDraft.mode === "smeech" ? 9 : teamDraft.mode === "rank" ? opts.target : 0,
-    jazz:teamDraft.mode === "jazz" ? opts.jazz || 2 : opts.jazz, collabTarget:opts.collabTarget,
+    jazz:teamDraft.mode === "jazz" ? opts.jazz || 2 : opts.jazz, collabTarget:opts.collabTarget, damageType:opts.damageType,resultCount:opts.resultCount,
     force:{trait:opts.forceTrait,level:opts.forceLevel}
   };
 }
@@ -237,9 +243,11 @@ function teamSolverInput(opts) {
 function runTeamSolver(form) {
   const token = ++teamRun;
   teamWorker?.terminate();
+  teamWorker = null;
   teamDraft.boards = [];
   teamDraft.activeBoard = null;
   teamDraft.activeLevel = null;
+  teamDraft.resultFilter = "any";
   $("#team-results").innerHTML = "";
   const submit = form.querySelector("[type=submit]");
   submit.disabled = false;
@@ -255,15 +263,19 @@ function runTeamSolver(form) {
     return;
   }
   submit.disabled = true;
-  teamMessage("Đang thử các đội hình…");
+  form.setAttribute("aria-busy","true");
+  $("#team-results").innerHTML = '<div class="team-results-loading"><span aria-hidden="true"></span><div><b>Đang tìm các hướng chơi…</b><p>So sánh chủ lực, hàng trước và lộ trình giữ máu tới cấp đích.</p></div></div>';
+  teamMessage("Đang ghép bàn và lộ trình cấp 4–9…");
   const finish = ({boards = [],pivot,sona,progressions,error}) => {
     if (token !== teamRun || !form.isConnected) return;
     submit.disabled = false;
+    form.removeAttribute("aria-busy");
     teamDraft.boards = boards;
     teamDraft.solved = input;
     teamDraft.plan = {pivot,sona,progressions};
     teamMessage(error || (boards[0]?.missing ? "Chưa có bàn đáp ứng mọi yêu cầu. Đây là kết quả gần nhất." :
-      boards.length ? boards.length + " bàn đáp ứng yêu cầu." : "Chưa có kết quả phù hợp."));
+      boards.length ? boards.length + " hướng đáp ứng yêu cầu." : "Chưa có kết quả phù hợp."));
+    if (!boards.length) $("#team-results").innerHTML = '';
     showTeamResults(teamDraft.boards,input);
   };
   if (location.protocol === "file:" || typeof Worker === "undefined") {
@@ -273,7 +285,7 @@ function runTeamSolver(form) {
     },0);
     return;
   }
-  const worker = new Worker("team-solver.js");
+  const worker = new Worker(document.querySelector('script[src^="team-solver.js"]')?.src || "team-solver.js");
   teamWorker = worker;
   worker.addEventListener("message",event => {
     worker.terminate();
@@ -300,11 +312,14 @@ function teamResultMarkup(result,settings,title,open,notes = "", interim = false
   const planned = result.units.map(id => {
     const emblems = assigned.get(id);
     const band = id === teamSonaId && result.featuredBand;
-    const star = band ? 1 : units[id].traits.includes(kda) || emblems.includes(kda) ? settings.kdaStars : 1;
-    const receivesGear = id === result.core?.carry || id === result.core?.tank || band;
+    const coreUnit = id === result.core?.carry || id === result.core?.tank;
+    const star = band ? 1 : units[id].traits.includes(kda) || emblems.includes(kda) ? settings.kdaStars :
+      coreUnit && units[id].cost < 5 ? 2 : 1;
+    const receivesGear = coreUnit || id === result.core?.secondary && result.level >= 7 || band;
     const extraEmblems = emblems.slice(1).map(trait => referenceItem(traits[trait].name + " Emblem"))
       .filter(Boolean).map(record => boardItem(record.id));
-    const gear = receivesGear ? teamSuggestedGear(id,3 - emblems.length) : [];
+    const stageBudget = result.level <= 5 ? 1 : result.level <= 7 ? 2 : coreUnit ? 3 : 2;
+    const gear = receivesGear ? teamSuggestedGear(id,Math.max(0,Math.min(stageBudget,3 - emblems.length))) : [];
     return {...makeState(id,star,emblems[0]),extraEmblems:band ? [...emblems.slice(1),band] : emblems.slice(1),items:[...extraEmblems,...gear]};
   });
   const report = evaluate(planned,settings.collab);
@@ -347,7 +362,7 @@ function teamFollowup(main,settings,{pivot,sona}) {
   return '<details class="team-followup"><summary>Xoay bàn Jazz và Sona</summary>' + markup + '</details>';
 }
 
-function showTeamResultDetail() {
+function showTeamResultDetailLegacy() {
   const detail = $("#team-result-detail");
   const selected = teamDraft.activeBoard;
   const result = teamDraft.boards[selected];
@@ -373,7 +388,7 @@ function showTeamResultDetail() {
       teamFollowup(result,settings,teamDraft.plan) : '');
 }
 
-function showTeamResults(boards,settings) {
+function showTeamResultsLegacy(boards,settings) {
   const section = $("#team-results");
   if (!section || !boards.length) return;
   if (settings.mode !== "collab") {
