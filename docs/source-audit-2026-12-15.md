@@ -1,5 +1,7 @@
 # Rà nguồn ngày 15/12/2026
 
+**Bổ sung sau lần rà URL ban đầu:** trang mẹo DataTFT đã hoạt động trở lại. Đã đối chiếu đủ 45 mục công khai Mùa 19 / TFT PC từ UI và response `findTips`, rồi cập nhật thư viện có nguồn. Lỗi 525 ở bảng phía dưới là kết quả truy cập của lần rà trước, không phải tình trạng ở lần bổ sung này.
+
 Phạm vi: 64 liên kết đã lưu trong danh mục README và nguồn cộng đồng, cả ba tab của trang tính Raptor, rồi đối chiếu chi tiết các nguồn có dữ liệu phù hợp. 61 URL trả HTTP 200; ba URL lỗi được ghi ở bảng dưới. HTTP 200 chỉ xác nhận truy cập được, không xác nhận đúng mùa, patch hoặc có dữ liệu đọc được.
 
 Website tiếp tục dùng **Mùa 19 / Live 19.1c**. Lịch Riot có 19.2 ngày 15/12 theo Pacific, nhưng chưa xác nhận patch notes 19.2 trong lần rà. Không đưa dữ liệu PBE, mùa 18 hoặc bảng gộp 19.1 vào nhãn thống kê 19.1c.

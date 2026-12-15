@@ -1,0 +1,52 @@
+#tip-library .tip-library-meta { display:flex; flex-wrap:wrap; gap:7px 17px; padding:13px 2px 0; color:#b9b5cf; font-size:.74rem; }
+#tip-library .chapter-tabs a { border-radius:8px; }
+#tip-library .tip-library-tools { display:grid; grid-template-columns:minmax(15rem,1fr) minmax(10rem,.42fr) minmax(11rem,.46fr) auto; align-items:end; gap:10px; padding:14px; border:1px solid var(--guide-line); border-radius:12px; background:#1a192a; }
+#tip-library .tip-library-tools label { min-width:0; }
+#tip-library .tip-library-tools label > span { display:block; margin-bottom:6px; color:#ccc3df; font-size:.75rem; font-weight:650; }
+#tip-library .tip-library-tools .field { width:100%; min-height:41px; border-radius:8px; border-color:#5c526f; background:#121320; color:#eee8fa; }
+#tip-library .tip-library-tools button { min-height:41px; border:1px solid #79678f; border-radius:8px; padding:7px 12px; background:#30253e; color:#ede3f9; }
+#tip-library .tip-library-tools button:hover { background:#40314f; }
+#tip-library .tip-result-count { margin:13px 2px 18px; color:#b9ddea; font-size:.76rem; font-variant-numeric:tabular-nums; }
+#tip-library .tip-section-heading { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+#tip-library .tip-section-heading h3 { margin:0; }
+#tip-library .tip-section-heading h3 > span { display:inline-grid; place-items:center; min-width:26px; padding:3px 6px; margin-left:5px; border-radius:7px; background:#352947; color:#d5c6f1; font:650 .72rem/1.4 "Be Vietnam Pro",sans-serif; }
+#tip-library .tip-section-heading > a { color:#a9deee; font-size:.76rem; }
+#tip-library .tip-library-note { margin:10px 0 13px; max-width:90ch; color:#b9b3cc; font-size:.78rem; line-height:1.7; }
+#tip-library .datatft-tip-grid { gap:12px; border:0; background:none; overflow:visible; }
+#tip-library .datatft-tip { display:flex; flex-direction:column; align-items:flex-start; padding:18px; border:1px solid #423a53; border-radius:12px; background:linear-gradient(140deg,#211e30,#171824 72%); }
+#tip-library .datatft-tip:last-child:nth-child(odd) { grid-column:auto; }
+#tip-library .datatft-tip h4 { font-size:.99rem; line-height:1.6; letter-spacing:-.02em; margin-bottom:3px; }
+#tip-library .datatft-tip > p { font-size:.85rem; line-height:1.85; color:#d1c8df; }
+#tip-library .tip-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; }
+#tip-library .tip-state,#tip-library .tip-important { --tip-tone:#b5aff4; display:inline-block; padding:3px 7px; border:1px solid color-mix(in srgb,var(--tip-tone) 35%,#393347); border-radius:6px; color:var(--tip-tone); background:color-mix(in srgb,var(--tip-tone) 10%,#191824); font-size:.64rem; line-height:1.5; font-weight:650; }
+#tip-library [data-tip-status="fixed"] { --tip-tone:#9adfb9; }
+#tip-library [data-tip-status="platform"] { --tip-tone:#90c9ec; }
+#tip-library [data-tip-status="rumor"] { --tip-tone:#e4b4dd; }
+#tip-library [data-tip-status="watch"] { --tip-tone:#f1c283; }
+#tip-library [data-tip-status="historical"] { --tip-tone:#b9bccd; }
+#tip-library .tip-important { --tip-tone:#e5d58e; }
+#tip-library .tip-entities { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:8px 0; }
+#tip-library .tip-entity { display:inline-flex; gap:6px; align-items:center; min-height:30px; padding:3px 7px 3px 3px; border:1px solid #55475f; border-radius:7px; background:#2a2336; color:#dfd4eb; font-size:.66rem; line-height:1.5; }
+#tip-library a.tip-entity:hover { border-color:#b6a2d3; background:#3c3049; }
+#tip-library .tip-entity :is(img,.portrait) { width:24px; height:24px; flex:none; border-radius:4px; object-fit:cover; }
+#tip-library .tip-entity .portrait-art { width:100%; height:100%; }
+#tip-library .tip-entity-text { padding-inline:7px; }
+#tip-library .tip-trait { min-height:31px; padding:4px 7px; border-radius:7px; font-size:.66rem; }
+#tip-library .tip-trait img { width:16px; height:16px; }
+#tip-library .datatft-tip .tip-scope-note { border-left:2px solid #a18cba; padding:8px 10px; margin-top:11px; background:#392b414d; border-radius:0 6px 6px 0; color:#cfc0dc; font-size:.74rem; line-height:1.75; }
+#tip-library .tip-card-source { display:flex; align-items:center; flex-wrap:wrap; gap:6px 13px; width:100%; padding-top:13px; margin-top:auto; color:#a99bb8; font-size:.65rem; line-height:1.5; }
+#tip-library .tip-card-source a { color:#addcea; text-underline-offset:3px; }
+#tip-library .tip-card-source a:hover { text-decoration:underline; }
+#tip-library .tip-permalink { margin-left:auto; padding:3px 7px; border:1px solid #564863; border-radius:6px; }
+#tip-library .tips-empty { border:1px dashed #6a567d; border-radius:10px; }
+@media (max-width:900px) {
+  #tip-library .tip-library-tools { grid-template-columns:1fr 1fr auto; }
+  #tip-library .tip-search { grid-column:1/-1; }
+}
+@media (max-width:620px) {
+  #tip-library .datatft-tip-grid { grid-template-columns:1fr; }
+  #tip-library .tip-library-tools { grid-template-columns:1fr 1fr; }
+  #tip-library .tip-library-tools button { grid-column:1/-1; }
+  #tip-library .datatft-tip { padding:15px; }
+  #tip-library .tip-library-meta { font-size:.67rem; gap:6px 11px; }
+}

@@ -135,6 +135,9 @@ const dataTftSource = {
 };
 
 const patchNews = [
+  {date:"15/12/2026",tag:"Mẹo · DataTFT",title:"Đã bổ sung đủ 45 mục mẹo DataTFT Mùa 19 PC",
+    text:"Thư viện có tìm kiếm theo tướng, trang bị và lõi, lọc chủ đề hoặc loại ghi chú. Mỗi mục giữ ngày nguồn sửa và link gốc. Phân biệt lỗi đã sửa, ghi nhận cần theo dõi và đối chiếu Cờ Vàng; đã điều chỉnh ghi chú Garen theo thay đổi Synthwave 19.1c.",
+    url:"https://www.datatft.com/tip?lang=vn&season=19&platform=1",source:"Mẹo DataTFT"},
   {date:"15/12/2026",tag:"19.1c · La Casita",title:"Vayne–Graves lên S; Vladimir và Jinx Jazz lên A",
     text:"Ấn bản r1308 của La Casita có bàn mẫu khớp các hướng này, cùng bản 19.1c và mới hơn nguồn đã lưu. Ionic Spark lên B. Jax cấp 9 dùng Tibbers và Zeri được giữ như một nhánh tham khảo; không đổi tier A của bàn Jax cấp 8.",
     url:"https://lacasitadeltft.com/en/tierlist/comps/19",source:"La Casita · Ấn bản r1308",comps:["academy-vayne-graves","classic-vladimir","ionic-jazz","ionic-spark"]},
@@ -159,11 +162,4 @@ const patchNews = [
   {date:"15/12/2026",tag:"19.1c · Hướng dẫn",title:"Ashe–Lulu ưu tiên đồ tank và Ashe trước",
     text:"Hoàn thiện đồ Annie và Ashe để giữ máu, rồi bổ sung mana/AP cho Lulu. Roll cấp 6 cho dàn 2★, giữ vàng trên 50 để tìm 3★; hoàn thành chủ lực rồi lên cấp thêm Dũng Sĩ.",
     url:"https://tftacademy.com/tierlist/comps/set-19-ashe-lulu",source:"Ashe–Lulu TFT Academy",comps:["academy-ashe-lulu"]},
-];
-
-const dataTftTips = [
-  ["Giữ 80 vàng khi dùng Đầu Tư", "Lõi kiểm tra số vàng ở lúc kết toán vòng. Nếu muốn nhận 3 lượt làm mới, tính giá mua tướng và XP trước khi tiêu xuống dưới 80 vàng."],
-  ["Quà Tặng Thêm hợp bàn Collab", "Quả cầu trắng từ Collab có thể kích hoạt Quà Tặng Thêm. Tướng thưởng từ Ăn Trộm cũng rơi dưới dạng cầu, nên có thể dùng hai lõi cùng nhau."],
-  ["Xếp Lee Sin theo mục tiêu muốn bắt", "Từ lần tung chiêu thứ hai, chuỗi đòn có Thiên Quyền để đánh dấu mục tiêu. Thiên Quyền sau đó gây thêm sát thương chuẩn lên mục tiêu đã đánh dấu. Đặt Lee Sin cùng phía tank cần xử lý."],
-  ["Tính lại khi ghép đồ trùng", "Nhiều Chùy Đoản Côn đã cộng đúng khuếch đại sát thương. Phần trăm máu từ Áo Choàng Gai Ánh Sáng cộng với các nguồn tăng máu theo phần trăm."],
 ];

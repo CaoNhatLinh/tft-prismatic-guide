@@ -841,45 +841,7 @@ function seasonHeading(title,subtitle,id) {
 }
 
 function renderTips() {
-  const chapters = [
-    {slug:"dau-tran",label:"Đầu trận",ids:[1,4]},
-    {slug:"giua-tran",label:"Giữa trận",ids:[2,6,3,7]},
-    {slug:"cuoi-tran",label:"Cuối trận",ids:[5,8,9]},
-    {slug:"tuong-tac",label:"Tương tác",ids:[10,11,12,13]}
-  ];
-  const topics = {
-    1:["Xem bài theo đồ","#xoay-bai"], 4:["Hồ sơ Seraphine",unitRoute(unitId("Seraphine"))],
-    5:["Điều kiện mở tướng","#mo-khoa"], 7:["Tra trang bị","#tra-cuu/mon/gear"], 8:["Xếp bàn mở Smeech","#mo-khoa/smeech"]
-  };
-  const segment = location.hash.split("/")[1] || "";
-  const current = Number(segment);
-  const selected = chapters.find(ch => ch.slug === segment);
-  const visible = selected ? [selected] : chapters;
-  function tab(slug,label,active) {
-    return '<a href="#meo' + (slug ? '/' + slug : '') + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
-  }
-  function tipCard(id) {
-    const fromDataTft = id > playbook.tips.length;
-    const [title,note] = fromDataTft ? dataTftTips[id-playbook.tips.length-1] : playbook.tips[id-1];
-    const link = topics[id];
-    return '<article class="guide-tip" id="tip-' + id + '"><h4 tabindex="-1">' + esc(title) + '</h4><p>' +
-      esc(note).replace(/(2-4|3-2|4-1|4-2|2★|3★|3\.300 Phấn Khích)/gu,'<strong>$1</strong>') + '</p>' +
-      (link ? '<a class="tip-related" href="' + link[1] + '">' + link[0] + ' ↗</a>' : '') + '</article>';
-  }
-  getView().innerHTML = '<section class="subview utility-route tips-route">' +
-    seasonHeading("Mẹo chơi","Ghép đồ, chọn nhịp lên cấp và xoay đội hình theo giai đoạn.",unitId("Gwen")) +
-    '<nav class="route-tabs chapter-tabs" aria-label="Giai đoạn trong trận">' + tab("","Tất cả",!selected) +
-    chapters.map(ch => tab(ch.slug,ch.label,ch === selected)).join("") + '</nav><div class="guide-chapters">' +
-    visible.map(ch => '<section class="guide-chapter" data-phase="' + ch.slug + '"><h3>' + ch.label +
-      (ch.slug === "tuong-tac" ? ' <a class="text-link chapter-source" href="' + dataTftSource.tips + '" target="_blank" rel="noopener">DataTFT ↗</a>' : '') +
-      '</h3><div class="guide-tips">' + ch.ids.map(tipCard).join("") + '</div></section>').join("") + '</div>' +
-    '<section class="route-shortlist roadbook-practice"><div class="block-head"><h3>Ba bài để tập xoay</h3><a class="btn" href="#xoay-bai">Chọn từ đồ của bạn</a></div>' +
-    '<div class="route-team-list">' + ["classical-jhin","jazz-kayle","choreographer-ahri"].map(id => routeTeamRow(catalogueById[id])).join("") + '</div></section></section>';
-  const entry = current ? document.getElementById("tip-" + current) : null;
-  if (entry) requestAnimationFrame(() => {
-    entry.scrollIntoView({block:"start"});
-    entry.querySelector("h4").focus({preventScroll:true});
-  });
+  renderTipLibrary();
 }
 
 const siteNav = $("#site-nav");
