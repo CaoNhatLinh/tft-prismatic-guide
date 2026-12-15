@@ -1,6 +1,6 @@
 "use strict";
 
-const teamRosterFilter = {query:"",cost:0};
+const teamRosterFilter = {query:"",cost:0,picker:"collab"};
 
 function invalidateTeamResults() {
   if (!teamDraft.boards.length && !teamWorker) return;
@@ -11,12 +11,12 @@ function invalidateTeamResults() {
   const submit = form?.querySelector('[type=submit]');
   if (submit) submit.disabled = false;
   const section = document.getElementById('team-results');
-  if (section) section.innerHTML = '<p class="team-results-updated">Tùy chọn đã đổi. Bấm tìm hướng chơi để ghép lại theo lựa chọn mới.</p>';
+  if (section) section.innerHTML = '<p class="team-results-updated">Tùy chọn đã đổi. Bấm tìm lại để ghép theo lựa chọn mới.</p>';
   teamMessage('Sẵn sàng ghép theo lựa chọn mới.');
 }
 
 function teamLevelChoices() {
-  return '<div class="team-level-choices" role="group" aria-label="Cấp muốn hoàn thiện bàn">' + [4,5,6,7,8,9,10].map(level =>
+  return '<div class="team-level-choices" role="group" aria-label="Cấp muốn hoàn thiện bàn">' + (teamDraft.mode === "smeech" ? [9,10] : [4,5,6,7,8,9,10]).map(level =>
     '<button type="button" data-team-level="' + level + '" aria-pressed="' + (teamDraft.options.level === level) + '"><small>Cấp</small><b>' + level + '</b></button>').join("") +
     '</div><input type="hidden" name="level" value="' + teamDraft.options.level + '">';
 }
@@ -29,35 +29,44 @@ function teamChoiceButtons(name,options,label) {
 
 function teamRosterMarkup() {
   const exact = teamSearchUnit(teamRosterFilter.query);
-  const filtered = unitList.filter(id => teamPickAllowed("collab",id) && (!teamRosterFilter.cost || (teamRosterFilter.cost === 5 ? units[id].cost >= 5 : units[id].cost === teamRosterFilter.cost)) &&
+  const picker = teamRosterFilter.picker;
+  const allowGuFeng = teamDraft.mode !== "smeech" || smeechAllowGuFeng || ["banned","current"].includes(picker);
+  const filtered = unitList.filter(id => teamPickAllowed(picker,id) && (allowGuFeng || !isSmeechGuFengUnit(id)) &&
+    (teamDraft.mode !== "smeech" || ["banned","current"].includes(picker) || id !== smeechId) &&
+    (!teamRosterFilter.cost || (teamRosterFilter.cost === 5 ? units[id].cost >= 5 : units[id].cost === teamRosterFilter.cost)) &&
     (!teamRosterFilter.query || teamSearchKey(unitLabel(id)).includes(teamSearchKey(teamRosterFilter.query)) ||
-      teamSearchKey(units[id].name).includes(teamSearchKey(teamRosterFilter.query)) || id === exact));
-  return filtered.map(id => '<button type="button" class="team-roster-unit cost-' + units[id].cost + '" data-team-roster-unit="' + id +
-    '" aria-pressed="' + teamDraft.picks.collab.includes(id) + '" aria-label="Chọn Collab ' + esc(unitLabel(id)) + '">' +
-    portrait(id,40) + '<span>' + esc(unitLabel(id)) + '</span><small>' + units[id].cost + '</small></button>').join("") || '<p class="empty">Không tìm thấy tướng.</p>';
+      teamSearchKey(units[id].name).includes(teamSearchKey(teamRosterFilter.query)) || id === exact))
+    .sort((a,b) => units[a].cost-units[b].cost || unitLabel(a).localeCompare(unitLabel(b),"vi"));
+  const prices = [...new Set(filtered.map(id => units[id].cost))];
+  return prices.map(cost => '<section class="team-roster-price-group cost-' + cost + '"><h4>' + cost + ' vàng <small>' +
+    filtered.filter(id => units[id].cost === cost).length + ' tướng</small></h4><div class="team-roster-price-grid">' +
+    filtered.filter(id => units[id].cost === cost).map(id => '<button type="button" class="team-roster-unit cost-' + cost + '" data-team-roster-unit="' + id +
+      '" data-team-roster-picker="' + picker + '" aria-pressed="' + teamDraft.picks[picker].includes(id) + '" aria-label="' +
+      (picker === "collab" ? 'Chọn Collab ' : 'Chọn ' + teamPickLabels[picker] + ': ') + esc(unitLabel(id)) + '">' +
+      portrait(id,40) + '<span>' + esc(unitLabel(id)) + '</span><small>' + cost + '</small></button>').join("") + '</div></section>').join('') || '<p class="empty">Không tìm thấy tướng.</p>';
 }
 
 function updateTeamPoolSummary() {
   const summary = document.querySelector('[data-team-pool-summary]');
   if (summary) summary.textContent = teamDraft.picks.collab.length ? teamDraft.picks.collab.length + ' tướng trong nhóm trận này' : 'Chọn các tướng có biểu tượng Collab trong trận';
-  for (const button of document.querySelectorAll('[data-team-roster-unit]')) button.setAttribute('aria-pressed',String(teamDraft.picks.collab.includes(button.dataset.teamRosterUnit)));
+  for (const button of document.querySelectorAll('[data-team-roster-unit]')) button.setAttribute('aria-pressed',String(teamDraft.picks[button.dataset.teamRosterPicker].includes(button.dataset.teamRosterUnit)));
 }
 
-function renderTeamBuilder(mode) {
+function renderCollabBuilder(mode) {
   mode = Object.hasOwn(teamModes,mode) ? mode : "collab";
   teamDraft.picks.collab = teamDraft.picks.collab.filter(id => teamPickAllowed("collab",id));
-  if (mode !== "collab") return renderTeamBuilderLegacy(mode);
+  teamRosterFilter.picker = "collab";
   if (teamDraft.mode !== mode) {
     ++teamRun; teamWorker?.terminate(); teamWorker = null;
     teamDraft.mode = mode; teamDraft.options = teamDefaults(mode); teamDraft.boards = []; teamDraft.activeBoard = null;
+    Object.assign(teamRosterFilter,{picker:"collab",query:"",cost:0});
   }
   const prefs = teamDraft.options;
   const check = (key,label) => '<label class="team-check"><input type="checkbox" name="' + key + '"' + (prefs[key] ? ' checked' : '') + '> ' + label + '</label>';
   const forceLevels = traits[prefs.forceTrait]?.levels || [];
-  getView().innerHTML = '<section class="subview utility-route team-builder-route collab-workbench" id="collab-workbench">' +
+  getView().innerHTML = '<section class="subview utility-route team-builder-route team-workbench collab-workbench" id="collab-workbench">' +
     seasonHeading("Ghép đội Collab","Chọn nhóm của trận. Tìm hướng giữ máu đầu game và bàn hoàn thiện có chủ lực, chống chịu.",unitId("Ekko")) +
-    '<nav class="team-mode-nav" aria-label="Chế độ ghép đội"><a href="#ghep-doi/collab" aria-current="page">Collab</a><a href="#ghep-doi/smeech">Mở Smeech</a>' +
-    '<details class="team-mode-more"><summary>Chế độ khác</summary><div><a href="#ghep-doi/jazz"><b>Jazz</b><small>Giữ Jazz và nối hệ hữu ích</small></a><a href="#ghep-doi/rank"><b>Thứ Hạng Tộc Hệ</b><small>Đạt số hệ theo yêu cầu lõi</small></a></div></details></nav>' +
+    teamModeNav(mode) +
     '<form id="team-builder-form" class="team-form team-workbench-form" aria-label="Ghép đội Collab"><div class="team-workbench-layout"><div class="team-workbench-main">' +
     '<section class="team-setup-card team-collab-step"><div class="team-step-label"><span>01</span><div><h3>Nhóm Collab của trận</h3><p data-team-pool-summary></p></div></div>' +
     teamPickMarkup("collab") + '<p class="team-field-note">Một số tướng Collab vẫn cần mở khóa. Sona luôn có Collab sau khi mở, không cần chọn ở đây.</p><details class="team-face-picker"><summary>Chọn bằng ảnh tướng</summary><div class="team-roster-toolbar"><label><span>Tìm trong danh sách</span><input type="search" class="field" id="team-roster-search" value="' + esc(teamRosterFilter.query) + '" placeholder="Tên tướng…"></label>' +
@@ -75,7 +84,7 @@ function renderTeamBuilder(mode) {
     teamSelect("unlock","Tướng mở khóa",[["any","Cho phép tướng cần mở"],["available","Chỉ tướng không khóa"],["locked","Ưu tiên tướng cần mở"]]) +
     teamSelect("jazz","Jazz khi xoay mở Smeech",[[2,2],[3,3],[4,4]]) + teamSelect("kdaStars","Giả định sao K/DA",[[1,"1★"],[2,"2★"],[3,"3★"]]) +
     teamSelect("resultCount","Số hướng gợi ý",[[4,4],[6,6],[8,8],[10,10]]) + '</div><div class="team-slot-options">' + check("shield","Giáp Chiến Thuật +1 ô") + check("crown","Vương Miện +1 ô") + '</div>' +
-    '<input type="hidden" name="target" value="' + prefs.target + '"></section><section><h3>Ép mốc hệ</h3><div class="team-options team-force">' +
+    '<input type="hidden" name="target" value="' + prefs.target + '"><input type="hidden" name="planStyle" value="' + prefs.planStyle + '"></section><section><h3>Ép mốc hệ</h3><div class="team-options team-force">' +
     teamSelect("forceTrait","Tộc hệ",[["","Tùy bàn"],...Object.keys(traits).filter(id => !traits[id].tags.includes("unique") && traits[id].levels[0]).sort((a,b) => traitName(a).localeCompare(traitName(b),"vi")).map(id => [id,traitName(id)])]) +
     teamSelect("forceLevel","Mốc cần bật",forceLevels.length ? [...new Set(forceLevels)].map(n => [n,n]) : [[0,"Tùy bàn"]]) + '</div></section><section><h3>Giới hạn tướng theo giá</h3><div class="team-options">' +
     [[3,"3 vàng"],[4,"4 vàng"],[5,"5 vàng trở lên"]].map(([cost,label]) => '<div class="team-price"><b>' + label + '</b>' + teamInteger("min"+cost,"Ít nhất",0,10) + teamInteger("max"+cost,"Tối đa",0,10) + '</div>').join("") + '</div></section>' +
@@ -95,7 +104,7 @@ function teamResultDamage(board,settings) {
 }
 
 function showTeamResults(boards,settings) {
-  if (settings.mode !== "collab") return showTeamResultsLegacy(boards,settings);
+  if (settings.mode !== "collab") return showTraitResults(boards,settings);
   const section = document.getElementById("team-results");
   if (!section || !boards.length) return;
   const filter = teamDraft.resultFilter || "any";
@@ -118,7 +127,7 @@ function showTeamResults(boards,settings) {
 }
 
 function showTeamResultDetail() {
-  if (teamDraft.mode !== "collab") return showTeamResultDetailLegacy();
+  if (teamDraft.mode !== "collab") return showTraitResultDetail();
   const detail = document.getElementById("team-result-detail");
   const selected = teamDraft.activeBoard;
   const result = teamDraft.boards[selected];
@@ -158,13 +167,13 @@ document.addEventListener("click",event => {
   }
   if (data.teamSetting) {
     invalidateTeamResults();
-    teamDraft.options[data.teamSetting] = data.teamSetting === 'damageType' ? data.value : Number(data.value);
+    teamDraft.options[data.teamSetting] = typeof teamDraft.options[data.teamSetting] === 'number' ? Number(data.value) : data.value;
     button.form.elements[data.teamSetting].value = data.value;
     for (const choice of document.querySelectorAll('[data-team-setting="' + data.teamSetting + '"]')) choice.setAttribute('aria-pressed',String(choice === button));
   }
   if (data.teamBudget) {
     invalidateTeamResults();
-    const [max4,max5] = {easy:[4,0],balanced:[5,1],cap:[10,3]}[data.teamBudget];
+    const [max4,max5] = teamBudgetPresets()[data.teamBudget];
     Object.assign(teamDraft.options,{max4,max5}); button.form.elements.max4.value = max4; button.form.elements.max5.value = max5;
     for (const choice of document.querySelectorAll('[data-team-budget]')) choice.setAttribute('aria-pressed',String(choice === button));
   }
@@ -173,11 +182,14 @@ document.addEventListener("click",event => {
     for (const choice of document.querySelectorAll('[data-team-roster-cost]')) choice.setAttribute('aria-pressed',String(choice === button));
     document.querySelector('.team-roster-grid').innerHTML = teamRosterMarkup();
   }
-  if (data.teamRosterUnit && teamPickAllowed("collab",data.teamRosterUnit)) {
+  if (data.teamRosterUnit && teamPickAllowed(data.teamRosterPicker,data.teamRosterUnit)) {
     invalidateTeamResults();
     const id = data.teamRosterUnit;
-    teamDraft.picks.collab = teamDraft.picks.collab.includes(id) ? teamDraft.picks.collab.filter(member => member !== id) : [...teamDraft.picks.collab,id];
-    document.querySelector('[data-team-picked="collab"]').innerHTML = teamPickedMarkup('collab'); updateTeamPoolSummary();
+    const picker = data.teamRosterPicker;
+    teamDraft.picks[picker] = teamDraft.picks[picker].includes(id) ? teamDraft.picks[picker].filter(member => member !== id) : [...teamDraft.picks[picker],id];
+    const selected = document.querySelector('[data-team-picked="' + picker + '"]');
+    if (selected) selected.innerHTML = teamPickedMarkup(picker);
+    updateTeamPoolSummary();
   }
   if (data.teamResultFilter) { teamDraft.resultFilter = data.teamResultFilter; teamDraft.activeBoard = null; showTeamResults(teamDraft.boards,teamDraft.solved); }
   if (data.teamCloseDetail !== undefined) { teamDraft.activeBoard = null; document.getElementById('team-result-detail').hidden = true; document.querySelectorAll('[data-team-board]').forEach(choice => choice.setAttribute('aria-pressed','false')); }

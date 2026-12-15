@@ -6,17 +6,17 @@ const teamModes = {
   jazz:["Jazz","Giữ Jazz hoạt động và ghép thêm các hệ có ích cho bàn."],
   collab:["Collab","Chọn nhóm Collab của trận, so sánh các bàn và xem nên thêm hoặc rút tướng ở từng cấp."]
 };
-const teamPickLabels = { carry:"Chủ lực", required:"Bắt buộc có", banned:"Không dùng", collab:"Collab trong trận" };
-const teamDraft = {mode:"", picks:{carry:[], required:[], banned:[], collab:[]}, emblems:[], options:{}, boards:[], activeBoard:null, activeLevel:null};
+const teamPickLabels = { carry:"Chủ lực muốn giữ", required:"Bắt buộc có", current:"Bàn đang có", banned:"Không dùng", collab:"Collab trong trận" };
+const teamDraft = {mode:"", picks:{carry:[], required:[], current:[], banned:[], collab:[]}, emblems:[], options:{}, boards:[], activeBoard:null, activeLevel:null};
 let teamWorker;
 let teamRun = 0;
 
 function teamDefaults(mode) {
   return {
     level:mode === "smeech" ? 9 : 8, tankMin:2, damageMin:2, kdaStars:2,
-    unlock:"any", target:7, jazz:mode === "jazz" || mode === "collab" ? 2 : 0, collabTarget:3,
-    forceTrait:"", forceLevel:0, crown:false, shield:false, damageType:"any", resultCount:8,
-    min3:0, min4:0, min5:0, max3:10, max4:mode === "collab" ? 5 : 10, max5:mode === "collab" ? 1 : 10
+    unlock:mode === "collab" ? "any" : "practical", target:mode === "smeech" ? 9 : 7, jazz:mode === "rank" ? 0 : 2, collabTarget:3,
+    forceTrait:"", forceLevel:0, crown:false, shield:false, damageType:"any", resultCount:8, planStyle:"balanced",
+    min3:0, min4:0, min5:0, max3:10, max4:5, max5:mode === "smeech" ? 2 : 1
   };
 }
 
@@ -75,68 +75,6 @@ function teamEmblemsMarkup() {
   }).join("");
 }
 
-function renderTeamBuilderLegacy(mode) {
-  mode = Object.hasOwn(teamModes,mode) ? mode : "collab";
-  if (mode !== teamDraft.mode) {
-    ++teamRun;
-    teamWorker?.terminate();
-    teamWorker = null;
-    teamDraft.mode = mode;
-    teamDraft.options = teamDefaults(mode);
-    teamDraft.boards = [];
-    teamDraft.activeBoard = null;
-  }
-  const [title,description] = teamModes[mode];
-  const collabMode = mode === "collab";
-  const jazzLevels = [[2,2],[3,3],[4,4]];
-  const prefs = teamDraft.options;
-  const forceLevels = traits[prefs.forceTrait]?.levels || [];
-  const modeLink = key => '<a href="#ghep-doi/' + key + '"' +
-    (key === mode ? ' aria-current="page"' : '') + '><b>' + teamModes[key][0] + '</b>' +
-    (key === "rank" || key === "jazz" ? '<small>' + teamModes[key][1] + '</small>' : '') + '</a>';
-  const nav = modeLink("collab") + modeLink("smeech") +
-    '<details class="team-mode-more"><summary>' +
-    (mode === "rank" || mode === "jazz" ? 'Chế độ khác · ' + teamModes[mode][0] : 'Chế độ khác') +
-    '</summary><div>' + modeLink("jazz") + modeLink("rank") + '</div></details>';
-  const check = (key,label) => '<label class="team-check"><input type="checkbox" name="' + key + '"' +
-    (prefs[key] ? ' checked' : '') + '> ' + label + '</label>';
-  getView().innerHTML = '<section class="subview utility-route team-builder-route">' +
-    seasonHeading("Ghép đội theo tộc hệ",description,unitId(mode === "smeech" ? "Smeech" : "Galio")) +
-    '<nav class="team-mode-nav" aria-label="Chế độ ghép đội">' + nav + '</nav>' +
-    '<form id="team-builder-form" aria-label="' + title + '" class="team-form">' +
-    '<input type="hidden" name="damageType" value="' + prefs.damageType + '"><input type="hidden" name="resultCount" value="' + prefs.resultCount + '">' +
-    '<div class="team-picks">' + Object.keys(teamPickLabels).map(teamPickMarkup).join("") + '</div>' +
-    '<div class="team-controls"><section class="team-box"><h3>Yêu cầu · ' + esc(title) + '</h3><div class="team-options">' +
-    teamSelect("level",collabMode ? "Cấp đích" : "Cấp",Array.from({length:7},(_,i) => i + 4).filter(n => mode !== "smeech" || n >= 9).map(n => [n,n])) +
-    teamInteger("tankMin","Đỡ đòn tối thiểu",Number(collabMode),10) + teamInteger("damageMin","Gây sát thương tối thiểu",Number(collabMode),10) +
-    (mode === "rank" ? teamSelect("target","Số hệ cần kích",TFT_REWARD_TABLES["trait-ladder"].rows.map(([n]) => [n,n])) : "") +
-    (collabMode ? teamSelect("collabTarget","Mốc Collab",[[3,3],[5,5]]) : "") +
-    teamSelect("jazz",collabMode ? "Jazz khi xoay" : "Mốc Jazz",collabMode ? jazzLevels : [[0,"Tùy bàn"],...jazzLevels]) +
-    teamSelect("kdaStars","Sao mỗi tướng K/DA",[[1,"1★"],[2,"2★"],[3,"3★"]]) +
-    teamSelect("unlock","Tướng mở khóa",[["any","Tất cả"],["available","Có sẵn"],["locked","Cần mở"]]) +
-    '</div><div class="team-slot-options">' + check("shield","Giáp Chiến Thuật +1 ô") + check("crown","Vương Miện +1 ô") +
-    (mode === "smeech" ? smeechGuFengToggle("solver") : "") + '</div></section>' +
-    '<div class="team-box team-emblem-box"><h3>Ấn đang cầm <small data-team-emblem-count>' + teamDraft.emblems.length +
-    ' / 3</small></h3><div class="team-emblems">' + teamEmblemsMarkup() + '</div>' +
-    '<div class="team-options team-force">' + teamSelect("forceTrait","Ép một mốc hệ",[["","Tùy bàn"],...Object.keys(traits)
-      .filter(id => !traits[id].tags.includes("unique") && traits[id].levels[0])
-      .sort((a,b) => traitName(a).localeCompare(traitName(b),"vi")).map(id => [id,traitName(id)])]) +
-    teamSelect("forceLevel","Mốc cần bật",forceLevels.length ? [...new Set(forceLevels)].map(n => [n,n]) : [[0,"Tùy bàn"]]) +
-    '</div></div></div><div class="team-advanced"><details class="team-box team-import-panel"><summary>Dán mã Team Planner</summary>' +
-    '<div class="team-import"><label><span>Mã Team Planner</span><input class="field" name="plannerCode" autocomplete="off" ' +
-    'placeholder="02…TFTSet19"></label><button type="button" class="btn" data-team-import>Dùng mã</button></div>' +
-    '</details><details class="team-box team-prices"><summary>Giới hạn tướng theo giá</summary><div class="team-options">' +
-    [[3,"3 vàng"],[4,"4 vàng"],[5,"5 vàng trở lên"]].map(([n,text]) => '<div class="team-price"><b>' + text + '</b>' +
-      teamInteger("min" + n,"Ít nhất",0,10) + teamInteger("max" + n,"Nhiều nhất",0,10) + '</div>').join("") +
-    '</div></details></div><div class="team-submit"><button type="button" class="btn" data-team-reset>Đặt lại</button>' +
-    '<button type="submit" class="btn primary">Ghép đội</button><p id="team-status" role="status"></p>' +
-    (mode === "rank" ? '<a class="text-link" href="#tra-cuu/phan-thuong/trait-ladder">Xem quà theo mốc ↗</a>' : '') +
-    '</div></form>' +
-    '<section id="team-results" aria-label="Phương án ghép đội"></section></section>';
-  if (mode === "smeech" && teamDraft.solved?.allowGuFeng !== smeechAllowGuFeng) teamDraft.boards = [];
-  if (teamDraft.boards.length) showTeamResults(teamDraft.boards,teamDraft.solved);
-}
-
 function teamInput(form) {
   const values = new FormData(form);
   const opts = teamDraft.options;
@@ -167,14 +105,15 @@ function showTeamSuggestions(input) {
   const query = input.value.split(/[,\n]/).at(-1).trim();
   const exact = teamSearchUnit(query);
   const key = teamSearchKey(query);
-  const filterGuFeng = teamDraft.mode === "smeech" && !smeechAllowGuFeng && picker !== "banned";
-  const options = unitList.filter(id => teamPickAllowed(picker,id) && !group.includes(id) && (!filterGuFeng || !isSmeechGuFengUnit(id))).map(id => {
+  const filterGuFeng = teamDraft.mode === "smeech" && !smeechAllowGuFeng && !["banned","current"].includes(picker);
+  const options = unitList.filter(id => teamPickAllowed(picker,id) && !group.includes(id) && (!filterGuFeng || !isSmeechGuFengUnit(id)) &&
+    (teamDraft.mode !== "smeech" || ["current","banned","collab"].includes(picker) || id !== smeechId)).map(id => {
     const label = teamSearchKey(unitLabel(id));
     const name = teamSearchKey(units[id].name);
     const score = id === exact ? 3 : label.startsWith(key) || name.startsWith(key) ? 2 :
       label.includes(key) || name.includes(key) ? 1 : 0;
     return {id,score};
-  }).filter(entry => entry.score > 0).sort((a,b) => b.score - a.score || unitLabel(a.id).localeCompare(unitLabel(b.id),"vi"));
+  }).filter(entry => entry.score > 0).sort((a,b) => b.score - a.score || units[a.id].cost - units[b.id].cost || unitLabel(a.id).localeCompare(unitLabel(b.id),"vi"));
   list.innerHTML = options.map(({id},index) => '<div class="team-suggestion" role="option" aria-selected="false" id="' +
     list.id + '-' + index + '" data-team-choice="' + esc(id) + '">' + portrait(id,30) + '<b>' + esc(unitLabel(id)) +
     '</b><small>' + units[id].cost + ' vàng</small></div>').join("") ||
@@ -197,6 +136,10 @@ function addTeamPicks(input,selected) {
     return false;
   }
   const key = input.dataset.teamUnit;
+  if (teamDraft.mode === "smeech" && ["carry","required"].includes(key) && ids.includes(smeechId)) {
+    teamMessage("Bàn mở chưa được dùng Smeech. Chỉ đưa Smeech vào ở bước Sau khi mua Smeech.");
+    return false;
+  }
   const excluded = ids.filter(id => !teamPickAllowed(key,id));
   if (excluded.length) {
     teamMessage(excluded.map(unitLabel).join(", ") + " không thuộc nhóm Collab ngẫu nhiên. Sona luôn có Collab sau khi mở khóa, không cần chọn trong nhóm này.");
@@ -241,10 +184,10 @@ function teamSolverInput(opts) {
   return {
     units:roster, traits:traitsList, ...teamDraft.picks, emblems:teamDraft.emblems, mode:teamDraft.mode,
     allowGuFeng:!filterGuFeng,
-    level:opts.level, slots:opts.level + Number(opts.crown) + Number(opts.shield), kdaStars:opts.kdaStars,
+    level:opts.level, slots:opts.level + Number(opts.crown) + Number(opts.shield), kdaStars:opts.kdaStars, planStyle:opts.planStyle,
     tankMin:Math.max(Number(collabMode),opts.tankMin), damageMin:Math.max(Number(collabMode),opts.damageMin), unlock:opts.unlock,
     costs:[[opts.min3,opts.max3],[opts.min4,opts.max4],[opts.min5,opts.max5]],
-    target:teamDraft.mode === "smeech" ? 9 : teamDraft.mode === "rank" ? opts.target : 0,
+    target:teamDraft.mode === "smeech" ? 9 : ["rank","jazz"].includes(teamDraft.mode) ? opts.target : 0,
     jazz:teamDraft.mode === "jazz" ? opts.jazz || 2 : opts.jazz, collabTarget:opts.collabTarget, damageType:opts.damageType,resultCount:opts.resultCount,
     force:{trait:opts.forceTrait,level:opts.forceLevel}
   };
@@ -257,6 +200,7 @@ function runTeamSolver(form) {
   teamDraft.boards = [];
   teamDraft.activeBoard = null;
   teamDraft.activeLevel = null;
+  teamDraft.resultPhase = "before";
   teamDraft.resultFilter = "any";
   $("#team-results").innerHTML = "";
   const submit = form.querySelector("[type=submit]");
@@ -274,15 +218,17 @@ function runTeamSolver(form) {
   }
   submit.disabled = true;
   form.setAttribute("aria-busy","true");
-  $("#team-results").innerHTML = '<div class="team-results-loading"><span aria-hidden="true"></span><div><b>Đang tìm các hướng chơi…</b><p>So sánh chủ lực, hàng trước và lộ trình giữ máu tới cấp đích.</p></div></div>';
-  teamMessage("Đang ghép bàn và lộ trình cấp 4–9…");
-  const finish = ({boards = [],pivot,sona,progressions,error}) => {
+  $("#team-results").innerHTML = '<div class="team-results-loading"><span aria-hidden="true"></span><div><b>Đang tìm các hướng chơi…</b><p>' +
+    (input.mode === "collab" ? 'So sánh chủ lực, hàng trước và lộ trình giữ máu tới cấp đích.' : 'So sánh mốc hệ, người cầm đồ, hàng trước và số quân phải đổi.') + '</p></div></div>';
+  teamMessage(input.mode === "collab" ? "Đang ghép bàn và lộ trình cấp 4–9…" : "Đang so sánh các khung carry, tank và cách đạt mốc…");
+  const finish = ({boards = [],pivot,sona,progressions,afters,error}) => {
     if (token !== teamRun || !form.isConnected) return;
     submit.disabled = false;
     form.removeAttribute("aria-busy");
     teamDraft.boards = boards;
     teamDraft.solved = input;
-    teamDraft.plan = {pivot,sona,progressions};
+    teamDraft.plan = {pivot,sona,progressions,afters};
+    teamDraft.compare = [];
     teamMessage(error || (boards[0]?.missing ? "Chưa có bàn đáp ứng mọi yêu cầu. Đây là kết quả gần nhất." :
       boards.length ? boards.length + " hướng đáp ứng yêu cầu." : "Chưa có kết quả phù hợp."));
     if (!boards.length) $("#team-results").innerHTML = '';
@@ -317,7 +263,7 @@ function teamSuggestedGear(id,capacity) {
     .slice(0,capacity).map(item => boardItem(item.id));
 }
 
-function teamResultMarkup(result,settings,title,open,notes = "", interim = false) {
+function teamResultMarkup(result,settings,title,open,notes = "", interim = false,status = "") {
   const assigned = new Map(result.units.map(id => [id,result.emblems.filter(entry => entry.unit === id).map(entry => entry.trait)]));
   const planned = result.units.map(id => {
     const emblems = assigned.get(id);
@@ -334,11 +280,12 @@ function teamResultMarkup(result,settings,title,open,notes = "", interim = false
   });
   const report = evaluate(planned,settings.collab);
   const labels = report.filter(t => t.active && !t.unique);
-  const unlocks = result.units.filter(id => units[id].unlock);
-  const level = settings.mode === "collab" ? 'Cấp ' + result.level + ' · ' : '';
+  const owned = new Set([...(settings.current || []),...(settings.required || [])]);
+  const unlocks = result.units.filter(id => units[id].unlock && !owned.has(id));
+  const level = 'Cấp ' + result.level + ' · ';
   return '<details class="team-result"' + (open ? ' open' : '') + '><summary><b>' + esc(title) + '</b>' +
     '<span>' + level + result.active + ' hệ · ' + result.tank + ' đỡ đòn · ' + result.damage + ' gây sát thương</span>' +
-    '<small>' + (result.missing ? 'Còn thiếu yêu cầu' : interim ? 'Bàn chuyển tiếp' : 'Đạt yêu cầu') + '</small></summary>' + notes + '<div class="team-result-body">' +
+    '<small>' + (result.missing ? 'Còn thiếu yêu cầu' : status || (interim ? 'Bàn chuyển tiếp' : 'Đạt yêu cầu')) + '</small></summary>' + notes + '<div class="team-result-body">' +
     '<div class="team-result-board">' + smeechBoardMarkup(planned,"") + '</div><div class="team-result-info">' +
     '<div class="pill-row" aria-label="Tộc hệ đã kích hoạt">' + labels.map(t => traitBadge(t,{progress:t.id === kda})).join("") + '</div>' +
     '<div class="team-result-champions">' + result.units.map(id => '<a href="' + unitRoute(id) + '" class="team-result-unit">' +
@@ -370,55 +317,6 @@ function teamFollowup(main,settings,{pivot,sona}) {
     markup += teamResultMarkup(board,settings,"Sau khi mở Sona",true,notes);
   }
   return '<details class="team-followup"><summary>Xoay bàn Jazz và Sona</summary>' + markup + '</details>';
-}
-
-function showTeamResultDetailLegacy() {
-  const detail = $("#team-result-detail");
-  const selected = teamDraft.activeBoard;
-  const result = teamDraft.boards[selected];
-  if (selected === null || !result || !detail) return;
-  const settings = teamDraft.solved;
-  const steps = teamDraft.plan.progressions?.[selected] || [];
-  const current = steps.find(step => step.level === teamDraft.activeLevel);
-  const board = current ? current.board : result;
-  const title = "Bàn " + (selected + 1);
-  detail.hidden = false;
-  detail.innerHTML = '<div class="team-step-head"><h3 tabindex="-1">' + title + '</h3>' +
-    (steps.length ? '<div class="team-stage-list" aria-label="Bàn theo cấp độ">' +
-      steps.map(({level}) => '<button type="button" data-team-stage="' + level + '" aria-pressed="' +
-        (current?.level === level) + '">Cấp ' + level + '</button>').join("") +
-      (!steps.some(step => step.level === result.level) ? '<button type="button" data-team-stage="0" aria-pressed="' +
-        !current + '">Bàn đích · Cấp ' + result.level + '</button>' : "") + '</div>' : '') + '</div>' +
-    (current ? '<p class="team-stage-note">' + esc(current.note || "") + '</p>' : '') +
-    (current && (current.added?.length || current.removed?.length) ?
-      teamMoves({units:current.removed || []},{units:current.added || []}) : '') +
-    (board ? teamResultMarkup(board,settings,result.missing && board === result ? "Bàn Collab gần nhất" :
-      board.level === result.level ? "Bàn Collab cấp đích" : "Bàn cấp " + board.level,true,"",board.level < result.level) : '') +
-    (selected === 0 && !result.missing && (!current || current.level === result.level) ?
-      teamFollowup(result,settings,teamDraft.plan) : '');
-}
-
-function showTeamResultsLegacy(boards,settings) {
-  const section = $("#team-results");
-  if (!section || !boards.length) return;
-  if (settings.mode !== "collab") {
-    section.innerHTML = boards.map((board,i) => teamResultMarkup(board,settings,"Bàn " + (i + 1),i === 0)).join("");
-    return;
-  }
-  const previews = boards.map((board,i) => {
-    const core = [...new Set([board.core?.carry,board.core?.tank].filter(Boolean))].map(unitLabel);
-    const collab = board.collab >= 5 ? 5 : board.collab >= 3 ? 3 : 0;
-    return '<button class="team-preview" type="button" data-team-board="' + i + '" aria-controls="team-result-detail" aria-pressed="' +
-      (teamDraft.activeBoard === i) + '"><span class="team-preview-title"><b>Bàn ' + (i + 1) + '</b><small>Cấp ' + board.level +
-      (collab ? ' · Collab ' + collab : '') + '</small></span>' +
-      (core.length ? '<strong>' + esc(core.join(" · ")) + '</strong>' : '') +
-      '<span class="team-preview-roster" aria-label="' + esc(board.units.map(unitLabel).join(", ")) + '">' +
-      board.units.map(id => '<span title="' + esc(unitLabel(id)) + '">' + portrait(id,32) + '</span>').join("") + '</span>' +
-      '<small>' + (board.missing ? 'Còn thiếu yêu cầu' : board.active + ' hệ · ' + board.tank + ' đỡ đòn') + '</small></button>';
-  }).join("");
-  section.innerHTML = '<div class="team-gallery-title"><h2>Phương án Collab</h2><span>Chọn một bàn để xem lộ trình và trang bị</span></div>' +
-    '<div class="team-gallery">' + previews + '</div><div id="team-result-detail" hidden></div>';
-  showTeamResultDetail();
 }
 
 document.addEventListener("submit",event => {
@@ -496,6 +394,7 @@ document.addEventListener("click",event => {
   const boardChoice = event.target.closest("[data-team-board]");
   const stage = event.target.closest("[data-team-stage]");
   if (boardChoice) {
+    teamDraft.resultPhase = "before";
     teamDraft.activeBoard = Number(boardChoice.dataset.teamBoard);
     teamDraft.activeLevel = teamDraft.boards[teamDraft.activeBoard].level;
     document.querySelectorAll("[data-team-board]").forEach(button => button.setAttribute("aria-pressed",String(button === boardChoice)));
@@ -515,10 +414,14 @@ document.addEventListener("click",event => {
   const d = button.dataset;
   if (d.teamImport !== undefined) {
     try {
-      teamDraft.picks.required = decodeTeamPlanner(button.form.elements.plannerCode.value);
-      teamInput(button.form);
+      const key = teamDraft.mode === "collab" ? "required" : "current";
+      teamDraft.picks[key] = decodeTeamPlanner(button.form.elements.plannerCode.value);
+      invalidateTeamResults();
+      const options = teamInput(button.form);
+      if (key === "current") options.level = Math.min(10,Math.max(options.level,
+        boardSize(teamDraft.picks.current.map(id => makeState(id))) - Number(options.crown) - Number(options.shield)));
       renderTeamBuilder(teamDraft.mode);
-      teamMessage("Đã đưa " + teamDraft.picks.required.length + " tướng vào nhóm Bắt buộc có.");
+      teamMessage("Đã đưa " + teamDraft.picks[key].length + " tướng vào " + teamPickLabels[key] + ".");
     } catch (error) { teamMessage(error.message); }
   }
   if (d.teamRemove) {
@@ -540,7 +443,7 @@ document.addEventListener("click",event => {
   if (d.teamReset !== undefined) {
     ++teamRun;
     teamWorker?.terminate();
-    teamDraft.picks = {carry:[],required:[],banned:[],collab:[]};
+    teamDraft.picks = {carry:[],required:[],current:[],banned:[],collab:[]};
     teamDraft.emblems = [];
     teamDraft.options = teamDefaults(teamDraft.mode);
     teamDraft.boards = [];

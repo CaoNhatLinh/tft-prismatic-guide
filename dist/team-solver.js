@@ -9,20 +9,22 @@ const sonaBands = [teamKdaId,"da_ionicspark19","da_pentakill19","da_truedamage19
 
 class TeamRequirementsError extends Error {}
 
-function solveTeam({units, traits, required, carry, banned, emblems, collab, level, slots,
-  mode, target, jazz, collabTarget, force, kdaStars, tankMin, damageMin, costs, unlock, damageType = "any"},
+function solveTeam({units, traits, required, carry, banned, emblems, collab, level, slots, current = [],
+  mode, target, jazz, collabTarget, force, kdaStars, tankMin, damageMin, costs, unlock, damageType = "any", planStyle = "balanced"},
   {baseline = null, sonaBand = "", goal = null, limit = baseline || goal ? 1 : 5, searchWidth = 106} = {}) {
   const traitIndex = new Map(traits.map((trait,index) => [trait.id,index]));
   const index = id => traitIndex.get(id);
   const carrySet = new Set(carry);
   const must = new Set([...carry,...required]);
+  const owned = new Set([...must,...current]);
+  if (mode === "smeech" && level < 9) throw new TeamRequirementsError("Bàn mở Smeech cần cấp 9 trở lên.");
   const collabMode = mode === "collab";
   const playCollab = collabMode && (!baseline || goal);
   const planned = new Set(goal?.units);
   const plannedCore = new Set(Object.values(goal?.core || {}));
   const original = new Set(baseline?.units);
   const core = new Set(Object.values(baseline?.core || {}));
-  const featuredBand = sonaBand || (collabMode && must.has(teamSonaId) ? teamKdaId : "");
+  const featuredBand = sonaBand || teamKdaId;
   const excluded = new Set(banned);
   const memberCollab = new Set(collab);
   const emblemIndices = emblems.map(index);
@@ -47,10 +49,12 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
   const kdaTarget = Math.max(traits[kda]?.levels[0] ?? 0,force.trait === teamKdaId ? force.level : 0);
   const collabTrait = index(teamCollabId);
   const jazzTrait = index(teamJazzId);
-  const needsUnlock = unit => collabMode && collabManualUnlocks.has(unit.id) && !must.has(unit.id);
+  const needsUnlock = unit => !owned.has(unit.id) && ((collabMode || unlock === "practical") &&
+    (collabManualUnlocks.has(unit.id) || unlock === "practical" && unit.id === "da_baronnashor19"));
   const pool = units.filter(unit => !excluded.has(unit.id) && unit.minLevel <= level &&
     (mode !== "smeech" || unit.id !== "da_smeech19") && !needsUnlock(unit) &&
-    (unlock === "any" || (unlock === "available" ? !unit.locked || sonaBand && unit.id === teamSonaId : unit.locked || must.has(unit.id))))
+    (unlock === "any" || unlock === "practical" || owned.has(unit.id) ||
+      (unlock === "available" ? !unit.locked || sonaBand && unit.id === teamSonaId : unit.locked || must.has(unit.id))))
     .map(unit => {
       const band = unit.id === teamSonaId && featuredBand;
       const native = band ? [...new Set([...unit.traits,band])] : unit.traits;
@@ -132,7 +136,7 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     return {strength:strength - Number(wrongDamage) * 50,damageMismatch:Boolean(wrongDamage),core:{carry:lead?.unit.id,tank:tank?.unit.id,secondary:backup?.unit.id}};
   }
 
-  function assess(state, final, includeCore = collabMode) {
+  function assess(state, final, includeCore = true) {
     const counts = state.counts.slice();
     const assigned = final ? assign(state) : null;
     if (final) {
@@ -171,18 +175,21 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     const remaining = slots - state.size;
     const rolePressure = Math.max(0,needTank + needDamage - remaining) + Math.max(0,needPrice - remaining);
     const combat = steps ? combatProfile(state,steps,active) : null;
-    if (final && playCollab && combat?.damageMismatch) missing++;
+    if (final && combat?.damageMismatch) missing++;
     const collabCount = counts[collabTrait] ?? 0;
-    const boardScore = playCollab ? combat.strength : active * 70 + strength + state.quality;
+    const boardScore = playCollab ? combat.strength : Math.min(active,target || 9) * 65 + strength * .35 +
+      combat.strength * (planStyle === "power" ? 1.1 : .65);
     const retention = goal ? state.kept * 7 + state.planned * 3 + state.plannedCore * 8 :
-      state.kept * 18 + state.keptCore * 24;
+      state.kept * (collabMode ? 18 : planStyle === "keep" ? 30 : 8) + state.keptCore * 24;
     const earlyLegendaries = playCollab && level <= 8 ? Math.max(0,state.spend[2] - Number(level === 8)) * 12 : 0;
     const earlyFourCosts = playCollab && level <= 7 ? Math.max(0,state.spend[1] - Math.max(0,level - 5)) * 10 : 0;
     const collabValue = playCollab && collabCount >= 5 ? 10 : 0;
     const score = boardScore + retention + collabValue - earlyLegendaries - earlyFourCosts - extraKdaSlots * 7 -
       needForced * (final ? 110 : 38) -
       (final ? missing * 120 : rolePressure * 120 + (needTank + needDamage + needPrice) * 7);
-    return {score,active,missing,extraKdaSlots,assigned,combat,jazz:counts[jazzTrait] ?? 0,collabCount};
+    const needs = {traits:needTraits,tank:needTank,damage:needDamage,price:needPrice,forced:needForced,
+      emblems:final ? emblems.length - assigned.length : 0,damageType:Number(Boolean(combat?.damageMismatch))};
+    return {score,active,missing,needs,counts,extraKdaSlots,assigned,combat,jazz:counts[jazzTrait] ?? 0,collabCount};
   }
 
   let start = empty;
@@ -208,9 +215,9 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     }
   }
   const finalists = [...lanes[slots].values()].map(state => ({state,...assess(state,true)}));
-  finalists.sort((a,b) => a.missing - b.missing || (baseline && !goal ?
+  finalists.sort((a,b) => a.missing - b.missing || (baseline && !goal && (collabMode || planStyle === "keep") ?
     b.state.keptCore - a.state.keptCore || b.state.kept - a.state.kept || b.combat.strength - a.combat.strength :
-    playCollab ? 0 : b.active - a.active || a.extraKdaSlots - b.extraKdaSlots) || b.score - a.score);
+    0) || b.score - a.score);
   if (!finalists.length) throw new TeamRequirementsError("Chưa ghép được đủ ô với giới hạn đang chọn. Hãy nới bộ lọc giá hoặc tướng mở khóa.");
   const picks = [];
   for (const result of finalists) {
@@ -221,9 +228,13 @@ function solveTeam({units, traits, required, carry, banned, emblems, collab, lev
     picks.push(result);
     if (picks.length >= limit) break;
   }
-  return picks.map(({state,active,missing,assigned,combat,jazz,collabCount,score}) => ({
+  return picks.map(({state,active,missing,needs,counts,assigned,combat,jazz,collabCount,score}) => ({
     units:state.members.map(i => pool[i].id), emblems:assigned, active, missing,
-    tank:state.tank, damage:state.damage, spend:state.spend, core:(combat || assess(state,true,true).combat).core, jazz, collab:collabCount, featuredBand, level,score
+    tank:state.tank, damage:state.damage, spend:state.spend, core:combat.core, jazz, collab:collabCount, featuredBand, level,score,needs,
+    activeTraits:traits.flatMap((trait,i) => {
+      const reached = trait.levels.filter(n => counts[i] >= n).at(-1);
+      return reached && !trait.unique ? [{id:trait.id,count:counts[i],active:reached}] : [];
+    })
   }));
 }
 
@@ -387,8 +398,73 @@ function buildCollabProgression(input,goal) {
   });
 }
 
+function traitMainBoards(input) {
+  if (input.level <= 7) {
+    const owned = new Set([...input.carry,...input.required,...input.current || []]);
+    const caps = collabStageLimits(input.level);
+    const ownedPrices = [3,4,5].map(cost => input.units.filter(unit => owned.has(unit.id) && (cost === 5 ? unit.cost >= 5 : unit.cost === cost)).length);
+    input = {...input,units:input.units.filter(unit => (input.level > 6 || !unit.locked || owned.has(unit.id)) &&
+      (unit.cost <= collabStageCost(input.level) || owned.has(unit.id) || unit.cost === 4 && input.costs[1][0] > 0 || unit.cost >= 5 && input.costs[2][0] > 0)),
+      costs:input.costs.map(([min,max],i) => [min,Math.min(max,Math.max(min,caps[i],ownedPrices[i]))])};
+  }
+  const baseline = input.current?.length ? {units:input.current,core:{}} : null;
+  const candidates = solveTeam(input,{baseline,limit:14,searchWidth:132});
+  const seeds = input.units.filter(unit => unit.damage && unit.cost >= 3 && unit.cost <= 4 && unit.minLevel <= input.level &&
+    !input.banned.includes(unit.id) && !collabManualUnlocks.has(unit.id) &&
+    (input.unlock !== "available" || !unit.locked) &&
+    (input.damageType === "any" || !input.damageType || [input.damageType,"hybrid"].includes(unit.damageType)))
+    .sort((a,b) => b.metaPower - a.metaPower || b.cost-a.cost).slice(0,8);
+  const tanks = input.units.filter(unit => unit.tank && unit.cost >= 3 && unit.cost <= 4 && unit.minLevel <= input.level &&
+    !input.banned.includes(unit.id) && (input.unlock !== "available" || !unit.locked))
+    .sort((a,b) => b.metaPower - a.metaPower || b.cost-a.cost).slice(0,5);
+  const attempt = settings => {
+    try { candidates.push(...solveTeam(settings,{baseline,limit:2,searchWidth:44})); }
+    catch (error) { if (!(error instanceof TeamRequirementsError)) throw error; }
+  };
+  if (!input.carry.length) for (const [i,unit] of seeds.entries()) {
+    attempt({...input,carry:[unit.id]});
+    if (tanks[i % tanks.length]) attempt({...input,carry:[unit.id],required:[...new Set([...input.required,tanks[i % tanks.length].id])]});
+  }
+  else for (const tank of tanks) attempt({...input,required:[...new Set([...input.required,tank.id])]});
+  candidates.sort((a,b) => a.missing-b.missing || (input.planStyle === "keep" && baseline ?
+    b.units.filter(id => baseline.units.includes(id)).length-a.units.filter(id => baseline.units.includes(id)).length : 0) || b.score-a.score);
+  const chosen = [], best = candidates[0];
+  const max = Math.max(4,Math.min(10,input.resultCount || 8));
+  const free = input.slots - [...new Set([...input.carry,...input.required])].reduce((n,id) => n + (input.units.find(unit => unit.id === id)?.slots || 1),0);
+  while (chosen.length < max) {
+    const options = candidates.filter(board => board.missing === best.missing && board.score >= best.score * .86 &&
+      !chosen.some(previous => board.units.filter(id => !previous.units.includes(id)).length < Math.min(2,Math.max(1,free))));
+    if (!options.length) break;
+    const score = board => board.score - chosen.filter(other => other.core.carry === board.core.carry).length * 24 -
+      chosen.filter(other => other.core.tank === board.core.tank).length * 16 -
+      chosen.reduce((sum,other) => sum + board.units.filter(id => other.units.includes(id)).length,0) * 1.5;
+    options.sort((a,b) => (input.planStyle === "keep" && baseline ?
+      b.units.filter(id => baseline.units.includes(id)).length-a.units.filter(id => baseline.units.includes(id)).length : 0) || score(b)-score(a));
+    chosen.push(options[0]);
+  }
+  return chosen.length ? chosen : [best];
+}
+
+function afterSmeechBoard(input,before) {
+  const protectedIds = new Set([...input.carry,...input.required,before.core.carry,before.core.tank].filter(Boolean));
+  const candidates = [];
+  for (const removed of before.units.filter(id => !protectedIds.has(id))) {
+    try {
+      const settings = {...input,mode:"jazz",target:0,jazz:Math.max(2,input.jazz),carry:[before.core.carry],
+        required:[...before.units.filter(id => id !== removed),"da_smeech19"]};
+      const [board] = solveTeam(settings,{baseline:before,limit:1,searchWidth:24});
+      if (!board.missing) candidates.push(board);
+    } catch (error) { if (!(error instanceof TeamRequirementsError)) throw error; }
+  }
+  candidates.sort((a,b) => b.units.filter(id => before.units.includes(id)).length-a.units.filter(id => before.units.includes(id)).length || b.score-a.score);
+  return candidates[0] || null;
+}
+
 function solveTeamPlan(input) {
-  if (input.mode !== "collab") return {boards:solveTeam(input)};
+  if (input.mode !== "collab") {
+    const boards = traitMainBoards(input);
+    return {boards,afters:input.mode === "smeech" ? boards.map(board => !board.missing ? afterSmeechBoard(input,board) : null) : []};
+  }
   const boards = collabMainBoards(input);
   const [main] = boards;
   const progressions = boards.map(board => buildCollabProgression(input,board));
