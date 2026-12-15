@@ -565,23 +565,24 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
     unlocks.map(id => unlockRow(id,comp.unlockNotes?.[id])).join("") + '</div></section>' : '';
   const nav = '<nav class="sheet-index" aria-label="Trong đội hình này">' +
-    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-editor","Chỉnh bàn"]].map(([target,label]) =>
-      '<button type="button" data-sheet-jump="' + target + '">' + label + '</button>').join("") +
+    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-editor","Chỉnh bàn"],["sheet-sources","Nguồn"]].map(([target,label],index) =>
+      '<button type="button" data-sheet-jump="' + target + '"' + (index === 0 ? ' aria-current="location"' : '') + '>' + label + '</button>').join("") +
     (showSmeech ? '<button type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '</nav>';
   getView().innerHTML = '<article class="comp-page" id="comp-detail" aria-labelledby="detail-title"><div id="detail-body">' +
-    sheetHeader(comp) + '<div class="detail-scroll">' + nav +
+    sheetHeader(comp) + '<div class="detail-scroll">' + nav + compFlexSelector(comp) +
     '<div class="sheet-layout"><div class="sheet-main"><div id="sheet-formation" tabindex="-1">' +
-    compFlexSelector(comp) + (comp.selectedStage === "smeech" ? smeechGuFengToggle("authored") : '') +
+    (comp.selectedStage === "smeech" ? smeechGuFengToggle("authored") : '') +
     compBoardPicker(comp) + tacticalCompBoard(comp,goals,exampleEmblem(id)) +
-    '</div><div class="sheet-board-foot">' + teamPlannerButton(comp.roster.map(row => row.unit)) +
+    '</div><div class="sheet-board-foot">' +
     '<details class="team-copy-names"><summary>Danh sách tướng</summary><p>' + esc(roster) +
     '</p></details><button type="button" data-copy="' + id + '"' + boardAttribute + '>Sao chép tên</button>' +
     '<button type="button" data-copy-link="' + id + '"' + boardAttribute + '>Sao chép liên kết</button><span id="copy-status" role="status"></span></div>' +
-    compVariations(comp) + positioningPanel(comp) + '<div id="sheet-advice" tabindex="-1">' + notesPanels(comp) + '</div>' +
+    '<div class="sheet-preparation">' + tierPreviewOpener(comp) + tierPreviewGear(comp) + '</div>' +
+    '<div id="sheet-advice" tabindex="-1">' + notesPanels(comp) + positioningPanel(comp) + compVariations(comp) + '</div>' +
     smeech + unlockPanel + '</div><aside class="sheet-sidebar" aria-label="Trang bị và cách chọn bài">' +
     '<div id="sheet-build" tabindex="-1">' + detailLoadout(comp) + '</div>' +
-    '<section class="sheet-panel sheet-signal"><h3>Khi nào nên chơi?</h3><p>' + esc(comp.signal) + '</p></section>' +
-    encounterPanel(comp) +
+    '<div class="sheet-support-grid">' + tierPreviewFlex(comp,compBranchOptions(comp.id)) + tierPreviewAlternates(comp,exampleEmblem(id)) + '</div>' +
+    tierPreviewAugments(comp) + encounterPanel(comp) +
     '<details class="sheet-more-items"><summary>Lõi, ấn và tạo tác gợi ý</summary>' + conditionPanel(comp) +
     '</details></aside></div>' + boardEditorPanelMarkup(comp) + referenceMarkup(comp) + '</div></div></article>';
   if (showSmeech) renderInlineSmeech(comp);
@@ -1034,6 +1035,9 @@ document.addEventListener("click", e => {
   if (d.sheetJump) {
     const target = document.getElementById(d.sheetJump);
     if (target instanceof HTMLDetailsElement) target.open = true;
+    for (const item of document.querySelectorAll('.sheet-index [data-sheet-jump]')) {
+      if (item === b) item.setAttribute('aria-current','location'); else item.removeAttribute('aria-current');
+    }
     target?.scrollIntoView({block:"start"});
     target?.focus({preventScroll:true});
     return;
@@ -1182,9 +1186,9 @@ function referenceMarkup(comp) {
   const otherSources = sourceReviews + dataTftCompReference(comp) + boardSource + relatedRank +
     comp.sources.map(source => '<div class="reference-row"><span class="tag origin">' + esc(source.platform) + '</span><a href="' + esc(source.url) +
     '" target="_blank" rel="noopener">' + esc(source.name) + '</a>' +
+    (source.updated ? '<small>' + esc([source.patch,viReviewTime.format(new Date(source.updated))].filter(Boolean).join(' · ')) + '</small>' : '') +
     (source.notes ? '<a href="' + esc(source.notes) + '" target="_blank" rel="noopener">Bản ghi đối chiếu</a>' : '') + '</div>').join("");
-  return '<section class="references" aria-label="Nguồn đội hình"><h3>Nguồn xếp hạng</h3>' + ranking +
-    (comp.credit ? '<p class="source">' + esc(comp.credit) + '</p>' :
-      comp.sources.length || comp.family === "casita" ? '<p class="source">Khung đấu tham chiếu PBE. Trang bị và cách xoay có điều chỉnh cho dễ áp dụng.</p>' : '') +
+  return '<section class="references" id="sheet-sources" tabindex="-1" aria-label="Nguồn đội hình"><h3>Nguồn xếp hạng</h3>' + ranking +
+    (comp.credit ? '<p class="source">' + esc(comp.credit) + '</p>' : '') +
     (otherSources ? '<details class="comp-reference-list"><summary>Nguồn đối chiếu</summary>' + otherSources + '</details>' : '') + '</section>';
 }

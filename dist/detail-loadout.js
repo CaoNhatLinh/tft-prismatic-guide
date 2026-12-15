@@ -110,7 +110,7 @@ function loadoutChampion(comp,id) {
   const tags = unit.traits.map(traitName).join(" · ");
   return '<div class="kit-champion cost-' + unit.cost + '"><a class="kit-hero" href="' + unitRoute(id) +
     '" aria-label="Xem hồ sơ ' + esc(name) + '">' +
-    '<img src="' + esc(splashPath(id)) + '" alt="" width="900" height="400"><span class="kit-caption"><small>' + esc(tags) +
+    portrait(id,52) + '<span class="kit-caption"><small>' + esc(tags) +
     '</small><strong>' + esc(name) + '</strong><span class="kit-cost">' + unit.cost + ' vàng</span></span></a>' +
     (rows.length ? '<div class="kit-builds">' + rows.slice(0,2).map(loadoutBuild).join("") + '</div>' : '') +
     (rows.length > 2 ? '<details class="kit-variants"><summary>Bộ đồ khác (' + (rows.length - 2) + ')</summary><div class="kit-builds">' +

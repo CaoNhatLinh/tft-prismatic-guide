@@ -19,18 +19,18 @@ const variationNames = {
 
 function sheetHeader(comp) {
   const lead = comp.carries.find(id => units[id]) || comp.roster[0].unit;
-  const priorities = window.COMP_NOTES[comp.id]?.setup || [];
-  const setup = priorities.length ? '<div class="sheet-setup"><h3>Thứ tự chọn lõi</h3><ol>' +
-    priorities.map(tag => '<li data-setup="' + esc(tag) + '">' + esc(setupNames[tag] || tag) + '</li>').join("") + '</ol></div>' : '';
-  const opener = conditionOpenerMarkup(comp);
-  return '<header class="sheet-head"><div class="sheet-identity"><a class="sheet-lead cost-' + units[lead].cost + '" href="' + unitRoute(lead) +
+  const slots = boardSize(comp.roster.map(row => makeState(row.unit)));
+  return '<nav class="sheet-breadcrumb" aria-label="Đường dẫn đội hình"><a href="#doi-hinh">← Đội hình</a><span aria-hidden="true">/</span><span>' +
+    esc(comp.title) + '</span></nav><header class="sheet-head"><img class="sheet-header-art" src="' + esc(splashPath(lead)) +
+    '" alt="" aria-hidden="true"><div class="sheet-identity"><a class="sheet-lead cost-' + units[lead].cost + '" href="' + unitRoute(lead) +
     '" aria-label="Hồ sơ ' + esc(unitLabel(lead)) + '"' + unitHintAttributes(lead) +
     '><img alt="" width="63" height="63" src="' + esc(unitAvatar(lead)) + '">' +
     (units[lead].unlock ? portraitLockIcon() : '') + '</a>' +
     '<div><h2 id="detail-title" tabindex="-1">' + esc(comp.title) + '</h2><div class="sheet-meta">' + tierBadge(comp.tier) + compTierSourceMarkup(comp) +
-    '<span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span></div></div></div>' +
-    setup + (opener ? '<div class="sheet-opener-slot">' + opener + '</div>' : '') +
-    '<div class="sheet-tools">' + markButton(comp) + '<a class="sheet-return" href="#doi-hinh">Danh sách</a></div></header>';
+    '<span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span><span>Cấp ' + slots + '</span></div>' +
+    '<p class="sheet-summary">' + esc(comp.signal) + '</p></div></div>' +
+    '<div class="sheet-tools">' + markButton(comp) + teamPlannerButton(comp.roster.map(row => row.unit)) + '</div></header>' +
+    (comp.requirement ? '<p class="sheet-entry-requirement"><b>Điều kiện bắt buộc</b><span>' + esc(comp.requirement) + '</span></p>' : '');
 }
 
 function swapPiece(id, compact = false) {
@@ -144,25 +144,29 @@ const economyCheckpoints = {
 function economyPanel(comp) {
   const exactGuide = window.COMP_NOTES[comp.id];
   const checkpoints = exactGuide && economyCheckpoints[comp.pace];
-  const lines = checkpoints || [["Đầu trận",comp.early],["Giữa trận",comp.mid],["Cuối trận",comp.late]];
-  return '<section class="sheet-panel sheet-economy"><h3>Nhịp lên cấp và dùng vàng</h3><div class="sheet-econ-meta">' + esc(playbook.paces[comp.pace]) +
-    (checkpoints ? ' · Mốc tham khảo' : '') + '</div><ol>' + lines.map(([stage,note]) => '<li><b>' + esc(stage) + '</b><span>' + esc(note) +
-    '</span></li>').join("") + '</ol></section>';
+  if (!checkpoints) return '';
+  return '<details class="sheet-panel sheet-economy"><summary>Nhịp lên cấp và dùng vàng <small>' + esc(playbook.paces[comp.pace]) +
+    '</small></summary><p class="sheet-econ-meta">Mốc tham khảo · Điều chỉnh theo máu và lượng vàng</p><ol>' + checkpoints.map(([stage,note]) =>
+    '<li><b>' + esc(stage) + '</b><span>' + esc(note) + '</span></li>').join("") + '</ol></details>';
 }
 
 function notesPanels(comp) {
-  const source = window.COMP_NOTES[comp.id];
-  const tips = source ? [comp.early,comp.mid,comp.late,comp.caution] : [comp.caution];
+  const tips = [comp.caution];
   if (comp.id === "senna-reroll-4") {
     tips.push("Ghép Bùa Xanh cho Senna khi dùng " + displayOption("artifact","Silvermere Dawn") + " để bù nhịp hồi năng lượng.");
   }
-  const localCondition = comp.requirement ? '<p class="sheet-requirement">' + esc(comp.requirement) + '</p>' : '';
   const conditions = detailConditionMarkup(comp);
-  return '<div class="sheet-note-grid"><section class="sheet-panel sheet-tips"><h3>Mẹo chơi</h3><ul>' +
-    tips.filter(Boolean).map(note => '<li>' + esc(note) + '</li>').join("") + '</ul></section>' +
-    (conditions || localCondition ? '<div class="sheet-panel sheet-conditions">' +
-      (conditions ? conditions + localCondition : '<h3>Điều kiện vào bài</h3>' + localCondition) + '</div>' : '') +
-    '</div>' + economyPanel(comp);
+  const stages = [["01","Đầu trận",comp.early],["02","Giữa trận",comp.mid],["03","Cuối trận",comp.late]];
+  const sourced = playbook.sourceTips?.[comp.id] || [];
+  const sourceNotes = sourced.length ? '<details class="sheet-panel sheet-source-tips"><summary>Ghi chú từ trang tính Raptor</summary><ul>' +
+    sourced.map(({text,source}) => '<li><p>' + esc(text) + '</p><a href="' + esc(playbook.socialSources[source].url) +
+      '" target="_blank" rel="noopener">Trang tính · 04/12/2026 ↗</a></li>').join('') + '</ul></details>' : '';
+  return (tips.some(Boolean) ? '<section class="sheet-panel sheet-tips"><h3>Lưu ý khi chơi</h3><ul>' +
+    tips.filter(Boolean).map(note => '<li>' + esc(note) + '</li>').join("") + '</ul></section>' : '') +
+    '<section class="sheet-roadmap" aria-labelledby="sheet-roadmap-title"><h3 id="sheet-roadmap-title">Lộ trình trong trận</h3><ol>' +
+    stages.map(([step,title,note]) => '<li><div class="sheet-phase-heading"><span aria-hidden="true">' + step + '</span><h4>' + title +
+      '</h4></div><p>' + esc(note) + '</p></li>').join('') + '</ol></section>' + economyPanel(comp) + sourceNotes +
+    (conditions ? '<details class="sheet-panel sheet-conditions"><summary>Điều kiện giúp bài mạnh hơn</summary>' + conditions + '</details>' : '');
 }
 function encounterPanel(comp) {
   const list = window.COMP_NOTES[comp.id]?.encounters || [];

@@ -85,32 +85,43 @@ window.PLAYBOOK.sourceRefs = {
 
 const raptorSheet = "https://docs.google.com/spreadsheets/d/1TpYTJGaT2wCZmW0s3x1n8RYyLsVdE72qdilO5FklPms/edit#gid=0";
 for (const [row,title,tier,compIds] of [
-  [8,"Hyperpop","S",["hyperpop-reroll"]],
-  [9,"Slayer Viego","S",["emo-slayers"]],
-  [10,"Ahri Flex","S",["choreographer-ahri"]],
+  [8,"Vayne Graves","S",["academy-vayne-graves"]],
+  [9,"Renegade Reroll","S",["academy-samira-qiyana"]],
+  [10,"Ahri Flex","S",["kda-flex-duo","choreographer-ahri"]],
   [11,"Zeri Vlad","S",["classic-vladimir"]],
   [12,"Zeri 5 costs","S",["zeri-fast-9"]],
   [13,"Fast 10 Sona","S",["im-a-dj"]],
-  [14,"Vertical Ionic Spark","A",["ionic-spark"]],
-  [15,"K/DA Reroll","A",["k-da-reroll"]],
-  [16,"Malz Reroll","A",["malzahar-reroll-3","double-trouble-flex"]],
-  [17,"Bard Reroll","A",["bardxophone"]],
-  [18,"Draven Viego","A",["draven-viego"]],
-  [19,"Graves","A",["beach-pop"]],
-  [20,"Aurora","A",["alistar-aurora"]],
-  [21,"Renata Jax Reroll","B",["renata-bodyguards"]],
-  [22,"Vayne Trickshot","B",["rock"]],
+  [14,"Hyperpop","A",["hyperpop-reroll"]],
+  [15,"Vertical Ionic Spark","A",["ionic-spark"]],
+  [16,"K/DA Reroll","A",["k-da-reroll"]],
+  [17,"Malz Reroll","A",["malzahar-reroll-3","double-trouble-flex"]],
+  [18,"Slayer Viego","A",["emo-slayers"]],
+  [19,"Draven Viego","A",["draven-viego"]],
+  [20,"Graves","A",["beach-pop"]],
+  [21,"Aurora","A",["alistar-aurora","rb-jazz-mel-locke-duo"]],
+  [22,"Renata Jax Reroll","B",["renata-bodyguards"]],
   [23,"Jazz Jinx","B",["ionic-jazz"]],
-  [24,"Jhin","B",["classical-jhin"]],
-  [25,"Colab Reroll","",["good-collab-karthus","special-qiyana-rng"]]
+  [24,"Bard Reroll","B",["bardxophone"]],
+  [25,"Jhin","B",["classical-jhin"]],
+  [26,"Colab Reroll","",["good-collab-karthus","special-qiyana-rng"]]
 ]) {
   const key = "raptor-" + row;
   window.PLAYBOOK.socialSources[key] = {
     name:"Demacian Raptor · " + title + (tier ? " · Tier " + tier : ""),
-    kind:"raptor", platform:"Google Sheets", url:raptorSheet + "&range=D" + row + ":L" + row
+    kind:"raptor", platform:"Google Sheets", updated:"2026-12-04T12:56:40.424Z", patch:"Mùa 19",
+    url:raptorSheet + "&range=D" + row + ":L" + row
   };
   for (const id of compIds) (window.PLAYBOOK.sourceRefs[id] ??= []).push(key);
 }
+// Verified against the native Tier List tab on 15/12; these are dated author notes, not new patch tiers.
+window.PLAYBOOK.sourceTips = {
+  "academy-vayne-graves":[{source:"raptor-8",text:"Mở Vayne và Zac sớm để thắng giai đoạn 3–4. Đây là bàn thiên về giữ nhịp; chỉ lên 9 khi đã đủ mạnh, thay vì hy sinh lượt roll cần để nâng cấp bàn."}],
+  "hyperpop-reroll":[{source:"raptor-14",text:"Ưu tiên ít nhất một Thú Tượng Thạch Giáp cho Kobuko. Seraphine nhận các món hiệu ứng hỗ trợ để bảo toàn đồ gây sát thương của chủ lực."}],
+  "k-da-reroll":[{source:"raptor-16",text:"Ấn K/DA và các lõi hỗ trợ tích bản sao giúp hoàn thành dàn reroll. Ưu tiên Gậy, Găng và Nước Mắt; đây là khung Neeko–Gragas, không gộp với bài Evelynn–Kai’Sa roll cấp 7."}],
+  "malzahar-reroll-3":[{source:"raptor-17",text:"Có thể chuyển sang nhánh Cặp Đôi Hoàn Cảnh của Malzahar–Amumu nếu đã có lõi. Không bày hai bản sao khi thiếu lõi chỉ để bắt chước bàn này."}],
+  "beach-pop":[{source:"raptor-20",text:"Graves cần ít nhất hai món gây sát thương; ô còn lại đổi theo nhu cầu sống sót. Galio–Lucian có thể đổi với Illaoi–Yuumi khi phù hợp bàn và đồ. Tạo tác được tác giả nhắc tới gồm Rìu Đại Mãng Xà, Rìu Hỏa Ngục, Súng Hải Tặc, Đao Tím và Pháo Xương Cá."}],
+  "classical-jhin":[{source:"raptor-25",text:"Ưu tiên chống chịu cho Thresh để kéo dài giao tranh. Jazz và lõi phòng thủ giúp hàng trước sống lâu hơn, tạo thời gian cho Jhin cùng Vladimir hoặc Mel kích hiệu ứng Cổ Điển."}],
+};
 window.PLAYBOOK.tierAdjustments = {"ionic-jazz":"S","classical-jhin":"S","jazz-kayle":"A","hyperpop-reroll":"A"};
 window.PLAYBOOK.sourceRanks = {
   "ionic-jazz":"S", "classical-jhin":"S", "jazz-kayle":"S", "beach-pop":"A", "choreographer-ahri":"A",

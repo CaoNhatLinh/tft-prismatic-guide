@@ -135,6 +135,15 @@ const dataTftSource = {
 };
 
 const patchNews = [
+  {date:"15/12/2026",tag:"19.1c · La Casita",title:"Vayne–Graves lên S; Vladimir và Jinx Jazz lên A",
+    text:"Ấn bản r1308 của La Casita có bàn mẫu khớp các hướng này, cùng bản 19.1c và mới hơn nguồn đã lưu. Ionic Spark lên B. Jax cấp 9 dùng Tibbers và Zeri được giữ như một nhánh tham khảo; không đổi tier A của bàn Jax cấp 8.",
+    url:"https://lacasitadeltft.com/en/tierlist/comps/19",source:"La Casita · Ấn bản r1308",comps:["academy-vayne-graves","classic-vladimir","ionic-jazz","ionic-spark"]},
+  {date:"15/12/2026",tag:"19.1c · Tạo Tác",title:"Làm mới dữ liệu người cầm cho 33 Tạo Tác",
+    text:"Alt Builds dùng 411 cặp tướng–trang bị từ TFT Ninja 19.1c, mỗi cặp có ít nhất 500 ván và chênh lệch hạng tốt hơn. Đây là thống kê từng món; gợi ý ghép cùng đồ trên bàn được ghi riêng với bộ đồ có nguồn đầy đủ.",
+    url:"https://tft.ninja/items",source:"TFT Ninja · mọi bậc rank"},
+  {date:"15/12/2026",tag:"Nguồn · Google Sheets",title:"Đã kiểm tra cả ba tab của trang tính Raptor",
+    text:"Sửa liên kết tới đúng 19 hàng đội hình và bổ sung ghi chú có nguồn cho sáu bài. Bảng cập nhật ngày 04/12 được giữ như hướng dẫn lịch sử; không dùng ngày kiểm tra hôm nay để thay tier 19.1c mới hơn. Tab Unit Holds ghi ngày 10/04, còn Coaching không phải dữ liệu đội hình.",
+    url:"https://docs.google.com/spreadsheets/d/1TpYTJGaT2wCZmW0s3x1n8RYyLsVdE72qdilO5FklPms/edit?gid=0",source:"Raptor comps set19"},
   {date:"15/12/2026",tag:"19.2 · Lịch Riot",title:"19.2 đã có lịch, đang chờ xác nhận Live",
     text:"Lịch chính thức ghi ngày 15/12 theo giờ Pacific, tương ứng khoảng ngày 15–16/12 ở Việt Nam. Chưa có giờ mở máy chủ Việt Nam được xác nhận ở đây. Đội hình hiện tại vẫn dùng 19.1c.",
     url:livePatch.next.source,source:"Lịch Riot"},
