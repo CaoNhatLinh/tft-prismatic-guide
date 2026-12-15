@@ -20,6 +20,8 @@ const names = value => value.toLowerCase().replace(/[^a-z0-9+]/g,"");
 // while the condition tile itself has no champion overlay.
 const confirmedConditionHolders = {
   "edm-jax": {"da_bodyguard19_emblem":"da_seraphine19_indie"},
+  // December 13: the Renata guide gives the same level-6 emblem instruction.
+  "renata-bodyguards": {"da_bodyguard19_emblem":"da_renataglasc19"},
 };
 
 async function page(url, file) {

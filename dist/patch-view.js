@@ -77,6 +77,46 @@ function patchList(rows) {
   return '<ul class="patch-note-list">' + rows.map(row => '<li>' + esc(row) + '</li>').join("") + '</ul>';
 }
 
+function patchReleaseStatus(showLink = true) {
+  return '<section class="patch-release-status" aria-labelledby="patch-release-title"><div><p class="eyebrow">19.2 · Đã có lịch</p>' +
+    '<h3 id="patch-release-title">Đang chờ xác nhận bản Live 19.2</h3>' +
+    '<p>Riot lên lịch <strong>' + esc(livePatch.next.scheduledDate) + ' theo giờ Pacific</strong>. Việt Nam đi trước 15 giờ; ' +
+    'ngày dự kiến là <strong>' + esc(livePatch.next.date) + '</strong>. Giờ bảo trì cụ thể xem trong client hoặc trạng thái máy chủ.</p>' +
+    '<p>Đội hình và chỉ số Live trên cẩm nang hiện vẫn là <strong>' + esc(livePatch.version) + '</strong>.</p></div>' +
+    (showLink ? '<a class="btn" href="#ban-va/sap-toi">Xem thông tin 19.2 ↗</a>' : '') + '</section>';
+}
+
+function patchNewsMarkup() {
+  return '<section class="patch-news" aria-labelledby="patch-news-title"><h3 id="patch-news-title">Tin mới và meta</h3>' +
+    '<div class="patch-news-grid">' + patchNews.map(news => '<article class="patch-news-card"><header><span>' + esc(news.tag) +
+      '</span><time>' + esc(news.date) + '</time></header><h4>' + esc(news.title) + '</h4><p>' + esc(news.text) + '</p>' +
+      (news.comps?.length ? '<div class="patch-comp-links">' + news.comps.map(id => '<a href="#doi-hinh/' + esc(id) + '">' +
+        esc(catalogueById[id].title) + ' ↗</a>').join('') + '</div>' : '') +
+      '<a href="' + esc(news.url) + '" target="_blank" rel="noopener">' + esc(news.source) + ' ↗</a></article>').join('') + '</div></section>';
+}
+
+function upcomingPatchOverview() {
+  return patchReleaseStatus(false) + '<div class="patch-news-grid patch-upcoming-details">' +
+    '<article class="patch-news-card"><header><span>Đã xác nhận</span></header><h3>Lịch phát hành</h3>' +
+    '<dl class="patch-schedule"><div><dt>Ngày Riot công bố</dt><dd>' + esc(livePatch.next.scheduledDate) + '</dd></div>' +
+    '<div><dt>Múi giờ của lịch</dt><dd>' + esc(livePatch.next.scheduledTimezone) + '</dd></div>' +
+    '<div><dt>Khoảng ngày ở Việt Nam</dt><dd>' + esc(livePatch.next.date) + '</dd></div></dl>' +
+    '<p>Lịch ngày không phải thông báo máy chủ đã cập nhật. Chưa chốt một giờ phát hành cụ thể cho Việt Nam.</p>' +
+    '<a href="' + esc(livePatch.next.source) + '" target="_blank" rel="noopener">Lịch chính thức Riot ↗</a></article>' +
+    '<article class="patch-news-card"><header><span>PBE · Chưa chốt</span></header><h3>Thay đổi cân bằng đang thử nghiệm</h3>' +
+    '<p>Bản xem trước TFTIQ đang theo dõi Braum, Smeech, Jazz và nhiều lõi kinh tế. Nguồn tự ghi <strong>Not final</strong> ' +
+    'và đang so với mốc 19.1b, nên chưa đủ để kết luận thay đổi so với Live 19.1c.</p>' +
+    '<p>Chờ patch notes Riot để chốt số liệu tăng/giảm và đánh giá meta 19.2.</p>' +
+    '<a href="' + esc(livePatch.next.preview) + '" target="_blank" rel="noopener">Xem trước PBE · TFTIQ ↗</a></article>' +
+    '<article class="patch-news-card"><header><span>Thông báo từ TFT APAC</span></header><h3>Chibi DJ Yasuo trong 19.2</h3>' +
+    '<p>Kênh Teamfight Tactics APAC đã giới thiệu Chibi DJ Yasuo, chưởng lực riêng và một sân đấu cao cấp cùng bản 19.2.</p>' +
+    '<a href="' + esc(livePatch.next.cosmetics) + '" target="_blank" rel="noopener">Video chính thức TFT APAC ↗</a></article>' +
+    '<article class="patch-news-card"><header><span>Đang chơi Live</span></header><h3>Tra đội hình hiện tại</h3>' +
+    '<p>Tier có tên nguồn và thời điểm nguồn chỉnh sửa. Neeko K/DA, Evelynn–Kai’Sa và Lillia lõi anh hùng là các bài riêng.</p>' +
+    '<div class="patch-comp-links">' + ['k-da-reroll','not-solo-evelynn','edm-jax','academy-ashe-lulu'].map(id =>
+      '<a href="#doi-hinh/' + id + '">' + esc(catalogueById[id].title) + ' ↗</a>').join('') + '</div></article></div>';
+}
+
 function patchOverview() {
   const featured = ["da_smeech19","da_vayne19","da_yone19","da_gwen19"];
   const keyChanges = featured.map(id => livePatch.changes.find(change => change.id === id));
@@ -91,18 +131,20 @@ function patchOverview() {
 
 function renderPatchView(section = "") {
   const changes = section === "thay-doi";
+  const upcoming = section === "sap-toi";
   const tab = (href,label,active) => '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
   getView().innerHTML = '<section class="subview utility-route patch-route">' +
-    seasonHeading("Bản cập nhật " + livePatch.version,"Nhạc Hội Muôn Màu · Live từ " + livePatch.released,unitId("Gwen")) +
-    '<nav class="patch-tabs" aria-label="Nội dung bản vá">' + tab("#ban-va","Tổng quan",!changes) +
-    tab("#ban-va/thay-doi","Tăng / Giảm sức mạnh",changes) + '</nav>' +
+    seasonHeading(upcoming ? "19.2 · Sắp tới" : "Bản cập nhật " + livePatch.version,
+      upcoming ? "Đã có lịch Riot · Chưa xác nhận Live tại Việt Nam" : "Nhạc Hội Muôn Màu · Live từ " + livePatch.released,unitId("Gwen")) +
+    '<nav class="patch-tabs" aria-label="Nội dung bản vá">' + tab("#ban-va","Tin mới và Live",!changes && !upcoming) +
+    tab("#ban-va/thay-doi","Tăng / Giảm sức mạnh",changes) + tab("#ban-va/sap-toi","19.2 · Sắp tới",upcoming) + '</nav>' +
     '<div class="patch-data-strip"><p><strong>Đã đối chiếu ' + esc(livePatch.date) + '</strong>' +
     '<a href="' + esc(livePatch.source) + '" target="_blank" rel="noopener">Thông báo Riot ↗</a></p>' +
-    '<p><strong>Mẫu DataTFT ' + esc(livePatch.metaVersion) + '</strong>' +
-    '<a href="https://lacasitadeltft.com/en/tierlist/comps?set=19" target="_blank" rel="noopener">Tier hướng dẫn La Casita ' + esc(livePatch.version) + ' ↗</a></p>' +
+    '<p><strong>Mẫu DataTFT ' + esc(dataTft.patch) + '</strong><span>' + esc(dataTft.date) + ' · ' + esc(dataTft.rank) + '</span>' +
+    '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p>' +
     '<p><strong>Kế tiếp dự kiến ' + esc(livePatch.next.version) + '</strong><a href="' + esc(livePatch.next.source) +
     '" target="_blank" rel="noopener">' + esc(livePatch.next.date) + ' (giờ Việt Nam) · Lịch Riot ↗</a></p></div>' +
-    (changes ? patchFilterControls() : patchOverview()) + '</section>';
+    (upcoming ? upcomingPatchOverview() : changes ? patchFilterControls() : patchReleaseStatus() + patchNewsMarkup() + patchOverview()) + '</section>';
   if (changes) renderPatchChanges();
 }
 

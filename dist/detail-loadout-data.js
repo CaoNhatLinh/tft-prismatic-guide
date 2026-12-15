@@ -158,9 +158,9 @@ const compLoadoutSources = {
         alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
       },
       "da_nasus19": {
-        alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
-        board: [["da_crownguard"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow","da_titansresolve","da_gargoylestoneplate"]],
         alt1: [["da_sunfirecape"],["da_ionicspark"],["da_warmogsarmor","da_spiritvisage"]],
+        board: [["da_crownguard"],["da_spiritvisage"],["da_warmogsarmor","da_protectorsvow","da_titansresolve","da_gargoylestoneplate"]],
+        alt2: [["da_crownguard"],["da_gargoylestoneplate"],["da_spiritvisage","da_protectorsvow","da_warmogsarmor","da_titansresolve"]],
       },
     }
   },

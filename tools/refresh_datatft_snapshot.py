@@ -11,6 +11,8 @@ COMP_MATCHES = {
     "academy-vayne-juggernauts": 16422,
     "classical-jhin": 16372,
     "data-vayne-rock-jazz": 16414,
+    "dancin-n-prancin-lillia": 16348,
+    "edm-jax": 16429,
     "encore-ezreal": 16399,
     "gu-feng": 16367,
     "hyperpop-reroll": 16351,
@@ -20,16 +22,15 @@ COMP_MATCHES = {
     "kda-flex-duo": 16408,
     "k-da-reroll": 16352,
     "malzahar-reroll-3": 16362,
-    "pentakill": 16397,
     "rb-jazz-mel-locke-duo": 16413,
-    "renata-bodyguards": 16398,
+    "rock-trickshot": 16416,
     "zeri-fast-9": 16377,
 }
 
 
 def read_response(path):
     response = json.loads(path.read_text(encoding="utf-8-sig"))
-    if not response.get("success"):
+    if not response.get("success") and response.get("code") != 1:
         raise ValueError(f"DataTFT response failed: {path}")
     return response["data"]
 
@@ -73,29 +74,39 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--teams", type=Path, required=True)
     parser.add_argument("--equipment", type=Path, required=True)
-    parser.add_argument("--augment-tiers", type=Path, required=True)
+    parser.add_argument("--augment-tiers", type=Path)
+    parser.add_argument("--keep-augment-tiers", action="store_true",
+                        help="Keep the existing verified augment snapshot and its patch/date")
     parser.add_argument("--patch", required=True)
     parser.add_argument("--rank", required=True)
     parser.add_argument("--augment-patch")
     parser.add_argument("--date", required=True)
     parser.add_argument("--output", type=Path, default=Path("dist/datatft-data.js"))
     args = parser.parse_args()
+    if bool(args.augment_tiers) == args.keep_augment_tiers:
+        parser.error("Choose --augment-tiers or --keep-augment-tiers")
+
+    previous = None
+    if args.keep_augment_tiers:
+        previous = json.loads(args.output.read_text(encoding="utf-8").split(" = ", 1)[1].rstrip(";\n"))
 
     teams = read_response(args.teams)
     equipment = read_response(args.equipment)
-    unit_ids = {hero["id"]: hero["key"].lower() for row in teams["list"] for hero in row["heros"]}
+    unit_ids = {hero["id"]: hero["key"].lower() for row in teams["list"] for hero in row.get("heros", [])}
     teams_by_id = {row["id"]: row for row in teams["list"]}
 
     snapshot = {
         "patch": args.patch,
         "rank": args.rank,
-        "augmentPatch": args.augment_patch or args.patch,
+        "augmentPatch": previous["augmentPatch"] if previous else args.augment_patch or args.patch,
+        "augmentDate": previous.get("augmentDate", previous["date"]) if previous else args.date,
         "date": args.date,
         "compBase": int(teams["count"]),
         "itemBase": int(equipment["base"]["count"]),
         "comps": {},
         "items": {},
-        "augmentTiers": read_augment_tiers(args.augment_tiers, args.output.parent / "catalog-data.js"),
+        "augmentTiers": previous["augmentTiers"] if previous else
+            read_augment_tiers(args.augment_tiers, args.output.parent / "catalog-data.js"),
     }
     for comp, source_id in COMP_MATCHES.items():
         row = teams_by_id[source_id]

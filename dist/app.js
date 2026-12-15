@@ -88,9 +88,11 @@ function matchesCompRoster(roster, unitList) {
 
 function dataTftTierReview(comp, stats) {
   if (!stats || !matchesCompRoster(comp.roster,stats.units)) return;
-  const [day,month,year] = dataTft.date.split("/");
+  // A snapshot date says when statistics were captured, not when the editorial tier changed.
+  const updated = stats.tierUpdated || dataTft.tierUpdated;
+  if (!Number.isFinite(Date.parse(updated))) return;
   return {kind:"datatft", name:"DataTFT", patch:dataTft.patch, tier:stats.tier, title:"Thống kê đội hình",
-    scope:dataTft.rank, updated:[year,month,day].join("-"), url:dataTftSource.comps};
+    scope:dataTft.rank, updated, url:dataTftSource.comps};
 }
 
 const flowEntries = entries.map(entry => {
@@ -1153,7 +1155,8 @@ function dataTftCompReference(comp) {
     '<span>Hạng TB <strong>' + viMetric.format(stats.place) + '</strong></span><span>Top 4 <strong>' + viCount.format(stats.top4) + '%</strong></span>' +
     '<span>Thắng <strong>' + viCount.format(stats.won) + '%</strong></span></div>' +
     '<p class="source">' + label + ' · ' + esc(dataTft.patch) + ' · ' + esc(dataTft.rank) + ' · 5 ngày · Nền ' +
-    viCount.format(dataTft.compBase) + ' người chơi · Ghi nhận ' + dataTft.date + '</p>';
+    viCount.format(dataTft.compBase) + ' người chơi · Ghi nhận ' + dataTft.date +
+    (!stats.tierUpdated && !dataTft.tierUpdated ? ' · Nguồn chưa công bố thời điểm sửa tier; dùng để đối chiếu.' : '') + '</p>';
 }
 
 function compReviewRow(review) {

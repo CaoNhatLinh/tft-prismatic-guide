@@ -3,13 +3,19 @@
 const livePatch = {
   version: "19.1c",
   released: "08/12/2026",
-  date: "13/12/2026",
+  date: "15/12/2026",
   source: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
   metaVersion: "19.1c",
   next: {
     version: "19.2",
-    date: "16/12/2026",
+    status: "scheduled",
+    date: "15–16/12/2026",
+    scheduledDate: "15/12/2026",
+    scheduledTimezone: "Pacific (UTC−8)",
+    note: "Riot đã công bố lịch 19.2 nhưng chưa có patch notes chính thức được xác nhận trong lần kiểm tra 15/12. Giờ Việt Nam đi trước Pacific 15 giờ; lịch ngày không xác định giờ mở từng máy chủ.",
     source: "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
+    preview: "https://www.tftiq.com/en/patches/19.2",
+    cosmetics: "https://www.youtube.com/watch?v=uZVSrgOaaoM",
   },
   changes: [
     {id:"da_illaoi19",type:"unit",direction:"buff",changes:[
@@ -127,6 +133,24 @@ const dataTftSource = {
   augments: "https://www.datatft.com/augment/tier?lang=vn",
   tips: "https://www.datatft.com/tip",
 };
+
+const patchNews = [
+  {date:"15/12/2026",tag:"19.2 · Lịch Riot",title:"19.2 đã có lịch, đang chờ xác nhận Live",
+    text:"Lịch chính thức ghi ngày 15/12 theo giờ Pacific, tương ứng khoảng ngày 15–16/12 ở Việt Nam. Chưa có giờ mở máy chủ Việt Nam được xác nhận ở đây. Đội hình hiện tại vẫn dùng 19.1c.",
+    url:livePatch.next.source,source:"Lịch Riot"},
+  {date:"15/12/2026",tag:"19.1c · TFT Academy",title:"Ahri–Alune xuống B; các khung Dũng Sĩ phép xuống C",
+    text:"Academy hạ Ahri–Alune từ A xuống B, Yuumi Dũng Sĩ và Kayle 6 Dũng Sĩ từ B xuống C. Jax–Seraphine hiện chọn A từ Academy vì bài này được sửa sau đánh giá S của TFT Flex.",
+    url:"https://tftacademy.com/tierlist/comps/19",source:"TFT Academy",comps:["ahri-lv8","juggernatu-is-back","academy-kayle-juggernauts"]},
+  {date:"13–14/12/2026",tag:"19.1c · TFT Flow",title:"Renata Vệ Sĩ và Ionic Spark được TFT Flow xếp C",
+    text:"Renata có nhánh 6 Vệ Sĩ sớm nhờ Ấn trên Renata ở cấp 6. Khi đủ quân gốc và có món thứ ba, chuyển Ấn sang quân khác. Bàn Ionic Spark dùng Leona được ghi riêng với nhánh K’Sante của Academy.",
+    url:"https://tftflow.com/change-log/set19",source:"Nhật ký TFT Flow",comps:["renata-bodyguards","ionic-spark"]},
+  {date:"15/12/2026",tag:"19.1c · DataTFT",title:"Đã có thống kê trang bị mới của 19.1c",
+    text:"Làm mới 136 trang bị từ mẫu 678.848 ván Kim Cương trở lên, cùng 17 đối chiếu đội hình. Tỷ lệ xuất hiện, hạng trung bình, Top 4, tỷ lệ thắng và tướng cầm đồ đều lấy từ mẫu mới. Tier lõi vẫn giữ mẫu 19.1 đã xác minh trước đó.",
+    url:"https://www.datatft.com/items?lang=vn",source:"Trang bị DataTFT"},
+  {date:"15/12/2026",tag:"19.1c · Hướng dẫn",title:"Ashe–Lulu ưu tiên đồ tank và Ashe trước",
+    text:"Hoàn thiện đồ Annie và Ashe để giữ máu, rồi bổ sung mana/AP cho Lulu. Roll cấp 6 cho dàn 2★, giữ vàng trên 50 để tìm 3★; hoàn thành chủ lực rồi lên cấp thêm Dũng Sĩ.",
+    url:"https://tftacademy.com/tierlist/comps/set-19-ashe-lulu",source:"Ashe–Lulu TFT Academy",comps:["academy-ashe-lulu"]},
+];
 
 const dataTftTips = [
   ["Giữ 80 vàng khi dùng Đầu Tư", "Lõi kiểm tra số vàng ở lúc kết toán vòng. Nếu muốn nhận 3 lượt làm mới, tính giá mua tướng và XP trước khi tiêu xuống dưới 80 vàng."],
