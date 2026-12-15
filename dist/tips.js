@@ -25,34 +25,46 @@ function tipEntity(entity) {
       da_tacticianscrown:"Vương Miện Chiến Thuật",da_tacticiansshield:"Lá Chắn Chiến Thuật",da_tacticianscape:"Áo Choàng Chiến Thuật"}[id] || "",english:id};
 }
 
-function tipEntityMarkup(entity) {
+function tipEntityMarkup(entity,compact = false) {
   const item = tipEntity(entity);
   if (!item.name) return "";
-  if (item.kind === "trait") return traitBadge({id:item.id},{className:"tip-trait"});
-  if (item.kind === "unit") return '<a class="tip-entity" href="' + unitRoute(item.id) + '"' + unitHintAttributes(item.id) + '>' +
+  if (item.kind === "trait") return traitBadge({id:item.id},{className:"tip-trait",compact});
+  if (item.kind === "unit") return '<a class="tip-entity" aria-label="' + esc(item.name) + '" href="' + unitRoute(item.id) + '"' + unitHintAttributes(item.id) + '>' +
     portrait(item.id,24) + '<span>' + esc(item.name) + '</span></a>';
-  if (item.kind === "item") return '<a class="tip-entity" href="' + itemRoute(item.record) + '"' + sheetHintItemAttributes(item.record) + '>' +
+  if (item.kind === "item") return '<a class="tip-entity" aria-label="' + esc(item.name) + '" href="' + itemRoute(item.record) + '"' + sheetHintItemAttributes(item.record) + '>' +
     (item.record.image ? '<img src="' + esc(item.record.image) + '" alt="" width="24" height="24" loading="lazy">' : '') +
     '<span>' + esc(item.name) + '</span></a>';
-  return '<span class="tip-entity tip-entity-text">' + esc(item.name) + '</span>';
+  return '<span class="tip-entity tip-entity-text" tabindex="0" aria-label="' + esc(item.name) + '"' + sheetHintAttributes(item.name) + '>' +
+    (compact ? '<span aria-hidden="true">◇</span>' : esc(item.name)) + '</span>';
 }
 
 function tipHighlighted(text) {
   return esc(text).replace(/(?:\d+(?:[.,]\d+)?(?:–\d+)?\s?(?:%|vàng|giây|ô|tầm đánh|★)|\b[2-6]-[1-7]\b)/gu,'<strong>$&</strong>');
 }
 
-function dataTipCard(tip) {
+function tipRelativeDate(value) {
+  const calendar = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(part => [part.type,part.value]));
+  const {day,month,year} = calendar;
+  const age = Math.max(0,Math.round((Date.UTC(year,month-1,day) - Date.parse(value.slice(0,10))) / 86400000));
+  return age === 0 ? "Hôm nay" : age === 1 ? "Hôm qua" : age < 7 ? age + " ngày trước" : age < 14 ? "1 tuần trước" : tipDate(value);
+}
+
+function dataTipCard(tip,expanded = false) {
   const source = window.TFT_DATATFT_TIPS.source + "#" + tip.id;
+  const route = "#meo/datatft-" + tip.id;
   const entities = [...new Map(tip.entities.map(entity => [entity.key,entity])).values()];
-  return '<article class="guide-tip datatft-tip" id="tip-datatft-' + tip.id + '"><div class="tip-card-meta">' +
-    '<span class="tip-state" data-tip-status="' + tip.status + '">' + tipStatuses[tip.status] + '</span>' +
-    (tip.important ? '<span class="tip-important">Đáng chú ý</span>' : '') + '</div><h4 tabindex="-1">' + esc(tip.title) + '</h4>' +
-    (entities.length ? '<div class="tip-entities" aria-label="Tướng, hệ và trang bị liên quan">' + entities.map(tipEntityMarkup).join("") + '</div>' : '') +
-    tip.body.map(text => '<p>' + tipHighlighted(text) + '</p>').join("") +
-    (tip.note ? '<p class="tip-scope-note">' + tipHighlighted(tip.note) + '</p>' : '') +
-    '<footer class="tip-card-source"><a href="' + source + '" target="_blank" rel="noopener">DataTFT ↗</a><span>Nguồn sửa <time datetime="' +
-    esc(tip.sourceUpdated.slice(0,10)) + '">' + tipDate(tip.sourceUpdated) + '</time></span><a class="tip-permalink" href="#meo/datatft-' +
-    tip.id + '" aria-label="Liên kết mẹo: ' + esc(tip.title) + '">#</a></footer></article>';
+  const header = '<div class="tip-card-header"><div class="tip-entities" aria-label="Tướng, hệ và trang bị liên quan">' +
+    entities.map(entity => tipEntityMarkup(entity,!expanded)).join("") + '</div><time class="tip-relative" datetime="' +
+    esc(tip.sourceUpdated.slice(0,10)) + '" title="Nguồn sửa ' + tipDate(tip.sourceUpdated) + '"><span aria-hidden="true">◷</span> ' + tipRelativeDate(tip.sourceUpdated) + '</time></div>';
+  const contents = '<h4 tabindex="-1">' + esc(tip.title) + '</h4><div class="tip-body">' +
+    tip.body.map(text => '<p>' + tipHighlighted(text) + '</p>').join("") + '</div>';
+  return '<article class="guide-tip datatft-tip' + (expanded ? ' tip-expanded' : ' tip-compact') + '" id="tip-datatft-' + tip.id + '">' + header +
+    (expanded ? contents : '<a class="tip-card-open" href="' + route + '" aria-label="Đọc mẹo: ' + esc(tip.title) + '">' + contents + '</a>') +
+    (expanded && tip.note ? '<p class="tip-scope-note">' + tipHighlighted(tip.note) + '</p>' : '') +
+    '<footer class="tip-card-source"><span class="tip-state" data-tip-status="' + tip.status + '">' + tipStatuses[tip.status] + '</span>' +
+    (tip.important ? '<span class="tip-important">Đáng chú ý</span>' : '') +
+    (expanded ? '<a href="' + source + '" target="_blank" rel="noopener">DataTFT · ' + tipDate(tip.sourceUpdated) + ' ↗</a>' :
+      '<span class="tip-read-hint" aria-hidden="true">Đọc mẹo ↗</span>') + '</footer></article>';
 }
 
 function basicTipCard(id) {
@@ -73,6 +85,14 @@ function renderTipResults() {
   const container = document.getElementById("tips-results");
   if (!container) return;
   const segment = location.hash.split("/")[1] || "";
+  const selectedId = tipLegacyIds[segment] || Number(segment.replace(/^datatft-/,""));
+  const selectedTip = window.TFT_DATATFT_TIPS.entries.find(tip => tip.id === selectedId);
+  if (selectedTip) {
+    document.getElementById("tips-result-count").textContent = "Chi tiết mẹo · DataTFT";
+    container.innerHTML = '<section class="tip-reader"><a class="tip-back" href="#meo/datatft">← Danh sách mẹo</a>' +
+      dataTipCard(selectedTip,true) + '</section>';
+    return;
+  }
   const dataOnly = ["datatft","tuong-tac"].includes(segment) || segment.startsWith("datatft-") || Boolean(tipLegacyIds[segment]);
   const phaseOnly = tipChapters.some(chapter => chapter.slug === segment);
   const basic = dataOnly || tipFilters.category || tipFilters.status ? [] : tipChapters
@@ -91,14 +111,15 @@ function renderTipResults() {
     (tips.length ? '<section class="guide-chapter" data-phase="tuong-tac"><div class="tip-section-heading"><h3>Mẹo DataTFT <span>' +
       tips.length + '</span></h3><a class="text-link" href="' + window.TFT_DATATFT_TIPS.source + '" target="_blank" rel="noopener">Mở nguồn ↗</a></div>' +
       '<p class="tip-library-note">Tóm tắt các ghi nhận của nguồn. Cờ Vàng là trò chơi riêng, không phải TFT Mobile; các mục so sánh không được coi là thay đổi của TFT.</p>' +
-      '<div class="guide-tips datatft-tip-grid">' + tips.map(dataTipCard).join("") + '</div></section>' : '') +
+      '<div class="guide-tips datatft-tip-grid">' + tips.map(tip => dataTipCard(tip)).join("") + '</div></section>' : '') +
     (!basicCount && !tips.length ? '<p class="empty tips-empty">Không có mẹo khớp bộ lọc. Thử tên tướng, trang bị hoặc lõi khác.</p>' : '');
 }
 
 function renderTipLibrary() {
   const data = window.TFT_DATATFT_TIPS;
   const segment = location.hash.split("/")[1] || "";
-  if (/^(?:datatft-)?\d+$/.test(segment)) Object.assign(tipFilters,{query:"",category:"",status:""});
+  if (/^[1-9]$/.test(segment)) Object.assign(tipFilters,{query:"",category:"",status:""});
+  const isDetail = data.entries.some(tip => tip.id === (tipLegacyIds[segment] || Number(segment.replace(/^datatft-/,""))));
   const selected = segment === "tuong-tac" || segment.startsWith("datatft-") || tipLegacyIds[segment] ? "datatft" :
     ["datatft",...tipChapters.map(chapter => chapter.slug)].includes(segment) ? segment : "";
   const tab = (slug,label) => '<a href="#meo' + (slug ? '/' + slug : '') + '"' + (selected === slug ? ' aria-current="page"' : '') + '>' + label + '</a>';
@@ -107,7 +128,7 @@ function renderTipLibrary() {
     '<div class="tip-library-meta"><span>Mùa ' + data.season + ' · ' + data.platform + '</span><span>Đã đối chiếu ' + data.sourceCount +
     ' mục DataTFT</span><span>Kiểm tra ' + data.checked + '</span></div>' +
     '<nav class="route-tabs chapter-tabs" aria-label="Nhóm mẹo">' + tab("","Tất cả") + tipChapters.map(chapter => tab(chapter.slug,chapter.label)).join("") +
-    tab("datatft","DataTFT · " + data.sourceCount) + '</nav><div class="tip-library-tools">' +
+    tab("datatft","DataTFT · " + data.sourceCount) + '</nav><div class="tip-library-tools"' + (isDetail ? ' hidden' : '') + '>' +
     '<label class="tip-search"><span>Tìm mẹo</span><input class="field" type="search" id="tips-search" value="' + esc(tipFilters.query) +
     '" placeholder="Tên tướng, món đồ, lõi hoặc từ khóa…"></label>' +
     '<label><span>Chủ đề</span><select class="field" id="tips-category" aria-label="Chủ đề">' + option("","Mọi chủ đề",tipFilters.category) +
