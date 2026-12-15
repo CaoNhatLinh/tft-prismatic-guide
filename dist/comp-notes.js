@@ -165,7 +165,7 @@ function notesPanels(comp) {
     tips.filter(Boolean).map(note => '<li>' + esc(note) + '</li>').join("") + '</ul></section>' : '') +
     '<section class="sheet-roadmap" aria-labelledby="sheet-roadmap-title"><h3 id="sheet-roadmap-title">Lộ trình trong trận</h3><ol>' +
     stages.map(([step,title,note]) => '<li><div class="sheet-phase-heading"><span aria-hidden="true">' + step + '</span><h4>' + title +
-      '</h4></div><p>' + esc(note) + '</p></li>').join('') + '</ol></section>' + economyPanel(comp) + sourceNotes +
+      '</h4></div><p>' + esc(note) + '</p></li>').join('') + '</ol></section>' + compLevelsPanel(comp) + economyPanel(comp) + sourceNotes +
     (conditions ? '<details class="sheet-panel sheet-conditions"><summary>Điều kiện giúp bài mạnh hơn</summary>' + conditions + '</details>' : '');
 }
 function encounterPanel(comp) {

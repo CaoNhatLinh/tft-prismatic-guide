@@ -10,6 +10,29 @@ let boardEditorDrag;
 let boardEditorMenu;
 let boardEditorTooltip;
 let boardEditorHoverTimer;
+let boardEditorPointer;
+let boardEditorSuppressClick = 0;
+
+function editorDropAt(target) {
+  if (!boardEditorDrag || !(target instanceof Element)) return;
+  const {context,action} = boardEditorDrag;
+  const targetContext = editorFindContext(target);
+  if (targetContext && targetContext.state !== context.state) return;
+  const cell = target.closest("[data-editor-cell]");
+  if (cell) editorMoveTo(context,action,Number(cell.dataset.editorCell));
+  else if (!target.closest(".arena-rink") && (action.type === "move" || action.from !== undefined)) editorRemove(context,action);
+}
+
+function editorEndPointer() {
+  if (!boardEditorPointer) return;
+  const {source,id,ghost,context} = boardEditorPointer;
+  if (source.hasPointerCapture?.(id)) source.releasePointerCapture(id);
+  ghost?.remove();
+  context.boardHost.classList.remove("editor-removing","editor-dragging");
+  context.boardHost.querySelectorAll(".editor-drop-target").forEach(cell => cell.classList.remove("editor-drop-target"));
+  boardEditorPointer = null;
+  boardEditorDrag = null;
+}
 
 function editorEmblemRecord(id) {
   if (!traits[id]) return null;
@@ -123,7 +146,8 @@ function editorUpdatePool(context,kind) {
     const primary = query && teamSearchUnit(query);
     const members = unitList.filter(id => allowUnit(id) &&
       (!selection.cost || units[id].cost === Number(selection.cost)) &&
-      (id === primary || editorMatches(normalize([unitLabel(id),units[id].name,...units[id].traits.map(traitName)].join(" ")),query)));
+      (id === primary || editorMatches(normalize([unitLabel(id),units[id].name,...units[id].traits.map(traitName)].join(" ")),query)))
+      .sort((a,b) => units[a].cost - units[b].cost || unitLabel(a).localeCompare(unitLabel(b),"vi"));
     const pool = paletteHost.querySelector("[data-editor-palette-units]");
     const scroll = pool.scrollTop;
     pool.innerHTML = members.map(id => {
@@ -166,14 +190,15 @@ function editorPaintSelection({boardHost,paletteHost,state,selection}) {
   boardHost.classList.toggle("editor-picking",Boolean(pending));
   const prompt = pending?.type === "unit" ? "Chọn ô trống cho " + unitLabel(pending.id) + "." :
     pending?.type === "move" ? "Chọn ô cần chuyển đến." : pending?.type === "item" ? "Chọn tướng nhận trang bị." :
-    "Kéo thả hoặc chọn tướng và đồ từ danh sách. Bấm vào tướng trên bàn để chỉnh.";
+    "Kéo tướng hoặc đồ ra ngoài bàn để gỡ. Bấm vào tướng để chỉnh.";
   boardHost.querySelector("[data-editor-hint]").textContent = state.status ? state.status + " " + prompt : prompt;
   boardHost.querySelector("[data-editor-cancel]").hidden = !pending;
+  boardHost.querySelector("[data-editor-undo]").disabled = !state.editorHistory?.length;
 }
 
 function mountBoardEditor(boardHost,paletteHost,options) {
   if (!boardHost || !paletteHost) return;
-  const {state,render,allowUnit = () => true,allowCopies = false} = options;
+  const {state,render,allowUnit = () => true,allowCopies = false,freePlacement = false} = options;
   if (boardEditorMenu?.context.boardHost === boardHost) editorCloseMenu();
   if (boardHost.contains(boardEditorTooltip?.anchor) || paletteHost.contains(boardEditorTooltip?.anchor)) editorHideTooltip();
   editorPrepareRoster(state);
@@ -183,16 +208,22 @@ function mountBoardEditor(boardHost,paletteHost,options) {
     boardEditorSelections.set(state,selection);
   }
   if (boardEditorViews.get(boardHost)?.state !== state) paletteHost.replaceChildren();
-  const context = {boardHost,paletteHost,state,render,allowUnit,allowCopies,selection};
+  const context = {boardHost,paletteHost,state,render,allowUnit,allowCopies,freePlacement,selection};
   for (const host of [boardHost,paletteHost]) {
     boardEditorViews.set(host,context);
     host.dataset.boardEditor = "";
   }
-  boardHost.classList.add("board-editor-area");
+  boardHost.classList.add("board-editor-area","comp-tactics");
   paletteHost.classList.add("board-editor-palette");
   boardHost.innerHTML = '<div class="editor-board-bar"><span data-editor-hint role="status"></span>' +
-    '<button type="button" class="text-btn" data-editor-cancel hidden>Hủy chọn</button></div>';
+    '<div class="editor-board-tools"><button type="button" class="text-btn" data-editor-undo>Hoàn tác</button>' +
+    '<button type="button" class="text-btn" data-editor-cancel hidden>Hủy chọn</button></div></div>';
   boardHost.append(editorBoardMarkup(state,selection.activeCell));
+  const removal = document.createElement("div");
+  removal.className = "editor-remove-zone";
+  removal.dataset.editorRemove = "";
+  removal.innerHTML = '<span aria-hidden="true">↗</span><span>Kéo ra ngoài bàn để gỡ tướng hoặc trang bị</span>';
+  boardHost.append(removal);
   editorPaletteMarkup(context);
 }
 
@@ -223,18 +254,19 @@ function mountCompBoardEditor(comp) {
   const boardHost = $("#sheet-editor-board",panel);
   const paletteHost = $("#sheet-editor-palette",panel);
   const render = () => {
-    mountBoardEditor(boardHost,paletteHost,{state,render,allowCopies:true,
+    mountBoardEditor(boardHost,paletteHost,{state,render,allowCopies:true,freePlacement:true,
       allowUnit:id => comp.selectedStage !== "smeech" || id !== smeechId &&
         (smeechAllowGuFeng || !isSmeechGuFengUnit(id))
     });
     const active = evaluate(state.board,state.collab).filter(entry => entry.active);
     const excludesGuFeng = comp.selectedStage === "smeech" && !smeechAllowGuFeng && state.board.some(member => isSmeechGuFengUnit(member.id));
-    $("#sheet-editor-stats",panel).innerHTML = '<b>' + boardSize(state.board) + ' / ' + state.level + ' ô</b>' +
+    $("#sheet-editor-stats",panel).innerHTML = '<b>' + state.board.length + ' tướng</b><small>Xếp tự do</small>' +
       (excludesGuFeng ? '<small>Rút tướng Cổ Phong để thử bàn theo bộ lọc đã chọn.</small>' : '') +
       active.map(entry => traitBadge(entry)).join("");
     $("#sheet-editor-copy",panel).innerHTML = teamPlannerButton(state.board.map(member => member.id));
   };
   $('[data-editor-restore]',panel).onclick = () => {
+    editorRemember({state});
     state.board = editorCompRoster(comp);
     state.collab = new Set();
     state.status = "Đã khôi phục bàn mẫu.";
@@ -242,6 +274,40 @@ function mountCompBoardEditor(comp) {
     render();
   };
   render();
+}
+
+function editorRemember({state}) {
+  state.editorHistory ||= [];
+  state.editorHistory.push({board:structuredClone(state.board),collab:[...state.collab]});
+  if (state.editorHistory.length > 30) state.editorHistory.shift();
+}
+
+function editorUndo(context) {
+  const previous = context.state.editorHistory?.pop();
+  if (!previous) return;
+  context.state.board = previous.board;
+  context.state.collab = new Set(previous.collab);
+  context.state.status = "Đã hoàn tác.";
+  context.selection.pick = null;
+  context.render();
+}
+
+function editorRemove(context,action) {
+  const member = editorMember(context,action.type === "move" ? action.position : action.from);
+  if (!member || action.type !== "move" && (action.from === undefined || member.items[action.index] !== action.id)) return;
+  editorRemember(context);
+  if (action.type === "move") {
+    context.state.board = context.state.board.filter(row => row !== member);
+    if (!context.state.board.some(row => row.id === member.id)) context.state.collab.delete(member.id);
+    context.state.status = "Đã bỏ " + unitLabel(member.id) + " khỏi bàn.";
+  } else {
+    member.items.splice(action.index,1);
+    editorSyncEquipment(member);
+    const record = referenceForBoardItem(action.id);
+    context.state.status = "Đã tháo " + (record ? displayOption(record.kind,record.name) : itemName(items[action.id]?.name || action.id)) + ".";
+  }
+  context.selection.pick = null;
+  context.render();
 }
 
 function editorMember(context,position) {
@@ -265,7 +331,8 @@ function editorMoveTo(context,action,position) {
     if (!context.allowUnit(action.id)) return editorFeedback(context,"Tướng này đang bị loại khỏi danh sách.");
     if (!context.allowCopies && state.board.some(member => member.id === action.id)) return editorFeedback(context,"Tướng đã có trên bàn.");
     const next = {...makeState(action.id),position};
-    if (boardSize([...state.board,next]) > state.level) return editorFeedback(context,"Bàn hết ô. Hãy bỏ một tướng hoặc tăng cấp trước khi thêm.");
+    if (!context.freePlacement && boardSize([...state.board,next]) > state.level) return editorFeedback(context,"Bàn hết ô. Hãy bỏ một tướng hoặc tăng cấp trước khi thêm.");
+    editorRemember(context);
     state.board = [...state.board,next];
     state.status = "Đã thêm " + unitLabel(action.id) + ".";
   } else if (action.type === "move") {
@@ -274,12 +341,13 @@ function editorMoveTo(context,action,position) {
       selection.pick = null;
       return editorPaintSelection(context);
     }
+    editorRemember(context);
     original.position = position;
     if (target) target.position = action.position;
     state.status = target ? "Đã đổi chỗ " + unitLabel(original.id) + " và " + unitLabel(target.id) + "." :
       "Đã chuyển " + unitLabel(original.id) + ".";
   } else {
-    if (!target) return editorFeedback(context,"Thả đồ lên tướng đang có trên bàn.");
+    if (!target) return action.from !== undefined ? editorRemove(context,action) : editorFeedback(context,"Thả đồ lên tướng đang có trên bàn.");
     if (action.from === position) {
       selection.pick = null;
       return editorPaintSelection(context);
@@ -298,9 +366,10 @@ function editorMoveTo(context,action,position) {
     if (action.from !== undefined) {
       const owner = editorMember(context,action.from);
       if (!owner || owner.items[action.index] !== action.id) return;
+      editorRemember(context);
       owner.items.splice(action.index,1);
       editorSyncEquipment(owner);
-    }
+    } else editorRemember(context);
     target.items.push(boardItem(action.id));
     editorSyncEquipment(target);
     state.status = "Đã gắn " + label + " cho " + unitLabel(target.id) + ".";
@@ -400,6 +469,7 @@ function editorMenuCommand(button) {
     editorFocusCell(context,position);
     return;
   }
+  editorRemember(context);
   if (action === "star") {
     member.star = value;
     state.status = name + " ở " + value + "★.";
@@ -505,6 +575,7 @@ document.addEventListener("click",event => {
   const context = editorFindContext(event.target);
   if (!context) return;
   const {selection,state} = context;
+  if (event.target.closest("[data-editor-undo]")) return editorUndo(context);
   const cell = event.target.closest("[data-editor-cell]");
   if (cell) {
     if (selection.pick) editorMoveTo(context,selection.pick,Number(cell.dataset.editorCell));
@@ -531,6 +602,7 @@ document.addEventListener("contextmenu",event => {
 });
 
 document.addEventListener("dragstart",event => {
+  if (boardEditorPointer) { event.preventDefault(); return; }
   const context = editorFindContext(event.target);
   if (!context) return;
   const action = editorActionFrom(context,event.target);
@@ -546,11 +618,17 @@ document.addEventListener("dragstart",event => {
 
 document.addEventListener("dragover",event => {
   const cell = event.target.closest("[data-editor-cell]");
-  if (!cell || !boardEditorDrag || boardEditorDrag.context.state !== editorFindContext(cell)?.state) return;
+  if (!boardEditorDrag) return;
+  const {context,action} = boardEditorDrag;
+  const targetContext = editorFindContext(event.target);
+  if (targetContext && targetContext.state !== context.state) return;
+  const outside = !event.target.closest(".arena-rink");
+  const removable = action.type === "move" || action.from !== undefined;
+  context.boardHost.classList.toggle("editor-removing",outside && removable);
+  if (!cell && !(outside && removable)) return;
   event.preventDefault();
-  if (event.dataTransfer) event.dataTransfer.dropEffect = boardEditorDrag.action.type === "move" ||
-    boardEditorDrag.action.from !== undefined ? "move" : "copy";
-  cell.classList.add("editor-drop-target");
+  if (event.dataTransfer) event.dataTransfer.dropEffect = removable ? "move" : "copy";
+  cell?.classList.add("editor-drop-target");
 });
 
 document.addEventListener("dragleave",event => {
@@ -559,21 +637,32 @@ document.addEventListener("dragleave",event => {
 });
 
 document.addEventListener("drop",event => {
+  if (!boardEditorDrag) return;
   const cell = event.target.closest("[data-editor-cell]");
-  const context = cell && editorFindContext(cell);
-  if (!context || !boardEditorDrag || boardEditorDrag.context.state !== context.state) return;
+  const {context,action} = boardEditorDrag;
+  const targetContext = editorFindContext(event.target);
+  if (targetContext && targetContext.state !== context.state) return;
+  const outside = !event.target.closest(".arena-rink");
+  if (!cell && !(outside && (action.type === "move" || action.from !== undefined))) return;
   event.preventDefault();
-  cell.classList.remove("editor-drop-target");
-  editorMoveTo(context,boardEditorDrag.action,Number(cell.dataset.editorCell));
+  cell?.classList.remove("editor-drop-target");
+  editorDropAt(event.target);
+  context.boardHost.classList.remove("editor-removing");
   boardEditorDrag = null;
 });
 
 document.addEventListener("dragend",() => {
+  boardEditorDrag?.context.boardHost.classList.remove("editor-removing");
   boardEditorDrag = null;
   document.querySelectorAll(".editor-drop-target").forEach(cell => cell.classList.remove("editor-drop-target"));
 });
 
 document.addEventListener("keydown",event => {
+  if (event.key === "Escape" && boardEditorPointer) {
+    editorEndPointer();
+    event.preventDefault();
+    return;
+  }
   if (boardEditorMenu && boardEditorMenu.menu.contains(event.target)) {
     if (event.key === "Escape" || event.key === "Tab") {
       editorCloseMenu(true);
@@ -591,6 +680,11 @@ document.addEventListener("keydown",event => {
   }
   const context = editorFindContext(event.target);
   if (!context) return;
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z" && !event.target.matches("input,textarea,select")) {
+    event.preventDefault();
+    editorUndo(context);
+    return;
+  }
   if (event.key === "Escape" && context.selection.pick) {
     context.selection.pick = null;
     editorPaintSelection(context);
@@ -636,9 +730,70 @@ document.addEventListener("focusin",event => {
 
 document.addEventListener("pointerdown",event => {
   if (boardEditorMenu && !boardEditorMenu.menu.contains(event.target)) editorCloseMenu();
+  if (event.button !== 0) return;
+  const source = event.target.closest("[data-editor-cell][draggable=true]");
+  const context = source && editorFindContext(source);
+  if (!context) return;
+  const action = editorActionFrom(context,event.target);
+  if (!action) return;
+  editorEndPointer();
+  boardEditorPointer = {context,action,source,id:event.pointerId,x:event.clientX,y:event.clientY};
+  source.setPointerCapture?.(event.pointerId);
+  // Native HTML drag is kept for palette sources; board pieces use pointer capture
+  // so dragging out also works on touch screens and across nested item icons.
+  event.preventDefault();
 });
 
+document.addEventListener("pointermove",event => {
+  const pointer = boardEditorPointer;
+  if (!pointer || pointer.id !== event.pointerId) return;
+  if (!pointer.ghost && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y) < 6) return;
+  if (!pointer.ghost) {
+    editorHideTooltip();
+    editorCloseMenu();
+    pointer.context.selection.pick = null;
+    boardEditorDrag = {context:pointer.context,action:pointer.action};
+    const ghost = document.createElement("div");
+    ghost.className = "editor-drag-ghost";
+    ghost.setAttribute("aria-hidden","true");
+    const member = pointer.action.type === "move" && editorMember(pointer.context,pointer.action.position);
+    ghost.innerHTML = member ? '<img alt="" src="' + esc(unitAvatar(member.id)) + '">' : itemIcon(pointer.action.id);
+    document.body.append(ghost);
+    pointer.ghost = ghost;
+    pointer.context.boardHost.classList.add("editor-dragging");
+  }
+  pointer.ghost.style.left = event.clientX + "px";
+  pointer.ghost.style.top = event.clientY + "px";
+  const target = document.elementFromPoint(event.clientX,event.clientY);
+  const cell = target?.closest("[data-editor-cell]");
+  pointer.context.boardHost.querySelectorAll(".editor-drop-target").forEach(control => control.classList.remove("editor-drop-target"));
+  if (cell && editorFindContext(cell)?.state === pointer.context.state) cell.classList.add("editor-drop-target");
+  pointer.context.boardHost.classList.toggle("editor-removing",Boolean(target && !target.closest(".arena-rink")));
+  event.preventDefault();
+},{passive:false});
+
+document.addEventListener("pointerup",event => {
+  const pointer = boardEditorPointer;
+  if (!pointer || pointer.id !== event.pointerId) return;
+  if (pointer.ghost) {
+    const target = document.elementFromPoint(event.clientX,event.clientY);
+    boardEditorSuppressClick = performance.now() + 180;
+    editorDropAt(target);
+    event.preventDefault();
+  }
+  editorEndPointer();
+});
+
+document.addEventListener("pointercancel",editorEndPointer);
+document.addEventListener("click",event => {
+  if (performance.now() < boardEditorSuppressClick) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
+
 window.addEventListener("hashchange",() => {
+  editorEndPointer();
   editorHideTooltip();
   editorCloseMenu();
 });

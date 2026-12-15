@@ -565,10 +565,11 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
     unlocks.map(id => unlockRow(id,comp.unlockNotes?.[id])).join("") + '</div></section>' : '';
   const nav = '<nav class="sheet-index" aria-label="Trong đội hình này">' +
-    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],["sheet-related-tips","Mẹo liên quan"],["sheet-editor","Chỉnh bàn"],["sheet-sources","Nguồn"]].map(([target,label],index) =>
+    [["sheet-formation","Bàn đấu"],["sheet-build","Trang bị"],["sheet-advice","Cách chơi"],...(comp.selectedStage !== "smeech" ? [["sheet-levels","Theo cấp"]] : []),["sheet-related-tips","Mẹo liên quan"],["sheet-editor","Chỉnh bàn"],["sheet-sources","Nguồn"]].map(([target,label],index) =>
       '<button type="button" data-sheet-jump="' + target + '"' + (index === 0 ? ' aria-current="location"' : '') + '>' + label + '</button>').join("") +
     (showSmeech ? '<button type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '</nav>';
-  getView().innerHTML = '<article class="comp-page" id="comp-detail" aria-labelledby="detail-title"><div id="detail-body">' +
+  getView().innerHTML = '<article class="comp-page" id="comp-detail" aria-labelledby="detail-title" data-comp-id="' + esc(comp.id) +
+    '" data-selected-board="' + esc(comp.selectedBoard || '') + '" data-selected-stage="' + esc(comp.selectedStage || '') + '"><div id="detail-body">' +
     sheetHeader(comp) + '<div class="detail-scroll">' + nav + compFlexSelector(comp) +
     '<div class="sheet-layout"><div class="sheet-main"><div id="sheet-formation" tabindex="-1">' +
     (comp.selectedStage === "smeech" ? smeechGuFengToggle("authored") : '') +
@@ -662,7 +663,7 @@ function routeTeamRow(comp, matchText = "") {
 
 function renderFlex() {
   getView().innerHTML = '<section class="subview utility-route flex-route">' +
-    seasonHeading("Tìm hướng xoay","Chọn đồ, ấn hoặc lõi đang có để tìm đội hình phù hợp.",unitId("Twisted Fate")) +
+    seasonHeading("Tìm bài phù hợp","Từ tướng, đồ, Ấn và Collab đang có: so sánh reroll, lên cấp và các hướng xoay.",unitId("Twisted Fate")) + fitContextMarkup() +
     '<div class="inventory-layout"><section class="inventory-tray"><h3>Đồ và lõi đang có</h3>' +
     '<div class="option-tabs route-tabs" role="group" aria-label="Loại đồ và lõi">' + Object.entries(referenceKinds).map(([kind,title]) => chip(title,"data-flex-tab",kind,ui.flexKind === kind)).join("") + '</div>' +
     '<div class="armory-filter-grid ' + (ui.flexKind === "augment" ? 'with-rarity' : '') + '">' +
@@ -687,14 +688,7 @@ function renderFlexResults() {
     '<li><div>' + optionImage(cond,25) + '<strong>' + esc(displayOption(cond.kind,cond.name)) + '</strong><span class="tag">' + categories[cond.kind] + '</span><button class="text-btn" type="button" data-flex-option="' + esc(cond.key) + '" aria-label="Bỏ chọn ' + esc(displayOption(cond.kind,cond.name)) + '">×</button></div>' +
     (cond.explanation ? '<p>' + esc(cond.explanation) + '</p>' : '') + '</li>').join("") + '</ul>' :
     '<p class="subtitle">Chưa có lựa chọn. Bạn có thể chọn nhiều nhóm cùng lúc.</p>';
-  const scored = selected.length ? catalogue.map(comp => ({ comp,hits:selected.filter(cond => cond.matches.has(comp.id)) })).filter(rec => ui.flexAll ? rec.hits.length === selected.length : rec.hits.length) :
-    ["ionic-jazz","classical-jhin","kda-flex-duo"].map(id => ({ comp:catalogueById[id],hits:[] }));
-  scored.sort((a,b) => b.hits.length - a.hits.length || sortTier(a.comp,b.comp));
-  const matches = uniqueCompRows(scored,row => row.comp);
-  $("#flex-count").textContent = selected.length ? matches.length + (ui.flexAll ? " bài khớp toàn bộ lựa chọn" : " bài có ít nhất một lựa chọn phù hợp") : "Ba hướng dễ giữ đồ khi chưa chốt";
-  $("#flex-results").innerHTML = matches.length ? matches.map(({comp,hits}) => routeTeamRow(comp,hits.length ?
-    "Hợp " + hits.length + "/" + selected.length + " · " + hits.map(e => displayOption(e.kind,e.name)).join(", ") : "")).join("") :
-    '<p class="empty">Chưa có bài phù hợp. Có thể thử đồ khác hoặc mở toàn bộ đội hình.</p>';
+  renderFitResults(selected.filter(Boolean));
 }
 
 

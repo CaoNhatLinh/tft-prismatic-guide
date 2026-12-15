@@ -64,7 +64,8 @@ const TFT_REWARD_TABLES = {
     mechanics: [
       ["Nhận Cảm Hứng", "Tướng Collab gây hoặc nhận sát thương 8 lần trong giao tranh người chơi. Mỗi tướng kích tối đa một lần mỗi trận."],
       ["Mốc 3 / 5", "Khi nhận Cảm Hứng, tướng Collab nhận 12% / 22% SMCK và SMPT tương ứng mốc đang bật."],
-      ["Quà theo giai đoạn", "Mỗi gói lấy tướng từ bộ Collab của trận. Tiến độ phát hộp cộng dồn qua các giao tranh."]
+      ["Quà theo giai đoạn", "Mỗi gói lấy tướng từ bộ Collab của trận. Tiến độ phát hộp cộng dồn qua các giao tranh."],
+      ["Giới hạn bản sao", "Tướng 4–5 vàng đã sở hữu ít nhất 5 bản sao bị loại khỏi nhóm quà. Bày nhiều bản sao của cùng một tướng vẫn chỉ góp tối đa một lần Cảm Hứng mỗi giao tranh. Đối chiếu LoLCHESS, 15/12/2026."]
     ],
     rows: [
       ["Giai đoạn 2", [[18,"Tướng Collab 1 vàng"],[40,"2 tướng Collab 1 vàng"],[32,"Tướng Collab 2 vàng"],[10,"Tướng Collab 3 vàng"]]],

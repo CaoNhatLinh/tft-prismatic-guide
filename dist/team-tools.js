@@ -157,8 +157,8 @@ function addTeamPicks(input,selected) {
   return true;
 }
 
-function teamSolverInput(opts) {
-  const collabMode = teamDraft.mode === "collab";
+function teamSolverInput(opts,draft = teamDraft) {
+  const collabMode = draft.mode === "collab";
   const meta = new Map();
   for (const comp of catalogue) {
     const tier = 3 - grades[comp.tier];
@@ -172,7 +172,7 @@ function teamSolverInput(opts) {
   const traitsList = Object.entries(traits).filter(([,trait]) => trait.levels[0])
     .map(([id,trait]) => ({id,levels:[...new Set(trait.levels)].sort((a,b) => a - b),unique:trait.tags.includes("unique")}));
   const legal = new Set(traitsList.map(trait => trait.id));
-  const filterGuFeng = teamDraft.mode === "smeech" && !smeechAllowGuFeng;
+  const filterGuFeng = draft.mode === "smeech" && !smeechAllowGuFeng;
   const roster = unitList.filter(id => !filterGuFeng || !isSmeechGuFengUnit(id)).map(id => {
     const unit = units[id];
     const role = window.TFT_REFERENCE.roles[id] || "";
@@ -182,13 +182,13 @@ function teamSolverInput(opts) {
       damageType:/^Attack/i.test(role) ? "physical" : /^Magic/i.test(role) ? "magic" : "hybrid", metaPower:meta.get(id) || 0};
   });
   return {
-    units:roster, traits:traitsList, ...teamDraft.picks, emblems:teamDraft.emblems, mode:teamDraft.mode,
+    units:roster, traits:traitsList, ...draft.picks, emblems:draft.emblems, mode:draft.mode,
     allowGuFeng:!filterGuFeng,
     level:opts.level, slots:opts.level + Number(opts.crown) + Number(opts.shield), kdaStars:opts.kdaStars, planStyle:opts.planStyle,
     tankMin:Math.max(Number(collabMode),opts.tankMin), damageMin:Math.max(Number(collabMode),opts.damageMin), unlock:opts.unlock,
     costs:[[opts.min3,opts.max3],[opts.min4,opts.max4],[opts.min5,opts.max5]],
-    target:teamDraft.mode === "smeech" ? 9 : ["rank","jazz"].includes(teamDraft.mode) ? opts.target : 0,
-    jazz:teamDraft.mode === "jazz" ? opts.jazz || 2 : opts.jazz, collabTarget:opts.collabTarget, damageType:opts.damageType,resultCount:opts.resultCount,
+    target:draft.mode === "smeech" ? 9 : ["rank","jazz"].includes(draft.mode) ? opts.target : 0,
+    jazz:draft.mode === "jazz" ? opts.jazz || 2 : opts.jazz, collabTarget:opts.collabTarget, damageType:opts.damageType,resultCount:opts.resultCount,
     force:{trait:opts.forceTrait,level:opts.forceLevel}
   };
 }
