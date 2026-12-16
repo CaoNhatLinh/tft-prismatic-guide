@@ -402,23 +402,27 @@ function fitResultGroups(level) {
 
 function fitVariantButtons(indices,active) {
   if (indices.length < 2) return "";
+  const labels = new Set();
   return '<div class="fit-result-variants" role="group" aria-label="Chọn bàn trong cùng hướng chơi">' +
     indices.map(index => {
       const row = fitResults[index];
       const title = fitResultTitle(row);
-      const otherAtLevel = indices.filter(other => other !== index && fitResults[other].level === row.level);
-      const peers = otherAtLevel.filter(other => fitResultTitle(fitResults[other]) === title);
-      const shared = new Set(peers.flatMap(other => fitResults[other].roster.map(member => member.unit)));
-      const changed = row.roster.filter(member => !shared.has(member.unit)).map(member => unitLabel(member.unit)).slice(0,2);
-      const switchLock = row.practical?.locked?.[0];
+      const sameLevel = indices.filter(other => fitResults[other].level === row.level);
+      const anchor = fitResults[sameLevel[0]];
+      const switching = sameLevel.length > 1;
+      const lock = row.practical.locked[0];
+      const changes = previewLineupDifference(row.roster.map(member => member.unit),
+        anchor.roster.map(member => member.unit)).slice(0,2).map(unitLabel);
       const detail = row.emblemSwap ? unitLabel(row.emblemSwap.out) + " → " + unitLabel(row.emblemSwap.in) :
-        otherAtLevel.length && switchLock ? "Cần mở " + unitLabel(switchLock) :
-        peers.length && changed.length ? changed.join(", ") :
-        peers.length ? "Bàn " + (indices.indexOf(index)+1) : otherAtLevel.length ? title : "";
-      const label = "Cấp " + row.level + (detail ? " · " + detail : "");
+        switching && changes.length ? "+ " + changes.join(", ") : switching ? lock ? "Cần mở " + unitLabel(lock) : title : "";
+      const prefix = "Cấp " + row.level + (detail ? " · " + detail : "");
+      let label = prefix;
+      if (labels.has(label) && !label.includes(title)) label += " · " + title;
+      if (labels.has(label)) label += " · Phương án " + (sameLevel.indexOf(index)+1);
+      labels.add(label);
       return '<button type="button" class="btn" data-fit-variant="' + index + '" aria-pressed="' + (index === active) +
-        '" aria-label="' + esc(otherAtLevel.length ? label : label + " · " + title) + '">' + esc(label) + '</button>';
-    }).join("") + '</div>';
+        '" aria-label="' + esc(switching ? label : label + " · " + title) + '">' + esc(label) + '</button>';
+    }).join("") + "</div>";
 }
 
 function fitEmblemSwapMarkup(swap) {
