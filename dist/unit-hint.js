@@ -22,6 +22,10 @@ function unitHintMarkup(anchor) {
   const {sheetHintUnit:id,unitHintItems,unitHintStar,unitHintGearLabel} = anchor.dataset;
   const unit = units[id];
   const {ability,stats} = window.CHAMPION_DETAILS?.byId[id] || {};
+  const patchChange = officialPatchChange(id);
+  const [metric,,value] = patchChange?.changes[0] || [];
+  const patchHint = metric ? '<div class="unit-hint-patch"><b>Bản ' + esc(livePatch.next.version) +
+    '</b><span>' + esc(metric) + ' <strong>' + esc(value) + '</strong></span></div>' : '';
   const traitsMarkup = unit.traits.map(trait => '<li>' + compTraitIcon(trait) + '<span>' + esc(traitName(trait)) + '</span></li>').join("");
   const equipped = (unitHintItems || "").split(" ").filter(Boolean).map(buildRecord).filter(Boolean);
   const recommended = (unitLoadouts.get(id)?.core || []).slice(0,3);
@@ -30,7 +34,7 @@ function unitHintMarkup(anchor) {
   const mana = Number.isFinite(stats?.maxMana) ? '<span class="unit-hint-mana">' +
     (stats.maxMana === 0 ? 'Không dùng năng lượng' : 'Năng lượng ' + championNumber.format(stats.startMana) + '/' +
       championNumber.format(stats.maxMana)) + '</span>' : '';
-  const baseStats = stats ? '<div class="unit-hint-base"><h4>Chỉ số 1★</h4><dl>' +
+  const baseStats = stats ? '<div class="unit-hint-base"><h4>Chỉ số 1★' + (patchHint ? ' · ' + esc(livePatch.version) : '') + '</h4><dl>' +
     championStatRows.filter(([key]) => key !== "startMana" && key !== "maxMana").map(([key,label,suffix]) =>
       '<div><dt>' + esc(label) + '</dt><dd>' + (Number.isFinite(stats[key]) ?
         championNumber.format(stats[key]) + (suffix ? ' ' + suffix : '') : '—') + '</dd></div>').join("") + '</dl></div>' : '';
@@ -43,7 +47,7 @@ function unitHintMarkup(anchor) {
     '<div class="unit-hint-info">' +
     (ability ? '<div class="unit-hint-ability"><div class="unit-hint-ability-head"><img width="34" height="34" alt="" src="assets/abilities/' + esc(id) +
       '.webp"><div><h4>' + esc(ability.name) + '</h4>' + mana + '</div></div><p>' +
-      emphasizedGameText(ability.description).replace(/\n+/g,"<br>") + '</p></div>' : '') + baseStats +
+      emphasizedGameText(ability.description).replace(/\n+/g,"<br>") + '</p></div>' : '') + baseStats + patchHint +
     (unlock ? '<p class="unit-hint-unlock">' + portraitLockIcon() + '<span><b>Mở khóa</b> ' + esc(unlock) + '</span></p>' : '') +
     unitHintGear(unitHintGearLabel || "Đồ trên bàn",equipped) +
     (duplicates ? '' : unitHintGear("Đồ gợi ý",recommended)) + '</div>';

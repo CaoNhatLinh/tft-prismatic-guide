@@ -9,6 +9,7 @@ const livePatch = {
   next: {
     version: "19.2",
     status: "published",
+    checked: "16/12/2026",
     date: "15–16/12/2026",
     scheduledDate: "15/12/2026",
     scheduledTimezone: "Pacific (UTC−8)",
@@ -17,6 +18,52 @@ const livePatch = {
     source: "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
     preview: "https://www.tftiq.com/en/patches/19.2",
     cosmetics: "https://www.youtube.com/watch?v=uZVSrgOaaoM",
+    changes: [
+      {id:"da_ziggs19",type:"unit",direction:"nerf",changes:[
+        ["Sát thương phép cộng thêm mỗi đòn đánh ở 1★ / 2★ / 3★", "37 / 56 / 84% SMPT", "33 / 50 / 75% SMPT"],
+      ]},
+      {id:"da_ashe19",type:"unit",direction:"adjust",changes:[
+        ["Tỷ lệ áp dụng hiệu ứng đòn đánh mỗi mũi tên", "60%", "45%", "nerf"],
+      ],note:"Khi đánh cùng Lulu, lỗi cũ khiến hiệu ứng chỉ đạt khoảng 33,3% mỗi mũi tên. Sau sửa lỗi, cả ba mũi tên đều áp dụng tỷ lệ 45%."},
+      {id:"da_gragas19",type:"unit",direction:"nerf",changes:[
+        ["Hồi máu ở 1★ / 2★ / 3★ / 4★", "60 / 66 / 74 / 85% SMPT", "55 / 60 / 65 / 75% SMPT"],
+      ]},
+      {id:"da_jax19",type:"unit",direction:"nerf",changes:[
+        ["Sát thương tia EDM ở 1★ / 2★ / 3★", "50 / 75 / 115% SMPT", "42 / 63 / 100% SMPT"],
+      ]},
+      {id:"da_lulu19",type:"unit",direction:"adjust",changes:[
+        ["Sát thương cộng thêm từ kỹ năng Lulu", "Có thể áp dụng sai hệ số đòn đánh của đồng minh", "Áp dụng đúng hệ số theo từng tướng"],
+      ],note:"Riot nêu Ashe và Graves là hai trường hợp hưởng lợi từ bản sửa tương tác này."},
+      {id:"da_briar19",type:"unit",direction:"buff",changes:[
+        ["Sát thương đòn đánh cường hóa ở 1★ / 2★ / 3★", "80 / 120 / 190% SMCK", "83 / 125 / 210% SMCK"],
+      ]},
+      {id:"da_evelynn19",type:"unit",direction:"nerf",changes:[
+        ["Tỷ lệ bỏ qua kháng phép", "40%", "35%"],
+      ]},
+      {id:"da_aurora19",type:"unit",direction:"nerf",changes:[
+        ["Tầm nhảy tối đa khi tung chiêu", "10 ô", "4 ô"],
+      ]},
+      {id:"da_graves19",type:"unit",direction:"adjust",changes:[
+        ["Tỷ lệ áp dụng hiệu ứng đòn đánh", "60%", "40%", "nerf"],
+      ],note:"Thay đổi này giảm hiệu quả Rìu Đại Mãng Xà, trong khi bản sửa Lulu cải thiện tương tác giữa hai tướng."},
+      {id:"da_kayle19",type:"unit",direction:"adjust",changes:[
+        ["Thời lượng kỹ năng", "4 giây", "4,5 giây"],
+      ],note:"Sửa lỗi thời lượng có thể kéo dài từ 4 đến 4,4 giây tùy tốc độ đánh. Riot định hướng đây là điều chỉnh cân bằng."},
+      {id:"da_yuumi19",type:"unit",direction:"buff",changes:[
+        ["Sát thương đĩa ở 1★ / 2★", "195 / 295% SMPT", "200 / 300% SMPT"],
+        ["Tỷ lệ sát thương hất đổ lên mục tiêu chính", "40% sát thương", "45% sát thương"],
+      ]},
+      {id:"da_aphelios19",type:"unit",direction:"buff",changes:[
+        ["Sức mạnh công kích cơ bản", "60", "65"],
+      ]},
+      {id:"da_smeech19",type:"unit",direction:"buff",changes:[
+        ["Sát thương cú vả đơn mục tiêu ở 1★ / 2★", "200 / 300% SMCK", "215 / 330% SMCK"],
+        ["Lá chắn ở 1★ / 2★", "200 / 300% SMPT", "250 / 325% SMPT"],
+      ]},
+      {id:"da_swiftstriker19_deathbyathousandcuts2",name:"1000 Cuts · Death by a Thousand Cuts",type:"augment",direction:"nerf",changes:[
+        ["Vàng ở mốc nhận thưởng", "12 vàng", "7 vàng"],
+      ]},
+    ],
   },
   changes: [
     {id:"da_illaoi19",type:"unit",direction:"buff",changes:[
@@ -136,6 +183,9 @@ const dataTftSource = {
 };
 
 const patchNews = [
+  {date:"16/12/2026",tag:"19.2 · Riot",title:"Riot công bố các thay đổi bổ sung của 19.2",
+    text:"Giảm sát thương Ziggs, tia EDM của Jax và khả năng bỏ qua kháng phép của Evelynn. Briar, Yuumi, Aphelios và Smeech được tăng sức mạnh. Ngàn Nhát Cắt trả 7 vàng. Mở bảng chỉ số 19.2 để xem từng mức trước và sau.",
+    route:"#ban-va/sap-toi",url:livePatch.next.notes,source:"Ghi chú Riot"},
   {date:"15/12/2026",tag:"Mẹo · DataTFT",title:"Đã bổ sung đủ 45 mục mẹo DataTFT Mùa 19 PC",
     text:"Thư viện có tìm kiếm theo tướng, trang bị và lõi, lọc chủ đề hoặc loại ghi chú. Mỗi mục giữ ngày nguồn sửa và link gốc. Phân biệt lỗi đã sửa, ghi nhận cần theo dõi và đối chiếu Cờ Vàng; đã điều chỉnh ghi chú Garen theo thay đổi Synthwave 19.1c.",
     url:"https://www.datatft.com/tip?lang=vn&season=19&platform=1",source:"Mẹo DataTFT"},

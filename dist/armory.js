@@ -323,7 +323,17 @@ const championStatRows = [
   ["startMana","Năng lượng đầu trận"], ["maxMana","Năng lượng tối đa"]
 ];
 
-function championCombat(id, build) {
+function officialPatchChange(id) {
+  return livePatch.next.changes?.find(change => change.id === id);
+}
+
+function profilePatchChange(change) {
+  if (!change) return "";
+  const entity = {title:"Thay đổi " + livePatch.next.version,type:"Ghi chú Riot",route:"#ban-va/sap-toi"};
+  return '<section class="patch-route profile-patch-change">' + renderPatchCard(change,entity) + "</section>";
+}
+
+function championCombat(id, build, baselinePatch = "") {
   const dataset = window.CHAMPION_DETAILS;
   const details = dataset?.byId[id];
   if (!details) return '<div class="champion-combat">' + build + '<p class="module champion-missing">Chưa có dữ liệu kỹ năng và chỉ số cho tướng này.</p></div>';
@@ -334,7 +344,7 @@ function championCombat(id, build) {
   const source = dataset.source ? '<a class="text-link champion-source" href="' + esc(dataset.source) +
     '" target="_blank" rel="noopener">' + esc(dataset.sourceLabel || "Nguồn dữ liệu") + ' ↗</a>' : "";
   return '<div class="champion-combat">' + build + '<section class="module skill-panel" aria-labelledby="ability-name">' +
-    '<p class="skill-label">Kỹ năng</p><h3 id="ability-name">' + esc(ability?.name || unitLabel(id)) + '</h3>' +
+    '<p class="skill-label">Kỹ năng' + (baselinePatch ? ' · Bản ' + esc(baselinePatch) : '') + '</p><h3 id="ability-name">' + esc(ability?.name || unitLabel(id)) + '</h3>' +
     '<div class="skill-description">' + (paragraphs.length ? paragraphs.map(line => '<p>' + esc(line) + '</p>').join("") :
       '<p>Chưa có mô tả kỹ năng ở bản dữ liệu này.</p>') + '</div></section></div>' +
     '<section class="module stat-panel" aria-labelledby="stat-heading"><header><h3 id="stat-heading">Chỉ số cơ bản</h3>' +
@@ -350,6 +360,7 @@ function championCombat(id, build) {
 function unitDetail(id) {
   const unit = units[id];
   const profile = unitLoadouts.get(id);
+  const patchChange = officialPatchChange(id);
   const spotlight = strategy.combos.filter(combo => unitId(combo.unit) === id);
   const used = catalogue.filter(comp => compMembers(comp).some(member => member.unit === id));
   used.sort((a,b) => Number(b.carries.includes(id)) - Number(a.carries.includes(id)) || sortTier(a,b));
@@ -371,7 +382,7 @@ function unitDetail(id) {
     unit.traits.map(id => '<li>' + traitBadge({id}) + '</li>').join("") + '</ul></div>' +
     '<div class="champion-screen">' + portrait(id,740,splashPath(id)) + '</div>' +
     (unit.unlock ? '<p class="unlock-tip">' + portraitLockIcon() + '<strong>Mở khóa</strong><span>' + esc(unlockText(id)) + '</span></p>' : '') + '</header>' +
-    championCombat(id,build) + '<div class="unit-detail-grid">' +
+    profilePatchChange(patchChange) + championCombat(id,build,patchChange ? livePatch.version : "") + '<div class="unit-detail-grid">' +
     '<section class="module"><h3>Trang bị thay thế</h3>' + loadoutList(profile.alternatives,5) + '</section>' +
     '<section class="module"><h3>Tạo tác hợp</h3>' + unitArtifactPicks(id) + '</section>' +
     '<section class="module"><h3>Ấn hợp</h3>' + loadoutList(picksForUnit(id,"emblem")) + '</section></div>' +
@@ -390,10 +401,10 @@ function statChip(label,value,color) {
   return '<div data-stat-tone="' + esc(color || "default") + '"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
 }
 
-function augmentEffectPanel(id) {
+function augmentEffectPanel(id,baselinePatch = "") {
   const description = window.AUGMENT_EFFECTS?.byId[id] || "Chưa có mô tả đã xác minh cho lõi này.";
   return '<section class="augment-effect" aria-labelledby="augment-effect-title">' +
-    '<h3 id="augment-effect-title">Hiệu ứng</h3><div class="augment-effect-text">' +
+    '<h3 id="augment-effect-title">Hiệu ứng' + (baselinePatch ? ' · Bản ' + esc(baselinePatch) : '') + '</h3><div class="augment-effect-text">' +
     description.split(/\n+/).map(line => '<p>' + emphasizedGameText(line) + '</p>').join("") + '</div></section>';
 }
 
@@ -484,12 +495,13 @@ function equipmentDetail(record) {
   const comps = '<section class="module detail-section"><h3>Đội hình hợp</h3>' +
     (related.length ? sampleLinks(related,8) : '<p class="subtle">Chưa có đội hình được gắn trực tiếp với mục này.</p>') + '</section>';
   if (isAugment) {
+    const patchChange = officialPatchChange(record.id);
     const intro = '<p class="profile-label">' + esc(back) +
       (record.rarity ? '<span class="rarity-' + record.rarity + '"> · ' + upgradeRarity[record.rarity] + '</span>' : '') +
       (record.rank ? ' · ' + itemTierLabel(record.rank) : '') + '</p>';
     return toolbar + '<header class="unit-feature equipment-feature"><div class="equipment-emblem">' + optionImage(record,88) +
-      '</div><div class="equipment-intro">' + intro + name + augmentEffectPanel(record.id) +
-      (note ? '<p class="item-note"><strong>Gợi ý sử dụng</strong> ' + esc(note) + '</p>' : '') + '</div></header>' + links + comps;
+      '</div><div class="equipment-intro">' + intro + name + augmentEffectPanel(record.id,patchChange ? livePatch.version : "") +
+      (note ? '<p class="item-note"><strong>Gợi ý sử dụng</strong> ' + esc(note) + '</p>' : '') + '</div></header>' + profilePatchChange(patchChange) + links + comps;
   }
   const users = rankedHolders(record);
   const rank = record.rank ? '<span class="item-profile-rank">' + tierBadge(record.rank) +

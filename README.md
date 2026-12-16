@@ -158,6 +158,8 @@ Mở bài mới nhất của tác giả, VOD có ván thật hoặc bài đăng 
 
 ## Bản đồ dữ liệu
 
+Ghi chú [19.2 đã công bố](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#ban-va/sap-toi) đối chiếu ngày 16/12/2026. Bảng tăng giảm trong [patch-data.js](dist/patch-data.js) cung cấp cùng dữ liệu cho hồ sơ tướng và lõi. Mẫu thống kê và mô hình xoay bài dùng dữ liệu 19.1c. [Ghi chú chính thức Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/)
+
 Tên tiếng Việt dùng dữ liệu client theo ID trong [bản Set 19 tiếng Việt của MetaTFT](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json). Khi cập nhật, đối chiếu `traitVi`, `roleNamesVi` và cột `vi` của danh mục. Vai trò Thuật Sư và Xạ Thủ xuất hiện trong hồ sơ tướng và điều kiện mở khóa Alistar. Tóm tắt cơ chế ra mắt và mốc dữ liệu đang dùng nằm ở [Bản cập nhật 19.1](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#ban-va).
 
 Bài [Cặp Đôi Hoàn Cảnh](https://tft-prismatic-guide.caonhatlinh005.workers.dev/#doi-hinh/double-trouble-flex) cập nhật ngày 02/12/2026 từ hai ảnh Nâng Tầm TFT và [bản 19.1 của Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/). Bảy nhánh dùng chung ID và lưu theo `boards` trong `dist/playbook.js`. `levelNine` thêm một ô vào khung cấp 8. `smeechPlan` ghi các ô cần cất, quân thêm vào và tướng cần 2★. Đếm số ô đổi từ bàn cấp 9, giữ bản chính của tank và chủ lực, kiểm tra đủ 9 hệ thường chỉ bằng tướng và số sao ghi trên bàn. Mỗi bản sao chiếm một ô. Khi tính hệ, mỗi tướng chỉ đóng góp một lần cho mỗi hệ, lấy bản sao có số sao cao nhất với K/DA.

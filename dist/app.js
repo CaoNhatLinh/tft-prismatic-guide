@@ -452,7 +452,7 @@ function renderCatalogue() {
   const tierFilters = [["", "Tất cả"], ...Object.keys(grades).map(tier => [tier,tier])];
   if (conditionalCount) tierFilters.push(["X", "X · Tình huống"]);
   getView().innerHTML = '<section class="view-section venue-catalogue">' +
-    seasonHeading("Đội hình mùa 19","Live " + livePatch.version + tierSources + fallbackTiers,unitId("Smeech")) +
+    seasonHeading("Đội hình mùa 19","Dữ liệu " + livePatch.version + tierSources + fallbackTiers,unitId("Smeech")) +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
@@ -1172,9 +1172,9 @@ document.addEventListener("change", e => {
 });
 window.addEventListener("hashchange",route);
 document.querySelectorAll("[data-patch-label]").forEach(label => {
-  label.textContent = "Live " + livePatch.version;
+  label.textContent = "Bản vá " + livePatch.next.version;
 });
-document.querySelector("[data-patch-date]").textContent = livePatch.date;
+document.querySelector("[data-patch-date]").textContent = livePatch.next.checked || livePatch.date;
 route();
 
 
