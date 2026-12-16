@@ -7,19 +7,31 @@ function fitTransitionBoard(row,level,previous,selected) {
   const opener = previewStarterSlots(comp,compOpener(comp)?.examples?.[comp.id] || compOpener(comp)?.slots || [])
     .filter(id => units[id]);
   const core = compLevelCore(comp,level,opener);
-  const alternatives = [fitApplyInventory({...comp,carries:[reference.core.carry || fitMain(comp)]},reference.roster,selected)];
+  const required = fitDraft.keep;
   const feasible = (id) => (units[id].unlock?.level || 0) <= level &&
-    (!fitSearchRareUnlocks.has(units[id].name) || fitDraft.units.includes(id));
+    (!units[id].unlock || fitUnlocked(id));
+  const fits = board => boardSize(board.map(row => makeState(row.unit))) === level &&
+    board.every(member => feasible(member.unit)) &&
+    required.every(id => board.some(member => member.unit === id));
+  const alternatives = [];
+  const add = (board,preferredCarry) => {
+    if (!fits(board)) return;
+    const carry = board.some(member => member.unit === preferredCarry) ? preferredCarry :
+      board.find(member => member.items.length && !fitRoles(member.unit).tank)?.unit ||
+      board.find(member => !fitRoles(member.unit).tank)?.unit;
+    if (carry) alternatives.push(fitApplyInventory({...comp,carries:[carry]},board,selected));
+  };
+  add(reference.roster,reference.core.carry);
   const target = row.roster.filter(member => feasible(member.unit));
-  if (level >= 6) {
-    const canUse = core.canUse;
-    core.canUse = id => canUse(id) && feasible(id);
-    const roster = compLevelSearch(comp,level,target,opener,core,previous?.roster);
-    if (roster.length) {
-      const equipped = compLevelEquip(comp,roster,core,level,target);
-      alternatives.push(fitApplyInventory({...comp,carries:[core.carry || fitMain(comp)]},
-        compLevelPosition(equipped,target),selected));
-    }
+  if (required.some(id => !feasible(id))) return null;
+  const canUse = core.canUse;
+  core.canUse = id => feasible(id) && (canUse(id) || required.includes(id));
+  if (core.carry && !core.canUse(core.carry)) core.carry = undefined;
+  if (core.tank && !core.canUse(core.tank)) core.tank = undefined;
+  const roster = compLevelSearch(comp,level,target,opener,core,previous?.roster,{required,role:fitRoles});
+  if (roster.length) {
+    const equipped = compLevelEquip(comp,roster,core,level,target);
+    add(compLevelPosition(equipped,target,fitRoles),core.carry);
   }
   const score = board => {
     const kept = row.roster.filter(member => board.roster.some(current => current.unit === member.unit)).length;
@@ -29,10 +41,11 @@ function fitTransitionBoard(row,level,previous,selected) {
     return board.profile.combat + kept*3 + ready*2 + carried*2 + board.used.length*4 - Math.max(0,2-tanks)*18;
   };
   const standard = alternatives.sort((a,b) => score(b) - score(a))[0];
+  if (!standard) return null;
   const temporary = level <= 8 && fitDraft.stage <= 4 && fitDraft.hp >= 30 && standard.profile.collab < 3 ?
-    fitEarlyCollab(row,{...reference,roster:standard.roster},selected,level) : null;
+    fitEarlyCollab(row,{...reference,core,roster:standard.roster},selected,level,required) : null;
   const collabWorthUsing = temporary && (level <= 6 || row.rollTargets.some(target =>
-    fitDraft.collab.includes(target.id) && fitCopies(target.id) < 9)) &&
+    fitUsableCollab().includes(target.id) && fitCopies(target.id) < 9)) &&
     score(temporary) >= score(standard) * .91;
   return {...(collabWorthUsing ? temporary : standard),level,temporary:Boolean(collabWorthUsing),core};
 }
@@ -40,8 +53,8 @@ function fitTransitionBoard(row,level,previous,selected) {
 function fitTransitionSteps(row,selected) {
   const steps = [];
   for (let level = Math.min(fitDraft.level,row.level); level < row.level; level++) {
-    const step = fitTransitionBoard(row,level,steps.at(-1),selected);
-    if (step?.roster.length) steps.push(step);
+    const step = fitTransitionBoard(row,level,steps.findLast(entry => entry.roster),selected);
+    steps.push(step || {level,unavailable:true});
   }
   steps.push({...row,final:true});
   return steps;
@@ -103,7 +116,9 @@ function fitTransitionMarkup(row,selected) {
   const steps = fitTransitionSteps(row,selected);
   const names = ids => ids.map(unitLabel).join(", ");
   return '<div class="fit-transition"><h4>Lộ trình chuyển bài</h4>' + steps.map((step,index) => {
-    const previous = steps[index-1];
+    if (step.unavailable) return '<p class="fit-current-board"><b>Cấp ' + step.level +
+      '</b> · Chưa tìm được bàn đủ ô và giữ tất cả tướng đã chọn. Giữ bàn đang dùng rồi xem cấp tiếp theo.</p>';
+    const previous = steps.slice(0,index).findLast(entry => entry.roster);
     const after = step.roster.map(member => member.unit);
     const before = previous?.roster.map(member => member.unit) || [];
     const added = previous ? previewLineupDifference(after,before) : [];
@@ -112,11 +127,13 @@ function fitTransitionMarkup(row,selected) {
     const holder = step.roster.find(member => member.unit === step.profile.main);
     const tank = step.roster.find(member => member.unit === step.profile.tankId && member !== holder);
     const collab = step.profile.collab;
-    const collabText = collab >= 3 ? 'Giữ Collab ' + collab + ' với ' + names(after.filter(id => fitDraft.collab.includes(id) || id === "da_sona19")) + '.' :
+    const collabText = collab >= 3 ? 'Giữ Collab ' + collab + ' với ' + names(after.filter(id => fitUsableCollab().includes(id) || id === "da_sona19")) + '.' :
       previous?.profile.collab >= 3 ? 'Bỏ mốc Collab ở cấp này để chuyển sang dàn chiến đấu.' : "";
     const notes = [collabText, transfers.length ?
       'Chỉ chuyển đồ khi người nhận đủ sao. Nếu chưa tìm được, giữ người cầm đồ ở bàn trước.' : ""].filter(Boolean);
-    return '<details class="fit-current-board fit-step"' + (!index ? ' open' : '') + '><summary>Cấp ' + step.level +
+    const goals = step.roster.filter(member => !member.copy && member.star > 1)
+      .map(member => ({id:member.unit,star:member.star,priority:"upgrade"}));
+    return '<details class="fit-current-board fit-step"' + (!previous ? ' open' : '') + '><summary>Cấp ' + step.level +
       ' · ' + (step.final ? 'Bàn đích' : step.temporary ? 'Giữ máu với Collab' : 'Bàn chuyển tiếp') + '</summary>' +
       ((removed.length || added.length) ? '<div class="fit-step-moves">' +
         (removed.length ? '<span><b>Rút</b> ' + esc(names(removed)) + '</span>' : '') +
@@ -128,7 +145,7 @@ function fitTransitionMarkup(row,selected) {
         tierPreviewItem(record,24) + '<span>' + esc(unitLabel(from)) + ' → <b>' + esc(unitLabel(unit)) + '</b></span></li>').join("") + '</ul>' : '') +
       (notes.length ? '<p>' + esc(notes.join(" ")) + '</p>' : '') +
       fitTransitionFallback(step,previous) +
-      '<div class="comp-tactics">' + boardMarkup(step.roster,[],{}) + '</div>' +
+      '<div class="comp-tactics">' + boardMarkup(step.roster,goals,{}) + '</div>' +
       '<div class="fit-step-traits">' + step.profile.active.filter(entry => !entry.unique).map(entry => traitBadge(entry)).join("") + '</div>' +
       teamPlannerButton(after) + '</details>';
   }).join("") + '</div>';

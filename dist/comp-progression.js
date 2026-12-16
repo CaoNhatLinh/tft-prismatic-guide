@@ -51,15 +51,19 @@ function compLevelCore(comp,level,opener) {
   return {main,nativeTank,carry,tank,canUse,gear};
 }
 
-function compLevelSearch(comp,level,source,opener,core,previous) {
+function compLevelSearch(comp,level,source,opener,core,previous,{required=[],role=previewUnitRole}={}) {
   const finalIds = new Set(source.map(row => row.unit));
   const finalTraits = new Set(source.flatMap(row => units[row.unit].traits));
   const earlyTraits = new Set(opener.flatMap(id => units[id]?.traits || []));
   const late = level >= 8;
   const prior = new Set(previous?.map(row => row.unit));
   const baseCost = boardSize(source.map(row => makeState(row.unit)));
-  const fixed = baseCost < level ? source : [];
-  const protectedIds = new Set([core.carry,core.tank].filter(Boolean));
+  const fixed = baseCost < level && required.every(id => finalIds.has(id)) ? source : [];
+  const protectedIds = new Set(required);
+  const countSlots = ids => boardSize(ids.map(id => makeState(id)));
+  for (const id of [core.carry,core.tank].filter(Boolean)) {
+    if (countSlots([...new Set([...protectedIds,id])]) <= level) protectedIds.add(id);
+  }
   const affinity = id => Number(finalIds.has(id)) * (late ? 18 : 6) + Number(opener.includes(id)) * (late ? 0 : 14) +
     units[id].traits.filter(trait => finalTraits.has(trait)).length * 2 + units[id].cost * (late ? 2 : .5);
   const special = new Set(["da_smeech19","da_sona19","da_janna19","da_rakan19","da_baronnashor19"]);
@@ -80,22 +84,24 @@ function compLevelSearch(comp,level,source,opener,core,previous) {
   const size = board => boardSize(board.map(row => makeState(row.unit)));
   const valid = board => {
     if (size(board) > level) return false;
-    if (board.filter(row => units[row.unit].cost === 3).length > (level <= 4 ? 1 : level === 5 ? 2 : level === 6 ? 4 : 10)) return false;
-    if (board.filter(row => units[row.unit].cost === 4).length > (level <= 6 ? 0 : level === 7 ? 2 : 10)) return false;
-    if (board.filter(row => units[row.unit].cost >= 5).length > (level <= 7 ? 0 : level === 8 ? 2 : 4)) return false;
+    const within = (priceMatch,limit) => board.filter(row => priceMatch(units[row.unit].cost)).length <=
+      Math.max(limit,required.filter(id => priceMatch(units[id].cost)).length);
+    if (!within(cost => cost === 3,level <= 4 ? 1 : level === 5 ? 2 : level === 6 ? 4 : 10)) return false;
+    if (!within(cost => cost === 4,level <= 6 ? 0 : level === 7 ? 2 : 10)) return false;
+    if (!within(cost => cost >= 5,level <= 7 ? 0 : level === 8 ? 2 : 4)) return false;
     return !board.some(row => row.unit === "da_akalikda19") || !board.some(row => row.unit === "da_akali_truedamage19");
   };
   const score = board => {
     const report = evaluate(board.map(row => makeState(row.unit,row.star)));
     const ids = new Set(board.map(row => row.unit));
-    const tanks = board.filter(row => previewUnitRole(row.unit).tank).length;
-    const damage = board.filter(row => !previewUnitRole(row.unit).tank).length;
+    const tanks = board.filter(row => role(row.unit).tank).length;
+    const damage = board.filter(row => !role(row.unit).tank).length;
     let value = 0;
     for (const id of protectedIds) value += Number(ids.has(id)) * 100;
     value += Math.min(level >= 6 ? 2 : 1,tanks) * 38 + Math.min(2,damage) * 25;
     for (const row of board) {
       const unit = units[row.unit];
-      const role = previewUnitRole(row.unit);
+      const unitRole = role(row.unit);
       const active = report.filter(entry => entry.active && !entry.unique && entry.members.includes(row.unit));
       const useful = active.filter(entry => !["da_manager19","da_collab19","da_heartsteel19"].includes(entry.id));
       const synergy = useful.map(entry => 1 + traits[entry.id].levels.indexOf(entry.active)).sort((a,b) => b-a).slice(0,2);
@@ -103,11 +109,12 @@ function compLevelSearch(comp,level,source,opener,core,previous) {
       value += synergy.reduce((sum,step) => sum + Math.min(3,step) * 5,0) * coreWeight;
       value += Math.min(unit.cost,5) * (late ? 7 : 3) + Number(finalIds.has(row.unit)) * (late ? 14 : 6) +
         Number(opener.includes(row.unit)) * (late ? 0 : 12) + Number(prior.has(row.unit)) * 5;
-      if (role.tank && tanks > Math.ceil(level / 2)) value -= 20;
+      if (unitRole.tank && tanks > Math.ceil(level / 2)) value -= 20;
       if (row.copy && !comp.requirement?.includes("Cặp Đôi")) value -= 40;
     }
     return value;
   };
+  if (!valid(seeded)) return [];
   let beam = [{board:seeded,score:score(seeded)}];
   const finished = [];
   for (let depth = seeded.length; depth < level; depth++) {
@@ -153,11 +160,11 @@ function compLevelEquip(comp,board,core,level,source) {
   });
 }
 
-function compLevelPosition(board,source) {
+function compLevelPosition(board,source,role=previewUnitRole) {
   const used = new Set();
   return board.map(row => {
     const authored = source.find(member => member.unit === row.unit && !used.has(member.position));
-    const frontline = previewUnitRole(row.unit).tank || previewUnitRole(row.unit).melee ||
+    const frontline = role(row.unit).tank || role(row.unit).melee ||
       (window.CHAMPION_DETAILS.byId[row.unit]?.stats?.range || 1) <= 2;
     const order = frontline ? compLevelFront : compLevelBack;
     const position = authored?.position ?? order.find(cell => !used.has(cell));

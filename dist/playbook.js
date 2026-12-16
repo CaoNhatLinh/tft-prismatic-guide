@@ -135,15 +135,15 @@ gear~Jeweled Gauntlet~Ưu tiên tướng 2★ đủ hồi mana. Chọn Ahri, Aur
 gear~Gargoyle Stoneplate~Ghép sớm khi một tank nhận phần lớn sát thương.~classical-jhin|ionic-jazz|hyperpop-reroll|beach-pop
 `.trim().split("\n"),
   tips:[
-    ["Đã ghép Cuồng Đao thì giữ tướng nào?","Dùng tướng 2★ để giữ máu ở vòng 2. Nếu còn Gậy Quá Khổ, giữ Kayle hoặc Ziggs. Nếu còn Kiếm B.F., giữ Jinx."],
-    ["Khi nào lên cấp 6 và cấp 8?","Với bài lên cấp, nhắm cấp 6 ở 3-2 và cấp 8 ở 4-1 hoặc 4-2. Chừa vàng để roll chủ lực và chống chịu lên 2★ trước khi tích tiền lên 9."],
-    ["Từ Ionic Spark xoay sang Jazz","Giữ Jinx, Annie và Shyvana trên sân. Mua Galio cùng Lucian trước, rồi thêm Braum và Yuumi. Chờ quân thay thế đủ mạnh mới chuyển đồ."],
-    ["Muốn có Seraphine, roll trước chợ 2-4","Làm mới cửa hàng 4 lần trước vòng đi chợ 2-4. Nếu lỡ mốc, có thể đưa đồ phép cho Neeko hoặc Ahri, hoặc dùng Swain và Galio nếu đang theo Hyperpop."],
-    ["Xếp hàng trước để mở Vladimir","Ở cấp 8, chỉ để một tướng trong hai hàng đầu. Khi hoàn thành nhiệm vụ, đưa dàn chống chịu về vị trí. Nếu mở Taliyah, kiểm tra ô Beach Pop ngay trên bàn."],
-    ["Trước khi roll 3★, xem ai đang giữ tướng","Đếm cả bản sao trên sân lẫn hàng chờ của đối thủ. Nếu nhiều nhà cùng giữ chủ lực và bạn còn thiếu nhiều bản, hãy giữ vàng để xoay sang bài dùng được số đồ hiện có."],
-    ["Chọn món giảm giáp hoặc kháng phép","Đội đánh vật lý có thể dùng Cung Xanh hoặc Giáp Vai Nguyệt Thần. Đội đánh phép có thể dùng Nỏ Sét hoặc Trượng Hư Vô. Chọn người cầm đủ sức duy trì hiệu ứng trong giao tranh."],
-    ["Đếm đủ 9 hệ để mở Smeech","Ở cấp 9, mỗi tộc hệ đang kích hoạt được tính một lần, kể cả khi đã lên nhiều mốc. Bỏ qua hệ độc nhất. Nếu thiếu một hệ, thử thêm một tướng Heartsteel hoặc ghép cặp cho hệ đang có một quân."],
-    ["Giữ vàng lên 10 hay roll ở 9?","Nếu chủ lực và chống chịu vẫn 1★, ưu tiên roll ở cấp 9. Với Hyperpop, mốc 3.300 Phấn Khích cho 50 vàng để lên 10 khi đội đã giữ được máu."]
+    ["Có Cuồng Đao thì giữ Kayle, Ziggs hay Jinx?","Ở giai đoạn 2, cho một tướng 2★ cầm Cuồng Đao để giữ máu. Nếu còn Gậy Quá Khổ, giữ Kayle hoặc Ziggs. Nếu còn Kiếm B.F., giữ Jinx."],
+    ["Lên cấp 6 ở 3-2 rồi nhắm cấp 8","Nếu chơi bài lên cấp, nhắm cấp 6 ở vòng 3-2 và cấp 8 ở 4-1 hoặc 4-2. Khi lên 8, để dành vàng đổi cửa hàng cho chủ lực và tướng đỡ đòn lên 2★. Sau đó mới tích tiền lên 9."],
+    ["Thêm Galio và Lucian để chuyển Jinx sang Jazz","Giữ Jinx, Annie và Shyvana. Thêm Galio và Lucian trước, rồi tìm Braum và Yuumi. Chờ tướng nhận đồ đủ mạnh rồi mới tháo đồ của tướng đang cầm."],
+    ["Đổi cửa hàng 4 lần trước chợ 2-4 để mở Seraphine","Hoàn thành 4 lượt đổi trước khi đi chợ ở vòng 2-4. Nếu đã qua mốc, dùng Neeko hoặc Ahri giữ đồ phép. Nếu vẫn đánh Hyperpop, dùng Swain và Galio chống chịu."],
+    ["Chừa đúng một tướng ở hai hàng đầu để mở Vladimir","Ở cấp 8, để đúng một tướng trong cả hai hàng đầu. Khi mở được Vladimir, đưa các tướng đỡ đòn về lại hàng trước. Nếu muốn mở Taliyah, xem ô Beach Pop và mốc giá cần dùng trong mục Mở khóa."],
+    ["Đếm tướng bị tranh trước khi đuổi 3★","Xem cả sân lẫn hàng chờ của đối thủ. Nếu nhiều người giữ cùng tướng và bạn còn thiếu nhiều bản sao, giữ vàng để chuyển sang một chủ lực dùng được bộ đồ hiện có."],
+    ["Chọn giảm giáp cho bài vật lý, giảm kháng phép cho bài phép","Cung Xanh và Giáp Vai Nguyệt Thần giảm giáp. Nỏ Sét và Trượng Hư Vô giảm kháng phép. Chọn tướng cầm đồ có thể duy trì hiệu ứng lâu trong giao tranh."],
+    ["Đếm đủ 9 tộc hệ đang bật để mở Smeech","Ở cấp 9, đếm mỗi tộc hệ đã kích hoạt một lần. Ví dụ, 4 Dũng Sĩ vẫn chỉ tính là một hệ. Bỏ qua hệ độc nhất. Nếu thiếu một hệ, thử thêm Heartsteel hoặc ghép cặp cho một hệ đang thiếu đúng một tướng."],
+    ["Ổn định ở cấp 9 rồi mới nhắm cấp 10","Nếu chủ lực hoặc tướng đỡ đòn vẫn 1★, ưu tiên đổi cửa hàng ở cấp 9 để nâng sao. Với Hyperpop, quà 50 vàng ở mốc 3.300 Phấn Khích có thể giúp lên cấp 10 khi bàn đã giữ được máu."]
   ]
 });
 

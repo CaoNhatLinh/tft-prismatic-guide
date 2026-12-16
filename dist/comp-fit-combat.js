@@ -18,6 +18,28 @@ const fitStatKeys = {
   "Hút máu toàn phần":"vamp", "Chống chịu":"durability"
 };
 
+// Replacement stats and primary cast coefficients for Set 19 hero augments.
+// Match-dependent kills, executes and extra targets are not included.
+// https://www.littlebuddybot.com/en/19.1/set/
+const fitHeroForms = {
+  da_annie19:{augment:"da_annie19_heroaugment2",role:"Magic Caster",base:{startMana:0,maxMana:30,attackSpeed:.7,range:8},spellAp:[190,285,475,810]},
+  da_elise19:{augment:"da_elise19_heroaugment1",role:"Magic Assassin",base:{startMana:0,maxMana:30,attackSpeed:.7},spellAp:[250,375,600,960]},
+  da_kennen19:{augment:"da_kennen19_heroaugment1",role:"Magic Assassin",base:{startMana:0,maxMana:30,health:550,attackSpeed:.7,armor:40,magicResist:40},spellAp:[115,170,275,470]},
+  da_lillia19:{augment:"da_lillia19_heroaugment1",role:"Magic Fighter",base:{startMana:0,maxMana:30,attackSpeed:.7},spellAp:[20,30,45,80],dotAp:[215,325,500,850]},
+  da_olaf19:{augment:"da_olaf19_heroaugment1",role:"Attack Marksman",base:{startMana:0,maxMana:50,health:500,attackSpeed:.75,armor:25,magicResist:25,range:4},spellAd:[155,235,375,640],spellAp:[15,20,30,50]},
+  da_renekton19:{augment:"da_renekton19_heroaugment2",role:"Attack Fighter",base:{startMana:40,maxMana:40,attackSpeed:.75},spellAd:[300,450,780,1350]},
+  da_sett19:{augment:"da_sett19_heroaugment1",role:"Attack Fighter",base:{startMana:0,maxMana:35,armor:40,magicResist:40},spellAd:[305,460,735,1250],spellAp:[50,75,115,195]}
+};
+const fitNativeCastEffects = {
+  da_annie19:{kind:"wound",amount:33,duration:4},
+  da_malzahar19:{kind:"shred",amount:30,duration:4}
+};
+
+function fitHeroCombatRole(id,augmentIds=[]) {
+  const hero = fitHeroForms[id];
+  return hero && (augmentIds instanceof Set ? augmentIds : new Set(augmentIds)).has(hero.augment) ? hero.role : "";
+}
+
 function fitCombatItem(id) {
   if (fitItemProfiles.has(id)) return fitItemProfiles.get(id);
   const record = referenceForBoardItem(id);
@@ -42,7 +64,7 @@ function fitCombatItem(id) {
   return result;
 }
 
-function fitChampionProfile(id) {
+function fitChampionProfile(id,hero) {
   if (!fitChampionProfiles.has(id)) {
     const details = window.CHAMPION_DETAILS?.byId[id];
     const role = window.TFT_REFERENCE.roles[id] || "";
@@ -61,7 +83,13 @@ function fitChampionProfile(id) {
       controls:/hất tung|làm choáng/i.test(ability)
     });
   }
-  return fitChampionProfiles.get(id);
+  const original = fitChampionProfiles.get(id);
+  if (!hero) return original;
+  const {role,base} = hero;
+  return {...original,base:{...original.base,...base},role,magicShare:role.startsWith("Magic") ? 1 : 0,
+    tank:false,fighter:role.includes("Fighter"),caster:role.includes("Caster"),
+    marksman:role.includes("Marksman"),assassin:role.includes("Assassin"),
+    shields:false,heals:false,controls:false};
 }
 
 function fitCombatBonuses() {
@@ -69,7 +97,7 @@ function fitCombatBonuses() {
     startMana:0,manaRegen:0,manaHit:0,manaOnCrit:0,manaGain:0,manaDiscount:0,
     crit:25,critDamage:40,precision:0,amp:0,vamp:0,durability:0,
     shield:0,shieldPct:0,healPct:0,healingBonus:0,adMultiplier:1,apMultiplier:1,
-    hitDamage:0,spellAmp:0,bonusDamage:0};
+    hitDamage:0,spellAmp:0,bonusDamage:0,trueAmp:0};
 }
 
 function fitCombatItemBonus(bonus,item,champion,front) {
@@ -89,7 +117,7 @@ function fitCombatItemBonus(bonus,item,champion,front) {
     case "da_bluebuff": bonus.startMana += 10*scale; break;
     case "da_adaptivehelm":
       bonus.manaGain += 15*scale;
-      if (champion.tank || champion.fighter) resists(80);
+      if (champion.tank || champion.fighter) resists(radiant ? 80 : 30);
       else pair(radiant ? 35 : 10);
       break;
     case "da_archangelsstaff": bonus.ap += 10*scale; break;
@@ -148,7 +176,7 @@ function fitTraitNumbers(id,count) {
 }
 
 function fitCombatTraits(bonus,context) {
-  const {active,row,front,level,hitmakers} = context;
+  const {active,row,champion,front,level,hitmakers,trueDamageSide} = context;
   const applied = [];
   const resists = value => { bonus.armor += value; bonus.magicResist += value; };
   const pair = value => { bonus.adPct += value; bonus.ap += value; };
@@ -211,6 +239,18 @@ function fitCombatTraits(bonus,context) {
       case "da_ionicspark19":
         if (!member) continue;
         bonus.health += first;
+        // Gifts at 4 and 8 seconds have 6 and 2 seconds of uptime.
+        bonus.healPct += 4;
+        bonus.speedPct += 5.6;
+        if (count >= 5) {
+          const gift = (fitTraitNumbers(id,5)[1] || 0)*.8;
+          bonus.adPct += gift*(1-champion.magicShare);
+          bonus.ap += gift*champion.magicShare;
+        }
+        break;
+      case "da_truedamage19":
+        if (!member || trueDamageSide !== "A") continue;
+        bonus.trueAmp += first;
         break;
       case "da_mosher19":
         if (!member) continue;
@@ -248,26 +288,48 @@ function fitCombatTraits(bonus,context) {
   return applied;
 }
 
-function fitCombatMetrics(roster, active, main, copies=fitCopies) {
+function fitCombatMetrics(roster, active, main, copies=fitCopies, {augmentIds=[],trueDamageSide="A"}={}) {
   const level = boardSize(roster.map(row=>({id:row.unit})));
   const hitmaker = active.find(entry=>entry.id==="da_hitmaker19");
   const hitmakers = new Set(roster.filter(row=>hitmaker?.members.includes(row.unit))
     .sort((a,b)=>b.items.length-a.items.length || Number(b.unit===main)-Number(a.unit===main))
     .slice(0,hitmaker?.active===4 ? 2 : 1));
   const effects = [];
+  const selectedAugments = new Set(augmentIds);
+  const unitCounts = new Map();
+  const heroHolders = new Map();
+  const stars = new Map();
   const seen = new Set();
+  for (const row of roster) {
+    const owned = seen.has(row.unit) || row.copy ? 0 : copies(row.unit);
+    if (!row.copy) seen.add(row.unit);
+    const star = Math.max(Number(row.star)||1, owned>=27 ? 4 : owned>=9 ? 3 : owned>=3 ? 2 : 1);
+    stars.set(row,star);
+    if (selectedAugments.has("da_doubletrouble2")) {
+      unitCounts.set(row.unit,(unitCounts.get(row.unit) || 0)+1);
+    }
+    if (!fitHeroCombatRole(row.unit,selectedAugments)) continue;
+    const prior = heroHolders.get(row.unit);
+    if (!prior || star > stars.get(prior) || star === stars.get(prior) && row.items.length > prior.items.length) {
+      heroHolders.set(row.unit,row);
+    }
+  }
   const details = roster.map(row => {
-    const champion = fitChampionProfile(row.unit);
+    const hero = heroHolders.get(row.unit) === row ? fitHeroForms[row.unit] : null;
+    const champion = fitChampionProfile(row.unit,hero);
     const {base,tank,fighter,caster,marksman,assassin} = champion;
     const front = Number.isInteger(row.position) ? row.position<14 : tank || fighter || (base.range || 1)<=2;
     const fallback = !Number.isFinite(base.health) || !Number.isFinite(base.attackDamage);
-    // Repeated instances (e.g. Double Trouble) retain their explicit stars.
-    const owned = seen.has(row.unit) ? 0 : copies(row.unit);
-    seen.add(row.unit);
-    const star = Math.max(Number(row.star)||1, owned>=27 ? 4 : owned>=9 ? 3 : owned>=3 ? 2 : 1);
+    const star = stars.get(row);
     const bonus = fitCombatBonuses();
+    if (unitCounts.get(row.unit) === 2) {
+      bonus.adPct += 30;
+      bonus.ap += 30;
+      bonus.armor += 30;
+      bonus.magicResist += 30;
+    }
     const records = row.items.map(fitCombatItem);
-    const traitBonuses = fitCombatTraits(bonus,{row,active,level,front,hitmakers});
+    const traitBonuses = fitCombatTraits(bonus,{row,champion,active,level,front,hitmakers,trueDamageSide});
     for (const item of records) {
       fitCombatItemBonus(bonus,item,champion,front);
       for (const tag of item.tags) effects.push({...tag,id:row.unit,item:item.id});
@@ -278,8 +340,13 @@ function fitCombatMetrics(roster, active, main, copies=fitCopies) {
       bonus.ap += ((base.magicResist || 0) + bonus.magicResist)*.2;
     }
     if (row.unit==="da_sona19") { bonus.ap += bonus.adPct+bonus.speedPct; bonus.adPct=0; bonus.speedPct=0; }
+    if (hero && row.unit==="da_lillia19") bonus.vamp += 18;
+    if (hero && row.unit==="da_renekton19") bonus.adPct += 9*2;
+    if (hero && row.unit==="da_annie19" && roster.some(member=>member.unit==="da_tibbers19")) {
+      bonus.ap += 4*fitFightSeconds/2;
+    }
     const health = ((base.health ?? (tank ? 780 : 600))*1.8**(star-1)+bonus.health)*(1+bonus.healthPct/100)*
-      (row.unit==="da_sett19" ? 1.3 : 1);
+      (!hero && row.unit==="da_sett19" ? 1.3 : 1);
     const armor = (base.armor ?? (tank ? 40 : 30))+bonus.armor;
     const magicResist = (base.magicResist ?? (tank ? 40 : 30))+bonus.magicResist;
     const attackDamage = (base.attackDamage ?? 45)*1.5**(star-1)*(1+bonus.adPct/100)*bonus.adMultiplier;
@@ -291,9 +358,16 @@ function fitCombatMetrics(roster, active, main, copies=fitCopies) {
     const critChance = Math.min(100,bonus.crit);
     const manaEachAttack = (tank ? 5 : caster ? 7 : 10)+bonus.manaHit+bonus.manaOnCrit*critChance/100;
     const manaPerSecond = (manaRegen+attackSpeed*manaEachAttack+(tank && front ? 3 : 0))*(1+bonus.manaGain/100);
-    const castTime = maxMana>0 && manaPerSecond>0 ? (maxMana-startMana)/manaPerSecond : null;
+    // Estimate a short wait for Lifeguard Renekton's ally to be hurt.
+    const delay = hero && row.unit==="da_renekton19" ? 2 : 0;
+    const castTime = maxMana>0 && manaPerSecond>0 ? delay + (maxMana-startMana)/manaPerSecond : null;
     const castCycle = maxMana/manaPerSecond+1;
-    const casts = castTime===null ? 0 : Math.max(0,1+(fitFightSeconds-castTime-.5)/castCycle);
+    const casts = castTime===null || castTime>fitFightSeconds ? 0 : 1+Math.floor((fitFightSeconds-castTime)/castCycle);
+    const innateEffect = hero ? null : fitNativeCastEffects[row.unit];
+    if (innateEffect && casts) {
+      const uptime = Math.min(1,Math.min(innateEffect.duration*casts,fitFightSeconds-castTime)/fitFightSeconds);
+      effects.push({id:row.unit,item:"",kind:innateEffect.kind,amount:innateEffect.amount,uptime});
+    }
     const critExtra = (bonus.critDamage+Math.max(0,bonus.crit-100)+Math.max(0,bonus.precision-1)*10)/100;
     const critMultiplier = 1+critChance/100*critExtra;
     const spellCrit = bonus.precision>0 ? critMultiplier : 1;
@@ -309,8 +383,24 @@ function fitCombatMetrics(roster, active, main, copies=fitCopies) {
     const scaling = adScaling*(1-champion.magicShare)+apScaling*champion.magicShare;
     let signature = 1;
     if (row.unit==="da_jinx19") signature *= Math.max(1,attackSpeed/(base.attackSpeed || .8));
-    if (row.unit==="da_sett19" || row.unit==="da_renekton19") signature *= 1+Math.max(0,bonus.healthPct+bonus.health/18)/200;
-    const skill = skillBase*scaling*signature*casts*spellCrit*amp*(1+bonus.spellAmp/100);
+    if (!hero && (row.unit==="da_sett19" || row.unit==="da_renekton19")) signature *= 1+Math.max(0,bonus.healthPct+bonus.health/18)/200;
+    let spellDamage = skillBase*scaling*signature*casts;
+    if (hero) {
+      const rank = Math.min(4,star)-1;
+      const perCast = (hero.spellAp?.[rank] || 0)*abilityPower/100 +
+        (hero.spellAd?.[rank] || 0)*(1+bonus.adPct/100)*bonus.adMultiplier;
+      spellDamage = perCast*casts;
+      if (row.unit==="da_olaf19" && casts) {
+        const axeAttacks = Math.min(casts*(3+(casts-1)/2),(fitFightSeconds-castTime)*attackSpeed);
+        // Axes replace normal attacks rather than dealing both kinds of damage.
+        spellDamage = Math.max(0,perCast-attackDamage*critMultiplier)*axeAttacks;
+      }
+      if (hero.dotAp && casts) {
+        const dotTime = casts*(fitFightSeconds-castTime)-(castCycle*casts*(casts-1)/2);
+        spellDamage += hero.dotAp[rank]*abilityPower/100*dotTime/16;
+      }
+    }
+    const skill = spellDamage*spellCrit*amp*(1+bonus.spellAmp/100);
     const passive = records.some(item=>item.key==="da_artifact_titanichydra") ?
       (.02*health+.04*attackDamage)*attackSpeed*attackTime : 0;
     const physical = attacks+skill*(1-champion.magicShare)+passive;
@@ -322,15 +412,16 @@ function fitCombatMetrics(roster, active, main, copies=fitCopies) {
     const allyHealing = records.some(item=>item.key==="da_hextechgunblade") ? (physical+magic)*.2 : 0;
     const sustain = Math.min(health*.9,(shield+estimatedHealing)*(1+bonus.healingBonus/100));
     const effectiveHealth = (health+sustain)*(1+(armor+magicResist)/200)/(1-durability);
-    const trueDamage = row.unit==="da_vayne19" ? skill*.13 : 0;
+    const trueDamage = (row.unit==="da_vayne19" ? skill*.13 : 0) + (physical+magic)*bonus.trueAmp/100;
     return {id:row.unit,star,role:champion.role,tank,front,health,armor,magicResist,attackDamage,abilityPower,attackSpeed,
-      startMana,maxMana,manaRegen,critChance,castTime,effectiveHealth,physical,magic,trueDamage,
+      startMana,maxMana,manaRegen,critChance,castTime,casts,effectiveHealth,physical,magic,trueDamage,
       sustain,estimatedHealing,allyHealing,shield,durability,spellCrit:bonus.precision>0,caster,fighter,assassin,
       control:champion.controls && casts>0,
       items:row.items,traitBonuses,estimated:fallback || records.some(item=>!item.known)};
   });
 
-  const strongest = kind => effects.reduce((value,effect)=>effect.kind===kind?Math.max(value,effect.amount):value,0);
+  const strongest = kind => effects.reduce((value,effect)=>
+    effect.kind === kind ? Math.max(value,effect.amount*(effect.uptime ?? 1)) : value,0);
   const physicalResist = fitTargetResist*(1-strongest("sunder")/100);
   const magicResist = fitTargetResist*(1-strongest("shred")/100);
   // Sunder/Shred and wounds only use the strongest matching effect.

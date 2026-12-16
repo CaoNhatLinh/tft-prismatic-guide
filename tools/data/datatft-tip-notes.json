@@ -1,73 +1,73 @@
 {
   "2519": {
-    "title": "Biểu tượng dự đoán đối thủ đã được sửa",
+    "title": "Xem đối thủ tiếp theo bằng biểu tượng hai thanh kiếm",
     "status": "fixed",
     "body": [
-      "DataTFT ghi nhận biểu tượng hai thanh kiếm không còn biến mất bất thường khi gặp đội hình bóng. Dùng dấu này trên bảng người chơi để hỗ trợ soi đối thủ kế tiếp."
+      "Khi chưa biết sẽ gặp ai, xem biểu tượng hai thanh kiếm trên bảng người chơi. Lỗi biểu tượng biến mất khi gặp bản sao đội đối thủ đã được sửa."
     ],
     "sourceHash": "a51c8f7efb44d82dd3614b163457aa5a8285f2075731b73dabe6bd59454d8171"
   },
   "2518": {
-    "title": "Locke vẫn gây sát thương khi mục tiêu đứng sát",
+    "title": "Locke gây đủ sát thương lên mục tiêu đứng sát",
     "status": "fixed",
     "body": [
-      "Lỗi bỏ mất sát thương kỹ năng khi Locke không cần dịch chuyển đã được sửa. Không cần cố tạo khoảng cách chỉ để tránh lỗi cũ này."
+      "Bạn có thể đặt Locke gần mục tiêu muốn đánh. Lỗi mất sát thương kỹ năng khi Locke tung chiêu tại chỗ đã được sửa."
     ],
     "sourceHash": "ff3c70f644f8d5d37fbc5ed18f2041bb7d6aab3a40af73630a6beb94bd1cf183"
   },
   "2517": {
-    "title": "Nội tại Thresh áp dụng đúng lên mục tiêu xa",
+    "title": "Nội tại Thresh áp dụng lên cả địch đứng xa nhất",
     "status": "fixed",
     "body": [
-      "Nguồn ghi nhận đã sửa việc nội tại Thresh không áp hiệu ứng lên kẻ địch xa nhất. Chọn vị trí theo mục tiêu cần khống chế, thay vì theo lỗi cũ."
+      "Lỗi từng khiến kẻ địch xa Thresh nhất thoát hiệu ứng nội tại. Sau khi sửa, Thresh áp dụng hiệu ứng được lên mục tiêu này."
     ],
     "sourceHash": "48845e6d908d846f3ccd02e73886f5b5873c4fbf2126ae05750a25cba244f3e0"
   },
   "2516": {
-    "title": "Chỉ Một Con Đường không còn mất hiệu lực bất thường",
+    "title": "Ghép đồ giữa trận đánh vẫn giữ hiệu ứng Chỉ Một Con Đường",
     "status": "fixed",
     "body": [
-      "DataTFT ghi nhận đã sửa lỗi lõi tạm mất hiệu lực, kể cả lúc thay hoặc dồn trang bị trong giao tranh. Không dùng cách né lỗi cũ làm điều kiện chọn lõi."
+      "Lỗi khiến lõi đôi lúc ngừng hoạt động khi bạn lắp trang bị trong giao tranh đã được sửa."
     ],
     "sourceHash": "5c0e1626b27dd69668f979a2f587ce158c3f556210fe51dd590d4b6cc15c76f0"
   },
   "2515": {
-    "title": "Tiền Vệ Trung Tâm giữ hiệu lực sau khi di chuyển",
+    "title": "Tiền Vệ Trung Tâm tính vị trí lúc bắt đầu trận",
     "status": "fixed",
     "body": [
-      "Lỗi tướng mất chỉ số sau khi rời vị trí xuất phát đã được sửa. Điều kiện bố trí vẫn là ô giữa hàng đầu khi bắt đầu giao tranh."
+      "Đặt tướng ở ô chính giữa hàng đầu. Tướng giữ chỉ số của lõi cả khi di chuyển sang ô khác trong giao tranh."
     ],
     "sourceHash": "a8ff31edcd7a22a3700355fadf0a8e7448f73965da0d76998bd1667cfb1f8aa2"
   },
   "2514": {
-    "title": "Gói Trang Bị Bất Ngờ và hàng chờ đầy",
+    "title": "Hàng chờ đầy vẫn nhận đe từ Gói Trang Bị Bất Ngờ",
     "status": "fixed",
     "body": [
-      "Nguồn ghi nhận đã sửa việc không nhận được đe thành phần sau khi nhặt cầu lúc hàng chờ đầy. Lỗi này không còn là lý do để bỏ lõi."
+      "Bạn có thể nhặt cầu để nhận Đe Trang Bị Thành Phần khi kín hàng chờ. Lỗi làm mất đe trong trường hợp này đã được sửa."
     ],
     "sourceHash": "ad42dd8f19b06fc6bb7b1415df611005b91bd5d9bd2fcd2aac2f33ca4704e491"
   },
   "2512": {
-    "title": "Sona trong đội hình bóng đã dùng kỹ năng bình thường",
+    "title": "Sona trong đội hình bản sao đã tung chiêu bình thường",
     "status": "fixed",
     "body": [
-      "Lỗi Sona không tung chiêu trong đội hình bóng đã được sửa. Khi đánh giá sức mạnh bàn bóng, tính cả kỹ năng của Sona."
+      "Lỗi khiến Sona không dùng kỹ năng khi xuất hiện trong bản sao đội hình đã được sửa."
     ],
     "sourceHash": "111a9b20c65ebe9b7c9f0d02cf516f9a630f3aac321950bbce10e4d540ed7229"
   },
   "2511": {
-    "title": "Quà Tặng Thêm kết hợp Xứng Đáng Chờ Đợi",
+    "title": "Xứng Đáng Chờ Đợi có thể kích Quà Tặng Thêm",
     "status": "interaction",
     "body": [
-      "Khi hàng chờ đầy, tướng do Xứng Đáng Chờ Đợi trao có thể được chuyển thành cầu chiến lợi phẩm. Mở các cầu này có thể kích hoạt Quà Tặng Thêm; cần cân đối chỗ trống để vẫn mua và giữ được tướng."
+      "Khi kín hàng chờ, tướng từ Xứng Đáng Chờ Đợi có thể xuất hiện dưới dạng cầu. Nhặt cầu có thể kích Quà Tặng Thêm. Chừa chỗ khi cần mua thêm tướng trong cửa hàng."
     ],
     "sourceHash": "920b26790260ebaf9b9d872d24c892a5a928ab16ba18688de458d1db9aef5c4b"
   },
   "2510": {
-    "title": "NHẮM MẮT CHƠI BỪA khiến khó tháo đồ riêng của Bard",
+    "title": "Tháo Tù Và của Bard trước khi Bard bị khóa trên sân",
     "status": "interaction",
     "body": [
-      "Đồ riêng của Bard yêu cầu đưa Bard về hàng chờ để tháo. Sau khi Bard bị khóa trên sân bởi NHẮM MẮT CHƠI BỪA, thao tác này không còn thực hiện được; xử lý món đồ trước khi khóa tướng."
+      "Muốn tháo Tù Và Lữ Khách, bạn cần đưa Bard xuống hàng chờ. Hãy tháo trước khi NHẮM MẮT CHƠI BỪA khóa Bard trên sân."
     ],
     "sourceHash": "8aa51427e1cd7703691e92f418ead1725a5b1a248d87b886126eae11a6678796"
   },
@@ -75,293 +75,293 @@
     "title": "Đại Bác Hải Tặc đã sửa lỗi rơi vàng",
     "status": "fixed",
     "body": [
-      "Nguồn ghi nhận đã sửa hiện tượng rơi vàng bất thường của Đại Bác Hải Tặc. Không tính lợi nhuận dựa trên tỷ lệ hiển thị lỗi hoặc khả năng rơi nhiều vàng trước đó."
+      "Vàng từ Đại Bác Hải Tặc có thể rơi sai trước khi sửa lỗi. Khi tính thu nhập, dùng tỷ lệ đang ghi trong mô tả trang bị."
     ],
     "sourceHash": "0aa7a5af86d574c927afc966d38397c7df2a245ef2d4540919b22197bb4e0618"
   },
   "2495": {
-    "title": "Kim Long tính thêm ô cho từng người cầm Giáp Đại Hãn",
+    "title": "Kim Long và hai Giáp Đại Hãn tốn thêm 2 ô",
     "status": "interaction",
     "body": [
-      "Nếu dùng Kim Long và có hai tướng mang Giáp Đại Hãn, mỗi người cầm chiếm thêm một ô. Hai người cầm vì vậy dùng thêm 2 ô; kiểm tra sức chứa bàn trước khi lắp món thứ hai."
+      "Với lõi Kim Long, mỗi tướng mang Giáp Đại Hãn tốn thêm 1 ô đội hình. Kiểm tra số ô còn trống trước khi lắp món thứ hai."
     ],
     "sourceHash": "518a2f839da7ca8ff6668351204be6c986f8a9cac59ed3e7c420dfcbdfd1f817"
   },
   "2489": {
-    "title": "Sửa cách tính True Damage ở Cờ Vàng",
+    "title": "Cờ Vàng sửa cách tính sát thương True Damage",
     "status": "platform",
     "body": [
-      "Mục này ghi việc Cờ Vàng sửa công thức sát thương cộng thêm của True Damage để đồng bộ cách tính. Đây không phải bằng chứng TFT PC được tăng sức mạnh ở một bản vá mới."
+      "Trước khi sửa, True Damage tính sai phần sát thương cộng thêm từ tộc hệ."
     ],
-    "note": "So sánh hai trò chơi riêng; không dùng để suy ra buff 19.2 của TFT.",
+    "note": "Xem mô tả tộc hệ trong ĐTCL PC để tra cách tính của bản đang chơi.",
     "sourceHash": "01da2d3690c31aadeb93c981463ac0c9ba32834269eb1ce5f0fa9c3562426ae6"
   },
   "2485": {
-    "title": "Garen tận dụng lá chắn lớn từ Móng Vuốt Sterak",
+    "title": "Lá chắn Sterak góp vào lá chắn Synthwave của Garen",
     "status": "interaction",
     "body": [
-      "Lá chắn Sterak giảm dần, trong khi Synthwave của Garen ghi nhận lượng hồi máu và lá chắn đã nhận trong giao tranh. Tương tác này là cơ sở để cân nhắc Sterak trên Garen, kể cả bộ nhiều Sterak khi phù hợp."
+      "Khi lá chắn lớn của Móng Vuốt Sterak xuất hiện, Synthwave tính lượng lá chắn đó vào lượng hồi máu và lá chắn Garen đã nhận. Đó là lý do có thể cân nhắc lên nhiều Sterak cho Garen."
     ],
-    "note": "Mô tả gốc dùng thông số Synthwave cũ. Bản 19.1c đã đổi hệ số xuống 40% và thời gian còn 4 giây; không giữ số 50% / 6 giây của nguồn.",
+    "note": "Ở bản 19.1c, hệ số lá chắn Synthwave là 40% và lá chắn tồn tại 4 giây.",
     "sourceHash": "c2e0cd259ccfa14bf5b28ff5b98dcf6ffb9b4d20bb7cac0202ef309f82ceb1f9"
   },
   "2486": {
-    "title": "Garen và Vương Miện Hoàng Gia không khuếch đại hai lần trên TFT",
+    "title": "Vương Miện Hoàng Gia chỉ tăng lá chắn của Garen một lần trên PC",
     "status": "platform",
     "body": [
-      "Theo đối chiếu của DataTFT, Vương Miện Hoàng Gia trên TFT chỉ khuếch đại một lần trong tương tác với Synthwave. Không áp dụng cách tính khuếch đại thêm lần nữa của Cờ Vàng vào bàn TFT."
+      "Khi Vương Miện Hoàng Gia và Synthwave cùng tạo hiệu ứng, ĐTCL PC chỉ tính một lần tăng lá chắn. Cờ Vàng tính thêm một lần nữa, theo DataTFT."
     ],
     "sourceHash": "101eb8a970157836d05b9ddfd2f5ac984715dd5fe7fba64b70311ab2ca2a8ac8"
   },
   "2482": {
-    "title": "Seraphine trao tướng sau vòng PvP",
+    "title": "Seraphine tặng tướng sau các trận đánh với người chơi",
     "status": "platform",
     "body": [
-      "Trên TFT, Nhạc Sĩ Độc Lập trao tướng sau giao tranh với người chơi; nguồn ghi 5 lần trong một giai đoạn đầy đủ. Đừng dùng lịch phát 4 lần của Cờ Vàng để tính kinh tế TFT."
+      "Trên ĐTCL PC, Nhạc Sĩ Độc Lập tặng tướng sau mỗi trận đánh với người chơi, tối đa 5 lần trong một giai đoạn đầy đủ. Cờ Vàng tặng 4 lần."
     ],
     "sourceHash": "07880679792447d8989d0270c68847ed7de9126abd174cf7d7ef8774de98cfc8"
   },
   "2483": {
-    "title": "Tướng Seraphine tặng bị giới hạn giá theo giai đoạn",
+    "title": "Giá tướng Seraphine tặng phụ thuộc giai đoạn",
     "status": "platform",
     "body": [
-      "Trên TFT, giá tướng được Seraphine trao có giới hạn theo giai đoạn. Không dự trù thu nhập bằng cơ chế phát tướng không giới hạn giá được nguồn mô tả cho Cờ Vàng."
+      "Trên ĐTCL PC, mỗi giai đoạn giới hạn giá tướng tối đa mà Seraphine có thể tặng. Cờ Vàng không có giới hạn giá này."
     ],
     "sourceHash": "0190f84423f18e76ac9a35d744fbe7462013c30549d555c6c98224746b207053"
   },
   "2484": {
-    "title": "Mốc Siêu Sao của Seraphine có phần thưởng riêng trên TFT",
+    "title": "Quà Siêu Sao của Seraphine ở mốc tướng 3★ thứ tư",
     "status": "platform",
     "body": [
-      "Nguồn ghi nhận khi đạt tướng 3★ thứ tư, TFT trao một Đe Tạo Tác và 5 vàng. Phần thưởng Găng Đạo Tặc trong mục so sánh thuộc Cờ Vàng; hãy kiểm tra tooltip Nhạc Sĩ Độc Lập trong client đang chơi."
+      "Khi có tướng 3★ thứ tư, mốc Siêu Sao trao một Đe Tạo Tác và 5 vàng trên ĐTCL PC. Phần thưởng tương ứng ở Cờ Vàng là Găng Đạo Tặc."
     ],
     "sourceHash": "cb085d147d6edd48bf4cecc665891f2aa193de419bdf6142251e3b80b094c751"
   },
   "2460": {
-    "title": "Máu phần trăm từ Áo Choàng Gai đã cộng dồn đúng",
+    "title": "Áo Choàng Gai cộng phần trăm Máu cùng các nguồn khác",
     "status": "fixed",
     "body": [
-      "Áo Choàng Gai và bản Ánh Sáng đã được sửa cách cộng máu tối đa với các hiệu ứng khác. Không tính mỗi món như một lớp nhân máu độc lập theo lỗi cũ."
+      "Cộng các tỷ lệ tăng Máu tối đa từ Áo Choàng Gai thường hoặc Ánh Sáng và các hiệu ứng khác rồi mới tính Máu cộng thêm. Lỗi nhân lần lượt từng mức tăng đã được sửa."
     ],
     "sourceHash": "f7256946781fb03c01478f785f250b8ac81a02ff217bacce3164a81d482fd58a"
   },
   "2473": {
-    "title": "Nhiều Chùy Đoản Côn đã cộng dồn đúng",
+    "title": "Các Chùy Đoản Côn đều cộng Khuếch Đại Sát Thương",
     "status": "fixed",
     "body": [
-      "Nguồn ghi nhận nhiều Chùy Đoản Côn đã cung cấp đầy đủ khuếch đại sát thương. Giới hạn cộng dồn khiến chỉ một món nhận đủ hiệu ứng là lỗi cũ đã được sửa."
+      "Một tướng mang nhiều Chùy Đoản Côn nhận đủ Khuếch Đại Sát Thương từ từng món. Lỗi chỉ tính đầy đủ một món đã được sửa."
     ],
     "sourceHash": "e2b6b2f6aad6955ee5723ee7a8656851208f98c3c63c563618399f82c59246e2"
   },
   "2481": {
-    "title": "Lee Sin cần đánh dấu để có đòn kết liễu mạnh",
+    "title": "Lee Sin đánh mạnh hơn khi đánh lại mục tiêu đã có dấu",
     "status": "interaction",
     "body": [
-      "Từ lần tung chiêu thứ hai, chuỗi đòn của Lee Sin có đòn đánh dấu mục tiêu; đánh trúng lại mục tiêu đã có dấu gây sát thương chuẩn lớn. Đồ hồi năng lượng và vị trí cùng phía tank cần xử lý giúp khai thác nhịp này."
+      "Từ lần tung chiêu thứ hai, Lee Sin có một đòn đánh dấu mục tiêu. Đánh lại mục tiêu đó gây thêm sát thương chuẩn. Dùng đồ hồi năng lượng và xếp Lee Sin cùng phía tướng đỡ đòn địch mà bạn muốn hạ."
     ],
     "sourceHash": "c314a19d299bc8c1a69c6c41d0e122412dcd584a3b2806947896da744d1e787c"
   },
   "2480": {
-    "title": "Cầu trắng Collab có thể kích Quà Tặng Thêm",
+    "title": "Nhặt cầu trắng Collab có thể kích Quà Tặng Thêm",
     "status": "interaction",
     "body": [
-      "Quả cầu trắng do Collab tạo ra có thể kích hoạt Quà Tặng Thêm. Đây là một nguồn kinh tế bổ sung khi bàn có nhiều lượt nhận cầu."
+      "Nếu có lõi Quà Tặng Thêm, mỗi cầu trắng nhận từ Collab là một cơ hội kiếm thêm chiến lợi phẩm."
     ],
     "sourceHash": "de889f1c3f5b1ee6718388d786f140b07963d38ce3de6c1555840aeb534f9635"
   },
   "2471": {
-    "title": "Nồi Nấu Ăn cộng máu ở đầu vòng chuẩn bị trên TFT",
+    "title": "Nồi Nấu Ăn cộng Máu khi sang vòng chuẩn bị",
     "status": "platform",
     "body": [
-      "TFT cộng dồn Nồi Nấu Ăn ở đầu vòng chuẩn bị, nên vòng vừa nhận lõi chưa có lượt cộng đó. Cờ Vàng tính ở đầu giao tranh; không chuyển lịch cộng sớm hơn này sang TFT."
+      "Trên ĐTCL PC, lõi bắt đầu cộng Máu vào vòng chuẩn bị sau vòng bạn chọn lõi. Trên Cờ Vàng, lần cộng diễn ra khi trận đánh bắt đầu."
     ],
     "sourceHash": "f927459058e3c76f100378cc2483ed4132b37300cb0f564ee31cf907636cbc28"
   },
   "2474": {
-    "title": "Tăng Vốn không tính thêm tiền lãi vòng 3-2 trên TFT",
+    "title": "Tăng Vốn bỏ qua tiền lãi vòng 3-2 trên PC",
     "status": "platform",
     "body": [
-      "Nguồn đối chiếu cho biết tiền lãi ở 3-2 không tăng khoản tích trữ của Tăng Vốn trên TFT. Tính giá trị lõi theo số đang lưu thay vì cộng thêm lượt lãi được áp dụng ở Cờ Vàng."
+      "Trên ĐTCL PC, khoản Tăng Vốn đã tích không tăng thêm bằng tiền lãi vòng 3-2. Khi cân nhắc lõi, xem số vàng ghi trên lõi. Cờ Vàng tính cả lượt lãi này."
     ],
     "sourceHash": "57737d10735e52a006911496bd743027245738b30e214ce1118186fb224625b7"
   },
   "2454": {
-    "title": "Khiên Đơn Đấu vẫn đòi hỏi đứng một mình dù trùng tướng",
+    "title": "Khiên Đơn Đấu cần một hàng riêng cho người cầm Thú Tượng",
     "status": "fixed",
     "body": [
-      "Sau sửa lỗi, một bản sao cùng tên đứng chung hàng vẫn làm người cầm Thú Tượng Thạch Giáp mất điều kiện Khiên Đơn Đấu. Bàn Cặp Đôi Hoàn Cảnh cần chừa riêng hàng cho người nhận hiệu ứng."
+      "Tướng cầm Thú Tượng Thạch Giáp phải đứng một mình trong hàng để nhận hiệu ứng lõi. Nếu chơi Cặp Đôi Hoàn Cảnh, đặt bản sao của tướng đó sang hàng khác."
     ],
     "sourceHash": "bd4ebd5b8a0bd6d690258631e16bd942abc9be48b3f10055ec09ad56978d8f50"
   },
   "2439": {
-    "title": "Đập ba đồ Chiến Thuật không bảo đảm ra đủ ba loại",
+    "title": "Búa Rèn có thể cho trùng loại đồ Chiến Thuật",
     "status": "rumor",
     "body": [
-      "Làm mới cùng lúc ba trang bị Chiến Thuật không bảo đảm nhận ba loại khác nhau. Muốn kích tương tác ba đồ, cần đúng Vương Miện, Lá Chắn và Áo Choàng Chiến Thuật trên cùng một tướng."
+      "Dùng Búa Rèn lên ba món Chiến Thuật chưa chắc ra ba món khác loại. Muốn kích hiệu ứng bộ ba, trang bị đủ Vương Miện, Lá Chắn và Áo Choàng Chiến Thuật cho cùng một tướng."
     ],
     "sourceHash": "2c77d340669bddb9039777dbafbd0478a7ab2f1512d8ede19813903cc647f372"
   },
   "2441": {
-    "title": "Dao Điện Statikk cần được đánh giá theo công thức TFT",
+    "title": "Dao Điện Statikk trên PC tính sức mạnh phép thuật cộng thêm",
     "status": "platform",
     "body": [
-      "Theo đối chiếu của nguồn, TFT tính sát thương Dao Điện theo SMPT cộng thêm, còn Cờ Vàng có cách tính dùng toàn bộ SMPT. Không lấy hiệu quả của bản Cờ Vàng làm chuẩn; trên TFT cần xét cả tốc đánh lẫn SMPT."
+      "Theo DataTFT, Dao Điện Statikk trên ĐTCL PC tính sát thương từ phần sức mạnh phép thuật cộng thêm. Cờ Vàng tính dựa trên tổng chỉ số này. Khi chọn người cầm trên PC, cân nhắc cả tốc độ đánh."
     ],
-    "note": "Mục nguồn đang gắn nhãn BUG và có bản dịch lẫn tên nền tảng. Đây là ghi chú đối chiếu, không phải công thức mới được xác nhận ở 19.2.",
+    "note": "DataTFT gắn nhãn lỗi. Công thức ở đây là ghi nhận của nguồn tại thời điểm đăng.",
     "sourceHash": "44de73fb9110c63fe620c635dff1a5191798bdb4503d7f946e9f220eccd607b9"
   },
   "2443": {
-    "title": "Cuộc Viễn Chinh tính theo giá bán của tướng hiến",
+    "title": "Cuộc Viễn Chinh lấy tướng ngoài cùng bên phải hàng chờ",
     "status": "interaction",
     "body": [
-      "Lõi lấy tướng ngoài cùng bên phải hàng chờ ở đầu vòng, kể cả vòng quái. Tướng đã nâng sao tính theo giá bán; có thể dùng quân 1 vàng 2★ không cần giữ để tiến nhanh hơn tới phần thưởng."
+      "Lõi lấy tướng ở đầu mỗi vòng, kể cả vòng quái. Tiến độ tính theo giá bán nên có thể đặt tướng 1 vàng 2★ không cần dùng ở ô đó."
     ],
     "sourceHash": "a10e699709683012ef62ffe46e1c7616d2b5c2742134557f5b4e8c0565fea619"
   },
   "2444": {
-    "title": "Khu Giao Dịch cộng dồn với Trung Tâm Thương Mại",
+    "title": "Hai lõi làm mới cửa hàng có thể cho 4 lượt miễn phí mỗi vòng",
     "status": "fixed",
     "body": [
-      "Lỗi tương tác giữa hai lõi đã được sửa. Có thể nhận tổng 4 lượt làm mới miễn phí mỗi vòng từ Khu Giao Dịch và Trung Tâm Thương Mại."
+      "Khu Giao Dịch và Trung Tâm Thương Mại cộng dồn. Nếu có cả hai lõi, bạn có thể nhận tổng cộng 4 lượt làm mới cửa hàng miễn phí mỗi vòng."
     ],
     "sourceHash": "d6715a7e9354bfbe27905a97616c3f556c219b6a2d47a9223ef9f06cc05ede8e"
   },
   "2446": {
-    "title": "Món Quà Ngọt Ngào đếm số món đang mang",
+    "title": "Món Quà Ngọt Ngào tính cả đồ thành phần và Ấn",
     "status": "interaction",
     "body": [
-      "Thành phần, Tạo Tác và Ấn đều được tính khi xét trang bị cho Món Quà Ngọt Ngào. Găng Đạo Tặc được tính là một món; trang bị tạm xuất hiện trong giao tranh cũng có thể thay đổi máu tối đa của đội."
+      "Lõi đếm đồ thành phần, Tạo Tác và Ấn đang gắn lên tướng. Găng Đạo Tặc tính là 1 món. Đồ tạm xuất hiện trong giao tranh cũng có thể làm thay đổi Máu tối đa toàn đội."
     ],
     "sourceHash": "a608c469822e773b9f43f29d4926911c6912fd71de23aac3cfca46f07a8400bf"
   },
   "2447": {
-    "title": "U.R.F cộng dồn trên người mang nhiều đồ Xẻng hoặc Chảo",
+    "title": "Một tướng có thể nhận hiệu ứng U.R.F từ nhiều món",
     "status": "interaction",
     "body": [
-      "Các nguồn trang bị đủ điều kiện của U.R.F có thể cộng dồn tốc đánh và hồi năng lượng trên cùng người cầm. Khi ghép nhiều Ấn, xét chỉ số lõi nhận được cùng với mốc hệ mở thêm."
+      "Xẻng Vàng, Chảo Vàng và đồ ghép từ chúng có thể cộng dồn tốc độ đánh và hồi năng lượng trên cùng một tướng. Khi chọn người cầm Ấn, xét cả mốc hệ lẫn chỉ số lõi."
     ],
     "sourceHash": "508d551d36a114dc42b54d4be16253745acd2a3c6c0cb7e388cd467c8424dcb8"
   },
   "2448": {
-    "title": "Lấy Công Bù Thủ chỉ xét hàng cuối lúc bắt đầu giao tranh",
+    "title": "Đặt chủ lực ở hàng cuối để nhận Lấy Công Bù Thủ",
     "status": "interaction",
     "body": [
-      "Người nhận hiệu ứng phải xuất phát ở hàng cuối. Đặt chủ lực ở hàng kế cuối rồi trông chờ buff sẽ không thỏa điều kiện; cân nhắc lượng máu giảm khi chọn vị trí."
+      "Lõi kiểm tra vị trí lúc bắt đầu giao tranh. Hàng cuối nhận chỉ số, hàng kế cuối không nhận. Người hưởng hiệu ứng cũng bị giảm Máu."
     ],
     "sourceHash": "758d4faf1cc3e617f5acd4b25373bf24cd04ac65b5676b2cde66c71d464a7438"
   },
   "2449": {
-    "title": "Sống Vội phát vàng trong vòng chuẩn bị kế tiếp trên TFT",
+    "title": "Sống Vội trả vàng khi bắt đầu vòng chuẩn bị kế tiếp",
     "status": "platform",
     "body": [
-      "Theo nguồn, TFT trả vàng Sống Vội trong giai đoạn chuẩn bị kế tiếp; Cờ Vàng trả sớm hơn ở đầu giao tranh. Đừng chi tiêu trên TFT dựa vào thời điểm trả của trò chơi khác."
+      "Đây là thời điểm trả vàng trên ĐTCL PC. Cờ Vàng trả sớm hơn, lúc trận đánh bắt đầu."
     ],
     "sourceHash": "6e145d444deeb95e7a8079f5ebf2d24ebfd32d58eb06e4612a5bba56db4c872f"
   },
   "2450": {
-    "title": "Thua Có Tính Toán không trả vàng ngay sau trận thua trên TFT",
+    "title": "Thua Có Tính Toán trả vàng ở vòng chuẩn bị kế tiếp",
     "status": "platform",
     "body": [
-      "Trên TFT, vàng từ trận thua được cộng khi sang vòng chuẩn bị tiếp theo. Cách nhận vàng ngay sau trận thua của Cờ Vàng có thể chạm mốc lãi sớm hơn và không áp dụng nguyên xi cho TFT."
+      "Trên ĐTCL PC, sau khi thua, bạn nhận vàng khi sang vòng chuẩn bị. Cờ Vàng trả ngay sau trận thua nên có thể giúp bạn chạm mốc lãi sớm hơn."
     ],
     "sourceHash": "8f88911231ecde701bdfeae1521779fc24964084db027a7cdfe0e36eb6c4c6ac"
   },
   "2451": {
-    "title": "Khiên Đơn Đấu không nhân hiệu ứng vì mang nhiều món",
+    "title": "Khiên Đơn Đấu chỉ tăng Máu một lần trên mỗi tướng đủ điều kiện",
     "status": "interaction",
     "body": [
-      "Hiệu ứng tăng máu của lõi chỉ kích một lần trên tướng đủ điều kiện. Mang thêm trang bị không khiến Khiên Đơn Đấu kích lại nhiều lần."
+      "Gắn thêm món đồ cho tướng đã đủ điều kiện không cộng thêm Máu từ lõi."
     ],
     "sourceHash": "8135857ac4dfd25213d264b3d3b9527405c0cb1062535c23a6750081f815c75f"
   },
   "2472": {
-    "title": "Có thể xem cấp đối thủ trên bảng người chơi",
+    "title": "Xem cấp đối thủ ngay trên bảng người chơi",
     "status": "historical",
     "body": [
-      "Bảng người chơi có hiển thị cấp bên cạnh ảnh đại diện, giúp kiểm tra nhịp lên cấp và lượng ô đối thủ trước khi quyết định roll hoặc giữ tiền."
+      "Cấp của đối thủ nằm cạnh ảnh đại diện. Kiểm tra ai đã lên cấp trước khi quyết định đổi cửa hàng hay giữ vàng."
     ],
-    "note": "Ghi chú giao diện có từ 18.5; vẫn lưu để tra thao tác, không gắn nhãn thay đổi mới của Mùa 19.",
+    "note": "Thao tác này có từ bản 18.5.",
     "sourceHash": "d8d2e921585d25333b7cf278fa38c015cb22adc632c3959e27c76f1137cf3e8c"
   },
   "2455": {
-    "title": "Bài Học Sơ Khai cho tướng 1 vàng nhận gấp đôi",
+    "title": "Tướng 1 vàng nhận gấp đôi chỉ số ban đầu từ Bài Học Sơ Khai",
     "status": "interaction",
     "body": [
-      "Chỉ số khởi điểm của lõi được nhân đôi trên tướng 1 vàng, nên không phải chờ qua vòng đầu mới có lợi thế này. Khi đánh reroll 1 vàng, tính cả phần khởi điểm và tăng trưởng sau các vòng PvP."
+      "Tướng 1 vàng nhận phần chỉ số gấp đôi ngay khi có lõi. Hãy tính thêm phần tăng sau các trận gặp người chơi nếu định giữ cấp để nâng tướng 1 vàng lên 3★."
     ],
     "sourceHash": "485d28f5f86b820c0eca2780afb5b1e39abb1bd0af7ef6e9444decee98ab3e8d"
   },
   "2456": {
-    "title": "Pháo Xương Cá có thêm tầm đánh",
+    "title": "Pháo Xương Cá tăng 2 tầm đánh và chọn mục tiêu ngẫu nhiên",
     "status": "interaction",
     "body": [
-      "Nguồn cập nhật món này có thêm 2 tầm đánh. Tướng vẫn chọn mục tiêu ngẫu nhiên trong tầm, vì vậy không đánh giá món chỉ như một công cụ bắn cố định vào góc đối thủ."
+      "Món này giúp tướng tấn công xa hơn. Tướng vẫn chọn mục tiêu ngẫu nhiên trong tầm, kể cả khi bạn đã đặt người cầm đồ ở góc."
     ],
     "sourceHash": "43d4191c26e81d1ddb93cbcaa9ea2b5eeceff39e14bdbaa109ac7981922f640c"
   },
   "2457": {
-    "title": "Đầu Tư+ kiểm tra vàng trước khi nhận tiền lãi",
+    "title": "Cần đủ 80 vàng trước tiền lãi để Đầu Tư+ cho 3 lượt đổi",
     "status": "interaction",
     "body": [
-      "Muốn nhận 3 lượt làm mới, cần có 80 vàng ở thời điểm lõi kết toán. Lõi xét lượt làm mới trước khi cộng lãi; tính cả tiền mua tướng và XP, đừng dựa vào số vàng sẽ có sau đó."
+      "Lõi kiểm tra số vàng hiện có trước khi cộng lãi. Nếu muốn nhận đủ 3 lượt làm mới cửa hàng, hãy giữ lại 80 vàng sau khi mua tướng hoặc kinh nghiệm."
     ],
     "sourceHash": "b585ec6182c96e282a1f3702bfb7dd17e2c6a8baf6f742402772670fb329243d"
   },
   "2459": {
-    "title": "Đá Hắc Hóa và giảm kháng phép: ghi nhận lỗi cần theo dõi",
+    "title": "Đá Hắc Hóa và hiệu ứng giảm kháng phép cần kiểm tra lại",
     "status": "watch",
     "body": [
-      "DataTFT ghi nhận TFT từng xử lý giảm kháng phép theo phần trăm trước phần giảm cố định của Đá Hắc Hóa. Theo ghi nhận này, Trượng Hư Vô hoặc Nỏ Sét có thể khuếch đại tương tác; Cờ Vàng được nguồn mô tả xử lý khác."
+      "DataTFT từng ghi nhận ĐTCL PC giảm kháng phép theo phần trăm trước, rồi mới trừ số điểm cố định từ Đá Hắc Hóa. Khi đó, Trượng Hư Vô hoặc Nỏ Sét có thể làm món này mạnh hơn. Cờ Vàng xử lý khác."
     ],
-    "note": "Nguồn gắn nhãn BUG. Chưa xác minh lỗi còn tồn tại trong bản mới; không coi đây là hiệu ứng bảo đảm để ép ghép đồ.",
+    "note": "Chưa xác minh lỗi này còn xảy ra ở bản đang chơi.",
     "sourceHash": "a43f7fdd391a1ad9b087397c6e5b02baf497564cecf9f618d9e298915cde59a0"
   },
   "2461": {
-    "title": "Đồ Chiến Thuật có thể tính như hai nguyên liệu",
+    "title": "Mỗi đồ Chiến Thuật có thể tính là hai nguyên liệu",
     "status": "interaction",
     "body": [
-      "Nguồn lưu ý đồ Chiến Thuật được tính gấp đôi khi hiệu ứng phụ thuộc số Xẻng hoặc Chảo đang mang. Khi kết hợp U.R.F hoặc Nồi Nấu Ăn, tính theo nguyên liệu chứ không chỉ số ô trang bị."
+      "Khi tính hiệu ứng của U.R.F hoặc Nồi Nấu Ăn, một món Chiến Thuật có thể được tính cả hai nguyên liệu Xẻng Vàng hoặc Chảo Vàng dùng để ghép."
     ],
     "sourceHash": "a3f91d86b7c5ceee1056b02f3ca3afd1deb6f837c4121a538fc30bd44023284d"
   },
   "2467": {
-    "title": "Tướng Ép Bốn bị hạ không làm mất máu cộng toàn đội",
+    "title": "Cả đội giữ Máu cộng từ Ép Bốn khi tướng được tặng bị hạ",
     "status": "rumor",
     "body": [
-      "Hiệu ứng máu toàn đội của Ép Bốn không biến mất chỉ vì tướng được lõi trao đã tử trận. Không cần đổi vị trí chỉ để né hiểu nhầm này."
+      "Tướng do lõi trao có thể bị hạ trong giao tranh. Các tướng còn lại vẫn giữ phần Máu cộng từ lõi."
     ],
     "sourceHash": "0f2ab808b9e2a2622c551fe964d8db1abf4d5e2407476f21bd80b8b485596e12"
   },
   "2468": {
-    "title": "Thứ Hạng Tộc Hệ có cách theo dõi và giới hạn khác Cờ Vàng",
+    "title": "Xem tiến độ Thứ Hạng Tộc Hệ trong ô lõi",
     "status": "platform",
     "body": [
-      "Trên TFT có thể xem tiến độ hệ trong ô lõi. Nguồn ghi các mốc vượt 14 tiếp tục dùng phần thưởng mốc 14, trong khi Cờ Vàng bị giới hạn tại mốc đó; không áp giới hạn của Cờ Vàng cho TFT."
+      "Trên ĐTCL PC, mở mô tả lõi để đếm số hệ đã kích hoạt. Theo DataTFT, vượt 14 hệ vẫn nhận quà ở mốc 14. Cờ Vàng dừng tiến độ ở mốc 14."
     ],
-    "note": "Đây là ghi chú cơ chế từ nguồn ngày 02/12; đối chiếu phần thưởng và tooltip của bản đang chơi khi nhắm mốc cao.",
+    "note": "Ghi nhận từ ngày 02/12. Kiểm tra mô tả lõi trong trò chơi khi nhắm mốc cao.",
     "sourceHash": "a16171fdc226f7f5fab9d17fed788deca63ac716eccf65b6a0109895dbe24385"
   },
   "2469": {
-    "title": "Ăn Trộm tạo cầu có thể kích Quà Tặng Thêm",
+    "title": "Cầu tướng từ Ăn Trộm có thể kích Quà Tặng Thêm",
     "status": "interaction",
     "body": [
-      "Tướng do Ăn Trộm trao xuất hiện dưới dạng cầu. Khi mở cầu, Quà Tặng Thêm có thể tạo thêm chiến lợi phẩm, nên hai lõi có tương tác kinh tế với nhau."
+      "Ăn Trộm trao tướng trong một quả cầu. Nhặt cầu có thể kích thêm chiến lợi phẩm từ Quà Tặng Thêm."
     ],
     "sourceHash": "ec3bd9ce7d8aa23e32c2833eb9c70234f33cd69a98a17d863d8969be9588eef2"
   },
   "2470": {
-    "title": "Thệ Ước Bảo Hộ xét từng Lời Thề Hộ Vệ trên TFT",
+    "title": "Thệ Ước Bảo Hộ tính từng Lời Thề Hộ Vệ trên PC",
     "status": "platform",
     "body": [
-      "Nguồn đối chiếu cho biết hiệu ứng của lõi trên TFT áp theo từng Lời Thề Hộ Vệ đang mang. Cờ Vàng chỉ áp một lần trên tướng; không trộn hai cách tính khi quyết định dùng nhiều món cùng loại."
+      "Theo DataTFT, mỗi Lời Thề Hộ Vệ trên cùng một tướng đều được tính hiệu ứng lõi trên ĐTCL PC. Cờ Vàng chỉ tính một lần cho mỗi tướng."
     ],
     "sourceHash": "91a50a773ba38f6353bcbd91ebf7748b80d196c9c1152486870e4105c755727b"
   },
   "2438": {
-    "title": "Không thấy số hồi máu nhỏ không có nghĩa Giáp Tâm Linh ngừng hoạt động",
+    "title": "Giáp Tâm Linh vẫn hồi Máu khi màn hình không hiện số",
     "status": "rumor",
     "body": [
-      "Lượng hồi máu dưới ngưỡng hiển thị có thể không hiện con số trên màn hình. Khi tướng mới mất ít máu, đừng kết luận Giáp Tâm Linh không hồi chỉ vì chưa thấy số nổi."
+      "Nếu tướng chỉ mất ít Máu, lượng hồi có thể nhỏ đến mức trò chơi không hiện số. Xem thanh Máu nếu cần kiểm tra."
     ],
     "sourceHash": "ff3206b3378e8574069281a2232ec8253041a477fb40f796ec235e0e65721f28"
   }

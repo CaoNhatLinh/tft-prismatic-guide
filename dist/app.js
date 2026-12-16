@@ -103,7 +103,7 @@ const flowEntries = entries.map(entry => {
     {...condition,name:guide.requiredAugment} : condition);
   return {...entry,...guide,family:"flow",conditions,boards,roster:boards[0].roster};
 });
-const catalogue = [...flowEntries, ...playbook.extra.map(entry => {
+const catalogueEntries = [...flowEntries, ...playbook.extra.map(entry => {
   const boards = entry.boards?.map(parseCompBoard);
   const roster = entry.roster?.map(member => ({...member,items:member.items.map(boardItem)}));
   return {
@@ -122,7 +122,21 @@ const catalogue = [...flowEntries, ...playbook.extra.map(entry => {
     tier:tierReview?.tier || playbook.tierAdjustments[entry.id] || entry.tier
   };
 });
-const catalogueById = Object.fromEntries(catalogue.map(entry => [entry.id, entry]));
+const catalogueById = Object.fromEntries(catalogueEntries.map(entry => [entry.id, entry]));
+for (const [oldId,{id,title,key,note}] of Object.entries(compLevelAliases)) {
+  const board = catalogueById[id];
+  const upgrade = catalogueById[oldId];
+  const tierReviews = [...new Map([...board.tierReviews,...upgrade.tierReviews]
+    .map(review => [[review.url,review.updated,review.variant].join("|"),review])).values()];
+  const tierReview = latestCompTierReview([board.tierReview,upgrade.tierReview,...tierReviews].filter(Boolean));
+  Object.assign(board,{
+    title,tierReviews,tierReview,tier:tierReview?.tier || board.tier,
+    sources:[...new Set([...board.sources,...upgrade.sources])],
+    boards:[{key,label:title,levelSeven:board.mid,carries:board.carries,roster:board.roster,
+      levelNine:{roster:upgrade.roster,note}}]
+  });
+}
+const catalogue = catalogueEntries.filter(entry => !Object.hasOwn(compLevelAliases,entry.id));
 const sortTier = (a,b) => grades[a.tier] - grades[b.tier] || (a.curated ? 1 : 0) - (b.curated ? 1 : 0) || a.title.localeCompare(b.title,"vi");
 catalogue.sort(sortTier);
 const primaryCatalogue = catalogue.filter(comp => compPrimary(comp.id) === comp.id);
@@ -897,7 +911,8 @@ function route() {
   const segments = location.hash.replace(/^#/, "").split("/");
   const page = ["doi-hinh","xoay-bai","tra-cuu","ghep-doi","mo-khoa","meo","ban-va"].includes(segments[0]) ? segments[0] : "doi-hinh";
   ui.page = page;
-  const detail = page === "doi-hinh" && Object.hasOwn(catalogueById,segments[1]) ? segments[1] : null;
+  const alias = page === "doi-hinh" && compLevelAliases[segments[1]];
+  const detail = page === "doi-hinh" && Object.hasOwn(catalogueById,segments[1]) ? alias?.id || segments[1] : null;
   const leavingDetail = ui.detail && !detail;
   if (getView().querySelector(".venue-catalogue") && detail) {
     ui.catalogueScroll = window.scrollY;
@@ -905,7 +920,7 @@ function route() {
   }
   if (!detail) ui.detail = null;
   $("#home-hero").hidden = page !== "doi-hinh" || Boolean(detail);
-  if (detail) renderCompPage(detail,segments[2] === "smeech",segments[2],segments[3]);
+  if (detail) renderCompPage(detail,segments[2] === "smeech",alias?.key || segments[2],alias?.stage || segments[3]);
   else if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
   if (page === "tra-cuu") renderArmory(segments);

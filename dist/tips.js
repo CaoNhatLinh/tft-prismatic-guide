@@ -2,7 +2,7 @@
 
 const tipFilters = {query:"",category:"",status:""};
 const tipCategories = {unit:"Tướng",item:"Trang bị",augment:"Lõi",trait:"Tộc hệ",position:"Vị trí",other:"Khác"};
-const tipStatuses = {interaction:"Tương tác",fixed:"Đã sửa lỗi",platform:"Đối chiếu Cờ Vàng",rumor:"Bác bỏ tin đồn",watch:"Lỗi cần theo dõi",historical:"Ghi chú giao diện"};
+const tipStatuses = {interaction:"Tương tác trong trận",fixed:"Lỗi đã sửa",platform:"So sánh với Cờ Vàng",rumor:"Đính chính",watch:"Cần kiểm tra lại",historical:"Cách dùng giao diện"};
 const tipChapters = [
   {slug:"dau-tran",label:"Đầu trận",ids:[1,4]},
   {slug:"giua-tran",label:"Giữa trận",ids:[2,6,3,7]},
@@ -87,7 +87,7 @@ function compTipContext(comp) {
   }
   for (const name of comp.core) addRecord(referenceItem(name),"Đồ ưu tiên",30);
   for (const build of compAlternateLoadouts(comp,exampleEmblem(comp.id))) {
-    for (const record of build.items) addRecord(record,"Alt Builds",15);
+    for (const record of build.items) addRecord(record,"Bộ đồ thay thế",15);
   }
   for (const record of compAugmentRecords(comp)) addRecord(record,"Lõi gợi ý",20);
   for (const record of flexOptions.values()) {
@@ -121,7 +121,7 @@ function compRelatedTipsMarkup(comp,category = "") {
       '"' + (count ? '' : ' disabled') + '>' + label + '<span>' + count + '</span></button>';
   }).join("");
   const card = ({tip,matches}) => {
-    const reasons = [...new Set(matches.map(entity => entity.basis + ': ' + entity.name))];
+    const reasons = [...new Set(matches.map(entity => entity.name + ' (' + entity.basis.toLowerCase() + ')'))];
     const context = '<p class="tip-match-reason">' + reasons.map(esc).join(' · ') + '</p>';
     return dataTipCard(tip,false,context);
   };
@@ -129,11 +129,11 @@ function compRelatedTipsMarkup(comp,category = "") {
   return '<section id="sheet-related-tips" class="comp-related-tips" tabindex="-1" aria-labelledby="comp-tips-title" data-comp="' +
     esc(comp.id) + '" data-board="' + esc(comp.selectedBoard || '') + '" data-stage="' + esc(comp.selectedStage || '') +
     '"><div class="tip-section-heading"><h3 id="comp-tips-title">Mẹo liên quan</h3><a href="#meo/datatft">Tất cả mẹo ↗</a></div>' +
-    '<p class="tip-library-note">Theo tướng trên bàn và đồ/lõi gợi ý của nhánh đang xem. Tương tác cần đúng món hoặc lõi nêu trong mẹo.</p>' +
+    '<p class="tip-library-note">Mẹo được chọn theo tướng trên bàn, trang bị và lõi của nhánh này. Đọc điều kiện để biết khi nào mẹo có tác dụng.</p>' +
     '<div class="comp-tip-filters" role="group" aria-label="Lọc mẹo liên quan">' + filters + '</div>' +
     (selected.length ? grid(selected.slice(0,4)) + (selected.length > 4 ? '<details class="comp-tips-more"><summary>Thêm ' +
       (selected.length - 4) + ' mẹo liên quan</summary>' + grid(selected.slice(4)) + '</details>' : '') :
-      '<p class="comp-tips-empty">Chưa có mẹo đã đối chiếu khớp với nhánh này.</p>') + '</section>';
+      '<p class="comp-tips-empty">Chưa có mẹo cho nhánh này.</p>') + '</section>';
 }
 
 document.addEventListener("click",event => {
@@ -190,7 +190,7 @@ function renderTipResults() {
     '</h3><div class="guide-tips">' + chapter.ids.map(basicTipCard).join("") + '</div></section>').join("") +
     (tips.length ? '<section class="guide-chapter" data-phase="tuong-tac"><div class="tip-section-heading"><h3>Mẹo DataTFT <span>' +
       tips.length + '</span></h3><a class="text-link" href="' + window.TFT_DATATFT_TIPS.source + '" target="_blank" rel="noopener">Mở nguồn ↗</a></div>' +
-      '<p class="tip-library-note">Tóm tắt các ghi nhận của nguồn. Cờ Vàng là trò chơi riêng, không phải TFT Mobile; các mục so sánh không được coi là thay đổi của TFT.</p>' +
+      '<p class="tip-library-note">Mẹo được tóm tắt từ DataTFT. Với thẻ so sánh Cờ Vàng, đọc phần dành cho ĐTCL PC để áp dụng trong trận.</p>' +
       '<div class="guide-tips datatft-tip-grid">' + tips.map(tip => dataTipCard(tip)).join("") + '</div></section>' : '') +
     (!basicCount && !tips.length ? '<p class="empty tips-empty">Không có mẹo khớp bộ lọc. Thử tên tướng, trang bị hoặc lõi khác.</p>' : '');
 }
@@ -204,16 +204,16 @@ function renderTipLibrary() {
     ["datatft",...tipChapters.map(chapter => chapter.slug)].includes(segment) ? segment : "";
   const tab = (slug,label) => '<a href="#meo' + (slug ? '/' + slug : '') + '"' + (selected === slug ? ' aria-current="page"' : '') + '>' + label + '</a>';
   getView().innerHTML = '<section class="subview utility-route tips-route" id="tip-library">' +
-    seasonHeading("Mẹo chơi","Mẹo theo giai đoạn, tương tác trang bị và các ghi nhận từ DataTFT.",unitId("Gwen")) +
-    '<div class="tip-library-meta"><span>Mùa ' + data.season + ' · ' + data.platform + '</span><span>Đã đối chiếu ' + data.sourceCount +
-    ' mục DataTFT</span><span>Kiểm tra ' + data.checked + '</span></div>' +
+    seasonHeading("Mẹo chơi","Mẹo theo từng giai đoạn và cách dùng tướng, trang bị, lõi trong trận.",unitId("Gwen")) +
+    '<div class="tip-library-meta"><span>Mùa ' + data.season + ' · ' + data.platform + '</span><span>Đã kiểm tra ' + data.sourceCount +
+    ' mục DataTFT</span><span>Ngày kiểm tra ' + data.checked + '</span></div>' +
     '<nav class="route-tabs chapter-tabs" aria-label="Nhóm mẹo">' + tab("","Tất cả") + tipChapters.map(chapter => tab(chapter.slug,chapter.label)).join("") +
     tab("datatft","DataTFT · " + data.sourceCount) + '</nav><div class="tip-library-tools"' + (isDetail ? ' hidden' : '') + '>' +
     '<label class="tip-search"><span>Tìm mẹo</span><input class="field" type="search" id="tips-search" value="' + esc(tipFilters.query) +
     '" placeholder="Tên tướng, món đồ, lõi hoặc từ khóa…"></label>' +
     '<label><span>Chủ đề</span><select class="field" id="tips-category" aria-label="Chủ đề">' + option("","Mọi chủ đề",tipFilters.category) +
     option("important","Đáng chú ý",tipFilters.category) + Object.entries(tipCategories).map(([key,label]) => option(key,label,tipFilters.category)).join("") + '</select></label>' +
-    '<label><span>Loại ghi chú</span><select class="field" id="tips-status" aria-label="Loại ghi chú">' + option("","Mọi loại",tipFilters.status) +
+    '<label><span>Loại mẹo</span><select class="field" id="tips-status" aria-label="Loại mẹo">' + option("","Mọi loại",tipFilters.status) +
     Object.entries(tipStatuses).map(([key,label]) => option(key,label,tipFilters.status)).join("") + '</select></label>' +
     '<button type="button" data-reset-tips>Đặt lại</button></div><p id="tips-result-count" class="tip-result-count" role="status"></p>' +
     '<div class="guide-chapters" id="tips-results"></div></section>';

@@ -25,6 +25,8 @@
 .fit-owned-unit > button { background:none; border:0; color:#d9bad7; font-size:1rem; }
 .fit-collab-picks { display:flex; flex-wrap:wrap; gap:6px; }
 .fit-collab-picks > button { border:1px solid #605070; padding:3px; background:#292337; }
+.fit-collab-picks + p { margin-top:8px; }
+.fit-owned-group > [data-fit-complete-collab] { margin-top:8px; font-size:.7rem; }
 .fit-picker,.fit-advanced { border-top:1px solid #554760; padding-top:12px; margin-top:12px; font-size:.76rem; }
 .fit-picker > summary,.fit-advanced > summary { padding:3px 0; cursor:pointer; color:#d6c6e8; font-weight:700; }
 .fit-picker-tools { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:12px 0; }

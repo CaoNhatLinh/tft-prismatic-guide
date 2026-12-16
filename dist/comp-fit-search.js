@@ -19,12 +19,12 @@ function fitSearchMemberAllowed(id, level, source) {
   const unit = units[id];
   const owned = fitDraft.units.includes(id);
   if ((unit.unlock?.level || (unit.name === "Sona" ? 10 : unit.name === "Rakan" ? 8 : 0)) > level) return false;
-  if (fitSearchRareUnlocks.has(unit.name) && !owned) {
+  if (fitSearchRareUnlocks.has(unit.name) && !fitUnlocked(id)) {
     return unit.name === "Sona" && level === 10 && source &&
       fitDraft.allow10 && fitDraft.inspirations >= 20;
   }
   if (level === 7 && unit.cost >= 5) return owned;
-  if (unit.unlock && !owned && !source) return false;
+  if (unit.unlock && !fitUnlocked(id) && !source) return false;
   return true;
 }
 
@@ -66,7 +66,8 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
   const source = compLevelSourceBoard(comp);
   const sourceIds = new Set(source.map(member => member.unit));
   const carry = row.profile.main;
-  const tank = compLevelCore(comp,level,[]).nativeTank;
+  const tank = source.filter(member => fitRoles(member.unit).tank)
+    .sort((a,b) => b.items.length-a.items.length || units[b.unit].cost-units[a.unit].cost)[0]?.unit;
   const authoredEmblemTraits = new Set(source.flatMap(member => [
     ...(member.grantedTraits || []),...member.items.map(editorTraitForItem).filter(Boolean)
   ]));
@@ -77,7 +78,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
   if ([...pinned].some(id => !fitSearchMemberAllowed(id,level,sourceIds.has(id)))) return [];
 
   const ownIds = new Set(fitDraft.units);
-  const collabIds = new Set(fitDraft.collab);
+  const collabIds = new Set(fitUsableCollab());
   const primaryTraits = new Set([...units[carry].traits,...(tank ? units[tank].traits : [])]);
   const sourceTraits = new Set(source.flatMap(member => units[member.unit].traits));
   const makeCandidate = (id, index, model) => {

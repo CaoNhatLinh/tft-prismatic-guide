@@ -68,7 +68,7 @@ function compFlexSelector(comp) {
         newUnits.length && 'Thêm ' + newUnits.map(unitLabel).join(', ')].filter(Boolean).join(' · ');
       return '<button type="button" class="sheet-flex-board" data-open-flex="' + esc(id) + '" aria-pressed="' + active +
         '" aria-label="' + esc(next.title + ', cấp ' + level + ', tier ' + next.tier) + '"' + sheetHintAttributes(next.title,detail) + '>' +
-        portrait(newUnits[0] || lead,26) + '<b>' + esc(next.title) + '</b>' + badge + '</button>';
+        portrait(lead,26) + '<b>' + esc(next.title) + '</b>' + badge + '</button>';
     }).join("") + '</div></nav>';
 }
 

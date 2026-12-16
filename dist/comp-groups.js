@@ -1,7 +1,7 @@
 "use strict";
 
 const compGroups = {
-  "kda-flex-duo": [["ahri-lv8","Alune giữ bàn"],["choreographer-ahri","Alune và Nidalee"],["malou-ahri","Nidalee Jazz"],["academy-ahri-kda","Akali K/DA dọc"],["im-a-dj","Sona Collab"]],
+  "kda-flex-duo": [["ahri-lv8","Ahri và Alune"],["malou-ahri","Nidalee Jazz"],["academy-ahri-kda","Akali K/DA dọc"],["im-a-dj","Sona Collab"]],
   "rock": [["rock-lv8","Chưa mở Pyke"],["rock-lv8-pyke","7 Rock sớm"],["rock-trickshot","4 Xạ Thuật Sư"],["data-vayne-rock-jazz","Vladimir Jazz"],["broseph-vayne","Mel Jazz"]],
   "beach-pop": [["beach-pop-lv8","Ashe và Bard"],["beach-pop-emblem","Ấn Beach Pop"],["juggernaut-graves","Zac Dũng Sĩ"],["academy-swiftstriker-graves","Ấn Tốc Kích"],["juggernatu-is-back","Yuumi và Taliyah"],["jhin-on-the-beach","Jhin Encore"]],
   "rb-jazz-mel-locke-duo": [["alistar-aurora","Có Rell"],["broseph-aurora","Shyvana đỡ đòn"]],
@@ -22,8 +22,11 @@ const compGroups = {
   "good-collab-karthus": [["academy-karthus-juggernaut","Seraphine và 6 Dũng Sĩ"]],
 };
 
+const compLevelAliases = {
+  "choreographer-ahri": {id:"ahri-lv8",title:"Ahri · Alune",key:"alune",stage:"9",note:"Thêm Nidalee ở cấp 9. Giữ đồ phép cho Ahri và Alune, ưu tiên Garen cầm đồ chống chịu."},
+};
 const compPrimaryIds = new Map(Object.entries(compGroups).flatMap(([main,branches]) => branches.map(([id]) => [id,main])));
-const compPrimary = id => compPrimaryIds.get(id) || id;
+const compPrimary = id => compPrimaryIds.get(compLevelAliases[id]?.id || id) || id;
 const preferredCatalogueBoards = new Set(["illbeats-draven"]);
 
 function uniqueCompRows(rows, getComp = comp => comp) {

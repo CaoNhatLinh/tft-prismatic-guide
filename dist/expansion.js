@@ -115,12 +115,12 @@ for (const [row,title,tier,compIds] of [
 }
 // Verified against the native Tier List tab on 15/12; these are dated author notes, not new patch tiers.
 window.PLAYBOOK.sourceTips = {
-  "academy-vayne-graves":[{source:"raptor-8",text:"Mở Vayne và Zac sớm để thắng giai đoạn 3–4. Đây là bàn thiên về giữ nhịp; chỉ lên 9 khi đã đủ mạnh, thay vì hy sinh lượt roll cần để nâng cấp bàn."}],
-  "hyperpop-reroll":[{source:"raptor-14",text:"Ưu tiên ít nhất một Thú Tượng Thạch Giáp cho Kobuko. Seraphine nhận các món hiệu ứng hỗ trợ để bảo toàn đồ gây sát thương của chủ lực."}],
-  "k-da-reroll":[{source:"raptor-16",text:"Ấn K/DA và các lõi hỗ trợ tích bản sao giúp hoàn thành dàn reroll. Ưu tiên Gậy, Găng và Nước Mắt; đây là khung Neeko–Gragas, không gộp với bài Evelynn–Kai’Sa roll cấp 7."}],
-  "malzahar-reroll-3":[{source:"raptor-17",text:"Có thể chuyển sang nhánh Cặp Đôi Hoàn Cảnh của Malzahar–Amumu nếu đã có lõi. Không bày hai bản sao khi thiếu lõi chỉ để bắt chước bàn này."}],
-  "beach-pop":[{source:"raptor-20",text:"Graves cần ít nhất hai món gây sát thương; ô còn lại đổi theo nhu cầu sống sót. Galio–Lucian có thể đổi với Illaoi–Yuumi khi phù hợp bàn và đồ. Tạo tác được tác giả nhắc tới gồm Rìu Đại Mãng Xà, Rìu Hỏa Ngục, Súng Hải Tặc, Đao Tím và Pháo Xương Cá."}],
-  "classical-jhin":[{source:"raptor-25",text:"Ưu tiên chống chịu cho Thresh để kéo dài giao tranh. Jazz và lõi phòng thủ giúp hàng trước sống lâu hơn, tạo thời gian cho Jhin cùng Vladimir hoặc Mel kích hiệu ứng Cổ Điển."}],
+  "academy-vayne-graves":[{source:"raptor-8",text:"Mở Vayne và Zac sớm để thắng ở giai đoạn 3–4. Ưu tiên dùng vàng nâng sao ở cấp 8. Lên 9 khi bàn đã giữ được máu."}],
+  "hyperpop-reroll":[{source:"raptor-14",text:"Cho Kobuko ít nhất một Thú Tượng Thạch Giáp. Dùng Seraphine cầm đồ hỗ trợ và để dành đồ gây sát thương cho chủ lực."}],
+  "k-da-reroll":[{source:"raptor-16",text:"Khung Neeko–Gragas cần nhiều bản sao. Ưu tiên Ấn K/DA hoặc lõi giúp tìm quân. Khi chọn đồ, nhắm Gậy Quá Khổ, Găng Đấu Tập và Nước Mắt Nữ Thần."}],
+  "malzahar-reroll-3":[{source:"raptor-17",text:"Nếu đã lấy Cặp Đôi Hoàn Cảnh, bạn có thể xoay sang Malzahar–Amumu và bày đúng hai bản của cùng một tướng để nhận chỉ số từ lõi."}],
+  "beach-pop":[{source:"raptor-20",text:"Cho Graves ít nhất hai món sát thương. Nếu Graves chết sớm, dành ô thứ ba cho đồ giúp sống lâu hơn. Có thể đổi Galio–Lucian lấy Illaoi–Yuumi tùy tướng và đồ đang có. Tác giả gợi ý Rìu Đại Mãng Xà, Rìu Hỏa Ngục, Súng Hải Tặc, Đao Tím và Pháo Xương Cá."}],
+  "classical-jhin":[{source:"raptor-25",text:"Cho Thresh đồ đỡ đòn. Jazz và lõi phòng thủ giữ hàng trước sống lâu hơn để Jhin và Vladimir hoặc Mel có thời gian tận dụng Cổ Điển."}],
 };
 window.PLAYBOOK.tierAdjustments = {"ionic-jazz":"S","classical-jhin":"S","jazz-kayle":"A","hyperpop-reroll":"A"};
 window.PLAYBOOK.sourceRanks = {
