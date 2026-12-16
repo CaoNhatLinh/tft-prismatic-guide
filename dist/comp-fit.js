@@ -323,10 +323,17 @@ function fitResultTitle({comp,generated,profile,roster}) {
   return [unitLabel(profile.main),partner && unitLabel(partner),trait && traitName(trait.id)].filter(Boolean).join(" · ");
 }
 
+function fitDamageType(profile) {
+  const carry = profile.units.find(unit => unit.id === profile.main);
+  const role = carry?.role.split(" ")[0];
+  const type = {Attack:"Vật lý",Magic:"Phép",Hybrid:"Hỗn hợp"}[role];
+  return type || (profile.ad > profile.ap*1.4 ? "Vật lý" : profile.ap > profile.ad*1.4 ? "Phép" : "Hỗn hợp");
+}
+
 function fitResultCard(row,index) {
   const {comp,profile}=row;
   const carry = profile.units.find(unit => unit.id === profile.main);
-  const damage = profile.ad > profile.ap*1.4 ? 'Vật lý' : profile.ap > profile.ad*1.4 ? 'Phép' : 'Hỗn hợp';
+  const damage = fitDamageType(profile);
   const type = [carry?.assassin ? 'Sát Thủ' : carry?.fighter ? 'Đấu Sĩ' : '',damage].filter(Boolean).join(' · ');
   const scoreLabel = index === 0 ? 'Hướng ưu tiên' : row.generated ? 'Bàn ghép theo trận' : row.roll ? 'Reroll' : 'Lên cấp';
   const pace = row.roll && !row.rollTargets.length ? "Ưu tiên 2★" : playbook.paces[comp.pace];
@@ -398,9 +405,10 @@ function fitResultDetail(row) {
   const selected=fitSelected();
   const unused=selected.filter(record=>!row.used.includes(record));
   const threats=[];
+  const damage = fitDamageType(row.profile);
   if(row.profile.tankCount<3)threats.push('Hàng trước mỏng khi tank chưa 2★; ưu tiên đồ tank trước carry phụ.');
-  if(row.profile.ad>row.profile.ap*2 && !row.profile.effects.some(effect=>effect.kind==="sunder"))threats.push('Thiên vật lý, nên bổ sung giảm giáp.');
-  if(row.profile.ap>row.profile.ad*2 && !row.profile.effects.some(effect=>effect.kind==="shred"))threats.push('Thiên phép, nên bổ sung giảm kháng phép.');
+  if(damage==="Vật lý" && !row.profile.effects.some(effect=>effect.kind==="sunder"))threats.push('Thiên vật lý, nên bổ sung giảm giáp.');
+  if(damage==="Phép" && !row.profile.effects.some(effect=>effect.kind==="shred"))threats.push('Thiên phép, nên bổ sung giảm kháng phép.');
   if(row.roll && !row.rollTargets.some(target=>fitCopies(target.id)>=6))threats.push('Chưa gần đủ bản sao; kiểm tra người tranh trước khi roll sâu.');
   if(row.level>=9)threats.push('Cần ngân sách lên cấp và roll; máu thấp phải ổn định ở cấp hiện tại trước.');
   const scenarios=[row.economy.action === "pivot" ? 'Nếu quỹ còn thiếu bản, chuyển sang bài dùng lại đồ đang có và theo dõi khi đối thủ bán quân.' :
@@ -409,7 +417,7 @@ function fitResultDetail(row) {
     'Nếu thiếu chủ lực hoặc bị tranh: giữ người cầm đồ hiện tại, xem hướng thứ hai có cùng kiểu trang bị.',
     fitDraft.hp>=60 && fitDraft.gold>=50?'Nếu giữ được chuỗi thắng và nhiều vàng: nâng cấp sau khi carry/tank đã 2★; cấp 10 là tùy thế trận.':'Nếu mất máu nhanh: ưu tiên roll nâng carry/tank 2★, không cố mua cấp cao.'];
   const alternatives=uniqueCompRows(fitResults.filter(other=>compPrimary(other.comp.id)!==compPrimary(row.comp.id) &&
-    Math.sign(other.profile.ad-other.profile.ap)===Math.sign(row.profile.ad-row.profile.ap)),other=>other.comp).slice(0,2);
+    fitDamageType(other.profile)===damage),other=>other.comp).slice(0,2);
   const unlocks=[...new Set(row.roster.map(member=>member.unit))].filter(id=>units[id].unlock && !fitUnlocked(id));
   return '<div class="fit-detail-columns"><section><h4>Ai cầm đồ đang có?</h4><div class="fit-item-assignments">'+row.assignments.map(({record,unit,note})=>
     '<span'+(note?sheetHintAttributes('Vì sao '+unitLabel(unit)+' cầm món này?',note):'')+'>'+tierPreviewItem(record,30)+'<span aria-hidden="true">→</span>'+swapPiece(unit)+'</span>').join('')+'</div>'+
