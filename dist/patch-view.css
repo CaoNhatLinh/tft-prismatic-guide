@@ -74,12 +74,9 @@
 }
 
 .patch-lookups {
-  display: grid;
-  grid-template-columns: auto minmax(0,1fr);
-  align-items: center;
-  gap: 8px;
-  flex: 1 1 380px;
-  max-width: 475px;
+  flex: 1 1 270px;
+  max-width: 390px;
+  min-width: 0;
 }
 
 .patch-route [data-tone] { --patch-tone: #e6c6ff; --patch-wash: #31213e; }
@@ -115,20 +112,12 @@
 .patch-directions i,
 .patch-polarity i { font-style: normal; font-weight: 900; }
 
-.patch-field-label { display: inline-block; margin-inline-end: 7px; color: var(--patch-muted); font-size: .875rem; }
-.patch-lookups select,
 .patch-lookups .search-field {
   margin: 0;
+  width: 100%;
   min-height: 39px;
-  border-radius: 2px 8px 2px 8px;
+  border-radius: 8px;
 }
-.patch-lookups select {
-  padding-inline: 7px;
-  border: 1px solid #5b5671;
-  background: #161629;
-  color: var(--patch-paper);
-}
-.patch-lookups .search-field { min-width: 0; }
 .patch-match-count { color: var(--patch-muted); font-size: .875rem; margin: 10px 0; }
 
 .patch-changes {
@@ -302,10 +291,6 @@
   .patch-card-heading--text .patch-polarity { justify-self: end; }
 }
 
-@media (max-width: 430px) {
-  .patch-lookups { grid-template-columns: 1fr; }
-}
-
 .profile-patch-change { margin-block: 18px; }
 .profile-patch-change .patch-card dl { max-width: 58rem; }
 .patch-card-note { color: var(--patch-muted); font-size: .83rem; margin: 10px 14px 2px; }
@@ -320,3 +305,36 @@
 .patch-source-links { margin-bottom:18px; padding:12px 16px; background:var(--patch-panel); border:1px solid var(--patch-line); border-radius:10px; }
 .patch-source-links summary { cursor:pointer; font-weight:700; }
 .patch-source-links p { color:var(--patch-muted); font-size:.875rem; }
+
+.patch-categories {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:6px;
+  margin-bottom:14px;
+  border:1px solid var(--patch-line);
+  border-radius:12px;
+  background:var(--patch-panel);
+}
+.patch-categories a {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  min-height:35px;
+  border:1px solid transparent;
+  border-radius:7px;
+  color:var(--patch-muted);
+  font-weight:700;
+  text-decoration:none;
+}
+.patch-categories a span {
+  color:inherit;
+  font-size:.76rem;
+  font-variant-numeric:tabular-nums;
+}
+.patch-categories a:is(:hover,[aria-current]) {
+  border-color:#8170a8;
+  color:var(--patch-paper);
+  background:#352a49;
+}

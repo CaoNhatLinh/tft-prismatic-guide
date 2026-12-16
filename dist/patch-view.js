@@ -7,6 +7,7 @@ const patchDirections = {
   adjust: {title:"Điều chỉnh", symbol:"↕"},
 };
 const patchTypes = {unit:"Tướng",trait:"Tộc hệ",item:"Trang bị và Tạo tác",augment:"Lõi",system:"Kỳ ngộ",mode:"Cặp Đôi Hoàn Hảo",fix:"Sửa lỗi"};
+const patchCategoryPaths = {unit:"tuong",trait:"toc-he",item:"trang-bi",augment:"loi",system:"ky-ngo",mode:"cap-doi",fix:"sua-loi"};
 let patchDirection = "all";
 
 function patchEntity(change) {
@@ -47,15 +48,15 @@ function patchMatchesDirection(change,direction) {
 }
 
 function renderPatchChanges() {
-  const filter = document.getElementById("patch-type");
-  if (!filter) return;
-  const changes = filter.closest("[data-patch-archive]").dataset.patchArchive === "true" ?
-    livePatch.changes : livePatch.next.changes;
+  const results = document.getElementById("patch-changes");
+  if (!results) return;
+  const {patchArchive,patchGroup} = results.closest("[data-patch-group]").dataset;
+  const changes = patchArchive === "true" ? livePatch.changes : livePatch.next.changes;
+  const groupChanges = changes.filter(change => !patchGroup || change.type === patchGroup);
   const searchable = value => normalize(value).replace(/[’']/g,"");
   const search = document.getElementById("patch-search");
   const query = searchable(search.value.trim());
-  const matches = changes.filter(change => filter.value === "all" || filter.value === change.type)
-    .map(change => ({change,entity:patchEntity(change)}))
+  const matches = groupChanges.map(change => ({change,entity:patchEntity(change)}))
     .filter(({change,entity}) => searchable([entity.title,change.name,change.aliases,change.id,...change.changes.flatMap(row => row.slice(0,3))]
       .join(" ")).includes(query));
   const visible = matches.filter(({change}) => patchMatchesDirection(change,patchDirection));
@@ -65,9 +66,9 @@ function renderPatchChanges() {
     button.querySelector("span").textContent = matches.filter(({change}) => patchMatchesDirection(change,direction)).length;
   }
   const count = document.getElementById("patch-change-count");
-  count.textContent = visible.length + " / " + changes.length + " mục";
-  document.getElementById("patch-reset").hidden = !query && filter.value === "all" && patchDirection === "all";
-  document.getElementById("patch-changes").innerHTML = visible.length ? Object.entries(patchTypes).map(([type,title]) => {
+  count.textContent = visible.length + " / " + groupChanges.length + " mục";
+  document.getElementById("patch-reset").hidden = !query && patchDirection === "all";
+  results.innerHTML = visible.length ? Object.entries(patchTypes).map(([type,title]) => {
     const group = visible.filter(({change}) => change.type === type);
     if (!group.length) return "";
     return '<section class="patch-change-group"><h3>' + title + ' <small>' + group.length + '</small></h3><div class="patch-changes">' +
@@ -75,20 +76,31 @@ function renderPatchChanges() {
   }).join("") : '<p class="patch-empty">Không có mục khớp bộ lọc.</p>';
 }
 
-function patchFilterControls(archive = false,initial = "") {
+function patchCategories(archive,group,changes) {
+  const base = archive ? "#ban-va/19-1c" : "#ban-va/thay-doi";
+  const link = (type,title,count) => {
+    const href = type ? base + "/" + patchCategoryPaths[type] : base;
+    return '<a href="' + href + '"' + (type === group ? ' aria-current="page"' : '') + '>' + title +
+      ' <span>' + count + '</span></a>';
+  };
+  return '<nav class="patch-categories" aria-label="Nhóm thay đổi">' + link("","Tất cả",changes.length) +
+    Object.entries(patchTypes).map(([type,title]) => {
+      const count = changes.filter(change => change.type === type).length;
+      return count ? link(type,title,count) : "";
+    }).join("") + '</nav>';
+}
+
+function patchFilterControls(archive,group,initial) {
   const changes = archive ? livePatch.changes : livePatch.next.changes;
   const directions = Object.entries(patchDirections).map(([key,{title,symbol}]) =>
     '<button type="button" data-patch-direction="' + key + '" data-tone="' + key +
     '" aria-pressed="false">' + (symbol ? '<i aria-hidden="true">' + symbol + '</i> ' : '') +
     title + ' <span></span></button>').join("");
-  const types = Object.entries(patchTypes).map(([key,label]) => {
-    const total = changes.filter(change => change.type === key).length;
-    return total ? '<option value="' + key + '">' + label + ' · ' + total + '</option>' : "";
-  }).join("");
-  return '<div data-patch-archive="' + archive + '"><div class="patch-filters"><div class="patch-directions" role="group" aria-label="Lọc theo thay đổi">' +
-    directions + '</div><div class="patch-lookups"><label><span class="patch-field-label">Nhóm</span><select id="patch-type">' +
-    '<option value="all">Tất cả nhóm</option>' + types + '</select></label>' +
-    searchInput("patch-search",initial,"Tìm tướng, tộc hệ, trang bị, lõi…") + '</div></div>' +
+  const searchLabel = group ? "Tìm trong mục " + patchTypes[group] : "Tìm tướng, tộc hệ, trang bị, lõi…";
+  return '<div data-patch-archive="' + archive + '" data-patch-group="' + group + '">' +
+    patchCategories(archive,group,changes) +
+    '<div class="patch-filters"><div class="patch-directions" role="group" aria-label="Lọc theo thay đổi">' +
+    directions + '</div><div class="patch-lookups">' + searchInput("patch-search",initial,searchLabel) + '</div></div>' +
     '<div class="patch-result-bar"><p class="patch-match-count" id="patch-change-count" role="status"></p>' +
     '<button type="button" class="btn" id="patch-reset" hidden>Xóa bộ lọc</button></div>' +
     '<div id="patch-changes"></div></div>';
@@ -137,8 +149,9 @@ function renderPatchView(section = "",search = "") {
   const archive = section === "19-1c";
   const news = section === "tin-moi";
   const current = !archive && !news;
-  const matched = search && livePatch.next.changes.find(change => change.id === search);
-  const initial = matched ? patchEntity(matched).title : decodeURIComponentSafe(search);
+  const group = Object.entries(patchCategoryPaths).find(([,slug]) => slug === search)?.[0] || "";
+  const matched = search && !group && livePatch.next.changes.find(change => change.id === search);
+  const initial = group ? "" : matched ? patchEntity(matched).title : decodeURIComponentSafe(search);
   const patch = livePatch.next;
   patchDirection = "all";
   const tab = (href,label,active) => '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
@@ -153,15 +166,14 @@ function renderPatchView(section = "",search = "") {
     '<p><strong>Tier và điểm sức mạnh</strong><span>Dữ liệu ' + esc(livePatch.metaVersion) + '</span></p>' +
     '<p><strong>Mẫu DataTFT ' + esc(dataTft.patch) + '</strong><span>' + esc(dataTft.date) + ' · ' + esc(dataTft.rank) + '</span>' +
     '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p></div>' +
-    (archive ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() : patchFilterControls(archive,initial)) +
-    (archive ? patchOverview() : "") + '</section>';
+    (archive ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() : patchFilterControls(archive,group,initial)) +
+    (archive && !group ? patchOverview() : "") + '</section>';
   if (!news) renderPatchChanges();
 }
 
 document.addEventListener("click",event => {
   if (event.target.closest("#patch-reset")) {
     document.getElementById("patch-search").value = "";
-    document.getElementById("patch-type").value = "all";
     patchDirection = "all";
     renderPatchChanges();
     document.getElementById("patch-search").focus();
@@ -174,7 +186,4 @@ document.addEventListener("click",event => {
 });
 document.addEventListener("input",event => {
   if (event.target.id === "patch-search") renderPatchChanges();
-});
-document.addEventListener("change",event => {
-  if (event.target.id === "patch-type") renderPatchChanges();
 });
