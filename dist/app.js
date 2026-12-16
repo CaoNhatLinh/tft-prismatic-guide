@@ -334,6 +334,11 @@ const signatureTraits = {
   "i-love-u-yunara":"da_swiftstriker19",
 };
 
+const signatureItems = {
+  "senna-reroll-4":"da_artifact_silvermeredawn",
+  "bardxophone":"da_nashorstooth",
+};
+
 function compTierSignature(comp) {
   const report = teamTraits(compViewBoard(comp));
   const signature = signatureTraits[comp.id];
@@ -348,12 +353,16 @@ function compTierSignature(comp) {
 
 function compTierSignals(comp) {
   const required = compRequirements(comp);
-  if (required.length) {
-    return '<div class="comp-tier-signals" role="group" aria-label="Điều kiện bắt buộc">' +
-      required.map(record => {
+  const signatureItem = referenceById.get(signatureItems[comp.id]);
+  const items = required.length ? required : signatureItem ? [signatureItem] : [];
+  if (items.length) {
+    const group = required.length ? "Điều kiện bắt buộc" : "Trang bị ưu tiên";
+    const action = required.length ? "Cần " : "Ưu tiên ";
+    return '<div class="comp-tier-signals" role="group" aria-label="' + group + '">' +
+      items.map(record => {
         const name = displayOption(record.kind,record.name);
         return '<a class="comp-tier-signal" data-kind="' + esc(record.kind) +
-          '" href="' + itemRoute(record) + '" aria-label="' + esc("Cần " + name) + '"' +
+          '" href="' + itemRoute(record) + '" aria-label="' + esc(action + name) + '"' +
           sheetHintItemAttributes(record) + '>' + optionImage(record,25,{hint:false}) + '</a>';
       }).join("") + '</div>';
   }
