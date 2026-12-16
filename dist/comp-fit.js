@@ -245,7 +245,8 @@ function fitScore(comp,applied,selected) {
   const rollTargets = rerollPlan.required.filter(target => fitCanChaseThree(target.id));
   const optionalTargets = rerollPlan.optional.filter(target => fitCanChaseThree(target.id));
   const natural=roster.filter(row=>fitUsableCollab().includes(row.unit));
-  const row = {...applied,comp,level,rollTargets,optionalTargets,natural,roll,rerollPlan};
+  const ownedPartner = fitOwnedDamagePartner(comp,roster,profile.main);
+  const row = {...applied,comp,level,rollTargets,optionalTargets,natural,roll,rerollPlan,ownedPartner};
   const economy = fitEconomy(row);
   const practical = fitPractical({...row,economy});
   const stabilizeHere = row.roll && economy.action === "stabilize" && row.level === fitDraft.level ?
@@ -318,7 +319,8 @@ function fitRankComps(selected) {
     families.set(key,options);
     if (!byLevel.has(row.level)) byLevel.set(row.level,key);
   }
-  const familyKeys = new Set([...Array.from(families.keys()).slice(0,10),...byLevel.values()]);
+  const partnerFamilies = distinct.filter(row => row.partnerRoute).map(row => compPrimary(row.comp.id));
+  const familyKeys = new Set([...Array.from(families.keys()).slice(0,10),...byLevel.values(),...partnerFamilies]);
   const variants = new Set();
   for (const key of familyKeys) {
     const options = families.get(key);
@@ -326,6 +328,7 @@ function fitRankComps(selected) {
     const selected = new Set([best]);
     const offer = row => { if (row && selected.size < 5) selected.add(row); };
     offer(options.find(row => row.level === fitDraft.level && row.practical.feasible));
+    offer(options.find(row => row.partnerRoute));
     offer(options.find(row => row.emblemSwap));
     offer(options.find(row => !row.generated));
     for (const level of new Set(options.map(row => row.level))) offer(options.find(row => row.level === level));
@@ -356,6 +359,14 @@ function fitResultTitle({comp,generated,profile,roster}) {
 
 function fitPlanAdvice(row) {
   const {urgent,feasible,locked,blocked,ownedSlots,path} = row.practical;
+  if (row.partnerRoute && locked.includes(row.profile.main) && !path.blocked) {
+    const holder = unitLabel(row.ownedPartner);
+    const main = unitLabel(row.profile.main);
+    const gate = units[row.profile.main].unlock?.level;
+    return (urgent ? "Giữ cấp và dùng " : "Dùng ") + holder + " đang có để giữ máu" +
+      (urgent ? ". Khi ổn định, mở " : ". Mở ") + main + (gate ? " từ cấp " + gate : "") +
+      " rồi bổ sung vào bàn. " + (row.level > fitDraft.level ? "Nhắm bàn cấp " + row.level + " sau khi ổn định." : "Nâng chủ lực và hàng trước khi có thêm bản sao.");
+  }
   if (path.blocked || path.slow && (urgent || fitDraft.stage >= 3 && ownedSlots < row.level/2)) {
     return "Giữ quân đang cầm đồ và ưu tiên bàn ít điều kiện hơn. Chỉ xoay sang form này nếu đã hoàn thành các bước mở khóa.";
   }
@@ -446,7 +457,8 @@ function fitResultCard(row,index,{family,indices=[index],recommended=index === 0
   const {path} = row.practical;
   const scoreLabel = path.blocked ? 'Vướng điều kiện mở khóa' : path.slow ? 'Cần chuẩn bị mở khóa' :
     best && row.practical.urgent && !row.practical.feasible ? 'Bàn cần thêm tài nguyên' :
-    best ? 'Hướng ưu tiên' : row.generated ? 'Bàn ghép theo trận' : row.roll ? 'Reroll' : 'Lên cấp';
+    best ? 'Hướng ưu tiên' : row.partnerRoute ? 'Có sẵn ' + unitLabel(row.ownedPartner) :
+    row.generated ? 'Bàn ghép theo trận' : row.roll ? 'Reroll' : 'Lên cấp';
   const pace = playbook.paces[comp.pace];
   const roster = fitRerollDestination(row);
   const gauge=(name,value,tone,detail="")=>'<span class="fit-gauge" data-tone="'+tone+'"><b>'+name+
