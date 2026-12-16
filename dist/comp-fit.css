@@ -147,3 +147,13 @@
 .fit-unlock-list small { color:#d8c6ad; }
 
 .fit-emblem-swap { margin:5px 0 10px; padding:7px 9px; gap:5px 8px; }
+
+.fit-route-signals { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; font-size: .75rem; }
+.fit-route-signals span { padding: 4px 6px; border: 1px solid #4c6674; border-radius: 6px; color: #cfe6ed; background: #20323c; }
+
+.fit-chosen-gear { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; }
+.fit-chosen-gear > div { display: flex; align-items: center; gap: 6px; padding: 4px 7px; border: 1px solid #725462; border-radius: 6px; background: #372431; }
+.fit-chosen-gear > div[data-item-fit="fit"] { border-color: #44695e; background: #203a36; }
+.fit-chosen-gear b, .fit-chosen-gear small { display: block; }
+.fit-chosen-gear b { font-size: .75rem; color: #f2e8f8; }
+.fit-chosen-gear small { font-size: .7rem; color: #d6c6df; }

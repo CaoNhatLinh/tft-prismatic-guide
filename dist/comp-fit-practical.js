@@ -98,7 +98,7 @@ function fitPractical(row) {
   }
   if (blocked.length) context.push("Quỹ tướng không đủ cho " + blocked.map(unitLabel).join(", ") + ".");
   const purchases = xp.max ? "lên cấp và nâng bàn" : "mua và nâng sao tướng";
-  if (shortfall) context.push(`Thiếu ít nhất ${shortfall} vàng để ${purchases}, chưa gồm lượt đổi cửa hàng.`);
+  if (shortfall) context.push(`Thiếu ít nhất ${shortfall} vàng nếu ${purchases} ngay, chưa gồm lượt đổi cửa hàng.`);
   else if (goldNeeded) context.push(`Cần ít nhất ${goldNeeded} vàng để ${purchases}, chưa gồm lượt đổi cửa hàng.`);
 
   return {

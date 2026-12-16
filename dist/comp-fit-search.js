@@ -347,7 +347,7 @@ function fitOwnedPartnerRoutes(rows,levels,emblemTraits,selected,deadline) {
         removed:previewLineupDifference(before,after),added:previewLineupDifference(after,before)};
     }).filter(option => option.profile.tankCount >= 2 && !option.practical.path.blocked &&
       option.profile.active.some(entry => !entry.unique && entry.members.includes(row.ownedPartner)) &&
-      (!ui.flexAll || option.used.length === selected.length));
+      (!ui.flexAll || fitInventoryMatches(option,selected)));
     const retain = option => row.profile.active.filter(trait => !trait.unique &&
       trait.members.some(id => id === row.ownedPartner || id === row.profile.tankId) &&
       option.profile.active.some(entry => entry.id === trait.id && entry.active >= trait.active)).length * 4;
@@ -378,7 +378,7 @@ function fitSearchBoards(rows, selected) {
         if (performance.now() >= deadline) break;
         const applied = fitApplyInventory(row.comp,candidate.roster,selected,{fast:true});
         const next = fitScore(row.comp,applied,selected);
-        if (next.profile.tankCount < 2 || ui.flexAll && next.used.length !== selected.length) continue;
+        if (next.profile.tankCount < 2 || ui.flexAll && !fitInventoryMatches(next,selected)) continue;
         const before = candidate.source.map(member => member.unit);
         const after = candidate.roster.map(member => member.unit);
         const assignment = candidate.swap && next.assignments.find(({record,unit}) =>

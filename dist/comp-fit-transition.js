@@ -10,16 +10,19 @@ function fitTransitionBoard(row,level,previous,selected) {
   const partner = row.ownedPartner;
   const bridgeCarry = partner && fitKnownCopies(partner) && !fitRoles(partner).tank && !fitKnownCopies(main) ? partner : undefined;
   const capUnits = new Set(row.roster.map(member => member.unit));
+  const gearHolder = !fitKnownCopies(main) && row.route?.holder;
+  const temporaryItems = gearHolder ? (row.roster.find(member => member.unit === main)?.items || [])
+    .filter(id => referenceForBoardItem(id)?.kind === "gear") : [];
   const feasible = id => {
     const unit = units[id];
     return (unit.unlock?.level || 0) <= level && (!unit.unlock || fitUnlocked(id)) &&
       (!bridgeCarry || fitKnownCopies(id) > 0 || unit.cost <= 3 ||
         capUnits.has(id) && unit.cost <= (level <= 6 ? 3 : level === 7 ? 4 : 5));
   };
-  const owned = bridgeCarry ? fitDraft.units.filter(feasible) : [];
+  const owned = bridgeCarry || gearHolder ? fitDraft.units.filter(feasible) : [];
   const starters = [...new Set([...owned,...opener])];
   const core = compLevelCore(comp,level,starters);
-  const required = [...new Set([...fitDraft.keep,...(bridgeCarry ? [bridgeCarry] : [])])];
+  const required = [...new Set([...fitDraft.keep,bridgeCarry,gearHolder].filter(Boolean))];
   const fits = board => boardSize(board.map(row => makeState(row.unit))) === level &&
     board.every(member => feasible(member.unit)) &&
     required.every(id => board.some(member => member.unit === id));
@@ -30,8 +33,9 @@ function fitTransitionBoard(row,level,previous,selected) {
       board.find(member => member.items.length && !fitRoles(member.unit).tank)?.unit ||
       board.find(member => !fitRoles(member.unit).tank)?.unit;
     if (!carry) return;
-    const modeled = bridgeCarry ? board.map(member => ({...member,star:1})) : board;
-    alternatives.push(fitApplyInventory({...comp,carries:[carry]},modeled,selected));
+    const modeled = bridgeCarry || gearHolder ? board.map(member => ({...member,star:1,
+      items:member.unit === gearHolder && temporaryItems.length ? [...temporaryItems] : member.items})) : board;
+    alternatives.push(fitApplyInventory({...comp,carries:[carry]},modeled,selected,{temporaryHolder:gearHolder}));
   };
   add(reference.roster,bridgeCarry || reference.core.carry);
   const target = row.roster.filter(member => feasible(member.unit));
@@ -60,13 +64,13 @@ function fitTransitionBoard(row,level,previous,selected) {
   if (!standard) return null;
   const collabBoard = level <= 8 && fitDraft.stage <= 4 && fitDraft.hp >= 30 && standard.profile.collab < 3 ?
     fitEarlyCollab(row,{...reference,core,roster:standard.roster},selected,level,required) : null;
-  const temporary = collabBoard && bridgeCarry && fits(collabBoard.roster) ?
+  const temporary = gearHolder ? null : collabBoard && bridgeCarry && fits(collabBoard.roster) ?
     fitApplyInventory({...comp,carries:[bridgeCarry]},collabBoard.roster.map(member => ({...member,star:1})),selected) :
     bridgeCarry ? null : collabBoard;
   const collabWorthUsing = temporary && (level <= 6 || row.rollTargets.some(target =>
     fitUsableCollab().includes(target.id) && fitCopies(target.id) < 9)) &&
     score(temporary) >= score(standard) * .91;
-  return {...(collabWorthUsing ? temporary : standard),level,temporary:Boolean(collabWorthUsing),core,bridgeCarry};
+  return {...(collabWorthUsing ? temporary : standard),level,temporary:Boolean(collabWorthUsing),core,bridgeCarry,gearHolder};
 }
 
 function fitTransitionSteps(row,selected) {
@@ -173,7 +177,10 @@ function fitTransitionMarkup(row,selected) {
       previous?.profile.collab >= 3 ? 'Bỏ mốc Collab ở cấp này để chuyển sang dàn chiến đấu.' : "";
     const carryNote = step.bridgeCarry ? "Dùng " + unitLabel(step.bridgeCarry) +
       " giữ sát thương trong lúc chờ mua " + unitLabel(row.profile.main) + "." : "";
-    const notes = [collabText,carryNote,transfers.length ?
+    const itemHolder = step.roster.find(member => member.unit === step.gearHolder && member.items.length);
+    const gearNote = itemHolder ? unitLabel(itemHolder.unit) + " giữ đồ " + unitLabel(row.profile.main) + "." : "";
+    const holders = [...new Set([holder,itemHolder,tank].filter(Boolean))];
+    const notes = [collabText,carryNote,gearNote,transfers.length ?
       'Chỉ chuyển đồ khi người nhận đủ sao. Nếu chưa tìm được, giữ người cầm đồ ở bàn trước.' : ""].filter(Boolean);
     const goals = step.roster.filter(member => !member.copy && member.star > 1)
       .map(member => ({id:member.unit,star:member.star,priority:"upgrade"}));
@@ -185,7 +192,7 @@ function fitTransitionMarkup(row,selected) {
       ((removed.length || added.length) ? '<div class="fit-step-moves">' +
         (removed.length ? '<span><b>Rút</b> ' + esc(names(removed)) + '</span>' : '') +
         (added.length ? '<span><b>Thêm</b> ' + esc(names(added)) + '</span>' : '') + '</div>' : '') +
-      ([holder,tank].some(Boolean) ? '<div class="fit-step-holders">' + [holder,tank].filter(Boolean).map(member =>
+      (holders.length ? '<div class="fit-step-holders">' + holders.map(member =>
         tierPreviewUnit(member.unit,{items:member.items.map(referenceForBoardItem).filter(Boolean),
           goal:member.star > 1 ? {star:member.star} : undefined})).join("") + '</div>' : '') +
       (transfers.length ? '<ul class="fit-step-transfers">' + transfers.map(({record,from,unit}) => '<li>' +
