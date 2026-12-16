@@ -89,215 +89,516 @@ const patchMetaImpact = [
 const patchMatchHistories = [
   {
     "patch": "19.2",
-    "region": "KR",
-    "player": "그리드#12345",
-    "url": "https://tactics.tools/player/kr/%EA%B7%B8%EB%A6%AC%EB%93%9C/12345",
-    "source": "Tactics.tools",
+    "region": "EUNE",
+    "player": "ARogers#EUNE",
+    "url": "https://op.gg/tft/summoners/eune/ARogers-EUNE",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=EUN1",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-49b2ce666483b0cf",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "Sett",
-          "Xayah",
-          "Jinx",
-          "Shyvana",
-          "Lee Sin",
-          "Wukong",
-          "Janna",
-          "Rakan",
-          "Lux",
-          "Sona"
-        ]
-      },
-      {
-        "id": "tt-8e58e9c8490f9660",
-        "place": 4,
-        "comp": "",
-        "units": [
-          "Taric",
-          "Zac",
-          "Pyke",
-          "Yorick",
-          "Graves",
-          "Zeri",
-          "Locke",
-          "Swain"
-        ]
-      },
-      {
-        "id": "tt-9a8391156b659d22",
-        "place": 3,
-        "comp": "Jhin · Cổ Điển",
-        "compId": "classical-jhin",
-        "units": [
-          "Lucian",
-          "Jhin",
-          "Thresh",
-          "Malzahar",
-          "Galio",
-          "Vladimir",
-          "Karthus",
-          "Smeech",
-          "Viego",
-          "Sona"
-        ]
-      },
-      {
-        "id": "tt-a2497b28c359787c",
-        "place": 2,
-        "comp": "Kayle · Mel Jazz",
-        "units": [
-          "Bard",
-          "Kayle",
-          "Olaf",
-          "Swain",
-          "Galio",
-          "Yorick",
-          "Locke",
-          "Mel",
-          "Zeri",
-          "Nunu & Willump"
-        ]
-      }
+      {"id":"EUN1_4040940422","time":"2026-12-16T03:52:31.598Z","place":8,"comp":"","units":["da_alistar19","da_drmundo19","da_galio19","da_janna19","da_leona19","da_missfortune19","da_wukong19","da_xayah19"]},
+      {"id":"EUN1_4040930772","time":"2026-12-16T03:36:42.108Z","place":8,"comp":"","units":["da_katarina19","da_leona19","da_lucian19","da_nasus19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "buruzuai#JP1",
+    "url": "https://tactics.tools/player/jp/buruzuai/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618676310","time":"2026-12-16T03:28:22.935Z","place":4,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_bard19","da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie"]},
+      {"id":"JP1_618673827","time":"2026-12-16T03:08:39.146Z","place":8,"comp":"","units":["da_bard19","da_illaoi19","da_locke19","da_nunu19","da_rell19","da_twistedfate19","da_viego19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "deu#6004",
+    "url": "https://tactics.tools/player/jp/deu/6004",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677228","time":"2026-12-16T03:51:53.185Z","place":2,"comp":"Malzahar · Baron Nashor","units":["da_alune19","da_amumu19","da_baronnashor19","da_ekko19","da_ksante19","da_leona19","da_lux19","da_malzahar19"]},
+      {"id":"JP1_618674495","time":"2026-12-16T03:16:10.228Z","place":5,"comp":"","units":["da_ashe19","da_bard19","da_renekton19","da_syndra19","da_taric19","da_zac19","da_zoe19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "fandel#kahn",
+    "url": "https://tactics.tools/player/jp/fandel/kahn",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677228","time":"2026-12-16T03:51:53.185Z","place":8,"comp":"","units":["da_alune19","da_aphelios19","da_jax19","da_kayn19","da_leona19","da_nunu19","da_sett19","da_yone19"]},
+      {"id":"JP1_618675255","time":"2026-12-16T03:22:51.736Z","place":7,"comp":"","units":["da_illaoi19","da_renekton19","da_syndra19","da_taliyah19","da_taric19","da_yuumi19","da_zac19","da_zoe19"]},
+      {"id":"JP1_618670885","time":"2026-12-16T02:46:56.656Z","place":5,"comp":"Graves · Zac","units":["da_graves19","da_lucian19","da_nunu19","da_pyke19","da_renekton19","da_taliyah19","da_taric19","da_zac19","da_zoe19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "halkus9#4409",
+    "url": "https://tactics.tools/player/jp/halkus9/4409",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618672804","time":"2026-12-16T03:01:16.918Z","place":4,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]},
+      {"id":"JP1_618670326","time":"2026-12-16T02:17:09.063Z","place":5,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "player": "ishin#4635",
+    "url": "https://tactics.tools/player/jp/ishin/4635",
+    "source": "Tactics.tools",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&rank=GRANDMASTER%2CMASTER&permit_filter_adjustment=false&server=JP1",
+    "consecutive": true,
+    "matches": [
+      {"id":"JP1_618677016","place":3,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["Jax","Kennen","Seraphine","K’Sante","Lillia","Nasus","Leona","Vi"],"time":"2026-12-16T03:42:10.255Z"},
+      {"id":"JP1_618672804","place":3,"comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["Kennen","Qiyana","Lillia","Evelynn","Gragas","Ekko","Aurora","Graves","Rell"],"time":"2026-12-16T03:01:16.918Z"},
+      {"id":"JP1_618671241","place":2,"comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["Kennen","Qiyana","Evelynn","Ekko","Gragas","Leona","Aurora","Graves"],"time":"2026-12-16T02:21:45.480Z"},
+      {"id":"tt-c94ac3c23a380dd6","place":5,"comp":"Jhin · Cổ Điển Jazz","compId":"classical-jhin","units":["K’Sante","Nasus","Thresh","Mel","Galio","Jhin","Lucian","Vladimir"]},
+      {"id":"tt-199608df61f32590","place":7,"comp":"","units":["Malzahar","Braum","Neeko","Ekko","Amumu","Alune","Leona"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "iTU#III",
+    "url": "https://tactics.tools/player/jp/iTU/III",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675802","time":"2026-12-16T03:48:15.032Z","place":7,"comp":"","units":["da_bard19","da_drmundo19","da_galio19","da_jax19","da_leona19","da_rell19","da_smeech19","da_swain19","da_zeri19"]},
+      {"id":"JP1_618672804","time":"2026-12-16T03:01:16.918Z","place":8,"comp":"Kayle · Mel Jazz","units":["da_graves19","da_kayle19","da_mel19","da_olaf19","da_pyke19","da_sett19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "khazd#JP1",
+    "url": "https://tactics.tools/player/jp/khazd/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675802","time":"2026-12-16T03:48:15.032Z","place":4,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]},
+      {"id":"JP1_618674495","time":"2026-12-16T03:16:10.228Z","place":7,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "kuronagenaihu#IKA",
+    "url": "https://tactics.tools/player/jp/kuronagenaihu/IKA",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677016","time":"2026-12-16T03:42:10.255Z","place":1,"comp":"Draven · Kai’Sa","units":["da_braum19","da_drmundo19","da_draven19","da_gragas19","da_ksante19","da_kaisa19","da_leona19","da_mel19","da_twistedfate19","da_vayne19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":4,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "ringooo#JP96",
+    "url": "https://tactics.tools/player/jp/ringooo/JP96",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677228","time":"2026-12-16T03:51:53.185Z","place":7,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_pyke19","da_swain19","da_twistedfate19"]},
+      {"id":"JP1_618673827","time":"2026-12-16T03:08:39.146Z","place":1,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_illaoi19","da_olaf19","da_swain19","da_twistedfate19","da_vayne19"]},
+      {"id":"JP1_618670594","time":"2026-12-16T02:31:25.129Z","place":5,"comp":"Aphelios · Yone","units":["da_aphelios19","da_garen19","da_kayn19","da_leona19","da_twistedfate19","da_viego19","da_yasuo19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "sobachin#3150",
+    "url": "https://tactics.tools/player/jp/sobachin/3150",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677016","time":"2026-12-16T03:42:10.255Z","place":8,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_viego19","da_yone19"]},
+      {"id":"JP1_618673827","time":"2026-12-16T03:08:39.146Z","place":3,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"JP1_618670594","time":"2026-12-16T02:31:25.129Z","place":4,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_viego19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "takodesu#tako",
+    "url": "https://tactics.tools/player/jp/takodesu/tako",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675255","time":"2026-12-16T03:22:51.736Z","place":2,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_drmundo19","da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_yunara19"]},
+      {"id":"JP1_618670885","time":"2026-12-16T02:46:56.656Z","place":3,"comp":"Graves · Zac","units":["da_graves19","da_kayle19","da_locke19","da_olaf19","da_pyke19","da_taric19","da_yorick19","da_zac19","da_zeri19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "tapi#7176",
+    "url": "https://tactics.tools/player/jp/tapi/7176",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618676310","time":"2026-12-16T03:28:22.935Z","place":5,"comp":"","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]},
+      {"id":"JP1_618672804","time":"2026-12-16T03:01:16.918Z","place":5,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_galio19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_yone19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":1,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_rell19","da_shyvana19","da_smeech19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "tatty#2213",
+    "url": "https://tactics.tools/player/jp/tatty/2213",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677228","time":"2026-12-16T03:51:53.185Z","place":5,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_lillia19","da_seraphine19_indie","da_zeri19"]},
+      {"id":"JP1_618670326","time":"2026-12-16T02:17:09.063Z","place":4,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "WhoBlie#JP1",
+    "url": "https://tactics.tools/player/jp/WhoBlie/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618674495","time":"2026-12-16T03:16:10.228Z","place":1,"comp":"Qiyana · Evelynn","units":["da_akali_truedamage19","da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_leona19","da_pyke19","da_qiyana19"]},
+      {"id":"JP1_618670885","time":"2026-12-16T02:46:56.656Z","place":6,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "Yuna#FG20",
+    "url": "https://tactics.tools/player/jp/Yuna/FG20",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618672655","time":"2026-12-16T02:49:10.029Z","place":3,"comp":"Viego · Briar","units":["da_briar19","da_garen19","da_kayn19","da_rakan19","da_rell19","da_viego19","da_yasuo19","da_yone19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":8,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "ZeL0#JP1",
+    "url": "https://tactics.tools/player/jp/ZeL0/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618672655","time":"2026-12-16T02:49:10.029Z","place":8,"comp":"Jinx · Shyvana","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_senna19","da_shyvana19","da_yuumi19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":7,"comp":"Senna · Amumu","units":["da_akali_truedamage19","da_amumu19","da_ekko19","da_kennen19","da_missfortune19","da_senna19","da_yasuo19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "JP",
+    "player": "アース#earth",
+    "url": "https://op.gg/tft/summoners/jp/%E3%82%A2%E3%83%BC%E3%82%B9-earth",
+    "source": "OP.GG",
+    "matches": [
+      {"id":"JP1_618676310","place":1,"time":"2026-12-16T02:55:04.296Z","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_braum19","da_draven19","da_vayne19","da_graves19","da_samira19","da_zac19","da_pyke19","da_twistedfate19"]},
+      {"id":"JP1_618670885","place":1,"time":"2026-12-16T02:09:33.510Z","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_graves19","da_vayne19","da_zac19","da_pyke19","da_samira19","da_twistedfate19","da_gnar19","da_yorick19"]},
+      {"id":"JP1_618670224","place":6,"time":"2026-12-16T01:34:25.576Z","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_vayne19","da_pyke19","da_samira19","da_zac19","da_graves19","da_yorick19","da_twistedfate19"]},
+      {"id":"JP1_618667357","place":4,"time":"2026-12-16T00:56:26.024Z","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_zac19","da_braum19","da_vayne19","da_pyke19","da_samira19","da_yorick19","da_graves19","da_twistedfate19"]},
+      {"id":"JP1_618664935","place":8,"time":"2026-12-16T00:25:12.831Z","comp":"Graves · Zac","units":["da_taric19","da_braum19","da_graves19","da_olaf19","da_zac19","da_qiyana19","da_pyke19","da_aurora19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "がなはる#JP1",
+    "url": "https://tactics.tools/player/jp/%E3%81%8C%E3%81%AA%E3%81%AF%E3%82%8B/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675255","time":"2026-12-16T03:22:51.736Z","place":6,"comp":"Ashe · Lulu Hyperpop","units":["da_annie19","da_ashe19","da_lulu19","da_syndra19","da_taric19","da_zac19","da_ziggs19","da_zoe19"]},
+      {"id":"JP1_618672804","time":"2026-12-16T03:01:16.918Z","place":7,"comp":"","units":["da_19_ahri","da_aurora19","da_evelynn19","da_garen19","da_graves19","da_ksante19","da_leona19","da_nidalee19","da_pyke19"]},
+      {"id":"JP1_618670594","time":"2026-12-16T02:31:25.129Z","place":7,"comp":"","units":["da_bard19","da_galio19","da_kobuko19","da_lulu19","da_mel19","da_tristana19","da_xayah19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "なかやまじんに君#JP1",
+    "url": "https://tactics.tools/player/jp/%E3%81%AA%E3%81%8B%E3%82%84%E3%81%BE%E3%81%98%E3%82%93%E3%81%AB%E5%90%9B/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675802","time":"2026-12-16T03:48:15.032Z","place":8,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_olaf19","da_swain19","da_twistedfate19"]},
+      {"id":"JP1_618673827","time":"2026-12-16T03:08:39.146Z","place":2,"comp":"Qiyana · Evelynn","units":["da_akali_truedamage19","da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_nunu19","da_pyke19","da_qiyana19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "ぽにやん#JP1",
+    "url": "https://tactics.tools/player/jp/%E3%81%BD%E3%81%AB%E3%82%84%E3%82%93/JP1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618674495","time":"2026-12-16T03:16:10.228Z","place":3,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_rell19","da_swain19"]},
+      {"id":"JP1_618670885","time":"2026-12-16T02:46:56.656Z","place":8,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_garen19","da_jhin19","da_lucian19","da_mel19","da_nasus19","da_renataglasc19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "ポルやん最強#国王万歳",
+    "url": "https://tactics.tools/player/jp/%E3%83%9D%E3%83%AB%E3%82%84%E3%82%93%E6%9C%80%E5%BC%B7/%E5%9B%BD%E7%8E%8B%E4%B8%87%E6%AD%B3",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675802","time":"2026-12-16T03:48:15.032Z","place":2,"comp":"Jinx · Shyvana","units":["da_annie19","da_aurora19","da_elise19","da_gwen19","da_jinx19","da_nunu19","da_shyvana19","da_swain19","da_tibbers19"]},
+      {"id":"JP1_618673827","time":"2026-12-16T03:08:39.146Z","place":5,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_thresh19","da_vladimir19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "マクD#1910",
+    "url": "https://tactics.tools/player/jp/%E3%83%9E%E3%82%AFD/1910",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618676310","time":"2026-12-16T03:28:22.935Z","place":7,"comp":"Mordekaiser · Pentakill","units":["da_garen19","da_gnar19","da_karthus19","da_kayle19","da_mordekaiser19","da_olaf19","da_viego19","da_yorick19"]},
+      {"id":"JP1_618672655","time":"2026-12-16T02:49:10.029Z","place":1,"comp":"Graves · Zac","units":["da_braum19","da_graves19","da_illaoi19","da_rakan19","da_renekton19","da_syndra19","da_taliyah19","da_taric19","da_yuumi19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "りくるす#Recls",
+    "url": "https://tactics.tools/player/jp/%E3%82%8A%E3%81%8F%E3%82%8B%E3%81%99/Recls",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677016","time":"2026-12-16T03:42:10.255Z","place":7,"comp":"","units":["da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_nidalee19","da_yuumi19"]},
+      {"id":"JP1_618672804","time":"2026-12-16T03:01:16.918Z","place":1,"comp":"Xayah · Cổ Phong","units":["da_janna19","da_jinx19","da_leesin19","da_lucian19","da_missfortune19","da_rakan19","da_rell19","da_wukong19","da_xayah19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":5,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "仮面棋士#4444",
+    "url": "https://tactics.tools/player/jp/%E4%BB%AE%E9%9D%A2%E6%A3%8B%E5%A3%AB/4444",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677016","time":"2026-12-16T03:42:10.255Z","place":6,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"JP1_618672804","time":"2026-12-16T03:01:16.918Z","place":2,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yone19","da_yorick19","da_zac19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":3,"comp":"","units":["da_alistar19","da_bard19","da_galio19","da_ksante19","da_leona19","da_nunu19","da_nunu19","da_pyke19","da_rell19","da_zeri19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "才気煥発の極み#2581",
+    "url": "https://tactics.tools/player/jp/%E6%89%8D%E6%B0%97%E7%85%A5%E7%99%BA%E3%81%AE%E6%A5%B5%E3%81%BF/2581",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677228","time":"2026-12-16T03:51:53.185Z","place":4,"comp":"Jinx · Shyvana","units":["da_annie19","da_gwen19","da_jinx19","da_ksante19","da_missfortune19","da_nunu19","da_shyvana19","da_tibbers19","da_vi19"]},
+      {"id":"JP1_618675255","time":"2026-12-16T03:22:51.736Z","place":8,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "未来再考#9090",
+    "url": "https://tactics.tools/player/jp/%E6%9C%AA%E6%9D%A5%E5%86%8D%E8%80%83/9090",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618677016","time":"2026-12-16T03:42:10.255Z","place":5,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_nidalee19","da_viego19","da_yone19"]},
+      {"id":"JP1_618672655","time":"2026-12-16T02:49:10.029Z","place":7,"comp":"Jinx · Shyvana","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_shyvana19","da_smeech19","da_tibbers19","da_yuumi19"]},
+      {"id":"JP1_618671241","time":"2026-12-16T02:21:45.480Z","place":6,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_illaoi19","da_olaf19","da_swain19","da_vayne19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "獣の奏者#かなちゃん",
+    "url": "https://tactics.tools/player/jp/%E7%8D%A3%E3%81%AE%E5%A5%8F%E8%80%85/%E3%81%8B%E3%81%AA%E3%81%A1%E3%82%83%E3%82%93",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618676310","time":"2026-12-16T03:28:22.935Z","place":6,"comp":"Jinx · Shyvana","units":["da_annie19","da_elise19","da_gwen19","da_jinx19","da_missfortune19","da_shyvana19","da_tibbers19","da_xayah19","da_yunara19"]},
+      {"id":"JP1_618672655","time":"2026-12-16T02:49:10.029Z","place":5,"comp":"Jinx · Shyvana","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_shyvana19","da_yone19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "JP",
+    "server": "JP1",
+    "player": "超デカ超一撃#1211",
+    "url": "https://tactics.tools/player/jp/%E8%B6%85%E3%83%87%E3%82%AB%E8%B6%85%E4%B8%80%E6%92%83/1211",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"JP1_618675255","time":"2026-12-16T03:22:51.736Z","place":4,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_kennen19","da_leona19","da_qiyana19","da_samira19"]},
+      {"id":"JP1_618670885","time":"2026-12-16T02:46:56.656Z","place":4,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_olaf19","da_swain19","da_vayne19"]}
     ]
   },
   {
     "patch": "19.2",
     "region": "KR",
-    "player": "삼  디#KR2",
-    "url": "https://tactics.tools/player/kr/%EC%82%BC%20%20%EB%94%94/KR2",
-    "source": "Tactics.tools",
+    "server": "KR",
+    "player": "core#5748",
+    "url": "https://tactics.tools/player/kr/core/5748",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-a8ee725259df6b8b",
-        "place": 3,
-        "comp": "Renata · Jax",
-        "units": [
-          "Lillia",
-          "Kennen",
-          "Renata Glasc",
-          "Nasus",
-          "K’Sante",
-          "Jax",
-          "Ahri"
-        ]
-      },
-      {
-        "id": "tt-8fb86a1b2e5ed539",
-        "place": 1,
-        "comp": "Mordekaiser · 7 Pentakill",
-        "units": [
-          "Olaf",
-          "Viego",
-          "Karthus",
-          "Yorick",
-          "Mordekaiser",
-          "Yone",
-          "Rell",
-          "Mel",
-          "Nidalee",
-          "Rakan"
-        ]
-      },
-      {
-        "id": "tt-f9aabc78f533af43",
-        "place": 6,
-        "comp": "Viego · Briar",
-        "units": [
-          "Viego",
-          "Kayn",
-          "Briar",
-          "Yorick",
-          "Amumu",
-          "Olaf",
-          "Yone",
-          "Garen"
-        ]
-      },
-      {
-        "id": "tt-9ae0186cb9b946aa",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "Jax",
-          "Lillia",
-          "Ashe",
-          "Taric",
-          "Gragas",
-          "Ahri",
-          "Syndra",
-          "Zac",
-          "Graves"
-        ]
-      },
-      {
-        "id": "tt-8c371bd6866d732c",
-        "place": 5,
-        "comp": "Ahri · Alune",
-        "compId": "ahri-lv8",
-        "units": [
-          "K’Sante",
-          "Garen",
-          "Malzahar",
-          "Leona",
-          "Alune",
-          "Ahri",
-          "Nidalee",
-          "Dr. Mundo",
-          "Viego"
-        ]
-      }
+      {"id":"KR_8506100635","time":"2026-12-16T01:42:13.077Z","place":4,"comp":"Jinx · Shyvana","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_rakan19","da_shyvana19","da_smeech19","da_yuumi19"]},
+      {"id":"KR_8506101099","time":"2026-12-16T01:08:45.996Z","place":8,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_annie19","da_elise19","da_galio19","da_jhin19","da_lucian19","da_shyvana19","da_thresh19","da_vladimir19"]}
     ]
   },
   {
     "patch": "19.2",
     "region": "KR",
-    "player": "Ssangyeop#1234",
-    "url": "https://tactics.tools/player/kr/Ssangyeop/1234",
-    "source": "Tactics.tools",
+    "server": "KR",
+    "player": "devote#KR1",
+    "url": "https://tactics.tools/player/kr/devote/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-bd806f6d064060b2",
-        "place": 3,
-        "comp": "Evelynn · Kai’Sa",
-        "compId": "not-solo-evelynn",
-        "units": [
-          "Gragas",
-          "Evelynn",
-          "Samira",
-          "Ekko",
-          "Leona",
-          "Kai’Sa",
-          "K’Sante"
-        ]
-      }
+      {"id":"KR_8506184241","time":"2026-12-16T03:38:27.935Z","place":3,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"KR_8506167071","time":"2026-12-16T03:01:33.757Z","place":6,"comp":"","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]},
+      {"id":"KR_8506100635","time":"2026-12-16T01:42:13.077Z","place":3,"comp":"","units":["da_annie19","da_aurora19","da_aurora19","da_ekko19","da_elise19","da_gwen19","da_lux19","da_shyvana19","da_tibbers19"]},
+      {"id":"KR_8506096066","time":"2026-12-16T01:02:22.855Z","place":2,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_drmundo19","da_ezreal19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_yone19"]}
     ]
   },
   {
     "patch": "19.2",
     "region": "KR",
-    "player": "띵 땡#KR1",
-    "url": "https://tactics.tools/player/kr/%EB%9D%B5%20%EB%95%A1/KR1",
+    "server": "KR",
+    "player": "freshZombie#KR2",
+    "url": "https://tactics.tools/player/kr/freshZombie/KR2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506186047","time":"2026-12-16T03:34:42.827Z","place":1,"comp":"","units":["da_galio19","da_pyke19","da_rakan19","da_rell19","da_samira19","da_smeech19","da_swain19","da_vayne19","da_vladimir19","da_yone19"]},
+      {"id":"KR_8506094669","time":"2026-12-16T01:37:47.319Z","place":2,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_pyke19","da_rakan19","da_renataglasc19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "jjames#prac",
+    "url": "https://tactics.tools/player/kr/jjames/prac",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506132923","time":"2026-12-16T02:48:47.466Z","place":7,"comp":"","units":["da_bard19","da_drmundo19","da_galio19","da_gragas19","da_jax19","da_leona19","da_nunu19","da_vi19","da_zeri19"]},
+      {"id":"KR_8506075791","time":"2026-12-16T00:52:44.173Z","place":4,"comp":"Graves · Zac","units":["da_graves19","da_nunu19","da_pyke19","da_renekton19","da_taliyah19","da_taric19","da_yuumi19","da_zac19","da_zoe19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "JURI#2002",
+    "url": "https://tactics.tools/player/kr/JURI/2002",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506172820","time":"2026-12-16T03:42:59.401Z","place":4,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_pyke19","da_samira19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":7,"comp":"Viego · Briar","units":["da_amumu19","da_briar19","da_camille19","da_garen19","da_kayn19","da_viego19","da_yasuo19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "Kanata#TFT",
+    "url": "https://tactics.tools/player/kr/Kanata/TFT",
     "source": "Tactics.tools",
     "matches": [
-      {
-        "id": "tt-2b45ee3bb0389d37",
-        "place": 8,
-        "comp": "",
-        "units": [
-          "Draven",
-          "Nasus",
-          "Galio",
-          "K’Sante",
-          "Bard",
-          "Smeech",
-          "Vladimir",
-          "Mel",
-          "Rell"
-        ]
-      }
+      {"id":"tt-9776cb77d33f4539","place":1,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["Malzahar","K’Sante","Alune","Viego","Leona","Ahri","Garen","Rakan","Nidalee"]},
+      {"id":"tt-5f077b4fd39f8dd5","place":3,"comp":"Locke · Aurora R&B Jazz","compId":"rb-jazz-mel-locke-duo","units":["Swain","Bard","Galio","Locke","Aurora","Alistar","Pyke","Mel","Aurora"]},
+      {"id":"tt-e62f9d5fba2d718e","place":4,"comp":"Locke · Aurora R&B Jazz","compId":"rb-jazz-mel-locke-duo","units":["Locke","Galio","Mel","Bard","Alistar","Graves","Aurora","Swain","Aurora"]},
+      {"id":"tt-f817c0c7b5c53e99","place":1,"comp":"Qiyana · Evelynn","units":["Qiyana","K’Sante","Evelynn","Kennen","Gragas","Ekko","Aurora","Graves","Pyke"]},
+      {"id":"tt-143ca9d5a3be97ca","place":5,"comp":"Locke · Aurora R&B Jazz","compId":"rb-jazz-mel-locke-duo","units":["Galio","Mel","Aurora","Pyke","Swain","Alistar","Bard","Locke"]},
+      {"id":"tt-8b8ec7697ee1feaf","place":4,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["Taric","Olaf","Vayne","Graves","Zac","Pyke","Yorick","Twisted Fate","Gnar"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "KAST#KR1",
+    "url": "https://tactics.tools/player/kr/KAST/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506180057","time":"2026-12-16T03:25:58.600Z","place":4,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_rell19","da_sett19","da_yuumi19"]},
+      {"id":"KR_8506132923","time":"2026-12-16T02:48:47.466Z","place":1,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_gnar19","da_gragas19","da_kaisa19","da_mel19","da_olaf19","da_twistedfate19","da_yorick19"]},
+      {"id":"KR_8506094669","time":"2026-12-16T01:37:47.319Z","place":7,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]},
+      {"id":"KR_8506096066","time":"2026-12-16T01:02:22.855Z","place":6,"comp":"Bard · Amumu","units":["da_amumu19","da_bard19","da_galio19","da_jax19","da_ksante19","da_mel19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "late night chess#TFT",
+    "url": "https://tactics.tools/player/kr/late%20night%20chess/TFT",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":4,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"KR_8506094669","time":"2026-12-16T01:37:47.319Z","place":8,"comp":"Jinx · Shyvana","units":["da_annie19","da_briar19","da_elise19","da_jinx19","da_ksante19","da_lux19","da_shyvana19","da_yunara19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "Maladjust#1rdie",
+    "url": "https://tactics.tools/player/kr/Maladjust/1rdie",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506180057","time":"2026-12-16T03:25:58.600Z","place":2,"comp":"","units":["da_galio19","da_illaoi19","da_janna19","da_leesin19","da_lucian19","da_smeech19","da_wukong19","da_xayah19","da_yuumi19"]},
+      {"id":"KR_8506089782","time":"2026-12-16T01:21:27.082Z","place":4,"comp":"Mordekaiser · Pentakill","units":["da_garen19","da_karthus19","da_mel19","da_mordekaiser19","da_olaf19","da_viego19","da_yone19","da_yorick19"]},
+      {"id":"KR_8506075791","time":"2026-12-16T00:52:44.173Z","place":8,"comp":"","units":["da_akalikda19","da_gragas19","da_leona19","da_lillia19","da_neeko19","da_seraphine19_indie"]}
     ]
   },
   {
@@ -307,40 +608,1052 @@ const patchMatchHistories = [
     "url": "https://tactics.tools/player/kr/NAVI%20Jip%20pok/navi",
     "source": "Tactics.tools",
     "matches": [
-      {
-        "id": "tt-a3d3a6aae35fca8d",
-        "place": 5,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "compId": "academy-vayne-graves",
-        "units": [
-          "Olaf",
-          "Taric",
-          "Zac",
-          "Pyke",
-          "Twisted Fate",
-          "Vayne",
-          "Graves",
-          "Yorick"
-        ]
-      },
-      {
-        "id": "tt-ba8ed3b6a60b20b6",
-        "place": 1,
-        "comp": "Ahri · Alune",
-        "compId": "ahri-lv8",
-        "units": [
-          "K’Sante",
-          "Malzahar",
-          "Viego",
-          "Alune",
-          "Yone",
-          "Garen",
-          "Leona",
-          "Ahri",
-          "Nidalee",
-          "Rell"
-        ]
-      }
+      {"id":"tt-a3d3a6aae35fca8d","place":5,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["Olaf","Taric","Zac","Pyke","Twisted Fate","Vayne","Graves","Yorick"]},
+      {"id":"tt-ba8ed3b6a60b20b6","place":1,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["K’Sante","Malzahar","Viego","Alune","Yone","Garen","Leona","Ahri","Nidalee","Rell"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "Serein#kr2",
+    "url": "https://tactics.tools/player/kr/Serein/kr2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506184241","time":"2026-12-16T03:38:27.935Z","place":4,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_jax19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]},
+      {"id":"KR_8506167071","time":"2026-12-16T03:01:33.757Z","place":4,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_draven19","da_gnar19","da_gragas19","da_kaisa19","da_olaf19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "SIHYUN#123",
+    "url": "https://tactics.tools/player/kr/SIHYUN/123",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506185289","time":"2026-12-16T03:42:54.321Z","place":6,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vi19"]},
+      {"id":"KR_8506096066","time":"2026-12-16T01:02:22.855Z","place":1,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_olaf19","da_swain19","da_twistedfate19","da_vayne19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "Ssangyeop#1234",
+    "url": "https://tactics.tools/player/kr/Ssangyeop/1234",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-bd806f6d064060b2","place":3,"comp":"Evelynn · Kai’Sa","compId":"not-solo-evelynn","units":["Gragas","Evelynn","Samira","Ekko","Leona","Kai’Sa","K’Sante"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "Teukhan#KR1",
+    "url": "https://tactics.tools/player/kr/Teukhan/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506192366","time":"2026-12-16T03:52:58.120Z","place":5,"comp":"Jinx · Shyvana","units":["da_elise19","da_janna19","da_jinx19","da_leesin19","da_lux19","da_rell19","da_shyvana19","da_wukong19","da_xayah19"]},
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":2,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "강선종#KR1",
+    "url": "https://tactics.tools/player/kr/%EA%B0%95%EC%84%A0%EC%A2%85/KR1",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-fd43510b829f658f","place":5,"comp":"Draven · Kai’Sa","units":["Gnar","Olaf","Kai’Sa","Draven","Gragas","Braum","Vayne","Yorick"]},
+      {"id":"tt-bef555d890d76971","place":3,"comp":"Bard · Amumu Jazz","units":["Amumu","Jax","K’Sante","Bard","Galio","Swain","Mel","Ziggs"]},
+      {"id":"tt-bd8b9d9ec224f484","place":1,"comp":"Senna · True Damage","units":["Ekko","Senna","Qiyana","Akali","Braum","Yasuo","Miss Fortune","Twisted Fate","Samira","Pyke"]},
+      {"id":"tt-d82f4b282096ffd2","place":7,"comp":"Draven · Kai’Sa","units":["Gnar","Draven","Olaf","Kai’Sa","Vayne","Braum","Zac","Yorick"]},
+      {"id":"tt-d764e8cda1fcbb9a","place":6,"comp":"Jinx · Ionic Spark","units":["Shyvana","Lux","Elise","Annie","Jinx","Tibbers","K’Sante","Gwen"]},
+      {"id":"tt-1298fe6b1ae78af5","place":4,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["Kennen","Jax","Seraphine","K’Sante","Nasus","Lillia","Tibbers","Vi","Bard"]},
+      {"id":"tt-b5bec855317dbc24","place":3,"comp":"Ashe · Lulu Tốc Kích","compId":"academy-ashe-lulu","units":["Ziggs","Ashe","Annie","Lulu","Syndra","Taric","Zac","Nidalee","Vi"]},
+      {"id":"tt-9c2016725f12d6db","place":4,"comp":"Jhin · Cổ Điển","compId":"classical-jhin","units":["Lucian","K’Sante","Galio","Thresh","Nasus","Jhin","Vladimir","Mel","Smeech"]},
+      {"id":"tt-78c91a6e111bb976","place":3,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["Yone","Leona","Alune","Garen","Ahri","K’Sante","Malzahar","Viego"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "궁디이잉#KR1",
+    "url": "https://tactics.tools/player/kr/%EA%B6%81%EB%94%94%EC%9D%B4%EC%9E%89/KR1",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-6b5d1ea6f11162a1","place":5,"comp":"Qiyana · Evelynn","units":["Qiyana","Sett","Yunara","Gragas","Ekko","Evelynn","Kennen","Bard","Galio"]},
+      {"id":"tt-4a59ea897a704893","place":2,"comp":"Qiyana · Evelynn","units":["Gragas","Kennen","Qiyana","Evelynn","Lux","Ekko","K’Sante","Twisted Fate"]},
+      {"id":"tt-8686d2d6eb652942","place":8,"comp":"Qiyana · Evelynn","units":["Ezreal","Kennen","Ekko","Qiyana","Evelynn","Gragas","Yasuo"]},
+      {"id":"tt-d843340f1a9ec4e5","place":3,"comp":"Bard · Mel Jazz","units":["Bard","Galio","Seraphine","Swain","Mel","K’Sante","Jax","Lucian","Yuumi"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "그리드#12345",
+    "url": "https://tactics.tools/player/kr/%EA%B7%B8%EB%A6%AC%EB%93%9C/12345",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-49b2ce666483b0cf","place":1,"comp":"","units":["Sett","Xayah","Jinx","Shyvana","Lee Sin","Wukong","Janna","Rakan","Lux","Sona"]},
+      {"id":"tt-8e58e9c8490f9660","place":4,"comp":"","units":["Taric","Zac","Pyke","Yorick","Graves","Zeri","Locke","Swain"]},
+      {"id":"tt-9a8391156b659d22","place":3,"comp":"Jhin · Cổ Điển","compId":"classical-jhin","units":["Lucian","Jhin","Thresh","Malzahar","Galio","Vladimir","Karthus","Smeech","Viego","Sona"]},
+      {"id":"tt-a2497b28c359787c","place":2,"comp":"Kayle · Mel Jazz","units":["Bard","Kayle","Olaf","Swain","Galio","Yorick","Locke","Mel","Zeri","Nunu & Willump"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "근연만화#TFT",
+    "url": "https://tactics.tools/player/kr/%EA%B7%BC%EC%97%B0%EB%A7%8C%ED%99%94/TFT",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506180057","time":"2026-12-16T03:25:58.600Z","place":6,"comp":"Ashe · Lulu Hyperpop","units":["da_annie19","da_ashe19","da_lulu19","da_syndra19","da_taric19","da_ziggs19"]},
+      {"id":"KR_8506094669","time":"2026-12-16T01:37:47.319Z","place":4,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vi19","da_zeri19"]},
+      {"id":"KR_8506096066","time":"2026-12-16T01:02:22.855Z","place":7,"comp":"","units":["da_galio19","da_gragas19","da_jax19","da_leona19","da_lucian19","da_missfortune19","da_nidalee19","da_sona19","da_swain19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "끼룩끼룩단#KR2",
+    "url": "https://tactics.tools/player/kr/%EB%81%BC%EB%A3%A9%EB%81%BC%EB%A3%A9%EB%8B%A8/KR2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506177698","time":"2026-12-16T03:46:16.770Z","place":4,"comp":"","units":["da_annie19","da_gwen19","da_jinx19","da_missfortune19","da_nunu19","da_rell19","da_shyvana19","da_tibbers19","da_vi19","da_yunara19"]},
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":6,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_nidalee19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "나는야멋쟁이#1234",
+    "url": "https://tactics.tools/player/kr/%EB%82%98%EB%8A%94%EC%95%BC%EB%A9%8B%EC%9F%81%EC%9D%B4/1234",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506165827","time":"2026-12-16T03:31:49.432Z","place":6,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_gnar19","da_gragas19","da_kaisa19","da_olaf19","da_twistedfate19","da_yorick19"]},
+      {"id":"KR_8506100635","time":"2026-12-16T01:42:13.077Z","place":8,"comp":"Viego · Briar","units":["da_amumu19","da_briar19","da_camille19","da_katarina19","da_kayn19","da_viego19","da_yasuo19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "난 슬플때 풀캠을 돌아#매일매일",
+    "url": "https://tactics.tools/player/kr/%EB%82%9C%20%EC%8A%AC%ED%94%8C%EB%95%8C%20%ED%92%80%EC%BA%A0%EC%9D%84%20%EB%8F%8C%EC%95%84/%EB%A7%A4%EC%9D%BC%EB%A7%A4%EC%9D%BC",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506192366","time":"2026-12-16T03:52:58.120Z","place":6,"comp":"Graves · Zac","units":["da_graves19","da_olaf19","da_taric19","da_yorick19","da_zac19"]},
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":1,"comp":"Evelynn · Kai’Sa","compId":"not-solo-evelynn","units":["da_akalikda19","da_ekko19","da_evelynn19","da_gragas19","da_kaisa19","da_leona19","da_lillia19","da_malzahar19","da_samira19"]},
+      {"id":"KR_8506089782","time":"2026-12-16T01:21:27.082Z","place":1,"comp":"Jinx · Shyvana","units":["da_aurora19","da_elise19","da_gwen19","da_jinx19","da_ksante19","da_missfortune19","da_pyke19","da_shyvana19","da_tibbers19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "띵 땡#KR1",
+    "url": "https://tactics.tools/player/kr/%EB%9D%B5%20%EB%95%A1/KR1",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-2b45ee3bb0389d37","place":8,"comp":"","units":["Draven","Nasus","Galio","K’Sante","Bard","Smeech","Vladimir","Mel","Rell"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "발 명#1234",
+    "url": "https://tactics.tools/player/kr/%EB%B0%9C%20%EB%AA%85/1234",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506180057","time":"2026-12-16T03:25:58.600Z","place":8,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_kaisa19","da_olaf19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"KR_8506132923","time":"2026-12-16T02:48:47.466Z","place":5,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "베이비몬스터#CHOOM",
+    "url": "https://tactics.tools/player/kr/%EB%B2%A0%EC%9D%B4%EB%B9%84%EB%AA%AC%EC%8A%A4%ED%84%B0/CHOOM",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506171812","time":"2026-12-16T03:37:10.677Z","place":8,"comp":"Qiyana · Evelynn","units":["da_ekko19","da_evelynn19","da_ezreal19","da_gragas19","da_graves19","da_ksante19","da_kennen19","da_qiyana19"]},
+      {"id":"KR_8506139389","time":"2026-12-16T02:32:26.123Z","place":6,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "player": "삼  디#KR2",
+    "url": "https://tactics.tools/player/kr/%EC%82%BC%20%20%EB%94%94/KR2",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-a8ee725259df6b8b","place":3,"comp":"Renata · Jax","units":["Lillia","Kennen","Renata Glasc","Nasus","K’Sante","Jax","Ahri"]},
+      {"id":"tt-8fb86a1b2e5ed539","place":1,"comp":"Mordekaiser · 7 Pentakill","units":["Olaf","Viego","Karthus","Yorick","Mordekaiser","Yone","Rell","Mel","Nidalee","Rakan"]},
+      {"id":"tt-f9aabc78f533af43","place":6,"comp":"Viego · Briar","units":["Viego","Kayn","Briar","Yorick","Amumu","Olaf","Yone","Garen"]},
+      {"id":"tt-9ae0186cb9b946aa","place":1,"comp":"","units":["Jax","Lillia","Ashe","Taric","Gragas","Ahri","Syndra","Zac","Graves"]},
+      {"id":"tt-8c371bd6866d732c","place":5,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["K’Sante","Garen","Malzahar","Leona","Alune","Ahri","Nidalee","Dr. Mundo","Viego"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "새 벽#SOOP",
+    "url": "https://tactics.tools/player/kr/%EC%83%88%20%EB%B2%BD/SOOP",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506100635","time":"2026-12-16T01:42:13.077Z","place":5,"comp":"Graves · Zac","units":["da_graves19","da_illaoi19","da_renekton19","da_taliyah19","da_taric19","da_vladimir19","da_yuumi19","da_zac19","da_zoe19"]},
+      {"id":"KR_8506096066","time":"2026-12-16T01:02:22.855Z","place":4,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_rakan19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "슥슥이#1711",
+    "url": "https://tactics.tools/player/kr/%EC%8A%A5%EC%8A%A5%EC%9D%B4/1711",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506184241","time":"2026-12-16T03:38:27.935Z","place":6,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_draven19","da_gnar19","da_gragas19","da_kaisa19","da_twistedfate19"]},
+      {"id":"KR_8506111563","time":"2026-12-16T01:53:04.868Z","place":2,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_draven19","da_gnar19","da_gragas19","da_illaoi19","da_kaisa19","da_vayne19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "여쩌리#KR1",
+    "url": "https://tactics.tools/player/kr/%EC%97%AC%EC%A9%8C%EB%A6%AC/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506180057","time":"2026-12-16T03:25:58.600Z","place":3,"comp":"","units":["da_braum19","da_olaf19","da_taliyah19","da_taric19","da_vi19","da_yorick19","da_yuumi19","da_zac19"]},
+      {"id":"KR_8506089782","time":"2026-12-16T01:21:27.082Z","place":6,"comp":"Ashe · Lulu Hyperpop","units":["da_annie19","da_ashe19","da_lulu19","da_syndra19","da_taric19","da_yorick19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "용서해라#무 케",
+    "url": "https://tactics.tools/player/kr/%EC%9A%A9%EC%84%9C%ED%95%B4%EB%9D%BC/%EB%AC%B4%20%EC%BC%80",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":8,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_draven19","da_gnar19","da_gragas19","da_kaisa19","da_vayne19"]},
+      {"id":"KR_8506132923","time":"2026-12-16T02:48:47.466Z","place":8,"comp":"","units":["da_evelynn19","da_gragas19","da_leona19","da_lillia19","da_neeko19","da_seraphine19_indie"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "윤보링#BORI",
+    "url": "https://tactics.tools/player/kr/%EC%9C%A4%EB%B3%B4%EB%A7%81/BORI",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506100635","time":"2026-12-16T01:42:13.077Z","place":1,"comp":"Xayah · Cổ Phong","units":["da_bard19","da_galio19","da_illaoi19","da_janna19","da_leesin19","da_lucian19","da_rell19","da_wukong19","da_xayah19","da_yuumi19"]},
+      {"id":"KR_8506101099","time":"2026-12-16T01:08:45.996Z","place":5,"comp":"Xayah · Cổ Phong","units":["da_galio19","da_lucian19","da_olaf19","da_smeech19","da_swain19","da_taliyah19","da_wukong19","da_xayah19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "작은거인#SOOP",
+    "url": "https://tactics.tools/player/kr/%EC%9E%91%EC%9D%80%EA%B1%B0%EC%9D%B8/SOOP",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506139389","time":"2026-12-16T02:32:26.123Z","place":5,"comp":"","units":["da_19_ahri","da_garen19","da_kobuko19","da_lulu19","da_seraphine19_indie","da_swain19","da_teemo19","da_tristana19","da_ziggs19"]},
+      {"id":"KR_8506101099","time":"2026-12-16T01:08:45.996Z","place":4,"comp":"Kayle · Mel Jazz","units":["da_galio19","da_jax19","da_kayle19","da_mel19","da_mordekaiser19","da_olaf19","da_pyke19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "클레스메이트#KR1",
+    "url": "https://tactics.tools/player/kr/%ED%81%B4%EB%A0%88%EC%8A%A4%EB%A9%94%EC%9D%B4%ED%8A%B8/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506165827","time":"2026-12-16T03:31:49.432Z","place":3,"comp":"Mordekaiser · Pentakill","units":["da_garen19","da_mel19","da_mordekaiser19","da_nidalee19","da_olaf19","da_rell19","da_viego19","da_yone19","da_yorick19"]},
+      {"id":"KR_8506132923","time":"2026-12-16T02:48:47.466Z","place":2,"comp":"","units":["da_drmundo19","da_garen19","da_jax19","da_kayle19","da_leona19","da_mordekaiser19","da_nidalee19","da_olaf19","da_vi19"]},
+      {"id":"KR_8506094669","time":"2026-12-16T01:37:47.319Z","place":5,"comp":"Viego · Briar","units":["da_amumu19","da_briar19","da_camille19","da_kayn19","da_viego19","da_yasuo19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "하루카#KR1",
+    "url": "https://tactics.tools/player/kr/%ED%95%98%EB%A3%A8%EC%B9%B4/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506177698","time":"2026-12-16T03:46:16.770Z","place":1,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_graves19","da_ksante19","da_kennen19","da_qiyana19"]},
+      {"id":"KR_8506159486","time":"2026-12-16T03:12:35.818Z","place":5,"comp":"Bard · Amumu","units":["da_amumu19","da_bard19","da_galio19","da_jax19","da_ksante19","da_mel19","da_swain19"]},
+      {"id":"KR_8506139389","time":"2026-12-16T02:32:26.123Z","place":2,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_nidalee19","da_rell19","da_viego19","da_yone19"]},
+      {"id":"KR_8506111563","time":"2026-12-16T01:53:04.868Z","place":1,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vi19","da_ziggs19"]},
+      {"id":"KR_8506089782","time":"2026-12-16T01:21:27.082Z","place":8,"comp":"Qiyana · Evelynn","units":["da_ekko19","da_evelynn19","da_gragas19","da_graves19","da_ksante19","da_kennen19","da_qiyana19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "하스스톤투기장장인#9320",
+    "url": "https://tactics.tools/player/kr/%ED%95%98%EC%8A%A4%EC%8A%A4%ED%86%A4%ED%88%AC%EA%B8%B0%EC%9E%A5%EC%9E%A5%EC%9D%B8/9320",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506186047","time":"2026-12-16T03:34:42.827Z","place":3,"comp":"Jinx · Shyvana","units":["da_annie19","da_aurora19","da_elise19","da_gwen19","da_jinx19","da_leona19","da_missfortune19","da_shyvana19","da_tibbers19"]},
+      {"id":"KR_8506167071","time":"2026-12-16T03:01:33.757Z","place":5,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_rakan19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "호빵맨지환이#KR1",
+    "url": "https://tactics.tools/player/kr/%ED%98%B8%EB%B9%B5%EB%A7%A8%EC%A7%80%ED%99%98%EC%9D%B4/KR1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506139389","time":"2026-12-16T02:32:26.123Z","place":4,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_smeech19","da_yuumi19"]},
+      {"id":"KR_8506111563","time":"2026-12-16T01:53:04.868Z","place":5,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_kennen19","da_neeko19","da_qiyana19"]},
+      {"id":"KR_8506101099","time":"2026-12-16T01:08:45.996Z","place":2,"comp":"Mordekaiser · Pentakill","units":["da_karthus19","da_kayle19","da_locke19","da_mordekaiser19","da_nunu19","da_olaf19","da_swain19","da_viego19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "KR",
+    "server": "KR",
+    "player": "화 경#완 숙",
+    "url": "https://tactics.tools/player/kr/%ED%99%94%20%EA%B2%BD/%EC%99%84%20%EC%88%99",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"KR_8506165827","time":"2026-12-16T03:31:49.432Z","place":2,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"KR_8506167071","time":"2026-12-16T03:01:33.757Z","place":7,"comp":"Jinx · Shyvana","units":["da_annie19","da_gwen19","da_jinx19","da_missfortune19","da_nunu19","da_shyvana19","da_swain19","da_tibbers19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "AzureB#ezpz",
+    "url": "https://op.gg/tft/summoners/oce/AzureB-ezpz",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=OC1&rank=DIAMOND",
+    "consecutive": false,
+    "matches": [
+      {"id":"OC1_717591959","time":"2026-12-16T03:45:14.574Z","place":3,"comp":"","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_thresh19","da_vladimir19"]},
+      {"id":"OC1_717594513","time":"2026-12-16T03:15:01.648Z","place":7,"comp":"","units":["da_annie19","da_aurora19","da_bard19","da_galio19","da_locke19","da_pyke19","da_shyvana19","da_swain19"]},
+      {"id":"OC1_717591230","time":"2026-12-16T02:33:13.722Z","place":2,"comp":"","units":["da_bard19","da_kayle19","da_locke19","da_nunu19","da_olaf19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"OC1_717586344","time":"2026-12-16T00:55:00.460Z","place":1,"comp":"","units":["da_draven19","da_gnar19","da_olaf19","da_pyke19","da_rell19","da_twistedfate19","da_vayne19","da_vi19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "Cinas#OC",
+    "url": "https://op.gg/tft/summoners/oce/Cinas-OC",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=OC1&rank=MASTER",
+    "consecutive": false,
+    "matches": [
+      {"id":"OC1_717595319","time":"2026-12-16T03:03:52.004Z","place":6,"comp":"Locke · Aurora Jazz R&B","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]},
+      {"id":"OC1_717593133","time":"2026-12-16T02:28:43.000Z","place":3,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_twistedfate19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"OC1_717588621","time":"2026-12-16T01:30:35.046Z","place":7,"comp":"Jinx · Mel Jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]},
+      {"id":"OC1_717586344","time":"2026-12-16T00:55:00.460Z","place":5,"comp":"","units":["da_elise19","da_jhin19","da_jinx19","da_missfortune19","da_nasus19","da_shyvana19","da_wukong19","da_xayah19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "Harry#Brogs",
+    "url": "https://op.gg/tft/summoners/oce/Harry-Brogs",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=OC1&rank=MASTER",
+    "consecutive": false,
+    "matches": [
+      {"id":"OC1_717596632","time":"2026-12-16T03:33:35.337Z","place":8,"comp":"Jinx · Ionic Spark","units":["da_alune19","da_aurora19","da_drmundo19","da_elise19","da_jinx19","da_leona19","da_lux19","da_shyvana19"]},
+      {"id":"OC1_717595319","time":"2026-12-16T03:03:52.004Z","place":8,"comp":"Vayne · Graves Dũng Sĩ","units":["da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"OC1_717593133","time":"2026-12-16T02:28:43.000Z","place":5,"comp":"","units":["da_drmundo19","da_elise19","da_gwen19","da_jinx19","da_leona19","da_missfortune19","da_rell19","da_shyvana19","da_tibbers19"]},
+      {"id":"OC1_717583895","time":"2026-12-15T23:48:42.175Z","place":6,"comp":"","units":["da_ahri19","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]},
+      {"id":"OC1_717584595","time":"2026-12-15T23:04:39.084Z","place":1,"comp":"Jax · Nasus Vệ Sĩ","units":["da_jax19","da_kennen19","da_ksante19","da_lillia19","da_nasus19","da_rell19","da_seraphine19_indie","da_vi19","da_zeri19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "mana usi#142",
+    "url": "https://op.gg/tft/summoners/oce/mana%20usi-142",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=OC1&rank=DIAMOND",
+    "consecutive": false,
+    "matches": [
+      {"id":"OC1_717596632","time":"2026-12-16T03:33:35.337Z","place":1,"comp":"","units":["da_ahri19","da_drmundo19","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]},
+      {"id":"OC1_717594324","time":"2026-12-16T02:56:01.530Z","place":3,"comp":"","units":["da_ahri19","da_drmundo19","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_smeech19","da_yuumi19"]},
+      {"id":"OC1_717593133","time":"2026-12-16T02:28:43.000Z","place":7,"comp":"","units":["da_ahri19","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]},
+      {"id":"OC1_717588113","time":"2026-12-16T00:28:02.581Z","place":5,"comp":"","units":["da_ahri19","da_drmundo19","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "Phoenix#umomc",
+    "url": "https://op.gg/tft/summoners/oce/Phoenix-umomc",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=OC1&rank=DIAMOND",
+    "consecutive": false,
+    "matches": [
+      {"id":"OC1_717594920","time":"2026-12-16T03:40:54.046Z","place":3,"comp":"","units":["da_ashe19","da_bard19","da_galio19","da_jax19","da_kayle19","da_ksante19","da_renekton19","da_taric19"]},
+      {"id":"OC1_717594513","time":"2026-12-16T03:15:01.648Z","place":8,"comp":"Qiyana · Evelynn Ngoại Đạo","units":["da_drmundo19","da_ekko19","da_evelynn19","da_gragas19","da_kennen19","da_leona19","da_qiyana19"]},
+      {"id":"OC1_717593133","time":"2026-12-16T02:28:43.000Z","place":1,"comp":"","units":["da_alune19","da_drmundo19","da_janna19","da_ksante19","da_leesin19","da_leona19","da_missfortune19","da_wukong19","da_xayah19"]},
+      {"id":"OC1_717588113","time":"2026-12-16T00:28:02.581Z","place":6,"comp":"","units":["da_ekko19","da_evelynn19","da_gragas19","da_leona19","da_lillia19","da_neeko19","da_seraphine19_indie"]},
+      {"id":"OC1_717583895","time":"2026-12-15T23:48:42.175Z","place":7,"comp":"","units":["da_ashe19","da_bard19","da_galio19","da_jax19","da_ksante19","da_renekton19","da_taric19"]},
+      {"id":"OC1_717584595","time":"2026-12-15T23:04:39.084Z","place":7,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "piapiapiu#OC",
+    "source": "OP.GG",
+    "url": "https://op.gg/tft/summoners/oce/piapiapiu-OC",
+    "matches": [
+      {"id":"OC1_717595574","time":"2026-12-16T02:51:56.946Z","place":5,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_zeri19"]},
+      {"id":"OC1_717594324","time":"2026-12-16T02:19:49.145Z","place":7,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19","da_ziggs19"]},
+      {"id":"OC1_717592057","time":"2026-12-16T01:38:52.358Z","place":2,"comp":"Vayne · Graves Dũng Sĩ","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"OC1_717587440","time":"2026-12-16T00:28:42.448Z","place":3,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"OC1_717588113","time":"2026-12-15T23:50:17.051Z","place":3,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19","da_zeri19"]},
+      {"id":"OC1_717583885","time":"2026-12-15T23:10:21.318Z","place":2,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_rakan19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"OC1_717584591","time":"2026-12-15T22:24:49.388Z","place":2,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mordekaiser19","da_olaf19","da_swain19","da_yorick19","da_zeri19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "RKMaster#OC",
+    "source": "OP.GG",
+    "url": "https://op.gg/tft/summoners/oce/RKMaster-OC",
+    "matches": [
+      {"id":"OC1_717595319","time":"2026-12-16T02:26:49.377Z","place":4,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_rell19","da_swain19","da_yorick19","da_ziggs19"]},
+      {"id":"OC1_717593133","time":"2026-12-16T01:50:27.749Z","place":4,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_rell19","da_swain19","da_yorick19","da_zeri19"]},
+      {"id":"OC1_717586845","time":"2026-12-16T01:13:19.134Z","place":3,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_twistedfate19","da_yorick19","da_zeri19","da_ziggs19"]},
+      {"id":"OC1_717588376","time":"2026-12-16T00:25:08.677Z","place":2,"comp":"Kayle · Yorick Jazz","units":["da_alistar19","da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]},
+      {"id":"OC1_717588113","time":"2026-12-15T23:50:17.051Z","place":7,"comp":"Jinx · Ionic Spark","units":["da_aurora19","da_elise19","da_galio19","da_graves19","da_jinx19","da_lucian19","da_renekton19","da_shyvana19"]},
+      {"id":"OC1_717583895","time":"2026-12-15T23:11:17.236Z","place":5,"comp":"Vayne · 4 Xạ Thuật Sư","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_pyke19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"OC1_717584595","time":"2026-12-15T22:26:15.980Z","place":4,"comp":"Vayne · Graves Dũng Sĩ","units":["da_graves19","da_olaf19","da_pyke19","da_rell19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"OC1_717581477","time":"2026-12-15T21:46:53.420Z","place":3,"comp":"Vayne · 4 Xạ Thuật Sư","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_rell19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "OCE",
+    "player": "Xue#OC",
+    "source": "OP.GG",
+    "url": "https://op.gg/tft/summoners/oce/Xue-OC",
+    "matches": [
+      {"id":"OC1_717596632","time":"2026-12-16T02:56:18.217Z","place":3,"comp":"Kayle · Pentakill","units":["da_karthus19","da_kayle19","da_locke19","da_mordekaiser19","da_nidalee19","da_olaf19","da_rakan19","da_swain19","da_viego19","da_yorick19"]},
+      {"id":"OC1_717594140","time":"2026-12-16T02:03:48.155Z","place":1,"comp":"Kayle · Yorick Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_lucian19","da_mel19","da_olaf19","da_rakan19","da_swain19","da_yorick19"]},
+      {"id":"OC1_717588503","time":"2026-12-16T00:41:36.039Z","place":7,"comp":"Seraphine · K/DA","units":["da_akalikda19","da_evelynn19","da_gragas19","da_lillia19","da_neeko19","da_seraphine19_indie"]},
+      {"id":"OC1_717588113","time":"2026-12-15T23:50:17.051Z","place":2,"comp":"Locke · Aurora Jazz R&B","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]},
+      {"id":"OC1_717583895","time":"2026-12-15T23:11:17.236Z","place":4,"comp":"","units":["da_ahri19","da_alune19","da_drmundo19","da_ksante19","da_leona19","da_malzahar19","da_nidalee19","da_renekton19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "RU",
+    "player": "Chubakarubaka#RU1",
+    "url": "https://op.gg/tft/summoners/ru/Chubakarubaka-RU1",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=RU",
+    "consecutive": false,
+    "matches": [
+      {"id":"RU_576010236","time":"2026-12-16T03:50:48.624Z","place":8,"comp":"","units":["da_annie19","da_braum19","da_ekko19","da_gragas19","da_karthus19","da_mel19","da_nunu19","da_swain19","da_yorick19"]},
+      {"id":"RU_576008156","time":"2026-12-16T03:17:10.265Z","place":6,"comp":"Karthus · Annie","units":["da_annie19","da_elise19","da_jhin19","da_karthus19","da_kayn19","da_malzahar19","da_swain19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "RU",
+    "player": "Sora#FUMIY",
+    "url": "https://op.gg/tft/summoners/ru/Sora-FUMIY",
+    "source": "MetaTFT Explorer",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=RU",
+    "consecutive": false,
+    "matches": [
+      {"id":"RU_576010236","time":"2026-12-16T03:50:48.624Z","place":2,"comp":"","units":["da_alune19","da_aphelios19","da_drmundo19","da_kayn19","da_ksante19","da_leona19","da_twistedfate19","da_yone19"]},
+      {"id":"RU_576008175","time":"2026-12-16T03:19:53.680Z","place":8,"comp":"","units":["da_galio19","da_jhin19","da_lucian19","da_nasus19","da_renataglasc19","da_samira19","da_thresh19","da_vladimir19","da_xayah19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Atjedia#SG2",
+    "url": "https://tactics.tools/player/sea/Atjedia/SG2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048175","time":"2026-12-16T03:35:43.822Z","place":6,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_drmundo19","da_ezreal19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_yone19"]},
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":8,"comp":"Xayah · Cổ Phong","units":["da_alune19","da_elise19","da_janna19","da_jinx19","da_leesin19","da_shyvana19","da_wukong19","da_xayah19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "AXM Pai#AXM",
+    "url": "https://tactics.tools/player/sea/AXM%20Pai/AXM",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":4,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"SG2_190039477","time":"2026-12-16T02:08:48.756Z","place":2,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_rell19","da_sona19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "AXM sens#11111",
+    "url": "https://tactics.tools/player/sea/AXM%20sens/11111",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048175","time":"2026-12-16T03:35:43.822Z","place":7,"comp":"","units":["da_alune19","da_aurora19","da_drmundo19","da_ekko19","da_evelynn19","da_gnar19","da_gragas19","da_kennen19","da_rell19","da_sona19"]},
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":7,"comp":"","units":["da_ekko19","da_evelynn19","da_gragas19","da_lillia19","da_nasus19","da_neeko19","da_seraphine19_indie"]},
+      {"id":"SG2_190042173","time":"2026-12-16T02:28:51.786Z","place":4,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_rell19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "blackwhite2310#1110",
+    "url": "https://tactics.tools/player/sea/blackwhite2310/1110",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":8,"comp":"Kayle · Mel Jazz","units":["da_annie19","da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_swain19","da_yorick19"]},
+      {"id":"SG2_190044114","time":"2026-12-16T02:36:25.971Z","place":6,"comp":"","units":["da_19_ahri","da_aphelios19","da_drmundo19","da_garen19","da_ksante19","da_leona19","da_sett19","da_shyvana19","da_twistedfate19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Cedric#2k1",
+    "url": "https://tactics.tools/player/sea/Cedric/2k1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048361","time":"2026-12-16T03:38:50.749Z","place":8,"comp":"","units":["da_kobuko19","da_lulu19","da_seraphine19_indie","da_swain19","da_tristana19","da_ziggs19"]},
+      {"id":"SG2_190039477","time":"2026-12-16T02:08:48.756Z","place":5,"comp":"Zeri · Vladimir","units":["da_annie19","da_drmundo19","da_mel19","da_nunu19","da_swain19","da_twistedfate19","da_vladimir19","da_zeri19","da_ziggs19","da_zoe19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Chumchumpotato#8687",
+    "url": "https://tactics.tools/player/sea/Chumchumpotato/8687",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048175","time":"2026-12-16T03:35:43.822Z","place":8,"comp":"","units":["da_kobuko19","da_lulu19","da_seraphine19_indie","da_swain19","da_tristana19","da_ziggs19"]},
+      {"id":"SG2_190039477","time":"2026-12-16T02:08:48.756Z","place":6,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_olaf19","da_swain19","da_vayne19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "deeznutss#1995",
+    "url": "https://tactics.tools/player/sea/deeznutss/1995",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048090","time":"2026-12-16T03:28:05.654Z","place":2,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vi19"]},
+      {"id":"SG2_190044557","time":"2026-12-16T02:57:47.957Z","place":8,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_draven19","da_gragas19","da_kaisa19","da_twistedfate19","da_vayne19"]},
+      {"id":"SG2_190038659","time":"2026-12-16T02:18:47.644Z","place":2,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_drmundo19","da_draven19","da_gragas19","da_kaisa19","da_leona19","da_twistedfate19","da_vayne19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "DekZo#IUNO1",
+    "url": "https://tactics.tools/player/sea/DekZo/IUNO1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048090","time":"2026-12-16T03:28:05.654Z","place":5,"comp":"Senna · Amumu","units":["da_akali_truedamage19","da_amumu19","da_ekko19","da_jinx19","da_kennen19","da_mel19","da_senna19","da_yasuo19","da_yone19"]},
+      {"id":"SG2_190042512","time":"2026-12-16T02:45:59.625Z","place":6,"comp":"","units":["da_drmundo19","da_galio19","da_jax19","da_leona19","da_lucian19","da_missfortune19","da_nunu19","da_vi19","da_zeri19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "DevV#AuP",
+    "url": "https://tactics.tools/player/sea/DevV/AuP",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190049264","time":"2026-12-16T03:49:27.743Z","place":7,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_twistedfate19","da_vayne19","da_vi19","da_yorick19"]},
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":5,"comp":"","units":["da_draven19","da_locke19","da_mel19","da_pyke19","da_shyvana19","da_swain19","da_vayne19","da_ziggs19"]},
+      {"id":"SG2_190044114","time":"2026-12-16T02:36:25.971Z","place":5,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_senna19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Disco#tft",
+    "url": "https://tactics.tools/player/sea/Disco/tft",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":1,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_nunu19","da_seraphine19_indie","da_vi19"]},
+      {"id":"SG2_190038659","time":"2026-12-16T02:18:47.644Z","place":3,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_pyke19","da_rell19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Elder Lain#1193",
+    "url": "https://tactics.tools/player/sea/Elder%20Lain/1193",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048090","time":"2026-12-16T03:28:05.654Z","place":6,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_aphelios19","da_drmundo19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_nidalee19"]},
+      {"id":"SG2_190044557","time":"2026-12-16T02:57:47.957Z","place":7,"comp":"","units":["da_akalikda19","da_evelynn19","da_gragas19","da_lillia19","da_neeko19","da_seraphine19_indie"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "fzz#SEA",
+    "url": "https://tactics.tools/player/sea/fzz/SEA",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":1,"comp":"Malzahar · Baron Nashor","units":["da_alune19","da_amumu19","da_baronnashor19","da_drmundo19","da_ekko19","da_lux19","da_malzahar19","da_rell19"]},
+      {"id":"SG2_190042173","time":"2026-12-16T02:28:51.786Z","place":3,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_rakan19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "JimmyDelacour#0817",
+    "url": "https://tactics.tools/player/sea/JimmyDelacour/0817",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048175","time":"2026-12-16T03:35:43.822Z","place":5,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_nunu19","da_olaf19","da_swain19","da_yorick19","da_ziggs19"]},
+      {"id":"SG2_190042512","time":"2026-12-16T02:45:59.625Z","place":1,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_smeech19","da_sona19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "kannok#2000",
+    "url": "https://tactics.tools/player/sea/kannok/2000",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190049264","time":"2026-12-16T03:49:27.743Z","place":8,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":4,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_samira19","da_thresh19","da_vladimir19"]},
+      {"id":"SG2_190042173","time":"2026-12-16T02:28:51.786Z","place":1,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_rakan19","da_smeech19","da_yuumi19"]},
+      {"id":"SG2_190041008","time":"2026-12-16T01:55:59.037Z","place":7,"comp":"Qiyana · Evelynn","units":["da_amumu19","da_ekko19","da_evelynn19","da_gragas19","da_kennen19","da_qiyana19","da_senna19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Kuze#2912",
+    "url": "https://tactics.tools/player/sea/Kuze/2912",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":3,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_gnar19","da_illaoi19","da_kaisa19","da_olaf19","da_swain19","da_vayne19"]},
+      {"id":"SG2_190044114","time":"2026-12-16T02:36:25.971Z","place":7,"comp":"","units":["da_bard19","da_galio19","da_lucian19","da_missfortune19","da_nunu19","da_rell19","da_smeech19","da_yone19","da_zeri19"]},
+      {"id":"SG2_190039477","time":"2026-12-16T02:08:48.756Z","place":8,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_lillia19","da_nasus19","da_seraphine19_indie"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "liiilliiiiil#TTTV",
+    "url": "https://tactics.tools/player/sea/liiilliiiiil/TTTV",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048361","time":"2026-12-16T03:38:50.749Z","place":6,"comp":"","units":["da_draven19","da_gnar19","da_kaisa19","da_olaf19","da_vayne19","da_vi19","da_yorick19","da_zac19"]},
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":6,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "player": "MagicElephant#SG2",
+    "url": "https://tactics.tools/player/sg/MagicElephant/SG2",
+    "source": "Tactics.tools",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&rank=GRANDMASTER%2CMASTER&permit_filter_adjustment=false&server=SG2",
+    "consecutive": true,
+    "matches": [
+      {"id":"SG2_190048175","place":2,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["Annie","Jinx","Lucian","Shyvana","Mel","Braum","Galio","Yuumi","Smeech","Briar"],"time":"2026-12-16T03:35:43.822Z"},
+      {"id":"SG2_190044557","place":3,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["Annie","Braum","Galio","Mel","Lucian","Jinx","Yuumi","Shyvana","Smeech"],"time":"2026-12-16T02:57:47.957Z"}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "MaskGasZ#888",
+    "url": "https://tactics.tools/player/sea/MaskGasZ/888",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048175","time":"2026-12-16T03:35:43.822Z","place":3,"comp":"Mordekaiser · Pentakill","units":["da_karthus19","da_kayle19","da_locke19","da_mordekaiser19","da_olaf19","da_swain19","da_viego19","da_yorick19","da_zeri19"]},
+      {"id":"SG2_190044557","time":"2026-12-16T02:57:47.957Z","place":5,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_rakan19","da_swain19","da_yorick19"]},
+      {"id":"SG2_190038659","time":"2026-12-16T02:18:47.644Z","place":4,"comp":"","units":["da_bard19","da_drmundo19","da_galio19","da_jax19","da_leona19","da_nunu19","da_rell19","da_smeech19","da_vi19","da_zeri19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Moustsuko#Ninja",
+    "url": "https://tactics.tools/player/sea/Moustsuko/Ninja",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048361","time":"2026-12-16T03:38:50.749Z","place":2,"comp":"","units":["da_braum19","da_draven19","da_ekko19","da_illaoi19","da_nunu19","da_rell19","da_twistedfate19","da_yuumi19"]},
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":6,"comp":"","units":["da_kobuko19","da_lulu19","da_renataglasc19","da_swain19","da_teemo19","da_tristana19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Nanande#nana",
+    "url": "https://tactics.tools/player/sea/Nanande/nana",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048361","time":"2026-12-16T03:38:50.749Z","place":7,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vi19"]},
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":3,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Pixiedoll#Chiix",
+    "url": "https://tactics.tools/player/sea/Pixiedoll/Chiix",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048090","time":"2026-12-16T03:28:05.654Z","place":1,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_nunu19","da_olaf19","da_swain19","da_twistedfate19","da_vayne19"]},
+      {"id":"SG2_190042512","time":"2026-12-16T02:45:59.625Z","place":3,"comp":"Senna · Amumu","units":["da_amumu19","da_ekko19","da_jax19","da_ksante19","da_kennen19","da_missfortune19","da_rell19","da_senna19","da_vi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Silentreaper#Fool",
+    "url": "https://tactics.tools/player/sea/Silentreaper/Fool",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190044557","time":"2026-12-16T02:57:47.957Z","place":4,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_drmundo19","da_garen19","da_ksante19","da_leona19","da_nidalee19","da_yone19"]},
+      {"id":"SG2_190038659","time":"2026-12-16T02:18:47.644Z","place":6,"comp":"Viego · Briar","units":["da_briar19","da_camille19","da_garen19","da_kayn19","da_syndra19","da_viego19","da_yasuo19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "SNORLAXKODCHILL#ggwp",
+    "url": "https://tactics.tools/player/sea/SNORLAXKODCHILL/ggwp",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":7,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_thresh19","da_vladimir19"]},
+      {"id":"SG2_190042173","time":"2026-12-16T02:28:51.786Z","place":2,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_drmundo19","da_garen19","da_ksante19","da_leona19","da_lillia19","da_malzahar19","da_viego19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "player": "sojuuu#9999",
+    "url": "https://tactics.tools/player/sg/sojuuu/9999",
+    "source": "Tactics.tools",
+    "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&rank=GRANDMASTER%2CMASTER&permit_filter_adjustment=false&server=SG2",
+    "consecutive": true,
+    "matches": [
+      {"id":"SG2_190048175","place":1,"comp":"Aphelios · Heartsteel","compId":"heartsteel-flex","units":["K’Sante","Alune","Leona","Twisted Fate","Aphelios","Rell","Nunu & Willump","Dr. Mundo","Sett","Yone"],"time":"2026-12-16T03:35:43.822Z"},
+      {"id":"SG2_190042512","place":2,"comp":"Aphelios · Heartsteel","compId":"heartsteel-flex","units":["Sett","K’Sante","Alune","Yone","Aphelios","Leona","Nunu & Willump","Dr. Mundo","Rakan"],"time":"2026-12-16T02:45:59.625Z"},
+      {"id":"SG2_190041008","place":4,"comp":"Kayle · Yorick Jazz","compId":"jazz-kayle","units":["Mel","Bard","Kayle","Mordekaiser","Swain","Galio","Yorick","Locke"],"time":"2026-12-16T01:55:59.037Z"},
+      {"id":"tt-75164b74b8882809","place":3,"comp":"Kayle · Yorick Jazz","compId":"jazz-kayle","units":["Olaf","Galio","Swain","Locke","Kayle","Mel","Yorick","Bard","Nidalee"]},
+      {"id":"tt-f99154484bd5506b","place":1,"comp":"Xayah · Cổ Phong","compId":"gu-feng","units":["Xayah","Ngộ Không","Lee Sin","Janna","Miss Fortune","Dr. Mundo","Leona","K’Sante","Sona","Rell"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "TaNTaNCE#3443",
+    "url": "https://tactics.tools/player/sea/TaNTaNCE/3443",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190042926","time":"2026-12-16T03:12:42.218Z","place":2,"comp":"","units":["da_bard19","da_galio19","da_kobuko19","da_nunu19","da_rell19","da_shyvana19","da_swain19","da_teemo19","da_zeri19"]},
+      {"id":"SG2_190039477","time":"2026-12-16T02:08:48.756Z","place":1,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_ekko19","da_garen19","da_jax19","da_leona19","da_rakan19","da_twistedfate19","da_vi19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "Traumer#009",
+    "url": "https://tactics.tools/player/sea/Traumer/009",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190048361","time":"2026-12-16T03:38:50.749Z","place":3,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":5,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_senna19","da_thresh19","da_vladimir19"]},
+      {"id":"SG2_190042173","time":"2026-12-16T02:28:51.786Z","place":7,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_galio19","da_gragas19","da_illaoi19","da_kaisa19","da_lucian19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "SG",
+    "server": "SG2",
+    "player": "เบาเบา#SEA",
+    "url": "https://tactics.tools/player/sea/%E0%B9%80%E0%B8%9A%E0%B8%B2%E0%B9%80%E0%B8%9A%E0%B8%B2/SEA",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":2,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_mel19","da_olaf19","da_pyke19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"SG2_190044114","time":"2026-12-16T02:36:25.971Z","place":8,"comp":"Ashe · Lulu Hyperpop","units":["da_annie19","da_ashe19","da_lulu19","da_syndra19","da_taric19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "7DeadlySins#0322",
+    "url": "https://tactics.tools/player/tw/7DeadlySins/0322",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225130","time":"2026-12-16T03:05:08.241Z","place":4,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_samira19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":3,"comp":"","units":["da_19_ahri","da_drmundo19","da_galio19","da_garen19","da_ksante19","da_leona19","da_mel19","da_nidalee19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "CallmeJay#勁捷啦",
+    "url": "https://tactics.tools/player/tw/CallmeJay/%E5%8B%81%E6%8D%B7%E5%95%A6",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225256","time":"2026-12-16T03:15:52.181Z","place":7,"comp":"Zeri · Vladimir","units":["da_bard19","da_galio19","da_ksante19","da_nasus19","da_rell19","da_smeech19","da_swain19","da_vladimir19","da_zeri19"]},
+      {"id":"TW2_472220231","time":"2026-12-16T02:52:01.789Z","place":6,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_senna19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "ding#JTHG",
+    "url": "https://tactics.tools/player/tw/ding/JTHG",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472227319","time":"2026-12-16T03:34:36.244Z","place":8,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_shyvana19","da_yone19"]},
+      {"id":"TW2_472227003","time":"2026-12-16T02:53:40.548Z","place":3,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_nunu19","da_shyvana19","da_yuumi19"]},
+      {"id":"TW2_472215027","time":"2026-12-16T02:02:35.333Z","place":1,"comp":"Mordekaiser · Pentakill","units":["da_braum19","da_karthus19","da_kayle19","da_locke19","da_mordekaiser19","da_nidalee19","da_olaf19","da_pyke19","da_viego19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "FallHalp#3663",
+    "url": "https://tactics.tools/player/tw/FallHalp/3663",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472224374","time":"2026-12-16T03:24:32.578Z","place":6,"comp":"","units":["da_ezreal19","da_galio19","da_illaoi19","da_jhin19","da_lucian19","da_nidalee19","da_renataglasc19","da_yuumi19"]},
+      {"id":"TW2_472227003","time":"2026-12-16T02:53:40.548Z","place":5,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_ziggs19"]},
+      {"id":"TW2_472210552","time":"2026-12-16T02:20:36.804Z","place":5,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_swain19","da_yorick19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "kisso#1810",
+    "url": "https://tactics.tools/player/tw/kisso/1810",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225256","time":"2026-12-16T03:15:52.181Z","place":6,"comp":"","units":["da_garen19","da_kobuko19","da_lulu19","da_seraphine19_indie","da_swain19","da_teemo19","da_tristana19","da_ziggs19"]},
+      {"id":"TW2_472220231","time":"2026-12-16T02:52:01.789Z","place":8,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "Nimabee#7777",
+    "url": "https://tactics.tools/player/tw/Nimabee/7777",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472224145","time":"2026-12-16T02:59:41.735Z","place":4,"comp":"","units":["da_alune19","da_aphelios19","da_ezreal19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_yone19"]},
+      {"id":"TW2_472210552","time":"2026-12-16T02:20:36.804Z","place":4,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "OolongTea#卡比獸",
+    "url": "https://tactics.tools/player/tw/OolongTea/%E5%8D%A1%E6%AF%94%E7%8D%B8",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472228099","time":"2026-12-16T03:08:59.709Z","place":2,"comp":"Draven · Kai’Sa","units":["da_amumu19","da_braum19","da_draven19","da_gragas19","da_kaisa19","da_rell19","da_twistedfate19","da_vayne19"]},
+      {"id":"TW2_472215027","time":"2026-12-16T02:02:35.333Z","place":8,"comp":"","units":["da_jax19","da_ksante19","da_kennen19","da_lillia19","da_nasus19","da_renataglasc19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "OрenAI#0204",
+    "url": "https://tactics.tools/player/tw/O%D1%80enAI/0204",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472210552","time":"2026-12-16T02:20:36.804Z","place":8,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_swain19","da_yone19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":7,"comp":"Xayah · Cổ Phong","units":["da_alune19","da_ekko19","da_janna19","da_ksante19","da_leona19","da_missfortune19","da_wukong19","da_xayah19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "YTNye#tw2",
+    "url": "https://tactics.tools/player/tw/YTNye/tw2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225130","time":"2026-12-16T03:05:08.241Z","place":7,"comp":"Kayle · Yorick Tốc Kích","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_olaf19","da_sett19","da_swain19","da_yorick19"]},
+      {"id":"TW2_472206865","time":"2026-12-16T01:52:11.741Z","place":6,"comp":"","units":["da_19_ahri","da_drmundo19","da_galio19","da_garen19","da_illaoi19","da_leona19","da_lucian19","da_nidalee19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "yuxi#7777",
+    "url": "https://tactics.tools/player/tw/yuxi/7777",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472227319","time":"2026-12-16T03:34:36.244Z","place":5,"comp":"","units":["da_akali_truedamage19","da_bard19","da_ekko19","da_galio19","da_jax19","da_nunu19","da_rell19","da_vi19","da_zeri19"]},
+      {"id":"TW2_472224145","time":"2026-12-16T02:59:41.735Z","place":5,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "Zartheit1#太公望",
+    "url": "https://tactics.tools/player/tw/Zartheit1/%E5%A4%AA%E5%85%AC%E6%9C%9B",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225130","time":"2026-12-16T03:05:08.241Z","place":6,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_katarina19","da_lucian19","da_mel19","da_nasus19","da_rell19","da_thresh19","da_vladimir19"]},
+      {"id":"TW2_472206865","time":"2026-12-16T01:52:11.741Z","place":2,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_rakan19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "Zhang#0830",
+    "url": "https://tactics.tools/player/tw/Zhang/0830",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472224374","time":"2026-12-16T03:24:32.578Z","place":3,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_smeech19","da_yuumi19"]},
+      {"id":"TW2_472224145","time":"2026-12-16T02:59:41.735Z","place":7,"comp":"","units":["da_19_ahri","da_drmundo19","da_garen19","da_ksante19","da_leona19","da_mel19","da_nidalee19","da_renataglasc19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "Zopa#9898",
+    "url": "https://tactics.tools/player/tw/Zopa/9898",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472224374","time":"2026-12-16T03:24:32.578Z","place":1,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"TW2_472227003","time":"2026-12-16T02:53:40.548Z","place":7,"comp":"Xayah · Cổ Phong","units":["da_drmundo19","da_janna19","da_jinx19","da_ksante19","da_leona19","da_sett19","da_wukong19","da_xayah19"]},
+      {"id":"TW2_472215027","time":"2026-12-16T02:02:35.333Z","place":4,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_gnar19","da_gragas19","da_illaoi19","da_kaisa19","da_vayne19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "乂阿達乂#0607",
+    "url": "https://tactics.tools/player/tw/%E4%B9%82%E9%98%BF%E9%81%94%E4%B9%82/0607",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472227319","time":"2026-12-16T03:34:36.244Z","place":6,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_baronnashor19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_rell19"]},
+      {"id":"TW2_472227003","time":"2026-12-16T02:53:40.548Z","place":1,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_vi19","da_yorick19","da_zac19"]},
+      {"id":"TW2_472210552","time":"2026-12-16T02:20:36.804Z","place":7,"comp":"Graves · Zac","units":["da_graves19","da_pyke19","da_renekton19","da_taliyah19","da_taric19","da_yuumi19","da_zac19","da_zoe19"]}
     ]
   },
   {
@@ -350,2442 +1663,111 @@ const patchMatchHistories = [
     "url": "https://tactics.tools/player/tw/%E4%BD%9C%20%E6%81%AF/1202",
     "source": "Tactics.tools",
     "matches": [
-      {
-        "id": "tt-310af82e4232b545",
-        "place": 1,
-        "comp": "Draven · Kai’Sa",
-        "units": [
-          "Braum",
-          "Kai’Sa",
-          "Draven",
-          "Illaoi",
-          "Swain",
-          "Gragas",
-          "Twisted Fate",
-          "Gnar",
-          "Mel"
-        ]
-      }
+      {"id":"tt-310af82e4232b545","place":1,"comp":"Draven · Kai’Sa","units":["Braum","Kai’Sa","Draven","Illaoi","Swain","Gragas","Twisted Fate","Gnar","Mel"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "TW",
+    "player": "冠冠1#666",
+    "url": "https://op.gg/tft/summoners/tw/%E5%86%A0%E5%86%A01-666",
+    "source": "OP.GG",
+    "matches": [
+      {"id":"TW2_472225130","place":2,"time":"2026-12-16T02:27:04.704Z","comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_nasus19","da_lillia19","da_seraphine19_indie","da_kennen19","da_ksante19","da_leona19","da_vi19","da_ziggs19"]},
+      {"id":"TW2_472210552","place":1,"time":"2026-12-16T01:47:11.102Z","comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_lillia19","da_nasus19","da_seraphine19_indie","da_kennen19","da_jax19","da_leona19","da_ksante19","da_vi19"]},
+      {"id":"TW2_472205886","place":4,"time":"2026-12-16T01:06:49.608Z","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_malzahar19","da_alune19","da_leona19","da_garen19","da_ahri19","da_ksante19","da_rell19","da_nidalee19","da_drmundo19","da_sona19"]}
     ]
   },
   {
     "patch": "19.2",
     "region": "TW",
-    "player": "桃子葛格#5793",
-    "url": "https://tactics.tools/player/tw/%E6%A1%83%E5%AD%90%E8%91%9B%E6%A0%BC/5793",
-    "source": "Tactics.tools",
+    "server": "TW2",
+    "player": "天晴Haruru#haru",
+    "url": "https://tactics.tools/player/tw/%E5%A4%A9%E6%99%B4Haruru/haru",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-1500e69e486a2897",
-        "place": 6,
-        "comp": "Locke · Aurora R&B Jazz",
-        "compId": "rb-jazz-mel-locke-duo",
-        "units": [
-          "Swain",
-          "Galio",
-          "Locke",
-          "Bard",
-          "Alistar",
-          "Pyke",
-          "Aurora",
-          "Mel",
-          "Graves"
-        ]
-      }
+      {"id":"TW2_472228099","time":"2026-12-16T03:08:59.709Z","place":1,"comp":"","units":["da_19_ahri","da_drmundo19","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_smeech19","da_yuumi19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":5,"comp":"Jinx · Shyvana","units":["da_annie19","da_aurora19","da_elise19","da_gwen19","da_jinx19","da_ksante19","da_missfortune19","da_shyvana19","da_tibbers19"]}
     ]
   },
   {
     "patch": "19.2",
-    "region": "VN",
-    "player": "FRB TDD111#0111",
-    "url": "https://tactics.tools/player/vn/FRB%20TDD111/0111",
-    "source": "Tactics.tools",
+    "region": "TW",
+    "server": "TW2",
+    "player": "姜承録#tsts",
+    "url": "https://tactics.tools/player/tw/%E5%A7%9C%E6%89%BF%E9%8C%B2/tsts",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-8161432c8d694d20",
-        "place": 2,
-        "comp": "Jinx · Mel Jazz",
-        "compId": "ionic-jazz",
-        "units": [
-          "Galio",
-          "Shyvana",
-          "Lucian",
-          "Jinx",
-          "Braum",
-          "Annie",
-          "Mel",
-          "Yuumi",
-          "Smeech"
-        ]
-      },
-      {
-        "id": "tt-26c8019aa9a8fd87",
-        "place": 2,
-        "comp": "Tristana · Hyperpop",
-        "units": [
-          "Ziggs",
-          "Kobuko",
-          "Tristana",
-          "Lulu",
-          "Seraphine",
-          "Swain",
-          "Garen",
-          "Teemo",
-          "Rell",
-          "Rakan"
-        ]
-      }
+      {"id":"TW2_472224145","time":"2026-12-16T02:59:41.735Z","place":2,"comp":"Kayle · Mel Jazz","units":["da_karthus19","da_kayle19","da_mel19","da_mordekaiser19","da_nidalee19","da_olaf19","da_viego19","da_yorick19","da_zeri19"]},
+      {"id":"TW2_472206865","time":"2026-12-16T01:52:11.741Z","place":3,"comp":"","units":["da_bard19","da_drmundo19","da_galio19","da_jax19","da_leona19","da_nunu19","da_smeech19","da_vi19","da_zeri19"]}
     ]
   },
   {
     "patch": "19.2",
-    "region": "VN",
-    "player": "Ri Le#2406",
-    "url": "https://tactics.tools/player/vn/Ri%20Le/2406",
-    "source": "Tactics.tools",
+    "region": "TW",
+    "server": "TW2",
+    "player": "小joe#104",
+    "url": "https://tactics.tools/player/tw/%E5%B0%8Fjoe/104",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-e3ed8608f1dab9c1",
-        "place": 1,
-        "comp": "Kayle · Mel Jazz",
-        "units": [
-          "Olaf",
-          "Swain",
-          "Galio",
-          "Kayle",
-          "Locke",
-          "Mel",
-          "Yorick",
-          "Rell",
-          "Rakan",
-          "Smeech"
-        ]
-      },
-      {
-        "id": "tt-5904f85237db5277",
-        "place": 4,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "compId": "academy-vayne-graves",
-        "units": [
-          "Olaf",
-          "Yorick",
-          "Vayne",
-          "Zac",
-          "Pyke",
-          "Twisted Fate",
-          "Graves",
-          "Taric",
-          "Gnar"
-        ]
-      },
-      {
-        "id": "tt-fef509ec59053895",
-        "place": 3,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "compId": "academy-vayne-graves",
-        "units": [
-          "Olaf",
-          "Taric",
-          "Vayne",
-          "Zac",
-          "Pyke",
-          "Yorick",
-          "Graves",
-          "Twisted Fate"
-        ]
-      }
+      {"id":"TW2_472228099","time":"2026-12-16T03:08:59.709Z","place":8,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_ekko19","da_garen19","da_gragas19","da_ksante19","da_leona19","da_yone19"]},
+      {"id":"TW2_472215027","time":"2026-12-16T02:02:35.333Z","place":2,"comp":"","units":["da_ashe19","da_garen19","da_graves19","da_rell19","da_syndra19","da_taliyah19","da_taric19","da_yuumi19","da_zac19","da_zeri19"]}
     ]
   },
   {
     "patch": "19.2",
-    "region": "VN",
-    "player": "FEEDLATAO#2508",
-    "url": "https://tactics.tools/player/vn/FEEDLATAO/2508",
-    "source": "Tactics.tools",
+    "region": "TW",
+    "server": "TW2",
+    "player": "小娜啊#tw2",
+    "url": "https://tactics.tools/player/tw/%E5%B0%8F%E5%A8%9C%E5%95%8A/tw2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-657b30453a6347e7",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển",
-        "compId": "classical-jhin",
-        "units": [
-          "Nasus",
-          "Galio",
-          "Thresh",
-          "K’Sante",
-          "Lucian",
-          "Vladimir",
-          "Jhin",
-          "Mel",
-          "Rakan",
-          "Nidalee"
-        ]
-      },
-      {
-        "id": "tt-8d24253be87bef6b",
-        "place": 1,
-        "comp": "Malzahar · Baron Nashor",
-        "units": [
-          "Elise",
-          "Malzahar",
-          "Shyvana",
-          "Nunu & Willump",
-          "Baron Nashor",
-          "Sona",
-          "Jinx",
-          "Rakan",
-          "Garen"
-        ]
-      },
-      {
-        "id": "tt-dfe24d5e220fb727",
-        "place": 6,
-        "comp": "Kayle · Mel Jazz",
-        "units": [
-          "Galio",
-          "Olaf",
-          "Bard",
-          "Kayle",
-          "Locke",
-          "Swain",
-          "Mel",
-          "Yorick",
-          "Twisted Fate"
-        ]
-      }
+      {"id":"TW2_472224145","time":"2026-12-16T02:59:41.735Z","place":3,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]},
+      {"id":"TW2_472210552","time":"2026-12-16T02:20:36.804Z","place":3,"comp":"Xayah · Cổ Phong","units":["da_alune19","da_drmundo19","da_janna19","da_ksante19","da_leesin19","da_leona19","da_missfortune19","da_wukong19","da_xayah19"]}
     ]
   },
   {
     "patch": "19.2",
-    "region": "VN",
-    "player": "na1kxhnahp#6677",
-    "url": "https://tactics.tools/player/vn/na1kxhnahp/6677",
-    "source": "Tactics.tools",
+    "region": "TW",
+    "server": "TW2",
+    "player": "小瘦司#19204",
+    "url": "https://tactics.tools/player/tw/%E5%B0%8F%E7%98%A6%E5%8F%B8/19204",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-51d9a349a58ebbeb",
-        "place": 8,
-        "comp": "Senna · Amumu True Damage",
-        "units": [
-          "Amumu",
-          "Qiyana",
-          "Senna",
-          "Ekko",
-          "Yasuo",
-          "Kennen",
-          "Kayn"
-        ]
-      },
-      {
-        "id": "tt-aad09e00bd558a4c",
-        "place": 1,
-        "comp": "Kayle · Mel Jazz",
-        "units": [
-          "Galio",
-          "Bard",
-          "Yorick",
-          "Kayle",
-          "Mel",
-          "Swain",
-          "Locke",
-          "Olaf",
-          "Smeech"
-        ]
-      }
+      {"id":"TW2_472224374","time":"2026-12-16T03:24:32.578Z","place":7,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_olaf19","da_samira19","da_swain19","da_vayne19"]},
+      {"id":"TW2_472227003","time":"2026-12-16T02:53:40.548Z","place":6,"comp":"","units":["da_bard19","da_drmundo19","da_galio19","da_jax19","da_kayle19","da_leona19","da_rakan19","da_zeri19"]}
     ]
   },
   {
     "patch": "19.2",
-    "region": "VN",
-    "player": "pna1#3101",
-    "url": "https://tactics.tools/player/vn/pna1/3101",
-    "source": "Tactics.tools",
+    "region": "TW",
+    "server": "TW2",
+    "player": "小青蛙與呱#tw2",
+    "url": "https://tactics.tools/player/tw/%E5%B0%8F%E9%9D%92%E8%9B%99%E8%88%87%E5%91%B1/tw2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "tt-dd89ecbb3aa7970f",
-        "place": 6,
-        "comp": "Kayle · Mel Jazz",
-        "units": [
-          "Olaf",
-          "Bard",
-          "Swain",
-          "Kayle",
-          "Galio",
-          "Mel",
-          "Yorick",
-          "Locke"
-        ]
-      },
-      {
-        "id": "tt-5e761b8e3d725af4",
-        "place": 2,
-        "comp": "",
-        "units": [
-          "Yasuo",
-          "Yasuo",
-          "Yasuo",
-          "Yasuo"
-        ]
-      }
+      {"id":"TW2_472227319","time":"2026-12-16T03:34:36.244Z","place":4,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]},
+      {"id":"TW2_472225130","time":"2026-12-16T03:05:08.241Z","place":8,"comp":"","units":["da_bard19","da_bard19","da_galio19","da_jax19","da_ksante19","da_mel19","da_swain19"]}
     ]
   },
   {
-    "patch": "Trước 19.2",
-    "region": "BR",
-    "player": "maggot#knot",
-    "url": "https://topmeta.gg/match-history/br/maggot-knot/",
-    "source": "TopMETA",
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "尼美的超巨大螢幕#222",
+    "url": "https://tactics.tools/player/tw/%E5%B0%BC%E7%BE%8E%E7%9A%84%E8%B6%85%E5%B7%A8%E5%A4%A7%E8%9E%A2%E5%B9%95/222",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
     "matches": [
-      {
-        "id": "BR1_3314443556",
-        "time": "2026-12-14T22:20:29.178Z",
-        "place": 4,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_pyke19",
-          "da_kayle19",
-          "da_mel19",
-          "da_locke19",
-          "da_yorick19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314427810",
-        "time": "2026-12-14T21:43:48.351Z",
-        "place": 1,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_mel19",
-          "da_locke19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314402469",
-        "time": "2026-12-14T20:20:27.867Z",
-        "place": 5,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_graves19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313987271",
-        "time": "2026-12-13T17:47:59.781Z",
-        "place": 2,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vladimir19",
-          "da_thresh19",
-          "da_mel19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_galio19",
-          "da_nasus19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "BR1_3313970209",
-        "time": "2026-12-13T17:03:00.283Z",
-        "place": 4,
-        "comp": "",
-        "units": [
-          "da_taliyah19",
-          "da_zac19",
-          "da_graves19",
-          "da_yuumi19",
-          "da_alune19",
-          "da_braum19",
-          "da_illaoi19",
-          "da_renekton19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313948520",
-        "time": "2026-12-13T16:14:22.258Z",
-        "place": 1,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_graves19",
-          "da_zac19",
-          "da_locke19",
-          "da_taric19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3313769073",
-        "time": "2026-12-13T00:59:56.873Z",
-        "place": 7,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_graves19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_gnar19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313747745",
-        "time": "2026-12-13T00:22:23.886Z",
-        "place": 3,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_twistedfate19",
-          "da_pyke19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_graves19",
-          "da_draven19",
-          "da_gnar19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313732890",
-        "time": "2026-12-12T23:53:07.796Z",
-        "place": 8,
-        "comp": "",
-        "units": [
-          "da_vladimir19",
-          "da_thresh19",
-          "da_jhin19",
-          "da_mel19",
-          "da_xayah19",
-          "da_ksante19",
-          "da_galio19",
-          "da_nasus19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "BR1_3313649404",
-        "time": "2026-12-12T20:21:41.659Z",
-        "place": 2,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313630423",
-        "time": "2026-12-12T19:37:52.176Z",
-        "place": 2,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_graves19",
-          "da_qiyana19",
-          "da_gnar19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313616620",
-        "time": "2026-12-12T19:02:14.586Z",
-        "place": 4,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_twistedfate19",
-          "da_pyke19",
-          "da_zac19",
-          "da_vayne19",
-          "da_graves19",
-          "da_yorick19",
-          "da_taric19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3313605031",
-        "time": "2026-12-12T18:26:04.036Z",
-        "place": 3,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_olaf19",
-          "da_taric19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3313589625",
-        "time": "2026-12-12T17:55:08.453Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vladimir19",
-          "da_thresh19",
-          "da_jhin19",
-          "da_mel19",
-          "da_galio19",
-          "da_ksante19",
-          "da_nasus19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "BR1_3313581135",
-        "time": "2026-12-12T17:20:52.671Z",
-        "place": 8,
-        "comp": "",
-        "units": [
-          "da_vladimir19",
-          "da_mel19",
-          "da_thresh19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_galio19",
-          "da_nasus19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "BR1_3313569264",
-        "time": "2026-12-12T16:42:55.485Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_vladimir19",
-          "da_thresh19",
-          "da_mel19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_galio19",
-          "da_nasus19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "BR1_3313555400",
-        "time": "2026-12-12T16:04:01.081Z",
-        "place": 3,
-        "comp": "",
-        "units": [
-          "da_vladimir19",
-          "da_thresh19",
-          "da_mel19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_galio19",
-          "da_lucian19",
-          "da_nasus19"
-        ]
-      },
-      {
-        "id": "BR1_3313545545",
-        "time": "2026-12-12T15:26:38.021Z",
-        "place": 1,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_gnar19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3313524774",
-        "time": "2026-12-12T14:18:05.511Z",
-        "place": 1,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_graves19",
-          "da_zac19",
-          "da_yorick19",
-          "da_kaisa19",
-          "da_gnar19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      }
-    ]
-  },
-  {
-    "patch": "Trước 19.2",
-    "region": "BR",
-    "player": "Strikes#br1",
-    "url": "https://topmeta.gg/match-history/br/Strikes-br1/",
-    "source": "TopMETA",
-    "matches": [
-      {
-        "id": "BR1_3314705561",
-        "time": "2026-12-15T18:30:59.642Z",
-        "place": 7,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_graves19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_taric19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3314700233",
-        "time": "2026-12-15T18:02:03.640Z",
-        "place": 8,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_graves19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_gnar19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3314685987",
-        "time": "2026-12-15T17:29:32.714Z",
-        "place": 4,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_yorick19",
-          "da_taric19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3314678690",
-        "time": "2026-12-15T16:51:44.027Z",
-        "place": 3,
-        "comp": "",
-        "units": [
-          "da_pyke19",
-          "da_kayle19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_locke19",
-          "da_swain19",
-          "da_olaf19",
-          "da_varus19"
-        ]
-      },
-      {
-        "id": "BR1_3314671613",
-        "time": "2026-12-15T16:11:54.820Z",
-        "place": 3,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_vayne19",
-          "da_graves19",
-          "da_yorick19",
-          "da_camille19",
-          "da_taric19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314662796",
-        "time": "2026-12-15T15:40:37.823Z",
-        "place": 8,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_graves19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3314659372",
-        "time": "2026-12-15T15:06:39.745Z",
-        "place": 5,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_graves19",
-          "da_zac19",
-          "da_vayne19",
-          "da_braum19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3314654157",
-        "time": "2026-12-15T14:30:25.145Z",
-        "place": 7,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3314642673",
-        "time": "2026-12-15T13:46:13.580Z",
-        "place": 1,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_yorick19",
-          "da_taric19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3314610477",
-        "time": "2026-12-15T05:36:18.401Z",
-        "place": 7,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_graves19",
-          "da_olaf19",
-          "da_gnar19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3314604810",
-        "time": "2026-12-15T05:03:40.969Z",
-        "place": 7,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_graves19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_taric19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3314604036",
-        "time": "2026-12-15T04:26:55.702Z",
-        "place": 6,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_graves19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_taric19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314576849",
-        "time": "2026-12-15T03:06:23.227Z",
-        "place": 1,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_graves19",
-          "da_olaf19",
-          "da_taric19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3314566279",
-        "time": "2026-12-15T02:28:23.440Z",
-        "place": 4,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_yorick19",
-          "da_zac19",
-          "da_vayne19",
-          "da_graves19",
-          "da_taric19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314549385",
-        "time": "2026-12-15T01:54:56.063Z",
-        "place": 3,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_graves19",
-          "da_gnar19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "BR1_3314529249",
-        "time": "2026-12-15T01:12:16.300Z",
-        "place": 5,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_missfortune19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_graves19",
-          "da_samira19",
-          "da_olaf19",
-          "da_taric19"
-        ]
-      }
-    ]
-  },
-  {
-    "patch": "Trước 19.2",
-    "region": "BR",
-    "player": "tibalandd#br1",
-    "url": "https://topmeta.gg/match-history/br/tibalandd-br1/",
-    "source": "TopMETA",
-    "matches": [
-      {
-        "id": "BR1_3314505697",
-        "time": "2026-12-15T00:33:04.701Z",
-        "place": 1,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_zeri19",
-          "da_yorick19",
-          "da_kayle19",
-          "da_locke19",
-          "da_mel19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19",
-          "da_jax19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314487277",
-        "time": "2026-12-14T23:52:04.880Z",
-        "place": 1,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_zeri19",
-          "da_yorick19",
-          "da_kayle19",
-          "da_mel19",
-          "da_locke19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314469170",
-        "time": "2026-12-14T23:16:08.799Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_yasuo19",
-          "da_yone19",
-          "da_viego19",
-          "da_amumu19",
-          "da_briar19",
-          "da_syndra19",
-          "da_camille19",
-          "da_kayn19"
-        ]
-      },
-      {
-        "id": "BR1_3314453083",
-        "time": "2026-12-14T22:39:25.591Z",
-        "place": 3,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_mel19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314433997",
-        "time": "2026-12-14T22:03:05.682Z",
-        "place": 6,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_yorick19",
-          "da_mel19",
-          "da_locke19",
-          "da_swain19",
-          "da_galio19",
-          "da_bard19",
-          "da_olaf19",
-          "da_yunara19"
-        ]
-      },
-      {
-        "id": "BR1_3314425323",
-        "time": "2026-12-14T21:27:10.267Z",
-        "place": 4,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_mel19",
-          "da_yorick19",
-          "da_locke19",
-          "da_galio19",
-          "da_bard19",
-          "da_swain19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314412326",
-        "time": "2026-12-14T20:52:20.917Z",
-        "place": 4,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_mel19",
-          "da_locke19",
-          "da_yorick19",
-          "da_galio19",
-          "da_bard19",
-          "da_swain19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314243022",
-        "time": "2026-12-14T02:36:21.602Z",
-        "place": 7,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_yorick19",
-          "da_kayle19",
-          "da_locke19",
-          "da_mel19",
-          "da_galio19",
-          "da_swain19",
-          "da_bard19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314217530",
-        "time": "2026-12-14T01:47:50.626Z",
-        "place": 2,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_zeri19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_mel19",
-          "da_galio19",
-          "da_swain19",
-          "da_bard19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314195962",
-        "time": "2026-12-14T01:10:04.234Z",
-        "place": 3,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_zeri19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_mel19",
-          "da_galio19",
-          "da_swain19",
-          "da_bard19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314184146",
-        "time": "2026-12-14T00:36:28.661Z",
-        "place": 4,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_mel19",
-          "da_bard19",
-          "da_swain19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314161412",
-        "time": "2026-12-13T23:56:46.339Z",
-        "place": 6,
-        "comp": "",
-        "units": [
-          "da_zeri19",
-          "da_leona19",
-          "da_locke19",
-          "da_ksante19",
-          "da_jax19",
-          "da_nasus19",
-          "da_kennen19",
-          "da_lillia19"
-        ]
-      },
-      {
-        "id": "BR1_3314141446",
-        "time": "2026-12-13T23:22:24.186Z",
-        "place": 5,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_mel19",
-          "da_locke19",
-          "da_yorick19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314129181",
-        "time": "2026-12-13T22:50:48.554Z",
-        "place": 6,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_mel19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_galio19",
-          "da_bard19",
-          "da_swain19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3314108781",
-        "time": "2026-12-13T22:22:32.689Z",
-        "place": 8,
-        "comp": "",
-        "units": [
-          "da_leona19",
-          "da_jax19",
-          "da_seraphine19_indie",
-          "da_nasus19",
-          "da_lillia19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "BR1_3314087981",
-        "time": "2026-12-13T21:39:31.652Z",
-        "place": 4,
-        "comp": "",
-        "units": [
-          "da_vi19",
-          "da_leona19",
-          "da_ksante19",
-          "da_nasus19",
-          "da_seraphine19_indie",
-          "da_jax19",
-          "da_lillia19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "BR1_3314075385",
-        "time": "2026-12-13T21:02:36.746Z",
-        "place": 2,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_zeri19",
-          "da_kayle19",
-          "da_locke19",
-          "da_mel19",
-          "da_yorick19",
-          "da_swain19",
-          "da_galio19",
-          "da_bard19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3313603860",
-        "time": "2026-12-12T18:35:23.572Z",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "da_vi19",
-          "da_zeri19",
-          "da_leona19",
-          "da_ksante19",
-          "da_jax19",
-          "da_nasus19",
-          "da_seraphine19_indie",
-          "da_kennen19",
-          "da_lillia19"
-        ]
-      },
-      {
-        "id": "BR1_3313592860",
-        "time": "2026-12-12T18:04:28.906Z",
-        "place": 7,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_kayle19",
-          "da_locke19",
-          "da_mel19",
-          "da_yorick19",
-          "da_bard19",
-          "da_swain19",
-          "da_galio19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3313284306",
-        "time": "2026-12-11T21:16:48.697Z",
-        "place": 4,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_mel19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_bard19",
-          "da_galio19",
-          "da_swain19",
-          "da_olaf19"
-        ]
-      }
-    ]
-  },
-  {
-    "patch": "Trước 19.2",
-    "region": "EUNE",
-    "player": "TheBeastKid#EUNE",
-    "url": "https://topmeta.gg/match-history/eune/TheBeastKid-EUNE/",
-    "source": "TopMETA",
-    "matches": [
-      {
-        "id": "EUN1_4040667355",
-        "time": "2026-12-15T16:05:08.944Z",
-        "place": 1,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_nunu19",
-          "da_vi19",
-          "da_akali_truedamage19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_bard19",
-          "da_galio19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040653165",
-        "time": "2026-12-15T15:17:47.568Z",
-        "place": 6,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_nunu19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_galio19",
-          "da_bard19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040631875",
-        "time": "2026-12-15T14:35:56.091Z",
-        "place": 5,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_nunu19",
-          "da_akali_truedamage19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_galio19",
-          "da_bard19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040620965",
-        "time": "2026-12-15T13:58:01.174Z",
-        "place": 1,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_rakan19",
-          "da_nunu19",
-          "da_vi19",
-          "da_akali_truedamage19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_bard19",
-          "da_galio19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040618425",
-        "time": "2026-12-15T13:26:29.972Z",
-        "place": 7,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_janna19",
-          "da_yasuo19",
-          "da_xayah19",
-          "da_wukong19",
-          "da_ekko19",
-          "da_senna19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040612120",
-        "time": "2026-12-15T12:51:02.250Z",
-        "place": 6,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_nunu19",
-          "da_yasuo19",
-          "da_bard19",
-          "da_galio19",
-          "da_ekko19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040598763",
-        "time": "2026-12-15T12:16:19.218Z",
-        "place": 4,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_nunu19",
-          "da_yasuo19",
-          "da_bard19",
-          "da_ekko19",
-          "da_galio19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040593463",
-        "time": "2026-12-15T11:38:14.715Z",
-        "place": 3,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_nunu19",
-          "da_jinx19",
-          "da_mel19",
-          "da_yuumi19",
-          "da_shyvana19",
-          "da_braum19",
-          "da_annie19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "EUN1_4040584688",
-        "time": "2026-12-15T10:59:14.416Z",
-        "place": 1,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_nunu19",
-          "da_akali_truedamage19",
-          "da_vi19",
-          "da_yasuo19",
-          "da_yone19",
-          "da_ekko19",
-          "da_galio19",
-          "da_bard19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040583112",
-        "time": "2026-12-15T10:24:35.311Z",
-        "place": 6,
-        "comp": "",
-        "units": [
-          "da_vi19",
-          "da_rell19",
-          "da_yasuo19",
-          "da_leona19",
-          "da_mel19",
-          "da_ksante19",
-          "da_ekko19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040569053",
-        "time": "2026-12-15T09:52:28.075Z",
-        "place": 7,
-        "comp": "",
-        "units": [
-          "da_yasuo19",
-          "da_ekko19",
-          "da_bard19",
-          "da_galio19",
-          "da_braum19",
-          "da_illaoi19",
-          "da_jax19",
-          "da_kennen19",
-          "da_kayn19"
-        ]
-      },
-      {
-        "id": "EUN1_4040564070",
-        "time": "2026-12-15T09:15:45.164Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_nunu19",
-          "da_vi19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_galio19",
-          "da_bard19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040561402",
-        "time": "2026-12-15T08:04:00.355Z",
-        "place": 1,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_sona19",
-          "da_vi19",
-          "da_nunu19",
-          "da_akali_truedamage19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_galio19",
-          "da_bard19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040555725",
-        "time": "2026-12-15T07:17:02.354Z",
-        "place": 6,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_nunu19",
-          "da_akali_truedamage19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_bard19",
-          "da_galio19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040559137",
-        "time": "2026-12-15T06:19:39.518Z",
-        "place": 7,
-        "comp": "",
-        "units": [
-          "da_jinx19",
-          "da_aurora19",
-          "da_shyvana19",
-          "da_graves19",
-          "da_tibbers19",
-          "da_annie19",
-          "da_yunara19",
-          "da_elise19",
-          "da_elise19"
-        ]
-      },
-      {
-        "id": "EUN1_4040551502",
-        "time": "2026-12-15T05:23:03.949Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_smeech19",
-          "da_vi19",
-          "da_nunu19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_bard19",
-          "da_galio19",
-          "da_jax19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "EUN1_4040548727",
-        "time": "2026-12-15T04:33:11.985Z",
-        "place": 4,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_nunu19",
-          "da_akali_truedamage19",
-          "da_vi19",
-          "da_yasuo19",
-          "da_bard19",
-          "da_galio19",
-          "da_ekko19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040543062",
-        "time": "2026-12-15T03:44:40.902Z",
-        "place": 3,
-        "comp": "",
-        "units": [
-          "da_yasuo19",
-          "da_alistar19",
-          "da_aurora19",
-          "da_yone19",
-          "da_graves19",
-          "da_yorick19",
-          "da_ekko19",
-          "da_qiyana19"
-        ]
-      },
-      {
-        "id": "EUN1_4040290416",
-        "time": "2026-12-14T16:23:07.317Z",
-        "place": 8,
-        "comp": "",
-        "units": [
-          "da_vi19",
-          "da_yasuo19",
-          "da_aurora19",
-          "da_locke19",
-          "da_graves19",
-          "da_evelynn19",
-          "da_qiyana19",
-          "da_jax19"
-        ]
-      },
-      {
-        "id": "EUN1_4040275107",
-        "time": "2026-12-14T15:33:29.068Z",
-        "place": 1,
-        "comp": "Akali · True Damage",
-        "units": [
-          "da_smeech19",
-          "da_rakan19",
-          "da_nunu19",
-          "da_vi19",
-          "da_akali_truedamage19",
-          "da_yasuo19",
-          "da_ekko19",
-          "da_galio19",
-          "da_bard19",
-          "da_jax19"
-        ]
-      }
-    ]
-  },
-  {
-    "patch": "Trước 19.2",
-    "region": "NA",
-    "player": "L9 Soles#6767",
-    "url": "https://topmeta.gg/match-history/na/L9%20Soles-6767/",
-    "source": "TopMETA",
-    "matches": [
-      {
-        "id": "NA1_5696348661",
-        "time": "2026-12-11T03:43:42.465Z",
-        "place": 5,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_aurora19",
-          "da_alistar19",
-          "da_mel19",
-          "da_locke19",
-          "da_galio19",
-          "da_bard19",
-          "da_swain19"
-        ]
-      },
-      {
-        "id": "NA1_5696321420",
-        "time": "2026-12-11T03:06:19.499Z",
-        "place": 4,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_alistar19",
-          "da_aurora19",
-          "da_locke19",
-          "da_aurora19",
-          "da_galio19",
-          "da_swain19",
-          "da_bard19"
-        ]
-      },
-      {
-        "id": "NA1_5696286425",
-        "time": "2026-12-11T02:25:46.925Z",
-        "place": 3,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_nunu19",
-          "da_alistar19",
-          "da_locke19",
-          "da_mel19",
-          "da_aurora19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19"
-        ]
-      },
-      {
-        "id": "NA1_5696267926",
-        "time": "2026-12-11T01:53:41.623Z",
-        "place": 5,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_alistar19",
-          "da_locke19",
-          "da_aurora19",
-          "da_aurora19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19"
-        ]
-      },
-      {
-        "id": "NA1_5696244919",
-        "time": "2026-12-11T01:18:11.618Z",
-        "place": 5,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_rakan19",
-          "da_pyke19",
-          "da_graves19",
-          "da_alistar19",
-          "da_locke19",
-          "da_aurora19",
-          "da_bard19",
-          "da_swain19",
-          "da_galio19"
-        ]
-      },
-      {
-        "id": "NA1_5696208304",
-        "time": "2026-12-11T00:35:31.188Z",
-        "place": 2,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_aurora19",
-          "da_graves19",
-          "da_alistar19",
-          "da_locke19",
-          "da_aurora19",
-          "da_galio19",
-          "da_swain19",
-          "da_bard19"
-        ]
-      },
-      {
-        "id": "NA1_5696179645",
-        "time": "2026-12-10T23:58:16.518Z",
-        "place": 4,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_nunu19",
-          "da_locke19",
-          "da_aurora19",
-          "da_alistar19",
-          "da_mel19",
-          "da_bard19",
-          "da_galio19",
-          "da_swain19"
-        ]
-      },
-      {
-        "id": "NA1_5696160508",
-        "time": "2026-12-10T23:25:34.406Z",
-        "place": 4,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_locke19",
-          "da_alistar19",
-          "da_locke19",
-          "da_aurora19",
-          "da_galio19",
-          "da_bard19",
-          "da_swain19"
-        ]
-      },
-      {
-        "id": "NA1_5695984698",
-        "time": "2026-12-10T15:53:05.835Z",
-        "place": 2,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_alistar19",
-          "da_locke19",
-          "da_aurora19",
-          "da_bard19",
-          "da_swain19",
-          "da_galio19"
-        ]
-      },
-      {
-        "id": "NA1_5695984981",
-        "time": "2026-12-10T15:09:19.531Z",
-        "place": 5,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_pyke19",
-          "da_vi19",
-          "da_vayne19",
-          "da_zac19",
-          "da_graves19",
-          "da_yorick19",
-          "da_olaf19",
-          "da_gnar19",
-          "da_taric19"
-        ]
-      },
-      {
-        "id": "NA1_5695979886",
-        "time": "2026-12-10T14:38:08.418Z",
-        "place": 7,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_alistar19",
-          "da_mel19",
-          "da_locke19",
-          "da_aurora19",
-          "da_galio19",
-          "da_swain19",
-          "da_bard19"
-        ]
-      },
-      {
-        "id": "NA1_5695966390",
-        "time": "2026-12-10T14:03:21.971Z",
-        "place": 6,
-        "comp": "Locke · Aurora Jazz R&B",
-        "units": [
-          "da_pyke19",
-          "da_alistar19",
-          "da_mel19",
-          "da_locke19",
-          "da_alistar19",
-          "da_aurora19",
-          "da_bard19",
-          "da_galio19",
-          "da_swain19"
-        ]
-      }
-    ]
-  },
-  {
-    "patch": "Trước 19.2",
-    "region": "BR",
-    "player": "nojiris#BR1",
-    "url": "https://topmeta.gg/match-history/br/nojiris-BR1/",
-    "source": "TopMETA",
-    "matches": [
-      {
-        "id": "BR1_3312467307",
-        "time": "2026-12-09T09:38:30.744Z",
-        "place": 1,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_jax19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3312296635",
-        "time": "2026-12-08T22:33:13.062Z",
-        "place": 2,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_vladimir19",
-          "da_zeri19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_viego19",
-          "da_karthus19",
-          "da_annie19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3312284738",
-        "time": "2026-12-08T22:02:01.619Z",
-        "place": 7,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_yorick19",
-          "da_kayle19",
-          "da_locke19",
-          "da_viego19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3312276368",
-        "time": "2026-12-08T21:32:06.354Z",
-        "place": 7,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_locke19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3312208756",
-        "time": "2026-12-08T18:15:39.155Z",
-        "place": 1,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3312135161",
-        "time": "2026-12-08T11:55:39.207Z",
-        "place": 5,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3312127844",
-        "time": "2026-12-08T11:21:47.160Z",
-        "place": 4,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3312058310",
-        "time": "2026-12-08T02:12:50.028Z",
-        "place": 5,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3312034943",
-        "time": "2026-12-08T01:34:55.951Z",
-        "place": 3,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_zeri19",
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3311612786",
-        "time": "2026-12-06T22:27:47.281Z",
-        "place": 1,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3311388563",
-        "time": "2026-12-06T10:47:15.376Z",
-        "place": 2,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_zeri19",
-          "da_yorick19",
-          "da_kayle19",
-          "da_locke19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3311186761",
-        "time": "2026-12-05T22:00:02.890Z",
-        "place": 3,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_zeri19",
-          "da_yorick19",
-          "da_kayle19",
-          "da_locke19",
-          "da_swain19",
-          "da_viego19",
-          "da_karthus19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3310816978",
-        "time": "2026-12-04T22:42:08.499Z",
-        "place": 2,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_jax19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3310667406",
-        "time": "2026-12-04T10:08:53.178Z",
-        "place": 4,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_viego19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3310666354",
-        "time": "2026-12-04T09:23:10.104Z",
-        "place": 3,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_zeri19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "BR1_3310345843",
-        "time": "2026-12-03T12:12:22.838Z",
-        "place": 1,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_zeri19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3310348103",
-        "time": "2026-12-03T11:30:39.393Z",
-        "place": 2,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_zeri19",
-          "da_kayle19",
-          "da_locke19",
-          "da_yorick19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "BR1_3310284379",
-        "time": "2026-12-03T02:35:11.019Z",
-        "place": 1,
-        "comp": "Mordekaiser · Kayle Pentakill",
-        "compId": "pentakill",
-        "units": [
-          "da_mordekaiser19",
-          "da_zeri19",
-          "da_kayle19",
-          "da_yorick19",
-          "da_locke19",
-          "da_viego19",
-          "da_swain19",
-          "da_karthus19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      }
-    ]
-  },
-  {
-    "patch": "Trước 19.2",
-    "region": "TR",
-    "player": "DenZ#ggwp",
-    "url": "https://topmeta.gg/match-history/tr/DenZ-ggwp/",
-    "source": "TopMETA",
-    "matches": [
-      {
-        "id": "TR1_1766167473",
-        "time": "2026-12-14T23:03:45.911Z",
-        "place": 4,
-        "comp": "",
-        "units": [
-          "da_alune19",
-          "da_19_ahri",
-          "da_garen19",
-          "da_yone19",
-          "da_leona19",
-          "da_ksante19",
-          "da_malzahar19",
-          "da_viego19"
-        ]
-      },
-      {
-        "id": "TR1_1765978035",
-        "time": "2026-12-14T03:41:16.698Z",
-        "place": 1,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_yorick19",
-          "da_braum19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1765971282",
-        "time": "2026-12-14T01:35:30.750Z",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "da_vi19",
-          "da_drmundo19",
-          "da_leona19",
-          "da_ksante19",
-          "da_nasus19",
-          "da_jax19",
-          "da_seraphine19_indie",
-          "da_kennen19",
-          "da_lillia19"
-        ]
-      },
-      {
-        "id": "TR1_1765948880",
-        "time": "2026-12-13T22:53:18.470Z",
-        "place": 3,
-        "comp": "",
-        "units": [
-          "da_rakan19",
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_braum19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "TR1_1765770534",
-        "time": "2026-12-13T13:09:42.376Z",
-        "place": 6,
-        "comp": "",
-        "units": [
-          "da_leona19",
-          "da_19_ahri",
-          "da_garen19",
-          "da_yone19",
-          "da_alune19",
-          "da_malzahar19",
-          "da_viego19",
-          "da_ksante19"
-        ]
-      },
-      {
-        "id": "TR1_1765705992",
-        "time": "2026-12-13T07:28:52.413Z",
-        "place": 2,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_draven19",
-          "da_braum19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "TR1_1765694056",
-        "time": "2026-12-13T01:49:17.903Z",
-        "place": 3,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_zac19",
-          "da_braum19",
-          "da_draven19",
-          "da_gnar19",
-          "da_olaf19"
-        ]
-      },
-      {
-        "id": "TR1_1765665008",
-        "time": "2026-12-12T23:13:42.542Z",
-        "place": 3,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_rakan19",
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_zac19",
-          "da_braum19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1765632551",
-        "time": "2026-12-12T21:45:04.749Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_pyke19",
-          "da_yorick19",
-          "da_zac19",
-          "da_vayne19",
-          "da_braum19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1765613871",
-        "time": "2026-12-12T21:01:02.588Z",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "da_vi19",
-          "da_leona19",
-          "da_ksante19",
-          "da_bard19",
-          "da_jax19",
-          "da_seraphine19_indie",
-          "da_nasus19",
-          "da_lillia19",
-          "da_kennen19"
-        ]
-      },
-      {
-        "id": "TR1_1765406640",
-        "time": "2026-12-12T02:49:38.544Z",
-        "place": 3,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_yorick19",
-          "da_zac19",
-          "da_vayne19",
-          "da_braum19",
-          "da_kaisa19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1765398867",
-        "time": "2026-12-12T01:07:14.568Z",
-        "place": 6,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_zac19",
-          "da_yorick19",
-          "da_vayne19",
-          "da_yuumi19",
-          "da_braum19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1765394820",
-        "time": "2026-12-12T00:33:19.421Z",
-        "place": 6,
-        "comp": "",
-        "units": [
-          "da_pyke19",
-          "da_alistar19",
-          "da_aurora19",
-          "da_locke19",
-          "da_mel19",
-          "da_swain19",
-          "da_bard19",
-          "da_galio19"
-        ]
-      },
-      {
-        "id": "TR1_1765339485",
-        "time": "2026-12-11T21:05:26.734Z",
-        "place": 1,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_zac19",
-          "da_yuumi19",
-          "da_braum19",
-          "da_draven19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1765157117",
-        "time": "2026-12-11T04:43:41.204Z",
-        "place": 3,
-        "comp": "",
-        "units": [
-          "da_drmundo19",
-          "da_19_ahri",
-          "da_alune19",
-          "da_yone19",
-          "da_leona19",
-          "da_garen19",
-          "da_malzahar19",
-          "da_viego19",
-          "da_ksante19"
-        ]
-      },
-      {
-        "id": "TR1_1765147877",
-        "time": "2026-12-11T02:03:02.483Z",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "da_drmundo19",
-          "da_alune19",
-          "da_19_ahri",
-          "da_leona19",
-          "da_garen19",
-          "da_yone19",
-          "da_malzahar19",
-          "da_ksante19",
-          "da_viego19",
-          "da_bard19"
-        ]
-      },
-      {
-        "id": "TR1_1765114689",
-        "time": "2026-12-10T22:09:44.759Z",
-        "place": 1,
-        "comp": "Vayne · 4 Xạ Thuật Sư Dũng Sĩ",
-        "compId": "academy-vayne-juggernauts",
-        "units": [
-          "da_pyke19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_zac19",
-          "da_yorick19",
-          "da_yuumi19",
-          "da_draven19",
-          "da_braum19",
-          "da_olaf19",
-          "da_gnar19"
-        ]
-      },
-      {
-        "id": "TR1_1764683411",
-        "time": "2026-12-09T00:04:45.865Z",
-        "place": 5,
-        "comp": "",
-        "units": [
-          "da_pyke19",
-          "da_akali_truedamage19",
-          "da_aphelios19",
-          "da_yasuo19",
-          "da_yorick19",
-          "da_yone19",
-          "da_alune19",
-          "da_ekko19",
-          "da_qiyana19"
-        ]
-      }
+      {"id":"TW2_472227319","time":"2026-12-16T03:34:36.244Z","place":3,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_mel19","da_nasus19","da_seraphine19_indie"]},
+      {"id":"TW2_472227003","time":"2026-12-16T02:53:40.548Z","place":2,"comp":"Qiyana · Evelynn","units":["da_ekko19","da_evelynn19","da_gragas19","da_kennen19","da_leona19","da_lux19","da_qiyana19","da_rell19","da_samira19"]}
     ]
   },
   {
@@ -2797,576 +1779,441 @@ const patchMatchHistories = [
     "evidence": "https://api-hc.metatft.com/tft-explorer-api/recent_matches?formatnoarray=true&compact=true&queue=1100&patch=19.2&days=1&permit_filter_adjustment=false&server=TW2&rank=GRANDMASTER",
     "consecutive": false,
     "matches": [
-      {
-        "id": "TW2_472225256",
-        "time": "2026-12-16T03:15:52.181Z",
-        "place": 4,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_gnar19",
-          "da_graves19",
-          "da_olaf19",
-          "da_pyke19",
-          "da_rakan19",
-          "da_taric19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_zac19"
-        ]
-      },
-      {
-        "id": "TW2_472212036",
-        "time": "2026-12-16T01:57:15.507Z",
-        "place": 4,
-        "comp": "Draven · Kai’Sa Illbeats",
-        "units": [
-          "da_braum19",
-          "da_draven19",
-          "da_illaoi19",
-          "da_kaisa19",
-          "da_olaf19",
-          "da_swain19",
-          "da_twistedfate19",
-          "da_vayne19"
-        ]
-      },
-      {
-        "id": "TW2_472209357",
-        "time": "2026-12-16T01:16:30.217Z",
-        "place": 2,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_gnar19",
-          "da_graves19",
-          "da_olaf19",
-          "da_pyke19",
-          "da_taric19",
-          "da_twistedfate19",
-          "da_vayne19",
-          "da_yorick19",
-          "da_zac19"
-        ]
-      }
+      {"id":"TW2_472225256","time":"2026-12-16T03:15:52.181Z","place":4,"comp":"Vayne · Graves Dũng Sĩ","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_rakan19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":4,"comp":"Draven · Kai’Sa Illbeats","units":["da_braum19","da_draven19","da_illaoi19","da_kaisa19","da_olaf19","da_swain19","da_twistedfate19","da_vayne19"]},
+      {"id":"TW2_472209357","time":"2026-12-16T01:16:30.217Z","place":2,"comp":"Vayne · Graves Dũng Sĩ","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
     ]
   },
   {
-    "patch": "Trước 19.2",
-    "verifiedPatch": "19.1c",
-    "region": "LAS",
-    "player": "JustLuckyy#LUSHO",
-    "source": "OP.GG",
-    "url": "https://op.gg/tft/summoners/las/JustLuckyy-LUSHO",
+    "patch": "19.2",
+    "region": "TW",
+    "player": "桃子葛格#5793",
+    "url": "https://tactics.tools/player/tw/%E6%A1%83%E5%AD%90%E8%91%9B%E6%A0%BC/5793",
+    "source": "Tactics.tools",
     "matches": [
-      {
-        "id": "LA2_1644101368",
-        "time": "2026-12-13T12:39:42.920Z",
-        "place": 2,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_galio19",
-          "da_thresh19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_mel19",
-          "da_smeech19"
-        ]
-      },
-      {
-        "id": "LA2_1644098817",
-        "time": "2026-12-13T11:40:05.766Z",
-        "place": 5,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_thresh19",
-          "da_galio19",
-          "da_mel19",
-          "da_vladimir19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_lucian19"
-        ]
-      },
-      {
-        "id": "LA2_1644098530",
-        "time": "2026-12-13T10:43:14.948Z",
-        "place": 3,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_ksante19",
-          "da_thresh19",
-          "da_galio19",
-          "da_lucian19",
-          "da_missfortune19",
-          "da_jhin19",
-          "da_vladimir19",
-          "da_mel19"
-        ]
-      },
-      {
-        "id": "LA2_1644096029",
-        "time": "2026-12-13T08:47:40.571Z",
-        "place": 1,
-        "comp": "",
-        "units": [
-          "da_lillia19",
-          "da_seraphine19_indie",
-          "da_jax19",
-          "da_ksante19",
-          "da_nasus19",
-          "da_leona19",
-          "da_mel19",
-          "da_leona19",
-          "da_vi19",
-          "da_zeri19"
-        ]
-      },
-      {
-        "id": "LA2_1644091446",
-        "time": "2026-12-13T07:52:40.186Z",
-        "place": 2,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_lucian19",
-          "da_ksante19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_galio19",
-          "da_jhin19",
-          "da_nasus19",
-          "da_mel19",
-          "da_smeech19"
-        ]
-      },
-      {
-        "id": "LA2_1644083060",
-        "time": "2026-12-13T06:36:02.093Z",
-        "place": 4,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_galio19",
-          "da_nasus19",
-          "da_lucian19",
-          "da_ksante19",
-          "da_thresh19",
-          "da_jhin19",
-          "da_mel19",
-          "da_vladimir19"
-        ]
-      },
-      {
-        "id": "LA2_1644035362",
-        "time": "2026-12-13T03:43:47.754Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_ksante19",
-          "da_jhin19",
-          "da_galio19",
-          "da_vladimir19",
-          "da_thresh19",
-          "da_lucian19",
-          "da_mel19",
-          "da_smeech19"
-        ]
-      },
-      {
-        "id": "LA2_1644003860",
-        "time": "2026-12-13T02:18:03.042Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_ksante19",
-          "da_galio19",
-          "da_jhin19",
-          "da_lucian19",
-          "da_smeech19",
-          "da_mel19"
-        ]
-      },
-      {
-        "id": "LA2_1643986019",
-        "time": "2026-12-13T01:19:28.787Z",
-        "place": 8,
-        "comp": "",
-        "units": [
-          "da_sett19",
-          "da_galio19",
-          "da_rell19",
-          "da_bard19",
-          "da_leona19",
-          "da_gragas19",
-          "da_mel19",
-          "da_drmundo19",
-          "da_vladimir19"
-        ]
-      },
-      {
-        "id": "LA2_1643975196",
-        "time": "2026-12-13T00:43:19.839Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_mel19",
-          "da_thresh19",
-          "da_lucian19",
-          "da_galio19",
-          "da_vladimir19",
-          "da_jhin19",
-          "da_ksante19"
-        ]
-      },
-      {
-        "id": "LA2_1643953070",
-        "time": "2026-12-12T23:06:24.522Z",
-        "place": 4,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_galio19",
-          "da_thresh19",
-          "da_ksante19",
-          "da_lucian19",
-          "da_vladimir19",
-          "da_jhin19",
-          "da_mel19",
-          "da_yone19"
-        ]
-      },
-      {
-        "id": "LA2_1643937659",
-        "time": "2026-12-12T22:12:20.586Z",
-        "place": 2,
-        "comp": "Kayle · Yorick Jazz",
-        "units": [
-          "da_olaf19",
-          "da_bard19",
-          "da_locke19",
-          "da_yorick19",
-          "da_kayle19",
-          "da_swain19",
-          "da_galio19",
-          "da_mel19"
-        ]
-      },
-      {
-        "id": "LA2_1643924841",
-        "time": "2026-12-12T21:26:42.906Z",
-        "place": 2,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_thresh19",
-          "da_nasus19",
-          "da_galio19",
-          "da_ksante19",
-          "da_vladimir19",
-          "da_jhin19",
-          "da_lucian19",
-          "da_mel19",
-          "da_smeech19",
-          "da_thresh19"
-        ]
-      },
-      {
-        "id": "LA2_1643915128",
-        "time": "2026-12-12T20:43:33.749Z",
-        "place": 7,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_ksante19",
-          "da_lucian19",
-          "da_jhin19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_nasus19",
-          "da_mel19",
-          "da_galio19"
-        ]
-      },
-      {
-        "id": "LA2_1643901854",
-        "time": "2026-12-12T19:55:09.991Z",
-        "place": 5,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_olaf19",
-          "da_graves19",
-          "da_vayne19",
-          "da_zac19",
-          "da_pyke19",
-          "da_taric19",
-          "da_yorick19",
-          "da_twistedfate19"
-        ]
-      },
-      {
-        "id": "LA2_1643821650",
-        "time": "2026-12-12T07:04:19.469Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_ksante19",
-          "da_galio19",
-          "da_jhin19",
-          "da_vladimir19",
-          "da_thresh19",
-          "da_lucian19",
-          "da_smeech19",
-          "da_sona19",
-          "da_rell19"
-        ]
-      },
-      {
-        "id": "LA2_1643817428",
-        "time": "2026-12-12T06:17:26.111Z",
-        "place": 2,
-        "comp": "Vayne · Graves Dũng Sĩ",
-        "units": [
-          "da_taric19",
-          "da_gnar19",
-          "da_graves19",
-          "da_zac19",
-          "da_olaf19",
-          "da_vayne19",
-          "da_pyke19",
-          "da_yorick19",
-          "da_twistedfate19"
-        ]
-      },
-      {
-        "id": "LA2_1643811250",
-        "time": "2026-12-12T05:40:12.348Z",
-        "place": 2,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_ksante19",
-          "da_thresh19",
-          "da_lucian19",
-          "da_galio19",
-          "da_jhin19",
-          "da_vladimir19",
-          "da_mel19",
-          "da_smeech19"
-        ]
-      },
-      {
-        "id": "LA2_1643777885",
-        "time": "2026-12-12T04:00:09.675Z",
-        "place": 2,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_thresh19",
-          "da_galio19",
-          "da_vladimir19",
-          "da_jhin19",
-          "da_lucian19",
-          "da_ksante19",
-          "da_mel19",
-          "da_smeech19"
-        ]
-      },
-      {
-        "id": "LA2_1643765536",
-        "time": "2026-12-12T03:21:57.122Z",
-        "place": 5,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_ksante19",
-          "da_nasus19",
-          "da_thresh19",
-          "da_galio19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_jhin19",
-          "da_mel19",
-          "da_xayah19"
-        ]
-      },
-      {
-        "id": "LA2_1643752436",
-        "time": "2026-12-12T02:46:08.407Z",
-        "place": 7,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_galio19",
-          "da_nasus19",
-          "da_thresh19",
-          "da_lucian19",
-          "da_vladimir19",
-          "da_mel19",
-          "da_jhin19",
-          "da_rell19"
-        ]
-      },
-      {
-        "id": "LA2_1643733486",
-        "time": "2026-12-12T01:55:28.508Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_ksante19",
-          "da_lucian19",
-          "da_thresh19",
-          "da_nasus19",
-          "da_vladimir19",
-          "da_mel19",
-          "da_jhin19",
-          "da_galio19",
-          "da_smeech19",
-          "da_rell19"
-        ]
-      },
-      {
-        "id": "LA2_1643717723",
-        "time": "2026-12-12T01:10:46.597Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_ksante19",
-          "da_thresh19",
-          "da_mel19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_galio19",
-          "da_jhin19",
-          "da_smeech19",
-          "da_renataglasc19"
-        ]
-      },
-      {
-        "id": "LA2_1643709485",
-        "time": "2026-12-12T00:37:09.515Z",
-        "place": 5,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_jhin19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_mel19",
-          "da_ksante19",
-          "da_galio19",
-          "da_missfortune19"
-        ]
-      },
-      {
-        "id": "LA2_1643696593",
-        "time": "2026-12-11T23:41:04.517Z",
-        "place": 5,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_galio19",
-          "da_ksante19",
-          "da_jhin19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_mel19",
-          "da_bard19"
-        ]
-      },
-      {
-        "id": "LA2_1643595036",
-        "time": "2026-12-11T13:17:38.376Z",
-        "place": 1,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_ksante19",
-          "da_nasus19",
-          "da_thresh19",
-          "da_lucian19",
-          "da_vladimir19",
-          "da_jhin19",
-          "da_galio19",
-          "da_mel19",
-          "da_renataglasc19",
-          "da_garen19"
-        ]
-      },
-      {
-        "id": "LA2_1643590166",
-        "time": "2026-12-11T12:29:02.007Z",
-        "place": 5,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_galio19",
-          "da_thresh19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_smeech19",
-          "da_mel19"
-        ]
-      },
-      {
-        "id": "LA2_1643589298",
-        "time": "2026-12-11T11:34:57.461Z",
-        "place": 3,
-        "comp": "Qiyana · Evelynn Ngoại Đạo",
-        "units": [
-          "da_qiyana19",
-          "da_evelynn19",
-          "da_ekko19",
-          "da_gragas19",
-          "da_graves19",
-          "da_aurora19",
-          "da_ksante19",
-          "da_akali_truedamage19"
-        ]
-      },
-      {
-        "id": "LA2_1643588324",
-        "time": "2026-12-11T10:59:02.532Z",
-        "place": 2,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_nasus19",
-          "da_jhin19",
-          "da_ksante19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_lucian19",
-          "da_galio19",
-          "da_mel19",
-          "da_smeech19",
-          "da_sona19"
-        ]
-      },
-      {
-        "id": "LA2_1643584398",
-        "time": "2026-12-11T10:04:12.703Z",
-        "place": 3,
-        "comp": "Jhin · Cổ Điển Jazz",
-        "units": [
-          "da_ksante19",
-          "da_galio19",
-          "da_nasus19",
-          "da_lucian19",
-          "da_thresh19",
-          "da_vladimir19",
-          "da_mel19",
-          "da_jhin19",
-          "da_smeech19"
-        ]
-      }
+      {"id":"tt-1500e69e486a2897","place":6,"comp":"Locke · Aurora R&B Jazz","compId":"rb-jazz-mel-locke-duo","units":["Swain","Galio","Locke","Bard","Alistar","Pyke","Aurora","Mel","Graves"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "維尼寶寶#1014",
+    "url": "https://tactics.tools/player/tw/%E7%B6%AD%E5%B0%BC%E5%AF%B6%E5%AF%B6/1014",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225256","time":"2026-12-16T03:15:52.181Z","place":5,"comp":"Jinx · Shyvana","units":["da_annie19","da_gwen19","da_jax19","da_jinx19","da_mel19","da_missfortune19","da_shyvana19","da_tibbers19","da_vi19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":1,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_seraphine19_indie","da_vladimir19","da_ziggs19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "肥寶九五血量換夢想要拚#123",
+    "url": "https://tactics.tools/player/tw/%E8%82%A5%E5%AF%B6%E4%B9%9D%E4%BA%94%E8%A1%80%E9%87%8F%E6%8F%9B%E5%A4%A2%E6%83%B3%E8%A6%81%E6%8B%9A/123",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472227319","time":"2026-12-16T03:34:36.244Z","place":7,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_garen19","da_ksante19","da_leona19","da_malzahar19","da_viego19","da_yone19"]},
+      {"id":"TW2_472220231","time":"2026-12-16T02:52:01.789Z","place":3,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_nidalee19","da_rakan19","da_yuumi19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":2,"comp":"Xayah · Cổ Phong","units":["da_alune19","da_drmundo19","da_janna19","da_ksante19","da_leesin19","da_leona19","da_missfortune19","da_wukong19","da_xayah19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "葛葛葛葛#8352",
+    "url": "https://tactics.tools/player/tw/%E8%91%9B%E8%91%9B%E8%91%9B%E8%91%9B/8352",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472228099","time":"2026-12-16T03:08:59.709Z","place":4,"comp":"Jinx · Shyvana","units":["da_annie19","da_aurora19","da_elise19","da_gwen19","da_jinx19","da_missfortune19","da_shyvana19","da_vi19","da_wukong19","da_xayah19"]},
+      {"id":"TW2_472210552","time":"2026-12-16T02:20:36.804Z","place":6,"comp":"Qiyana · Evelynn","units":["da_akali_truedamage19","da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_graves19","da_qiyana19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "TW",
+    "server": "TW2",
+    "player": "邊渡友次子#0303",
+    "url": "https://tactics.tools/player/tw/%E9%82%8A%E6%B8%A1%E5%8F%8B%E6%AC%A1%E5%AD%90/0303",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"TW2_472225130","time":"2026-12-16T03:05:08.241Z","place":3,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_graves19","da_olaf19","da_pyke19","da_rell19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]},
+      {"id":"TW2_472212036","time":"2026-12-16T01:57:15.507Z","place":6,"comp":"","units":["da_19_ahri","da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_nasus19","da_renataglasc19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "ATIRASHA#2006",
+    "url": "https://tactics.tools/player/vn/ATIRASHA/2006",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674025801","time":"2026-12-16T02:53:25.559Z","place":8,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_kennen19","da_qiyana19"]},
+      {"id":"VN2_1674006764","time":"2026-12-16T02:19:47.630Z","place":5,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "c2w#cktg",
+    "url": "https://tactics.tools/player/vn/c2w/cktg",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674063039","time":"2026-12-16T03:34:31.302Z","place":3,"comp":"Jinx · Shyvana","units":["da_aurora19","da_gwen19","da_jinx19","da_leona19","da_missfortune19","da_nunu19","da_rell19","da_shyvana19","da_tibbers19","da_vi19"]},
+      {"id":"VN2_1674036130","time":"2026-12-16T02:48:28.514Z","place":3,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_leona19","da_lillia19","da_mel19","da_nasus19","da_seraphine19_indie","da_vi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "chikimi#bilii",
+    "url": "https://tactics.tools/player/vn/chikimi/bilii",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674068348","time":"2026-12-16T03:42:54.829Z","place":8,"comp":"","units":["da_19_ahri","da_garen19","da_ksante19","da_leona19","da_mel19","da_renataglasc19","da_viego19","da_vladimir19"]},
+      {"id":"VN2_1674025801","time":"2026-12-16T02:53:25.559Z","place":1,"comp":"","units":["da_drmundo19","da_garen19","da_ksante19","da_leona19","da_nidalee19","da_viego19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "crocodile tears#ppy",
+    "url": "https://tactics.tools/player/vn/crocodile%20tears/ppy",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-f72bb8edebb29cc9","place":3,"comp":"Ashe · Lulu Tốc Kích","compId":"academy-ashe-lulu","units":["Ziggs","Taric","Annie","Ashe","Lulu","Syndra","Vi","Zac","Zac"]},
+      {"id":"tt-01da32dfd24b5201","place":8,"comp":"","units":["Nasus","Draven","Samira","Galio","Jax","Illaoi","Bard"]},
+      {"id":"tt-c61b4095759b31dd","place":1,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["Garen","Nidalee","K’Sante","Ahri","Malzahar","Alune","Leona","Yone","Viego"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "D V H#2001",
+    "url": "https://tactics.tools/player/vn/D%20V%20H/2001",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674045021","time":"2026-12-16T03:00:52.202Z","place":5,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]},
+      {"id":"VN2_1673995558","time":"2026-12-16T01:46:45.691Z","place":2,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_draven19","da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_twistedfate19","da_vayne19","da_yorick19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "dhm#113",
+    "url": "https://tactics.tools/player/vn/dhm/113",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674068348","time":"2026-12-16T03:42:54.829Z","place":6,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]},
+      {"id":"VN2_1674045021","time":"2026-12-16T03:00:52.202Z","place":3,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_braum19","da_ekko19","da_evelynn19","da_gragas19","da_qiyana19","da_senna19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "EA7 apuX#choke",
+    "url": "https://tactics.tools/player/vn/EA7%20apuX/choke",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674063039","time":"2026-12-16T03:34:31.302Z","place":8,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_ekko19","da_gragas19","da_kaisa19","da_olaf19","da_vayne19"]},
+      {"id":"VN2_1674025801","time":"2026-12-16T02:53:25.559Z","place":5,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "FEEDLATAO#2508",
+    "url": "https://tactics.tools/player/vn/FEEDLATAO/2508",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-657b30453a6347e7","place":1,"comp":"Jhin · Cổ Điển","compId":"classical-jhin","units":["Nasus","Galio","Thresh","K’Sante","Lucian","Vladimir","Jhin","Mel","Rakan","Nidalee"]},
+      {"id":"tt-8d24253be87bef6b","place":1,"comp":"Malzahar · Baron Nashor","units":["Elise","Malzahar","Shyvana","Nunu & Willump","Baron Nashor","Sona","Jinx","Rakan","Garen"]},
+      {"id":"tt-dfe24d5e220fb727","place":6,"comp":"Kayle · Mel Jazz","units":["Galio","Olaf","Bard","Kayle","Locke","Swain","Mel","Yorick","Twisted Fate"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "FRB TDD111#0111",
+    "url": "https://tactics.tools/player/vn/FRB%20TDD111/0111",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-8161432c8d694d20","place":2,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["Galio","Shyvana","Lucian","Jinx","Braum","Annie","Mel","Yuumi","Smeech"]},
+      {"id":"tt-26c8019aa9a8fd87","place":2,"comp":"Tristana · Hyperpop","units":["Ziggs","Kobuko","Tristana","Lulu","Seraphine","Swain","Garen","Teemo","Rell","Rakan"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "GAM Con#htt",
+    "url": "https://tactics.tools/player/vn/GAM%20Con/htt",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674049285","time":"2026-12-16T03:16:11.484Z","place":4,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]},
+      {"id":"VN2_1674036130","time":"2026-12-16T02:48:28.514Z","place":7,"comp":"","units":["da_galio19","da_janna19","da_ksante19","da_kennen19","da_lucian19","da_missfortune19","da_nidalee19","da_nunu19","da_wukong19","da_xayah19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "Gián Chết Trôi#172",
+    "url": "https://tactics.tools/player/vn/Gi%C3%A1n%20Ch%E1%BA%BFt%20Tr%C3%B4i/172",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674036130","time":"2026-12-16T02:48:28.514Z","place":5,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_ezreal19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_swain19","da_yorick19"]},
+      {"id":"VN2_1674006764","time":"2026-12-16T02:19:47.630Z","place":7,"comp":"Graves · Zac","units":["da_aurora19","da_graves19","da_pyke19","da_renekton19","da_syndra19","da_taliyah19","da_taric19","da_zac19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "Mesut#1802",
+    "url": "https://tactics.tools/player/vn/Mesut/1802",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-c846b31e6263c0f1","place":5,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["Lillia","Malzahar","Alune","K’Sante","Nidalee","Ahri","Leona","Garen"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "MT BO#vn2",
+    "url": "https://tactics.tools/player/vn/MT%20BO/vn2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674072126","time":"2026-12-16T03:45:23.655Z","place":6,"comp":"","units":["da_kobuko19","da_lulu19","da_seraphine19_indie","da_swain19","da_teemo19","da_tristana19","da_ziggs19"]},
+      {"id":"VN2_1674024157","time":"2026-12-16T02:32:57.783Z","place":6,"comp":"Jinx · Shyvana","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_rell19","da_shyvana19","da_smeech19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "Muôn Đời Đế Tôn#vn2",
+    "url": "https://tactics.tools/player/vn/Mu%C3%B4n%20%C4%90%E1%BB%9Di%20%C4%90%E1%BA%BF%20T%C3%B4n/vn2",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674063039","time":"2026-12-16T03:34:31.302Z","place":6,"comp":"Viego · Briar","units":["da_amumu19","da_briar19","da_camille19","da_kayn19","da_viego19","da_yasuo19","da_yone19"]},
+      {"id":"VN2_1674045021","time":"2026-12-16T03:00:52.202Z","place":8,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_jax19","da_ksante19","da_kennen19","da_lillia19","da_nasus19","da_seraphine19_indie"]},
+      {"id":"VN2_1674006764","time":"2026-12-16T02:19:47.630Z","place":2,"comp":"","units":["da_19_ahri","da_drmundo19","da_galio19","da_garen19","da_ksante19","da_leona19","da_lucian19","da_smeech19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "na1kxhnahp#6677",
+    "url": "https://tactics.tools/player/vn/na1kxhnahp/6677",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-51d9a349a58ebbeb","place":8,"comp":"Senna · Amumu True Damage","units":["Amumu","Qiyana","Senna","Ekko","Yasuo","Kennen","Kayn"]},
+      {"id":"tt-aad09e00bd558a4c","place":1,"comp":"Kayle · Mel Jazz","units":["Galio","Bard","Yorick","Kayle","Mel","Swain","Locke","Olaf","Smeech"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "PlayDuo Akiraz#9999",
+    "url": "https://tactics.tools/player/vn/PlayDuo%20Akiraz/9999",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674076008","time":"2026-12-16T03:47:55.611Z","place":5,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_nunu19","da_pyke19","da_swain19"]},
+      {"id":"VN2_1674001486","time":"2026-12-16T01:49:33.840Z","place":4,"comp":"Zeri · Vladimir","units":["da_bard19","da_galio19","da_ksante19","da_kayn19","da_nasus19","da_smeech19","da_swain19","da_vladimir19","da_zeri19"]},
+      {"id":"VN2_1673991325","time":"2026-12-16T01:10:57.931Z","place":2,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_missfortune19","da_nasus19","da_rell19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "PlayDuo Gumball#GIP",
+    "url": "https://tactics.tools/player/vn/PlayDuo%20Gumball/GIP",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674063039","time":"2026-12-16T03:34:31.302Z","place":7,"comp":"Bard · Amumu","units":["da_amumu19","da_bard19","da_galio19","da_jax19","da_ksante19","da_mel19","da_swain19"]},
+      {"id":"VN2_1674001486","time":"2026-12-16T01:49:33.840Z","place":5,"comp":"Qiyana · Evelynn","units":["da_bard19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_kennen19","da_qiyana19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "PlayDuo HuỳnhĐức#ABD",
+    "url": "https://tactics.tools/player/vn/PlayDuo%20Hu%E1%BB%B3nh%C4%90%E1%BB%A9c/ABD",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674045021","time":"2026-12-16T03:00:52.202Z","place":6,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]},
+      {"id":"VN2_1674001486","time":"2026-12-16T01:49:33.840Z","place":7,"comp":"","units":["da_bard19","da_galio19","da_karthus19","da_kayle19","da_locke19","da_olaf19","da_sett19","da_swain19"]},
+      {"id":"VN2_1673991325","time":"2026-12-16T01:10:57.931Z","place":3,"comp":"","units":["da_19_ahri","da_drmundo19","da_galio19","da_garen19","da_illaoi19","da_leona19","da_lucian19","da_smeech19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "pna1#3101",
+    "url": "https://tactics.tools/player/vn/pna1/3101",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-dd89ecbb3aa7970f","place":6,"comp":"Kayle · Mel Jazz","units":["Olaf","Bard","Swain","Kayle","Galio","Mel","Yorick","Locke"]},
+      {"id":"tt-5e761b8e3d725af4","place":2,"comp":"","units":["Yasuo","Yasuo","Yasuo","Yasuo"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "REVIENS A KONOHA#Kozmo",
+    "url": "https://tactics.tools/player/vn/REVIENS%20A%20KONOHA/Kozmo",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674076008","time":"2026-12-16T03:47:55.611Z","place":7,"comp":"Aphelios · Yone","units":["da_alune19","da_aphelios19","da_drmundo19","da_ezreal19","da_ksante19","da_kayn19","da_leona19","da_sett19","da_yone19"]},
+      {"id":"VN2_1674025801","time":"2026-12-16T02:53:25.559Z","place":2,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_smeech19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "RF N6M#139",
+    "url": "https://tactics.tools/player/vn/RF%20N6M/139",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674057866","time":"2026-12-16T03:40:03.650Z","place":8,"comp":"","units":["da_jinx19","da_ksante19","da_lucian19","da_missfortune19","da_rell19","da_tibbers19","da_wukong19","da_xayah19"]},
+      {"id":"VN2_1674045021","time":"2026-12-16T03:00:52.202Z","place":4,"comp":"Mordekaiser · Pentakill","units":["da_karthus19","da_kayle19","da_locke19","da_mordekaiser19","da_olaf19","da_sett19","da_swain19","da_yorick19"]},
+      {"id":"VN2_1674006764","time":"2026-12-16T02:19:47.630Z","place":3,"comp":"Aphelios · Yone","units":["da_amumu19","da_aphelios19","da_briar19","da_camille19","da_kayn19","da_viego19","da_yasuo19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "Ri Le#2406",
+    "url": "https://tactics.tools/player/vn/Ri%20Le/2406",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-e3ed8608f1dab9c1","place":1,"comp":"Kayle · Mel Jazz","units":["Olaf","Swain","Galio","Kayle","Locke","Mel","Yorick","Rell","Rakan","Smeech"]},
+      {"id":"tt-5904f85237db5277","place":4,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["Olaf","Yorick","Vayne","Zac","Pyke","Twisted Fate","Graves","Taric","Gnar"]},
+      {"id":"tt-fef509ec59053895","place":3,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["Olaf","Taric","Vayne","Zac","Pyke","Yorick","Graves","Twisted Fate"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "Sống Về Đêm#1206",
+    "url": "https://tactics.tools/player/vn/S%E1%BB%91ng%20V%E1%BB%81%20%C4%90%C3%AAm/1206",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674063039","time":"2026-12-16T03:34:31.302Z","place":1,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_graves19","da_ksante19","da_kennen19","da_pyke19","da_qiyana19"]},
+      {"id":"VN2_1674045021","time":"2026-12-16T03:00:52.202Z","place":7,"comp":"","units":["da_braum19","da_draven19","da_illaoi19","da_sett19","da_twistedfate19","da_vayne19","da_yorick19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "SSC 01LB#BB1",
+    "url": "https://tactics.tools/player/vn/SSC%2001LB/BB1",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674063039","time":"2026-12-16T03:34:31.302Z","place":5,"comp":"","units":["da_19_ahri","da_galio19","da_garen19","da_illaoi19","da_ksante19","da_leona19","da_lucian19","da_yuumi19"]},
+      {"id":"VN2_1674025801","time":"2026-12-16T02:53:25.559Z","place":3,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "SSC Kiras#001",
+    "url": "https://tactics.tools/player/vn/SSC%20Kiras/001",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674036130","time":"2026-12-16T02:48:28.514Z","place":8,"comp":"","units":["da_braum19","da_drmundo19","da_illaoi19","da_mel19","da_olaf19","da_rell19","da_renekton19","da_sona19","da_thresh19","da_vladimir19"]},
+      {"id":"VN2_1673995558","time":"2026-12-16T01:46:45.691Z","place":8,"comp":"","units":["da_alune19","da_galio19","da_ksante19","da_sett19","da_taric19"]},
+      {"id":"VN2_1673991325","time":"2026-12-16T01:10:57.931Z","place":6,"comp":"","units":["da_alune19","da_garen19","da_ksante19","da_mel19","da_nunu19","da_renataglasc19","da_sett19","da_sona19","da_thresh19","da_vladimir19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "SSC KnifeLemon#ducvu",
+    "url": "https://tactics.tools/player/vn/SSC%20KnifeLemon/ducvu",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-69b0661a5b4e31b4","place":2,"comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["Nasus","Lillia","Seraphine","Kennen","Jax","K’Sante","Leona","Vladimir","Vi"]},
+      {"id":"tt-b5d8190316fa914e","place":1,"comp":"Qiyana · Evelynn","units":["Qiyana","Evelynn","Gragas","Ekko","Graves","Leona","Akali","Pyke","Rell"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "player": "Stillness1#0910",
+    "url": "https://tactics.tools/player/vn/Stillness1/0910",
+    "source": "Tactics.tools",
+    "matches": [
+      {"id":"tt-4b20d2d2c3c1ecd9","place":2,"comp":"Draven · Kai’Sa","units":["Gnar","Olaf","Kai’Sa","Draven","Braum","Vayne","Zac","Yorick","Rakan"]},
+      {"id":"tt-3c97afee4f3501cb","place":2,"comp":"Ahri · Nidalee","units":["Galio","Illaoi","K’Sante","Ahri","Garen","Yuumi","Lucian","Leona","Nidalee"]},
+      {"id":"tt-46c80b50f77f780e","place":7,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["K’Sante","Yone","Alune","Malzahar","Ahri","Garen","Dr. Mundo","Leona"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "VKain1#krahs",
+    "url": "https://tactics.tools/player/vn/VKain1/krahs",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674049285","time":"2026-12-16T03:16:11.484Z","place":5,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]},
+      {"id":"VN2_1674024157","time":"2026-12-16T02:32:57.783Z","place":3,"comp":"Kayle · Mel Jazz","units":["da_bard19","da_galio19","da_kayle19","da_locke19","da_mel19","da_olaf19","da_rakan19","da_swain19","da_yorick19"]},
+      {"id":"VN2_1673995558","time":"2026-12-16T01:46:45.691Z","place":1,"comp":"Senna · Amumu","units":["da_akali_truedamage19","da_amumu19","da_ekko19","da_jax19","da_kennen19","da_missfortune19","da_senna19","da_vi19","da_yasuo19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "region": "VN",
+    "server": "VN2",
+    "player": "Zuess#22222",
+    "url": "https://tactics.tools/player/vn/Zuess/22222",
+    "source": "MetaTFT Explorer",
+    "consecutive": false,
+    "matches": [
+      {"id":"VN2_1674057866","time":"2026-12-16T03:40:03.650Z","place":5,"comp":"Xayah · Cổ Phong","units":["da_galio19","da_illaoi19","da_jinx19","da_leesin19","da_lucian19","da_senna19","da_wukong19","da_xayah19"]},
+      {"id":"VN2_1674006764","time":"2026-12-16T02:19:47.630Z","place":4,"comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_braum19","da_galio19","da_jinx19","da_lucian19","da_mel19","da_shyvana19","da_smeech19","da_yuumi19"]},
+      {"id":"VN2_1673995558","time":"2026-12-16T01:46:45.691Z","place":5,"comp":"","units":["da_braum19","da_draven19","da_gnar19","da_olaf19","da_rell19","da_twistedfate19","da_vayne19","da_vi19","da_yorick19"]}
     ]
   }
 ];

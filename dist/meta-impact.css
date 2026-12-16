@@ -94,3 +94,9 @@
 .meta-search-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-bottom:10px; }
 .meta-search-row .search-field { margin:0; width:min(100%,320px); }
 .meta-search-row p { margin:0; color:#c4b9d4; font-size:.82rem; }
+
+.meta-history-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.meta-history-filters > .search-field { flex:1 1 235px; max-width:340px; min-width:0; margin:0; }
+.meta-history-filters > select { padding-inline:10px; border-radius:8px; }
+
+.meta-history-stats dd small { display:block; color:#c4b9d4; font-size:.66rem; font-weight:600; }

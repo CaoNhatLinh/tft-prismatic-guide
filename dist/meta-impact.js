@@ -80,11 +80,18 @@ function metaHistoryRows(snapshot) {
       run = match.comp === comp && match.place <= 4 ? run+1 : 0;
       best = Math.max(best,run);
     }
+    let current = 0;
+    if (snapshot.consecutive !== false) {
+      for (const match of recent) {
+        if (match.comp !== comp || match.place > 4) break;
+        current++;
+      }
+    }
     const top = matching.filter(match => match.place <= 4).length;
     if (top < 2) return [];
     const average = matching.reduce((sum,match) => sum+match.place,0)/matching.length;
     const consistent = matching.length >= 5 && matching.length / recent.length >= .5 && top / matching.length >= .7 && best >= 3;
-    return [{snapshot,comp,recent,matching,top,best,average,consistent}];
+    return [{snapshot,comp,recent,matching,top,best,current,average,consistent}];
   });
 }
 
@@ -94,59 +101,87 @@ const metaHistoryDate = new Intl.DateTimeFormat("vi-VN",{
 const metaHistoryAverage = new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2});
 
 function metaHistoryCard(row) {
-  const {snapshot,comp,recent,matching,top,best,average,consistent} = row;
+  const {snapshot,comp,recent,matching,top,best,current,average,consistent} = row;
   const heading = snapshot.player + " · " + snapshot.region;
   const compId = matching.find(match => match.compId && catalogueById[match.compId])?.compId;
   const form = compId ? '<a href="#doi-hinh/' + esc(compId) + '">' + esc(comp) + ' ↗</a>' : esc(comp);
-  const profileSource = snapshot.source === "MetaTFT Explorer" ? "OP.GG" : snapshot.source;
-  const evidence = snapshot.evidence ? ' · <a href="' + esc(snapshot.evidence) + '" target="_blank" rel="noopener">Mẫu ' +
+  const hostname = new URL(snapshot.url).hostname;
+  const profileSource = hostname.endsWith("tactics.tools") ? "Tactics.tools" :
+    hostname.endsWith("op.gg") ? "OP.GG" : snapshot.source;
+  const sourceUrl = snapshot.evidence || (snapshot.consecutive === false ? "https://www.metatft.com/explorer" : "");
+  const evidence = sourceUrl ? ' · <a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener">Mẫu ' +
     esc(snapshot.source) + ' ↗</a>' : "";
   const placements = recent.map(match => {
     const stamp = match.time ? metaHistoryDate.format(new Date(match.time)) : "";
     const names = (match.units || []).map(name => units[name] ? unitLabel(name) : name).join(", ");
     return '<li><strong data-top="' + (match.place <= 4) + '">#' + match.place + '</strong><span>' +
-      esc(match.comp || "Khung khác") + (stamp ? ' <time datetime="' + esc(match.time) + '">' + esc(stamp) + '</time>' : '') +
+      esc(match.comp || "Chưa xác định khung") + (stamp ? ' <time datetime="' + esc(match.time) + '">' + esc(stamp) + '</time>' : '') +
       (names ? '<small>' + esc(names) + '</small>' : '') + '</span></li>';
   }).join("");
-  return '<article class="meta-history-card"><header><div><h4>' + esc(heading) + '</h4><p>' + form + '</p></div>' +
+  return '<article class="meta-history-card" data-history-card data-history-region="' + esc(snapshot.region) +
+    '" data-history-scope="' + (snapshot.consecutive === false ? "sample" : "profile") +
+    '" data-history-qualified="' + consistent + '"><header><div><h4>' + esc(heading) + '</h4><p>' + form + '</p></div>' +
     '<span class="meta-impact-badge" data-impact="' + (consistent ? "buff" : "mixed") + '">' +
-    (consistent ? "Đạt ngưỡng" : "Theo dõi") + '</span></header>' +
+    (consistent ? "Đạt ngưỡng" : snapshot.consecutive === false ? "Ván rời" : current >= 3 ? "Đang có chuỗi Top 4" : best >= 3 ? "Từng có chuỗi Top 4" : "Theo dõi") + '</span></header>' +
     '<dl class="meta-history-stats"><div><dt>Ván chơi bài</dt><dd>' + matching.length + '/' + recent.length + '</dd></div>' +
     '<div><dt>Top 4</dt><dd>' + top + '/' + matching.length + '</dd></div><div><dt>Hạng TB</dt><dd>' +
-    esc(metaHistoryAverage.format(average)) + '</dd></div><div><dt>Chuỗi Top 4</dt><dd>' + (snapshot.consecutive === false ? '—' : best) + '</dd></div></dl>' +
+    esc(metaHistoryAverage.format(average)) + '</dd></div><div><dt>Chuỗi hiện tại</dt><dd>' + (snapshot.consecutive === false ? '—' : current) +
+    (best > current ? '<small>Dài nhất ' + best + '</small>' : "") + '</dd></div></dl>' +
     '<p class="meta-history-scope">' + esc(snapshot.verifiedPatch || snapshot.patch) + (snapshot.consecutive === false ? " · Mẫu ván rời" : "") +
     ' · <a href="' + esc(snapshot.url) + '" target="_blank" rel="noopener">Hồ sơ ' + esc(profileSource) + ' ↗</a>' + evidence + '</p>' +
     '<details><summary>' + recent.length + ' ván đã đối chiếu</summary><ol class="meta-match-list">' +
     placements + '</ol></details></article>';
 }
 
-function metaMatchReport(filter) {
-  const older = filter === "truoc-19-2";
+function metaMatchReport() {
   const patch = livePatch.next.version;
-  const sample = patchMatchHistories.filter(snapshot => older ? snapshot.patch === "Trước 19.2" : snapshot.patch === patch);
+  const sample = patchMatchHistories.filter(snapshot => (snapshot.verifiedPatch || snapshot.patch) === patch);
   const rows = sample.flatMap(metaHistoryRows).sort((a,b) =>
-    Number(b.consistent) - Number(a.consistent) || b.best-a.best ||
-    (b.top/b.matching.length)-(a.top/a.matching.length) || b.matching.length-a.matching.length);
+    Number(b.consistent) - Number(a.consistent) || Number(a.snapshot.consecutive === false) - Number(b.snapshot.consecutive === false) ||
+    b.current-a.current || b.best-a.best || b.top-a.top || (b.top/b.matching.length)-(a.top/a.matching.length));
   const confirmed = rows.filter(row => row.consistent).length;
-  return '<section aria-labelledby="meta-history-heading"><div class="meta-intro"><h3 id="meta-history-heading">Người chơi lặp bài</h3>' +
-    '<p>Mẫu lịch sử xếp hạng công khai, kiểm tra ngày ' + esc(livePatch.next.checked) +
-    '. Lấy ứng viên từ bảng xếp hạng và đối chiếu bàn cuối từng ván. Đạt ngưỡng khi chơi một bài ít nhất 5 ván, chiếm ít nhất 50% mẫu, có ít nhất 70% Top 4 và chuỗi Top 4 cùng bài dài từ 3 ván.</p>' +
-    '<p>Chuỗi bị ngắt bởi một ván ngoài Top 4 hoặc đổi bài. Giờ trận theo Việt Nam.</p>' +
-    '<a href="https://www.metatft.com/onetricks" target="_blank" rel="noopener">MetaTFT One Tricks · Hội viên ↗</a> · ' +
-    '<a href="https://www.metatft.com/explorer" target="_blank" rel="noopener">MetaTFT Explorer ↗</a> · ' +
-    '<a href="https://tactics.tools/" target="_blank" rel="noopener">Tactics.tools ↗</a> · ' +
-    '<a href="https://topmeta.gg/en/onetricks/" target="_blank" rel="noopener">TopMETA One Tricks ↗</a></div>' +
-    '<nav class="patch-categories" aria-label="Phiên bản lịch sử trận"><a href="#ban-va/lich-su-dau"' +
-    (!older ? ' aria-current="page"' : '') + '>Bản ' + esc(patch) + '</a><a href="#ban-va/lich-su-dau/truoc-19-2"' +
-    (older ? ' aria-current="page"' : '') + '>Trước 19.2</a></nav>' +
-    '<p class="patch-match-count">' + sample.length + ' hồ sơ · ' +
-    sample.reduce((sum,row) => sum+new Set(row.matches.map(match=>match.id)).size,0) +
-    ' kết quả trận · ' + confirmed + ' trường hợp đạt ngưỡng</p>' +
-    (rows.length ? '<div class="meta-grid">' + rows.map(metaHistoryCard).join("") + '</div>' :
-      '<p class="patch-empty">Chưa có đủ ván cùng bài trong mẫu ' + esc(older ? "trước 19.2" : patch) + ' đã xác minh.</p>') +
-    '</section>';
+  const regions = [...new Set(sample.map(snapshot => snapshot.region))].sort();
+  const loose = sample.filter(snapshot => snapshot.consecutive === false);
+  const countMatches = snapshots => snapshots.reduce((sum,row) => sum+new Set(row.matches.map(match=>match.id)).size,0);
+  const controls = rows.length ? '<div class="meta-history-filters">' +
+    searchInput("meta-history-search","","Tìm người chơi hoặc đội hình") +
+    '<select class="field" id="meta-history-region" aria-label="Máy chủ"><option value="">Mọi máy chủ</option>' +
+    regions.map(region => '<option value="' + esc(region) + '">' + esc(region) + '</option>').join("") +
+    '</select><select class="field" id="meta-history-scope" aria-label="Loại mẫu"><option value="">Mọi loại mẫu</option>' +
+    '<option value="profile">Lịch sử từng hồ sơ</option><option value="sample">Ván rời Explorer</option>' +
+    '<option value="qualified">Đạt ngưỡng</option></select></div>' : "";
+  return '<section aria-labelledby="meta-history-heading"><div class="meta-intro"><h3 id="meta-history-heading">Người chơi lặp bài · ' + esc(patch) + '</h3>' +
+    '<p>Chỉ tính các ván xếp hạng đã xác nhận phiên bản ' + esc(patch) + '. Đạt ngưỡng khi có ít nhất 5 ván cùng bài, ' +
+    'chiếm ít nhất 50% mẫu, đạt 70% Top 4 trở lên và có chuỗi Top 4 cùng bài từ 3 ván.</p>' +
+    '<p>Chuỗi tính từ lịch sử theo thứ tự ván. Ván rời từ Explorer chỉ hiện số trận quan sát được.</p>' +
+    '<a href="https://tactics.tools/leaderboards" target="_blank" rel="noopener">Bảng xếp hạng Tactics.tools ↗</a> · ' +
+    '<a href="https://op.gg/tft/leaderboards/ranked" target="_blank" rel="noopener">Bảng xếp hạng OP.GG ↗</a> · ' +
+    '<a href="https://www.metatft.com/explorer" target="_blank" rel="noopener">MetaTFT Explorer ↗</a></div>' +
+    '<p class="patch-match-count">' + sample.length + ' hồ sơ ở ' + regions.length + ' máy chủ · ' +
+    countMatches(sample) + ' kết quả, gồm ' + countMatches(loose) + ' ván rời · ' + confirmed + ' trường hợp đạt ngưỡng</p>' +
+    controls + (rows.length ? '<p class="patch-match-count" id="meta-history-count" role="status">' + rows.length +
+      ' kết quả theo bài</p><div class="meta-grid">' + rows.map(metaHistoryCard).join("") + '</div>' : '') +
+    '<p class="patch-empty" id="meta-history-empty"' + (rows.length ? ' hidden' : '') + '>Không có hồ sơ cùng bài khớp bộ lọc trong mẫu ' +
+    esc(patch) + '.</p></section>';
 }
+
+function filterMetaHistory() {
+  const query = normalize(document.getElementById("meta-history-search").value.trim());
+  const region = document.getElementById("meta-history-region").value;
+  const scope = document.getElementById("meta-history-scope").value;
+  let matches = 0;
+  for (const row of document.querySelectorAll("[data-history-card]")) {
+    const kindMatch = !scope || (scope === "qualified" ? row.dataset.historyQualified === "true" : scope === row.dataset.historyScope);
+    row.hidden = !(kindMatch && (!region || region === row.dataset.historyRegion) &&
+      normalize(row.querySelector("header").textContent).includes(query));
+    matches += Number(!row.hidden);
+  }
+  document.getElementById("meta-history-count").textContent = matches + " kết quả theo bài";
+  document.getElementById("meta-history-empty").hidden = matches > 0;
+}
+
 document.addEventListener("input",event => {
+  if (event.target.id === "meta-history-search") filterMetaHistory();
   if (event.target.id !== "meta-impact-search") return;
   const query = normalize(event.target.value.trim());
   let matches = 0;
@@ -156,4 +191,8 @@ document.addEventListener("input",event => {
   }
   document.getElementById("meta-impact-count").textContent = matches + " nhận định";
   document.getElementById("meta-impact-empty").hidden = matches > 0;
+});
+
+document.addEventListener("change",event => {
+  if (["meta-history-region","meta-history-scope"].includes(event.target.id)) filterMetaHistory();
 });
