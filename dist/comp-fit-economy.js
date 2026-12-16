@@ -89,6 +89,16 @@ function fitRollTarget(id,stars,optional = false) {
     blocked:available !== null && available < missing, purchase:missing * cost};
 }
 
+function fitCanChaseThree(id) {
+  if (fitKnownCopies(id) >= 9) return true;
+  if (units[id].cost > 3) return false;
+  const target = fitRollTarget(id,3);
+  if (target.blocked || target.unlock === "unconfirmed") return false;
+  const preferred = Math.max(target.minLevel,fitStandardRollLevels[target.cost]);
+  const minimum = Math.min(8,6 + Math.max(0,fitDraft.level - preferred));
+  return target.owned >= minimum;
+}
+
 function fitEconomyTargets(row) {
   const rollGoals = row.rollTargets || [];
   if (row.roll && rollGoals.length) {
@@ -171,7 +181,9 @@ function fitEconomy(row) {
   const lowHealth = fitDraft.hp <= 35;
   const stage = fitDraft.stage;
   const first = pending[0];
-  const rollLevel = chase && first ? Math.max(fitDraft.level,first.minLevel,fitStandardRollLevels[first.cost] || 7) : Math.max(fitDraft.level,row.level);
+  const rollLevel = row.roll && first ?
+    Math.max(fitDraft.level,first.minLevel,!chase && lowHealth ? fitDraft.level : fitStandardRollLevels[first.cost] || 7) :
+    Math.max(fitDraft.level,row.level);
   const xp = fitGoldToLevel(row.level);
   const purchaseTotal = pending.reduce((sum,target) => sum + target.purchase,0);
   const blocked = pending.find(target=>target.blocked);
@@ -199,8 +211,8 @@ function fitEconomy(row) {
       (target.unlock === "unconfirmed" ? 10 : 0),0);
   }
   const investment = xp.min + purchaseTotal;
-  if (row.level >= 9 && row.level > fitDraft.level && investment > spend) {
-    score -= Math.min(17,(investment-spend)*.16);
+  if (row.level > fitDraft.level && investment > spend) {
+    score -= Math.min(30,(investment-spend)*.23 + (row.level-fitDraft.level)*2);
   }
   if (row.level > fitDraft.level && lowHealth && spend < xp.min + 12) score -= 6 * (row.level - fitDraft.level);
   if (row.level === 10 && fitDraft.level < 10 && spend < xp.min + 15) score -= stage >= 5 ? 22 : 12;
@@ -264,6 +276,14 @@ function fitEconomy(row) {
       return `${unitLabel(target.id)} ${target.stars}★${target.blocked ? " (quỹ thiếu)" : ` ở cấp ${level}`}`;
     });
     if (follow.length) advice += ` Mục tiêu tiếp theo gồm ${follow.join(", ")}.`;
+  } else if (row.roll && !chase && first) {
+    const upgrades = pending.map(target => unitLabel(target.id) + " 2★").join(" và ");
+    const next = fitDraft.level < rollLevel ? `Lên cấp ${rollLevel} rồi` : `Ở cấp ${rollLevel},`;
+    action = fitDraft.level < rollLevel ? "level" : "stabilize";
+    advice = `${next} ưu tiên ${upgrades} để giữ máu. Chỉ theo 3★ khi đã có nhiều bản sao. ${reserveText}`;
+  } else if (row.roll && !chase) {
+    action = "save";
+    advice = "Đã có chủ lực và chống chịu 2★. Giữ vàng, chỉ theo 3★ nếu ra thêm nhiều bản. Có thể lên cấp để thêm quân nếu chủ lực bị tranh.";
   } else if (lowHealth && first) {
     action = "stabilize";
     advice = `Ổn định ở cấp ${fitDraft.level}. Dùng quân giữ đồ đã lên 2★ trước khi có ${pending.map(target=>unitLabel(target.id)+" "+target.stars+"★").join(" và ")}. ${reserveText}`;

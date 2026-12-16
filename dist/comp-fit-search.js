@@ -9,6 +9,7 @@ const fitSearchEconomyTraits = new Set(["da_manager19","da_heartsteel19","da_hea
 function fitSearchLevels() {
   const minimum = Math.max(7, Math.min(10, fitDraft.level));
   const levels = [7,8,9].filter(level => level >= minimum);
+  if (fitDraft.level >= 5 && fitDraft.level < 7 && fitDraft.units.length) levels.unshift(fitDraft.level);
   const canAimForTen = fitDraft.level >= 10 ||
     (fitDraft.allow10 && fitDraft.level >= 8 && fitDraft.hp >= 55 && fitDraft.gold >= 50);
   if (canAimForTen) levels.push(10);
@@ -23,15 +24,13 @@ function fitSearchMemberAllowed(id, level, source) {
     return unit.name === "Sona" && level === 10 && source &&
       fitDraft.allow10 && fitDraft.inspirations >= 20;
   }
-  if (level === 7 && unit.cost >= 5) return owned;
+  if (level <= 6 && unit.cost >= 4 || level === 7 && unit.cost >= 5) return owned;
   if (unit.unlock && !fitUnlocked(id) && !source) return false;
   return true;
 }
 
 function fitSearchStar(id, source) {
-  const copies = fitCopies(id);
-  const known = copies >= 27 ? 4 : copies >= 9 ? 3 : copies >= 3 ? 2 : 1;
-  return Math.max(known,source?.star || (units[id].cost <= 3 ? 2 : 1));
+  return fitProjectedStar(id,source?.star || (units[id].cost <= 3 ? 2 : 1));
 }
 
 function fitSearchSeeds(rows, emblemTraits) {
@@ -65,8 +64,9 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
   const {comp} = row;
   const source = compLevelSourceBoard(comp);
   const sourceIds = new Set(source.map(member => member.unit));
+  const immediate = level === fitDraft.level && level <= 7;
   const carry = row.profile.main;
-  const tank = source.filter(member => fitRoles(member.unit).tank)
+  const tank = source.filter(member => fitRoles(member.unit).tank && fitSearchMemberAllowed(member.unit,level,true))
     .sort((a,b) => b.items.length-a.items.length || units[b.unit].cost-units[a.unit].cost)[0]?.unit;
   const authoredEmblemTraits = new Set(source.flatMap(member => [
     ...(member.grantedTraits || []),...member.items.map(editorTraitForItem).filter(Boolean)
@@ -95,7 +95,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
 
   const affinity = id => {
     const native = units[id].traits;
-    return (sourceIds.has(id) ? 20 : 0) + Math.min(9,fitCopies(id))*2 +
+    return (sourceIds.has(id) ? 20 : 0) + Math.min(9,fitCopies(id)) * (immediate ? 6 : 2) +
       native.reduce((sum,trait) => sum + (primaryTraits.has(trait) ? 7 : 0) +
         (emblemTraits.includes(trait) ? 4 : 0) + (sourceTraits.has(trait) ? 1.5 : 0),0) +
       (collabIds.has(id) ? 4 : 0) + (fitRoles(id).tank ? 2 : 0) +
@@ -164,7 +164,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
     return Math.max(0,closeness)*3 + (missingAfterEmblem === 0 ? 8 : 0);
   };
   const structuralScore = (state, emblemWeight) => {
-    let score = state.retained*1.75 + state.owned*1.1 + state.quality*.8;
+    let score = state.retained * (immediate ? .85 : 1.75) + state.owned * (immediate ? 4 : 1.1) + state.quality*.8;
     score += Math.min(state.tanks,3)*6;
     score -= 25*Math.max(0,2-state.tanks-(level-state.size));
     for (const [trait,count] of state.counts) score += weight(trait,count);
