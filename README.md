@@ -50,6 +50,10 @@ DataTFT đã tải lại thành công mẫu **19.1c · Kim Cương+ · 15/12**, 
 
 Các URL JavaScript/CSS trong `index.html` có mã phiên bản theo nội dung. Trước mỗi lần xuất bản, chạy `python tools/version_assets.py` **sau khi sửa hoặc sinh dữ liệu**, rồi kiểm tra và commit cả `index.html`. Cấu hình `_headers` yêu cầu trình duyệt kiểm tra lại trang HTML để lấy danh sách tệp mới, tránh trộn dữ liệu hai lần phát hành.
 
+**Tìm bài theo trận · 16/12/2026.** Công cụ thử thêm bàn cấp 7–10, ưu tiên bảo toàn chủ lực, tank và tướng cần giữ. Chấm lại từng bàn bằng chỉ số theo sao, đồ và hiệu ứng hệ có dữ liệu định lượng. Bảng giao tranh dùng cửa sổ 10 giây và mục tiêu chuẩn để so sánh. Dữ liệu tướng, đồ, hệ và tier vẫn lấy theo bộ 19.1c của cẩm nang.
+
+Có thể nhập số bản đang bị đối thủ giữ, XP hiện tại và mốc vàng muốn giữ. Công cụ ước tính số lượt đổi cửa hàng và xác suất riêng từng mục tiêu, dựa trên số bản đã thấy. Quà Collab dùng bảng theo giai đoạn. Ước tính rơi đúng quân cần nhập đủ nhóm và giả định mỗi quân đủ điều kiện cùng giá được chọn đều. Mỗi cấp trên lộ trình hiện bàn, quân thêm/rút, người chuyển đồ và mốc Collab được bật hoặc bỏ. [Tỷ lệ cửa hàng TFT Academy](https://tftacademy.com/tools/tables) · [Quà Collab LoLCHESS](https://lolchess.gg/rewards/set19/collab?hl=en).
+
 **Chỉnh bàn và tìm bài theo trận · 15/12/2026.** Bàn chỉnh trong chi tiết đội hình dùng nền/ô chung với bàn mẫu, xếp tự do trên 28 vị trí, không khóa theo cấp mẫu. Kéo tướng hoặc đồ đã gắn ra ngoài bàn để gỡ; hỗ trợ chuột, cảm ứng, phím Escape hủy và Hoàn tác. Bộ dựng bàn mở Smeech vẫn giữ giới hạn ô để kiểm tra điều kiện trong game. Danh sách chỉnh bàn cũng xếp theo giá tăng dần.
 
 Chi tiết mỗi nhánh có **Đội hình theo cấp 4–9** (thêm cấp 10 với bài cấp 10), quân giữ đồ, tướng thêm/rút, mở khóa, copy mã và nạp vào bàn chỉnh. Bàn hoàn thiện lấy đúng nhánh đang xem; các bàn chuyển tiếp là gợi ý biên soạn từ opener, vai trò, mốc hệ chiến đấu và ngân sách giá. Giữ chủ lực/tank, kể cả tướng lõi anh hùng. Nhịp roll lấy từ bài; không gắn tier nguồn cho các bàn chuyển tiếp.
