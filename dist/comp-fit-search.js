@@ -6,6 +6,23 @@ const fitSearchRareUnlocks = new Set(["Sona","Smeech","Janna","Rakan","Baron Nas
 const fitSearchAkaliForms = new Set(["da_akalikda19","da_akali_truedamage19"]);
 const fitSearchEconomyTraits = new Set(["da_manager19","da_heartsteel19","da_heavenscale19"]);
 
+function fitEmblemHolderMatch(id,trait,augmentIds=fitActiveAugmentIds) {
+  const hero = fitHeroCombatRole(id,augmentIds) ? fitHeroForms[id] : null;
+  const {role,tank,marksman,fighter,assassin,caster,base} = fitChampionProfile(id,hero);
+  if (trait === "da_swiftstriker19" || trait === "da_mosher19") {
+    if (tank) return 0;
+    const attacker = marksman || fighter || /Reaper/.test(role);
+    return (attacker ? 3 : assassin ? 1.5 : .5) + (base.attackSpeed || .7);
+  }
+  if (trait === "da_bodyguard19" || trait === "da_frontman19" || trait === "da_juggernaut19") {
+    return (tank ? 3 : fighter ? 1.5 : 0);
+  }
+  if (trait === "da_arcanist19" || trait === "da_prodigy19" || trait === "da_encore19") {
+    return tank ? 0 : caster ? 3 : 1;
+  }
+  return 0;
+}
+
 function fitSearchLevels() {
   const minimum = Math.max(7, Math.min(10, fitDraft.level));
   const levels = [7,8,9].filter(level => level >= minimum);
@@ -106,7 +123,8 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline, pra
     ])].filter(trait => traits[trait]?.levels.length);
     const cost = units[id].cost;
     const star = model?.copy ? model.star : fitSearchStar(id,model);
-    return {id,index,model,star,cost,nativeTraits,tank:fitRoles(id).tank,
+    const emblemMatch = emblemTraits.map(trait => nativeTraits.includes(trait) ? 0 : fitEmblemHolderMatch(id,trait));
+    return {id,index,model,star,cost,nativeTraits,emblemMatch,tank:fitRoles(id).tank,
       size:units[id].name === "Baron Nashor" ? 2 : 1};
   };
 
@@ -123,7 +141,13 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline, pra
   // Keep all eligible source units and requested units in the pool, even when a
   // cheap unit scores low in this target level.
   const emblemUnits = emblemTraits.flatMap(trait => ids.filter(id => units[id].traits.includes(trait)).slice(0,6));
-  const selectedIds = new Set([...ids.slice(0,24),...ids.filter(id => sourceIds.has(id) || ownIds.has(id)),...emblemUnits]);
+  const emblemHolders = emblemTraits.flatMap(trait => ids
+    .filter(id => !units[id].traits.includes(trait) && units[id].traits.some(native => sourceTraits.has(native)))
+    .map(id => ({id,match:fitEmblemHolderMatch(id,trait)}))
+    .filter(({match}) => match >= 3)
+    .sort((a,b) => (b.match*3 + affinity(b.id))-(a.match*3 + affinity(a.id)))
+    .slice(0,6).map(({id}) => id));
+  const selectedIds = new Set([...ids.slice(0,24),...ids.filter(id => sourceIds.has(id) || ownIds.has(id)),...emblemUnits,...emblemHolders]);
   const candidates = [...selectedIds].map((id,index) => makeCandidate(id,index,source.find(member => member.unit === id && !member.copy)));
   for (const model of source.filter(member => member.copy && selectedIds.has(member.unit))) {
     candidates.push(makeCandidate(model.unit,candidates.length,model));
@@ -223,17 +247,52 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline, pra
     const collabBoard = finalists.find(({state}) => state.collab >= 3);
     if (collabBoard) candidatesByStyle.add(collabBoard);
   }
-  const seen = new Set();
-  return [...candidatesByStyle].filter(({state}) => {
-    const key = state.members.map(member => member.id).sort().join(",");
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  }).map(({state}) => ({
-    roster:compLevelPosition(state.members.map(member => ({
+  const nearby = [];
+  if (emblemTraits.length && performance.now() < deadline) {
+    const authored = candidates.filter(member => member.model);
+    const authoredState = authored.reduce((state,member) => state && add(state,member),empty);
+    const donors = [finalists[0]?.state,authoredState]
+      .filter(state => state?.size === level && state.tanks >= 2 &&
+        [...pinned].every(id => state.members.some(member => member.id === id)));
+    const bestByIncoming = new Map();
+    const emphasis = requireAll ? 5 : 2.9;
+    for (const state of new Set(donors)) {
+      if (performance.now() >= deadline) break;
+      const value = structuralScore(state,emphasis);
+      const present = new Set(state.members.map(member => member.id));
+      for (const outgoing of state.members) {
+        if (pinned.has(outgoing.id) || outgoing.model?.copy ||
+            state.members.some(member => member.id === outgoing.id && member.model?.copy)) continue;
+        const partial = state.members.filter(member => member !== outgoing)
+          .reduce((previous,member) => previous && add(previous,member),empty);
+        if (!partial) continue;
+        for (const incoming of movable) {
+          if (present.has(incoming.id) || incoming.size !== outgoing.size) continue;
+          const swap = add(partial,incoming);
+          if (!swap || swap.tanks < 2 || !swap.members.some(member => !member.tank && member.id !== carry)) continue;
+          const affinity = Math.max(0,...emblemTraits.map((trait,index) =>
+            emblemPotential(swap,trait) >= 8 ? incoming.emblemMatch[index]-outgoing.emblemMatch[index] : 0));
+          const improvement = structuralScore(swap,emphasis)-value;
+          if (affinity < 1 && improvement <= 0) continue;
+          const option = {state:swap,swap:{out:outgoing.id,in:incoming.id,previous:state},affinity,
+            value:improvement + affinity*4 + (fitCopies(incoming.id) ? 4 : 0)};
+          if (option.value > (bestByIncoming.get(incoming.id)?.value ?? -Infinity)) bestByIncoming.set(incoming.id,option);
+        }
+      }
+    }
+    const choices = [...bestByIncoming.values()].sort((a,b) => b.value-a.value);
+    const holder = choices.find(option => option.affinity >= 2);
+    if (holder) nearby.push(holder);
+    nearby.push(...choices.filter(option => option !== holder).slice(0,2-nearby.length));
+  }
+  const lineupKey = state => state.members.map(member => member.id).sort().join(",");
+  const lineups = new Map([...candidatesByStyle,...nearby].map(option => [lineupKey(option.state),option]));
+  const place = state => compLevelPosition(state.members.map(member => ({
       ...member.model,unit:member.id,star:member.star,items:[...(member.model?.items || [])]
-    })),source),
-    source,baseLevel:row.level
+    })),source);
+  return [...lineups.values()].map(({state,swap}) => ({
+    roster:place(state),source,baseLevel:row.level,
+    swap:swap && {...swap,previous:place(swap.previous)}
   }));
 }
 
@@ -258,11 +317,41 @@ function fitSearchBoards(rows, selected) {
         if (next.profile.tankCount < 2 || ui.flexAll && next.used.length !== selected.length) continue;
         const before = candidate.source.map(member => member.unit);
         const after = candidate.roster.map(member => member.unit);
-        scored.push({...next,generated:true,baseLevel:candidate.baseLevel,
+        const assignment = candidate.swap && next.assignments.find(({record,unit}) =>
+          record.kind === "emblem" && unit === candidate.swap.in &&
+          fitEmblemHolderMatch(unit,traitForEmblem(record)) > fitEmblemHolderMatch(candidate.swap.out,traitForEmblem(record)));
+        const swap = assignment ? {...candidate.swap,record:assignment.record} : null;
+        scored.push({...next,generated:true,baseLevel:candidate.baseLevel,swap,
           removed:previewLineupDifference(before,after),added:previewLineupDifference(after,before)});
       }
       scored.sort((a,b) => b.score-a.score);
-      if (scored[0]) output.push(scored[0]);
+      if (!scored.length) continue;
+      const offer = ({swap,...result},alternate=false) => {
+        if (!swap) {
+          output.push(result);
+          return true;
+        }
+        const key = board => board.map(member => member.unit).sort().join(",");
+        const previousKey = key(swap.previous);
+        const previous = [...scored,row].find(option => key(option.roster) === previousKey) ||
+          fitScore(row.comp,fitApplyInventory(row.comp,swap.previous,selected,{fast:true}),selected);
+        if (result.score > previous.score) {
+          const before = new Map(previous.profile.active.filter(trait => !trait.unique).map(trait => [trait.id,trait.active]));
+          const after = new Map(result.profile.active.filter(trait => !trait.unique).map(trait => [trait.id,trait.active]));
+          const traits = [...new Set([...before.keys(),...after.keys()])]
+            .map(id => ({id,before:before.get(id) || 0,after:after.get(id) || 0}))
+            .filter(trait => trait.before !== trait.after);
+          result.emblemSwap = {out:swap.out,in:swap.in,record:swap.record,traits};
+        }
+        if (alternate && !result.emblemSwap) return false;
+        output.push(result);
+        return true;
+      };
+      offer(scored[0]);
+      if (!output.at(-1).emblemSwap) {
+        scored.slice(1).some(option => option.swap && fitCopies(option.swap.in) > 0 &&
+          performance.now() < deadline && offer(option,true));
+      }
     }
   }
   return output;

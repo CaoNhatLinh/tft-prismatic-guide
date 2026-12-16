@@ -133,3 +133,17 @@
   .fit-result-open b { font-size:.85rem; }
   .fit-result-detail .comp-tactics .hex-items img { width:clamp(9px,3cqw,17px); height:clamp(9px,3cqw,17px); }
 }
+
+.fit-reroll-targets { display:grid; gap:5px; margin:7px 0 12px; color:#d7cadf; font-size:.72rem; }
+.fit-reroll-targets > div { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.fit-reroll-targets > div > b { color:#f2d3a2; padding-right:3px; }
+.fit-reroll-target { border:1px solid #766046; border-radius:6px; background:#aa85541e; padding:4px 7px; }
+.fit-reroll-target strong { color:#ffe1a0; }
+.fit-reroll-target small { margin-left:6px; color:#d8c6ad; }
+.fit-reroll-targets p { margin:0; }
+.fit-unlock-list { margin:8px 0 4px; padding-left:23px; }
+.fit-unlock-list li { padding:4px 0; }
+.fit-unlock-list b,.fit-unlock-list span,.fit-unlock-list small { display:block; }
+.fit-unlock-list small { color:#d8c6ad; }
+
+.fit-emblem-swap { margin:5px 0 10px; padding:7px 9px; gap:5px 8px; }

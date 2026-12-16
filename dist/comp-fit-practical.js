@@ -13,6 +13,7 @@ function fitPracticalPressure() {
 function fitPractical(row) {
   const {spendable,urgent,weight} = fitPracticalPressure();
   const {roster,profile,economy} = row;
+  const path = fitUnlockPath(row);
   const groups = new Map();
   for (const member of roster) {
     const current = groups.get(member.unit) || [];
@@ -82,14 +83,16 @@ function fitPractical(row) {
     upgrades*(.025+weight*.045) + shopPressure*(.65+weight);
   const readyValue = ownedSlots * (1.6+weight*1.2) + readyCore * (3+weight*2);
   const reuse = row.assignments.filter(({unit}) => fitKnownCopies(unit) > 0).length;
-  const score = readyValue + Math.min(6,reuse*1.5) - changeCost - economyCost - lockCost - thresholdCost;
+  const setupCost = path.penalty * (1+weight) + (path.blocked ? 24 : 0);
+  const score = readyValue + Math.min(6,reuse*1.5) - changeCost - economyCost - lockCost - thresholdCost - setupCost;
   const feasible = !locked.length && !blocked.length && shortfall === 0;
 
   const context = [];
   if (observedRoster) context.push(`Có sẵn ${ownedSlots}/${row.level} ô tướng.`);
   if (reserveNeeded) context.push("Pyke cần cấp 7 và ít nhất 85 vàng khi kết thúc giao tranh.");
   const otherLocks = locked.filter(id => id !== "da_pyke19");
-  if (otherLocks.length) {
+  if (path.reason) context.push(path.reason);
+  else if (otherLocks.length) {
     const names = otherLocks.slice(0,2).map(unitLabel).join(", ");
     context.push(`Còn phải mở ${names}${otherLocks.length > 2 ? " và " + (otherLocks.length-2) + " tướng khác" : ""}.`);
   }
@@ -100,6 +103,6 @@ function fitPractical(row) {
 
   return {
     score,ownedSlots,missingUnits,missingCopies,goldNeeded,spendable,shortfall,
-    locked,coreLocked,blocked,reserveNeeded,reserveGap,urgent,feasible,reason:context.join(" ")
+    locked,coreLocked,blocked,reserveNeeded,reserveGap,urgent,feasible,path,reason:context.join(" ")
   };
 }

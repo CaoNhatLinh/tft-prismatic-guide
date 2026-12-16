@@ -56,7 +56,13 @@ function fitTransitionSteps(row,selected) {
     const step = fitTransitionBoard(row,level,steps.findLast(entry => entry.roster),selected);
     steps.push(step || {level,unavailable:true});
   }
-  steps.push({...row,final:true});
+  const roster = fitRerollDestination(row);
+  const targetNeedsThree = roster.some((member,index) => member.star > row.roster[index].star);
+  if (fitDraft.level === row.level && targetNeedsThree) {
+    const ready = row.practical.locked.length ? fitTransitionBoard(row,row.level,null,selected) : row;
+    if (ready) steps.push({...ready,stabilizing:true});
+  }
+  steps.push({...row,roster,final:true});
   return steps;
 }
 
@@ -126,15 +132,19 @@ function fitTransitionMarkup(row,selected) {
     const transfers = fitTransitionTransfers(previous,step);
     const holder = step.roster.find(member => member.unit === step.profile.main);
     const tank = step.roster.find(member => member.unit === step.profile.tankId && member !== holder);
-    const collab = step.profile.collab;
+    const active = step.final ? fitBoardReport(step.roster).filter(entry => entry.active) : step.profile.active;
+    const collab = active.find(entry => entry.id === fitSearchCollabTrait)?.active || 0;
     const collabText = collab >= 3 ? 'Giữ Collab ' + collab + ' với ' + names(after.filter(id => fitUsableCollab().includes(id) || id === "da_sona19")) + '.' :
       previous?.profile.collab >= 3 ? 'Bỏ mốc Collab ở cấp này để chuyển sang dàn chiến đấu.' : "";
     const notes = [collabText, transfers.length ?
       'Chỉ chuyển đồ khi người nhận đủ sao. Nếu chưa tìm được, giữ người cầm đồ ở bàn trước.' : ""].filter(Boolean);
     const goals = step.roster.filter(member => !member.copy && member.star > 1)
       .map(member => ({id:member.unit,star:member.star,priority:"upgrade"}));
+    const title = step.final && row.rerollPlan.omitted.length ? 'Bàn chuyển tiếp' :
+      step.final ? row.rerollPlan.required.length ? 'Bàn chốt 3★' : 'Bàn đích' :
+      step.stabilizing ? 'Bàn giữ máu' : step.temporary ? 'Giữ máu với Collab' : 'Bàn chuyển tiếp';
     return '<details class="fit-current-board fit-step"' + (!previous ? ' open' : '') + '><summary>Cấp ' + step.level +
-      ' · ' + (step.final ? 'Bàn đích' : step.temporary ? 'Giữ máu với Collab' : 'Bàn chuyển tiếp') + '</summary>' +
+      ' · ' + title + '</summary>' +
       ((removed.length || added.length) ? '<div class="fit-step-moves">' +
         (removed.length ? '<span><b>Rút</b> ' + esc(names(removed)) + '</span>' : '') +
         (added.length ? '<span><b>Thêm</b> ' + esc(names(added)) + '</span>' : '') + '</div>' : '') +
@@ -146,7 +156,7 @@ function fitTransitionMarkup(row,selected) {
       (notes.length ? '<p>' + esc(notes.join(" ")) + '</p>' : '') +
       fitTransitionFallback(step,previous) +
       '<div class="comp-tactics">' + boardMarkup(step.roster,goals,{}) + '</div>' +
-      '<div class="fit-step-traits">' + step.profile.active.filter(entry => !entry.unique).map(entry => traitBadge(entry)).join("") + '</div>' +
+      '<div class="fit-step-traits">' + active.filter(entry => !entry.unique).map(entry => traitBadge(entry,{progress:true})).join("") + '</div>' +
       teamPlannerButton(after) + '</details>';
   }).join("") + '</div>';
 }

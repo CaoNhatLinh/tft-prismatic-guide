@@ -102,11 +102,15 @@ function fitProjectedStar(id,goal) {
   return Math.max(owned,reachable);
 }
 
-function fitProfile(comp,roster,augmentIds = fitActiveAugmentIds) {
-  const main = fitMain(comp);
+function fitBoardReport(roster) {
   const states = roster.map(row => ({...makeState(row.unit,row.star || 1),
     extraEmblems:[...(row.grantedTraits || []),...row.items.map(editorTraitForItem).filter(Boolean)]}));
-  const report = evaluate(states,fitUsableCollab());
+  return evaluate(states,fitUsableCollab());
+}
+
+function fitProfile(comp,roster,augmentIds = fitActiveAugmentIds) {
+  const main = fitMain(comp);
+  const report = fitBoardReport(roster);
   const active = report.filter(entry => entry.active);
   const collab = active.find(entry => entry.id === traitId("Collab"))?.active || 0;
   return {report,active,collab,main,...fitCombatMetrics(roster,active,main,() => 0,{
@@ -160,7 +164,7 @@ function fitApplyInventory(comp,base,selected,{fast=false}={}) {
   const required = fitConditionIds(comp);
   used.push(...augments.filter(record => record.matches?.has(comp.id) || required.has(record.id) ||
     roster.some(member => fitHeroCombatRole(member.unit,[record.id]))));
-  const initial = {roster,used,assignments,augmentIds,profile:fitProfile(comp,roster,augmentIds)};
+  const initial = {roster,used,assignments,augmentIds,replacementCost:0,profile:fitProfile(comp,roster,augmentIds)};
   const emblems = [];
   for (const record of selected.filter(record => record.kind === "emblem").slice(0,3)) {
     const trait = traitForEmblem(record);
@@ -176,7 +180,9 @@ function fitApplyInventory(comp,base,selected,{fast=false}={}) {
       if (traits[trait].levels.some(level => level > step && level <= count + contribution)) emblems.push({record,trait});
     }
   }
-  const rank = state => state.profile.combat + state.used.length * 1.25 +
+  const rank = state => state.profile.combat + state.used.length * 1.25 - state.replacementCost +
+    state.assignments.reduce((value,{record,unit}) => value + (record.kind === "emblem" ?
+      fitEmblemHolderMatch(unit,traitForEmblem(record),augmentIds) + Number(fitCopies(unit) > 0)*.65 : 0),0) +
     state.used.filter(record => required.has(record.id) || ui.flexAll).length * 1000;
   let beam = [initial];
   for (const {record,trait} of emblems) {
@@ -191,11 +197,19 @@ function fitApplyInventory(comp,base,selected,{fast=false}={}) {
         });
         if (member.items.length >= 3 && replace < 0) continue;
         const next = fitCopyRoster(state.roster);
-        if (member.items.length >= 3) next[index].items.splice(replace,1);
+        const swappingGear = member.items.length >= 3;
+        if (swappingGear) next[index].items.splice(replace,1);
         next[index].items.push(boardItem(record.id));
         const profile = fitProfile(comp,next,augmentIds);
-        if ((profile.report.find(entry => entry.id === trait)?.active || 0) <= start) continue;
-        choices.push({roster:next,profile,augmentIds,used:[...state.used,record],assignments:[...state.assignments,{record,unit:member.unit}]});
+        const active = profile.report.find(entry => entry.id === trait)?.active || 0;
+        if (active <= start) continue;
+        const note = `Đạt mốc ${active} ${traitName(trait)}.` +
+          (trait === "da_swiftstriker19" && fitEmblemHolderMatch(member.unit,trait,augmentIds) >= 3 ?
+            " Quân này tận dụng tốc đánh và sát thương chuẩn theo đòn đánh." : "");
+        const core = member.unit === initial.profile.main || member.unit === initial.profile.tankId;
+        const replacementCost = state.replacementCost + (swappingGear ? core ? 4 : 2 : 0);
+        choices.push({roster:next,profile,augmentIds,replacementCost,used:[...state.used,record],
+          assignments:[...state.assignments,{record,unit:member.unit,note}]});
       }
     }
     beam = choices.sort((a,b) => rank(b) - rank(a)).slice(0,fast ? (ui.flexAll ? 4 : 1) : 6);
@@ -221,16 +235,11 @@ function fitScore(comp,applied,selected) {
   const {profile,roster,used}=applied;
   const level=boardSize(roster.map(row=>makeState(row.unit)));
   const roll=/reroll/.test(comp.pace);
-  const goals = compStars(comp).filter(goal => goal.star === 3 && units[goal.id].cost <= 3 &&
-    roster.some(member => member.unit === goal.id && !member.copy && member.star >= 3));
-  const rollTargets = roll ? goals.filter(goal => goal.priority === "main") : [];
-  if (roll && !rollTargets.length && units[profile.main]?.cost <= 3 &&
-    roster.some(member => member.unit === profile.main && !member.copy && member.star >= 3)) {
-    rollTargets.push({id:profile.main,star:3});
-  }
-  const optionalTargets = roll ? goals.filter(goal => goal.priority === "optional" && !rollTargets.some(target => target.id === goal.id)) : [];
+  const rerollPlan = fitRerollPlan(comp,roster,profile.main);
+  const rollTargets = rerollPlan.required.filter(target => fitCanChaseThree(target.id));
+  const optionalTargets = rerollPlan.optional.filter(target => fitCanChaseThree(target.id));
   const natural=roster.filter(row=>fitUsableCollab().includes(row.unit));
-  const row = {...applied,comp,level,rollTargets,optionalTargets,natural,roll};
+  const row = {...applied,comp,level,rollTargets,optionalTargets,natural,roll,rerollPlan};
   const economy = fitEconomy(row);
   const practical = fitPractical({...row,economy});
   const stabilizeHere = row.roll && economy.action === "stabilize" && row.level === fitDraft.level ?
@@ -238,7 +247,7 @@ function fitScore(comp,applied,selected) {
   const score = (6-(grades[comp.tier]??4)) * (practical.urgent ? 2 : 4) +
     profile.combat * (practical.urgent ? .27 : .32) +
     used.filter(record=>record.kind!=="emblem").length*10 + used.filter(record=>record.kind==="emblem").length*5 +
-    practical.score + economy.score + stabilizeHere - (profile.tankCount < 2 ? 30 : 0);
+    practical.score + economy.score + stabilizeHere - fitRerollEffort(row,practical) - (profile.tankCount < 2 ? 30 : 0);
   return {...row,economy,practical,score};
 }
 
@@ -311,6 +320,7 @@ function fitRankComps(selected) {
     const selected = new Set([best]);
     const offer = row => { if (row && selected.size < 5) selected.add(row); };
     offer(options.find(row => row.level === fitDraft.level && row.practical.feasible));
+    offer(options.find(row => row.emblemSwap));
     offer(options.find(row => !row.generated));
     for (const level of new Set(options.map(row => row.level))) offer(options.find(row => row.level === level));
     offer(options.find(row => row.comp.id !== best.comp.id));
@@ -339,7 +349,22 @@ function fitResultTitle({comp,generated,profile,roster}) {
 }
 
 function fitPlanAdvice(row) {
-  const {urgent,feasible,locked,blocked,ownedSlots} = row.practical;
+  const {urgent,feasible,locked,blocked,ownedSlots,path} = row.practical;
+  if (path.blocked || path.slow && (urgent || fitDraft.stage >= 3 && ownedSlots < row.level/2)) {
+    return "Giữ quân đang cầm đồ và ưu tiên bàn ít điều kiện hơn. Chỉ xoay sang form này nếu đã hoàn thành các bước mở khóa.";
+  }
+  const unfinished = row.rerollPlan.required.filter(target => target.missing);
+  if (urgent && feasible && row.level === fitDraft.level && unfinished.length &&
+      fitKnownCopies(row.profile.main) >= 3 && fitKnownCopies(row.profile.tankId) >= 3) {
+    return "Bày khung hiện có để giữ máu. Nếu bàn đã ổn định và đủ vàng mới nhắm " + fitRerollTargetText(unfinished) + ".";
+  }
+  if (row.roll && !row.rollTargets.some(target => target.missing) && unfinished.length && !locked.length &&
+      ["stabilize","save","level"].includes(row.economy.action)) {
+    if (row.economy.advice.includes("Đã hoàn tất mục tiêu 3★")) {
+      return "Giữ các quân đã nâng và gom những bản còn thiếu. Chỉ chốt bài khi có " + fitRerollTargetText(unfinished) + ".";
+    }
+    return row.economy.advice + " Chỉ chốt bài khi có " + fitRerollTargetText(unfinished) + ".";
+  }
   if (!urgent) return row.economy.advice;
   if (feasible && row.level === fitDraft.level && row.economy.action === "complete") {
     return "Bày khung này để giữ máu. Nếu bàn vẫn thua, dùng vàng nâng các quân đang có trước khi mua cấp.";
@@ -380,7 +405,8 @@ function fitVariantButtons(indices,active) {
       const shared = new Set(peers.flatMap(other => fitResults[other].roster.map(member => member.unit)));
       const changed = row.roster.filter(member => !shared.has(member.unit)).map(member => unitLabel(member.unit)).slice(0,2);
       const switchLock = row.practical?.locked?.[0];
-      const detail = otherAtLevel.length && switchLock ? "Cần mở " + unitLabel(switchLock) :
+      const detail = row.emblemSwap ? unitLabel(row.emblemSwap.out) + " → " + unitLabel(row.emblemSwap.in) :
+        otherAtLevel.length && switchLock ? "Cần mở " + unitLabel(switchLock) :
         peers.length && changed.length ? changed.join(", ") :
         peers.length ? "Bàn " + (indices.indexOf(index)+1) : otherAtLevel.length ? title : "";
       const label = "Cấp " + row.level + (detail ? " · " + detail : "");
@@ -389,15 +415,30 @@ function fitVariantButtons(indices,active) {
     }).join("") + '</div>';
 }
 
+function fitEmblemSwapMarkup(swap) {
+  if (!swap) return "";
+  const emblem = traitName(traitForEmblem(swap.record));
+  const breakpoints = swap.traits.map(({id,before,after}) => traitName(id) + " " +
+    (before ? "mốc " + traitCounter(id,before) : "chưa kích") + " → " +
+    (after ? "mốc " + traitCounter(id,after) : "chưa kích"));
+  return '<div class="fit-adapted fit-emblem-swap">' + tierPreviewItem(swap.record,24) +
+    "<b>" + esc(unitLabel(swap.out) + " → " + unitLabel(swap.in)) + "</b><span>" +
+    esc(unitLabel(swap.in) + " cầm Ấn " + emblem + ".") + "</span>" +
+    (breakpoints.length ? "<span>" + esc(breakpoints.join(" · ")) + "</span>" : "") + "</div>";
+}
+
 function fitResultCard(row,index,{family,indices=[index],recommended=index === 0,open=false}={}) {
   const {comp,profile}=row;
   const carry = profile.units.find(unit => unit.id === profile.main);
   const damage = fitDamageType(profile);
   const type = [carry?.assassin ? 'Sát Thủ' : carry?.fighter ? 'Đấu Sĩ' : '',damage].filter(Boolean).join(' · ');
   const best = recommended && index === indices[0];
-  const scoreLabel = best && row.practical.urgent && !row.practical.feasible ? 'Bàn cần thêm tài nguyên' :
+  const {path} = row.practical;
+  const scoreLabel = path.blocked ? 'Vướng điều kiện mở khóa' : path.slow ? 'Cần chuẩn bị mở khóa' :
+    best && row.practical.urgent && !row.practical.feasible ? 'Bàn cần thêm tài nguyên' :
     best ? 'Hướng ưu tiên' : row.generated ? 'Bàn ghép theo trận' : row.roll ? 'Reroll' : 'Lên cấp';
-  const pace = row.roll && !row.rollTargets.length ? "Ưu tiên 2★" : playbook.paces[comp.pace];
+  const pace = playbook.paces[comp.pace];
+  const roster = fitRerollDestination(row);
   const gauge=(name,value,tone,detail="")=>'<span class="fit-gauge" data-tone="'+tone+'"><b>'+name+
     (detail ? " " + esc(detail) : "") + '</b><meter min="0" max="5" value="'+Math.min(5,Math.max(0,value))+'" aria-label="'+
     name+'"'+(detail?' aria-valuetext="'+esc(detail)+'"':'')+'></meter></span>';
@@ -412,7 +453,8 @@ function fitResultCard(row,index,{family,indices=[index],recommended=index === 0
     '" aria-expanded="'+open+'" aria-controls="fit-detail-'+index+'">'+
     '<span class="fit-result-avatar">'+portrait(profile.main,50)+'</span><span><small>'+scoreLabel+'</small><b>'+esc(fitResultTitle(row))+'</b><span>'+esc(pace)+' · '+type+' · Cấp '+row.level+'</span></span><span class="fit-base-tier">Tier gốc '+comp.tier+'</span><span aria-hidden="true">⌄</span></button>'+
     fitVariantButtons(indices,index)+
-    '<div class="fit-summary-roster">'+row.roster.map(member=>tierPreviewUnit(member.unit,{items:member.items.map(referenceForBoardItem).filter(Boolean),goal:member.star>1?{star:member.star}:undefined})).join('')+'</div>'+
+    '<div class="fit-summary-roster">'+roster.map(member=>tierPreviewUnit(member.unit,{items:member.items.map(referenceForBoardItem).filter(Boolean),goal:member.star>1?{star:member.star}:undefined})).join('')+'</div>'+
+    fitRerollMarkup(row)+fitEmblemSwapMarkup(row.emblemSwap)+
     '<div class="fit-gauges" aria-label="Đánh giá gợi ý, thang 5">'+gauge('Hàng trước',profile.tankPower/25,'tank')+gauge('Chủ lực',profile.corePower/22,'carry')+gauge('Hợp đồ / lõi',row.used.length/Math.max(1,fitSelected().length)*5,'items')+gauge('Khung sẵn có',owned/row.level*5,'owned',owned+'/'+row.level)+'</div>'+
     reason+'<p class="fit-card-reason">'+esc((row.used.length?'Dùng '+row.used.length+'/'+fitSelected().length+' món, Ấn hoặc lõi đã chọn. ':'')+advice)+'</p><div class="fit-result-detail" id="fit-detail-'+index+
     '"'+(open?'':' hidden')+'>'+(open?fitResultDetail(row):'')+'</div></article>';
@@ -489,16 +531,16 @@ function fitResultDetail(row) {
   if(row.profile.tankCount<3)threats.push('Hàng trước mỏng khi tank chưa 2★; ưu tiên đồ tank trước carry phụ.');
   if(damage==="Vật lý" && !row.profile.effects.some(effect=>effect.kind==="sunder"))threats.push('Thiên vật lý, nên bổ sung giảm giáp.');
   if(damage==="Phép" && !row.profile.effects.some(effect=>effect.kind==="shred"))threats.push('Thiên phép, nên bổ sung giảm kháng phép.');
-  if(row.roll && !row.rollTargets.some(target=>fitCopies(target.id)>=6))threats.push('Chưa gần đủ bản sao; kiểm tra người tranh trước khi roll sâu.');
+  if(row.rerollPlan.required.some(target => target.owned < 6))threats.push('Chưa gần đủ bản sao để chốt bài. Kiểm tra số người tranh và dùng bàn giữ máu trước khi roll sâu.');
   if(row.level>=9)threats.push('Cần ngân sách lên cấp và roll; máu thấp phải ổn định ở cấp hiện tại trước.');
   const scenarios=[row.economy.action === "pivot" ? 'Nếu quỹ còn thiếu bản, chuyển sang bài dùng lại đồ đang có và theo dõi khi đối thủ bán quân.' :
-    row.rollTargets.length?'Nếu '+row.rollTargets.map(target=>unitLabel(target.id)).join('/')+' ra nhiều, chốt reroll rồi mua cấp khi đủ mốc sao.':
+    row.rerollPlan.required.length?'Nếu đã có nhiều bản, hoàn thành '+fitRerollTargetText(row.rerollPlan.required)+' theo cấp roll ghi bên dưới.':
     'Nếu '+unitLabel(row.profile.main)+' ra sớm: chỉ chuyển đồ khi có người thay đủ mạnh và vẫn giữ hàng trước.',
     'Nếu thiếu chủ lực hoặc bị tranh: giữ người cầm đồ hiện tại, xem hướng thứ hai có cùng kiểu trang bị.',
     fitDraft.hp>=60 && fitDraft.gold>=50?'Nếu giữ được chuỗi thắng và nhiều vàng: nâng cấp sau khi carry/tank đã 2★; cấp 10 là tùy thế trận.':'Nếu mất máu nhanh: ưu tiên roll nâng carry/tank 2★, không cố mua cấp cao.'];
   const alternatives=uniqueCompRows(fitResults.filter(other=>compPrimary(other.comp.id)!==compPrimary(row.comp.id) &&
     fitDamageType(other.profile)===damage),other=>other.comp).slice(0,2);
-  const unlocks=[...new Set(row.roster.map(member=>member.unit))].filter(id=>units[id].unlock && !fitUnlocked(id));
+  const unlocks = row.practical.path.steps;
   return '<div class="fit-detail-columns"><section><h4>Ai cầm đồ đang có?</h4><div class="fit-item-assignments">'+row.assignments.map(({record,unit,note})=>
     '<span'+(note?sheetHintAttributes('Vì sao '+unitLabel(unit)+' cầm món này?',note):'')+'>'+tierPreviewItem(record,30)+'<span aria-hidden="true">→</span>'+swapPiece(unit)+'</span>').join('')+'</div>'+
     (unused.length?'<p>Để dành / không cần dùng: '+unused.map(record=>tierPreviewItem(record,27)).join(' ')+'</p>':'')+
@@ -508,12 +550,16 @@ function fitResultDetail(row) {
     '<p><a href="#tra-cuu/phan-thuong/collab">Quà theo giai đoạn ↗</a> · <a href="https://lolchess.gg/rewards/set19/collab?hl=en" target="_blank" rel="noopener">Đối chiếu cơ chế ↗</a></p>'+
     '<h4>Các nhánh quyết định</h4><ol>'+scenarios.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol>'+
     (alternatives.length?'<h4>Hướng xoay cùng kiểu sát thương</h4><ul>'+alternatives.map(other=>'<li>'+esc(fitResultTitle(other))+' · <a href="'+compDetailHash(other.comp)+'">Bài tham khảo ↗</a>, dùng '+other.used.length+' lựa chọn hiện có.</li>').join('')+'</ul>':'')+'</section></div>'+
-    (unlocks.length?'<details class="fit-current-board"><summary>Cần mở khóa ('+unlocks.length+')</summary>'+unlocks.map(id=>'<p><b>'+esc(unitLabel(id))+'</b> · '+esc(unlockText(id))+'</p>').join('')+'</details>':'')+
+    (unlocks.length ? '<details class="fit-current-board" open><summary>Đường mở khóa (' + unlocks.length +
+      ' bước)</summary><ol class="fit-unlock-list">' + unlocks.map(step => '<li><b>' + esc(unitLabel(step.id)) +
+        '</b><span>' + esc(step.text || unlockText(step.id)) + "</span>" +
+        (step.reason && step.reason !== step.text ? "<small>" + esc(step.reason) + "</small>" : "") + "</li>").join('') + '</ol></details>' : '') +
+    fitRerollMarkup(row,{detail:true})+
     (row.generated ? '<div class="fit-adapted"><b>So với bàn gốc cấp '+row.baseLevel+'</b><span>'+
       (row.removed?.length ? 'Rút '+esc(row.removed.map(unitLabel).join(', '))+'. ' : '')+
       (row.added?.length ? 'Thêm '+esc(row.added.map(unitLabel).join(', '))+'.' : '')+'</span></div>' : '')+
     fitCombatMarkup(row.profile) + fitEconomyMarkup(row) + fitTransitionMarkup(row,selected) +
-    '<p class="fit-provenance">Bàn và tier gốc <a href="'+compDetailHash(row.comp)+'">'+esc(row.comp.title)+' ↗</a>. Sức mạnh trên bảng tính theo sao mục tiêu và đồ mẫu của bàn đích. Xem phần vàng và lộ trình để biết cần mua thêm gì. ' +
+    '<p class="fit-provenance">Bàn và tier gốc <a href="'+compDetailHash(row.comp)+'">'+esc(row.comp.title)+' ↗</a>. Điểm sức mạnh ước tính theo tiến độ bản sao và đồ trên bàn. Lộ trình hiển thị riêng mục tiêu chốt bài. ' +
     (row.comp.recentStats && matchesCompRoster(row.roster,row.comp.recentStats.units)?'Mẫu thống kê khớp bàn gốc: hạng TB '+viMetric.format(row.comp.recentStats.place)+', Top 4 '+viCount.format(row.comp.recentStats.top4)+'%.':'Chưa có thống kê trận cho bộ đồ/Ấn đã điều chỉnh.')+'</p>';
 }
 

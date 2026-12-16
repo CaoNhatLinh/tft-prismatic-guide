@@ -273,10 +273,10 @@ function fitEconomy(row) {
     const upgrades = pending.map(target => unitLabel(target.id) + " 2★").join(" và ");
     const next = fitDraft.level < rollLevel ? `Lên cấp ${rollLevel} rồi` : `Ở cấp ${rollLevel},`;
     action = fitDraft.level < rollLevel ? "level" : "stabilize";
-    advice = `${next} ưu tiên ${upgrades} để giữ máu. Chỉ theo 3★ khi đã có nhiều bản sao. ${reserveText}`;
+    advice = `${next} ưu tiên ${upgrades} để giữ máu. ${reserveText}`;
   } else if (row.roll && !chase) {
     action = "save";
-    advice = "Đã có chủ lực và chống chịu 2★. Giữ vàng, chỉ theo 3★ nếu ra thêm nhiều bản. Có thể lên cấp để thêm quân nếu chủ lực bị tranh.";
+    advice = "Chủ lực và chống chịu đã đủ 2★ để giữ máu. Giữ vàng, kiểm tra số bản còn thiếu trước khi chốt hướng reroll.";
   } else if (lowHealth && first) {
     action = "stabilize";
     advice = `Ổn định ở cấp ${fitDraft.level}. Dùng quân giữ đồ đã lên 2★ trước khi có ${pending.map(target=>unitLabel(target.id)+" "+target.stars+"★").join(" và ")}. ${reserveText}`;
