@@ -102,7 +102,21 @@ function fitUnlockPath(row) {
       const stars = matching.reduce((total,unit)=>total + (fitKnownCopies(unit) >= 9 ? 3 : fitKnownCopies(unit) >= 3 ? 2 : 1),0);
       if (rule.count) preparation += Math.max(0,rule.count - matching.length - equippedBonus);
       if (rule.stars) preparation += Math.max(0,rule.stars - stars - equippedBonus) * .75;
-      if (rule.items && !matching.length && !equippedBonus) preparation++;
+    }
+
+    const setup = fitOwnedUnlockSetup(id,rule,Math.max(minLevel,currentLevel),fitDraft.units,row.selected || []);
+    if (setup?.mode === "items" && row.selected) {
+      const holder = setup.holders[0];
+      if (holder && setup.own >= setup.goal) {
+        uncertain = false;
+        issue = `Có thể cho ${unitLabel(holder)} cầm ${setup.goal} món${minLevel > currentLevel ? " khi lên cấp " + minLevel : ""} để mở.`;
+      } else if (holder) {
+        preparation += (setup.goal - setup.own)*.8;
+        issue = `Đã nhập ${setup.own}/${setup.goal} món cho điều kiện mở bằng ${unitLabel(holder)}.`;
+      } else if (observed) {
+        preparation += 1.5;
+        issue = `Chưa có tướng đủ điều kiện cầm ${setup.goal} món. ${unlockText(id)}`;
+      }
     }
 
     if (id === "da_aphelios19") {
@@ -168,7 +182,7 @@ function fitUnlockPath(row) {
     if (prerequisiteSteps.length && stage >= 3) score += currentLevel >= 6 ? 13 : 7;
     if (blocked) score += 42;
     steps.set(id,{id,text:unlockText(id),reason:issue,prerequisites,missingUnits,missingCopies,minLevel,
-      minCombats:minCombats+prerequisiteCombats,blocked,uncertain,
+      minCombats:minCombats+prerequisiteCombats,blocked,uncertain,setup,
       slow:(rule.long && combat && score >= 9) || prerequisiteSteps.length > 0 || preparation >= 3 || (id === "da_pyke19" && gold < 65),
       score,intermediate:!roster.has(id)});
   }

@@ -82,6 +82,13 @@ function fitSearchSeeds(rows, emblemTraits) {
     };
     offer([...rows].sort((a,b) => affinity(b)-affinity(a))[0]);
   }
+  // A reachable carry can seed a cheaper board even if the full guide uses a
+  // late unlock. The generated roster still goes through the usual eligibility checks.
+  const preparedCarry = rows.find(row => row.practical.path.steps.some(step => step.id === row.profile.main &&
+    step.setup?.own >= step.setup?.goal && !step.blocked &&
+    fitGoldToLevel(step.minLevel).min <= row.practical.spendable) &&
+    row.inventory.items.some(item => item.status === "fit" && item.unit === row.profile.main && fitFocusedItem(item)));
+  if (!fitPracticalPressure().urgent) offer(preparedCarry);
   offer(rows.find(row => row.roll !== rows[0]?.roll));
   offer(rows.find(row => Math.sign(row.profile.ad-row.profile.ap) !== Math.sign((rows[0]?.profile.ad || 0)-(rows[0]?.profile.ap || 0))));
   for (const row of rows) {
@@ -90,9 +97,15 @@ function fitSearchSeeds(rows, emblemTraits) {
   }
   // Keep one distinct recipe from an anchored family so a cheaper trait line
   // can be assembled even when its authored full board includes a late unlock.
-  const alternate = rows.find(row => seeds.some(seed =>
+  const alternatives = rows.filter(row => !seeds.includes(row) && seeds.some(seed =>
     seed.comp.id !== row.comp.id && seed.profile.main === row.profile.main &&
     compPrimary(seed.comp.id) === compPrimary(row.comp.id) && fitCopies(seed.profile.main) > 0));
+  if (fitPracticalPressure().urgent) {
+    alternatives.sort((a,b) => Number(fitKnownCopies(b.profile.main) >= 3)*units[b.profile.main].cost -
+      Number(fitKnownCopies(a.profile.main) >= 3)*units[a.profile.main].cost ||
+      b.practical.ownedSlots-a.practical.ownedSlots || b.score-a.score);
+  }
+  const alternate = alternatives[0];
   if (alternate) seeds.push(alternate);
   return seeds;
 }

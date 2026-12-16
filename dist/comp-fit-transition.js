@@ -6,20 +6,28 @@ function fitTransitionBoard(row,level,previous,selected) {
   if (!reference) return null;
   const opener = previewStarterSlots(comp,compOpener(comp)?.examples?.[comp.id] || compOpener(comp)?.slots || [])
     .filter(id => units[id]);
+  const {urgent,spendable} = fitPracticalPressure();
+  const observed = fitDraft.units.length > 0;
+  const immediate = observed && level === fitDraft.level;
+  const owns = id => fitKnownCopies(id) > 0;
   const main = row.profile.main;
   const partner = row.ownedPartner;
-  const bridgeCarry = partner && fitKnownCopies(partner) && !fitRoles(partner).tank && !fitKnownCopies(main) ? partner : undefined;
+  const bridgeCarry = partner && owns(partner) && !fitRoles(partner).tank && !owns(main) ? partner : undefined;
   const capUnits = new Set(row.roster.map(member => member.unit));
-  const gearHolder = !fitKnownCopies(main) && row.route?.holder;
+  const gearHolder = !owns(main) && row.route?.holder;
   const temporaryItems = gearHolder ? (row.roster.find(member => member.unit === main)?.items || [])
     .filter(id => referenceForBoardItem(id)?.kind === "gear") : [];
   const feasible = id => {
     const unit = units[id];
-    return (unit.unlock?.level || 0) <= level && (!unit.unlock || fitUnlocked(id)) &&
-      (!bridgeCarry || fitKnownCopies(id) > 0 || unit.cost <= 3 ||
+    const tier = Math.min(unit.cost,5) - 1;
+    const stocked = fitShopBags[tier] > fitOpponentCopies(id);
+    const shop = (fitShopRates[level]?.[tier] || 0) > 0;
+    const available = owns(id) || fitUnlockStatus(id) === "new" || (stocked && shop);
+    return (unit.unlock?.level || 0) <= level && (!unit.unlock || fitUnlocked(id)) && available &&
+      (!bridgeCarry || owns(id) || unit.cost <= 3 ||
         capUnits.has(id) && unit.cost <= (level <= 6 ? 3 : level === 7 ? 4 : 5));
   };
-  const owned = bridgeCarry || gearHolder ? fitDraft.units.filter(feasible) : [];
+  const owned = fitDraft.units.filter(feasible);
   const starters = [...new Set([...owned,...opener])];
   const core = compLevelCore(comp,level,starters);
   const required = [...new Set([...fitDraft.keep,bridgeCarry,gearHolder].filter(Boolean))];
@@ -33,43 +41,76 @@ function fitTransitionBoard(row,level,previous,selected) {
       board.find(member => member.items.length && !fitRoles(member.unit).tank)?.unit ||
       board.find(member => !fitRoles(member.unit).tank)?.unit;
     if (!carry) return;
-    const modeled = bridgeCarry || gearHolder ? board.map(member => ({...member,star:1,
-      items:member.unit === gearHolder && temporaryItems.length ? [...temporaryItems] : member.items})) : board;
-    alternatives.push(fitApplyInventory({...comp,carries:[carry]},modeled,selected,{temporaryHolder:gearHolder}));
+    const modeled = board.map(member => ({...member,
+      star:(immediate && !member.copy) || bridgeCarry || gearHolder ? 1 : member.star,
+      items:member.unit === gearHolder && temporaryItems.length ? [...temporaryItems] : member.items
+    }));
+    const applied = fitApplyInventory({...comp,carries:[carry]},modeled,selected,{temporaryHolder:gearHolder});
+    alternatives.push(applied);
+    return applied;
   };
   add(reference.roster,bridgeCarry || reference.core.carry);
   const target = row.roster.filter(member => feasible(member.unit));
   if (required.some(id => !feasible(id))) return null;
   const canUse = core.canUse;
   core.canUse = id => feasible(id) && (canUse(id) || owned.includes(id) || required.includes(id));
-  core.carry = bridgeCarry || core.carry;
+  core.carry = bridgeCarry || gearHolder || (owned.includes(main) ? main : core.carry);
   if (core.carry && !core.canUse(core.carry)) core.carry = undefined;
   if (core.tank && !core.canUse(core.tank)) core.tank = undefined;
   const candidates = [...target,...owned.filter(id => !target.some(member => member.unit === id))
     .map(unit => ({unit,star:1,items:[]}))];
-  const roster = compLevelSearch(comp,level,candidates,starters,core,previous?.roster,{required,role:fitRoles});
-  if (roster.length) {
-    const equipped = compLevelEquip(comp,roster,core,level,target);
-    add(compLevelPosition(equipped,target,fitRoles),core.carry);
+  const search = (source,setup,pins) => {
+    const roster = compLevelSearch(comp,level,source,starters,setup,previous?.roster,{required:pins,role:fitRoles});
+    if (!roster.length) return;
+    const equipped = compLevelEquip(comp,roster,setup,level,target);
+    add(compLevelPosition(equipped,target,fitRoles),setup.carry);
+  };
+
+  search(candidates,core,required);
+  if (immediate && owned.length) {
+    const playerValue = id => fitProjectedStar(id,1)*6 + units[id].cost*2 +
+      Number(capUnits.has(id))*3 + Number(opener.includes(id))*2;
+    const strongest = candidates => [...candidates].sort((a,b) => playerValue(b)-playerValue(a))[0];
+    const carry = bridgeCarry || gearHolder || (owned.includes(main) ? main :
+      strongest(owned.filter(id => !fitRoles(id).tank && previewCanHoldGear(id,main))));
+    const frontline = owned.filter(id => id !== carry && fitRoles(id).tank);
+    const tank = strongest(frontline);
+    const setup = {...core,carry:carry || core.carry,tank:tank || core.tank};
+    const pins = [...required];
+    const priority = [setup.carry,setup.tank,strongest(frontline.filter(id => id !== tank)),
+      ...owned.sort((a,b) => playerValue(b)-playerValue(a))].filter(id => owned.includes(id));
+    for (const id of priority) {
+      if (!pins.includes(id) && boardSize([...pins,id].map(id => makeState(id))) <= level) pins.push(id);
+    }
+    const playerBoard = candidates.filter(member => pins.includes(member.unit));
+    search(playerBoard,setup,pins);
   }
   const score = board => {
     const kept = row.roster.filter(member => board.roster.some(current => current.unit === member.unit)).length;
-    const ready = board.roster.reduce((sum,member) => sum + Math.min(3,fitCopies(member.unit)),0);
+    const retained = board.roster.filter(member => owns(member.unit));
+    const ready = retained.reduce((sum,member) => sum + Math.min(3,fitKnownCopies(member.unit)),0);
+    const purchase = observed ? board.roster.filter(member => !owns(member.unit))
+      .reduce((sum,member) => sum + units[member.unit].cost,0) : 0;
     const carried = board.roster.filter(member => previous?.roster.some(prior => prior.unit === member.unit)).length;
     const tanks = board.profile.tankCount;
-    return board.profile.combat + kept*3 + ready*(bridgeCarry ? 5 : 2) + carried*2 +
-      board.used.length*4 - Math.max(0,2-tanks)*18;
+    const purchaseWeight = immediate ? 1 + Number(urgent) : .35;
+    const purchasePenalty = purchase*purchaseWeight + Math.max(0,purchase-spendable)*(immediate ? 3 : 1);
+    return board.profile.combat + kept*3 + ready*(bridgeCarry || immediate ? 5 : 2) +
+      retained.length*(immediate ? 4 : 0) + carried*2 + board.used.length*4 -
+      Math.max(0,2-tanks)*18 - purchasePenalty;
   };
   const standard = alternatives.sort((a,b) => score(b) - score(a))[0];
   if (!standard) return null;
+  const collabCore = {...core,carry:standard.profile.main,tank:standard.profile.tankId};
   const collabBoard = level <= 8 && fitDraft.stage <= 4 && fitDraft.hp >= 30 && standard.profile.collab < 3 ?
-    fitEarlyCollab(row,{...reference,core,roster:standard.roster},selected,level,required) : null;
-  const temporary = gearHolder ? null : collabBoard && bridgeCarry && fits(collabBoard.roster) ?
-    fitApplyInventory({...comp,carries:[bridgeCarry]},collabBoard.roster.map(member => ({...member,star:1})),selected) :
-    bridgeCarry ? null : collabBoard;
-  const collabWorthUsing = temporary && (level <= 6 || row.rollTargets.some(target =>
-    fitUsableCollab().includes(target.id) && fitCopies(target.id) < 9)) &&
-    score(temporary) >= score(standard) * .91;
+    fitEarlyCollab(row,{...reference,core:collabCore,roster:standard.roster},selected,level,required) : null;
+  const temporary = collabBoard && add(collabBoard.roster,bridgeCarry || gearHolder || collabBoard.profile.main);
+  const collabGroup = new Set(fitUsableCollab());
+  const usefulDrop = temporary && (row.economy?.targets || row.rollTargets || []).some(target =>
+    target.missing && !target.blocked && fitTargetCollabChance(target,collabGroup)?.packageRate > 0);
+  const collabWorthUsing = temporary?.profile.collab >= 3 && (level <= 6 || usefulDrop) &&
+    temporary.profile.tankCount >= standard.profile.tankCount &&
+    score(temporary) >= score(standard) * (urgent ? 1 : .91);
   return {...(collabWorthUsing ? temporary : standard),level,temporary:Boolean(collabWorthUsing),core,bridgeCarry,gearHolder};
 }
 
@@ -128,7 +169,7 @@ function fitTransitionFallback(step,previous) {
   const previousTank = previous?.profile.tankId;
   const names = new Set(step.roster.map(member => member.unit));
   const usable = id => id && !names.has(id) && (units[id].unlock?.level || 0) <= step.level &&
-    (!units[id].unlock || fitDraft.units.includes(id) || previous?.roster.some(member => member.unit === id));
+    (!units[id].unlock || fitUnlocked(id)) && (fitKnownCopies(id) || previous?.roster.some(member => member.unit === id));
   const backup = (id,prior) => usable(prior) ? prior : fitDraft.units.filter(usable)
     .filter(unit => previewCanHoldGear(unit,id) && fitCopies(unit) >= 3)
     .sort((a,b) => Number(fitRoles(b).tank === fitRoles(id).tank) - Number(fitRoles(a).tank === fitRoles(id).tank) ||
@@ -179,8 +220,13 @@ function fitTransitionMarkup(row,selected) {
       " giữ sát thương trong lúc chờ mua " + unitLabel(row.profile.main) + "." : "";
     const itemHolder = step.roster.find(member => member.unit === step.gearHolder && member.items.length);
     const gearNote = itemHolder ? unitLabel(itemHolder.unit) + " giữ đồ " + unitLabel(row.profile.main) + "." : "";
+    const missingNow = !step.final && step.level === fitDraft.level && fitDraft.units.length ?
+      after.filter(id => !fitKnownCopies(id)) : [];
+    const purchase = missingNow.reduce((sum,id) => sum + units[id].cost,0);
+    const purchaseNote = missingNow.length ? "Cần mua thêm " + names(missingNow) +
+      " (" + purchase + " vàng tiền tướng)." : "";
     const holders = [...new Set([holder,itemHolder,tank].filter(Boolean))];
-    const notes = [collabText,carryNote,gearNote,transfers.length ?
+    const notes = [purchaseNote,collabText,carryNote,gearNote,transfers.length ?
       'Chỉ chuyển đồ khi người nhận đủ sao. Nếu chưa tìm được, giữ người cầm đồ ở bàn trước.' : ""].filter(Boolean);
     const goals = step.roster.filter(member => !member.copy && member.star > 1)
       .map(member => ({id:member.unit,star:member.star,priority:"upgrade"}));

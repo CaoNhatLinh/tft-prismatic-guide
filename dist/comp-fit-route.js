@@ -6,9 +6,16 @@ function fitRouteGearHolder(row,owned,opener) {
   const sampleGear = previewStarterGear(row.comp,opener);
   const options = owned.filter(id => id !== carry && id !== row.ownedPartner &&
     !fitRoles(id).tank && previewCanHoldGear(id,carry));
-  const match = id => Number(sampleGear.get(id)?.suggested === false)*4 +
-    Number(opener.includes(id))*3 + units[id].traits.filter(trait => traits.includes(trait)).length*3 +
-    Number(row.roster.some(member => member.unit === id))*2 + fitProjectedStar(id,1);
+  const focused = row.inventory.items.filter(item => item.status === "fit" && item.unit === carry && fitFocusedItem(item));
+  const match = id => {
+    const knownGear = focused.filter(({record}) => {
+      const target = itemTargets.get(record.key)?.get(id) || itemTargets.get(fitItemBase(record).key)?.get(id);
+      return target && target.basis !== "role";
+    }).length;
+    return knownGear*3 + Number(sampleGear.get(id)?.suggested === false)*4 + Number(opener.includes(id))*3 +
+      units[id].traits.filter(trait => traits.includes(trait)).length*3 +
+      Number(row.roster.some(member => member.unit === id))*2 + fitProjectedStar(id,1)*2;
+  };
   return options.sort((a,b) => match(b)-match(a))[0];
 }
 
@@ -31,7 +38,7 @@ function fitRouteEvaluation(row,source,selected,cache) {
   const unmatched = focusedGear.filter(item => item.status !== "fit").length;
   if (unmatched >= 2 && unmatched === focusedGear.length) return;
   const gearFit = focusedGear.length ? 1-.7*unmatched/focusedGear.length : 1;
-  const {checks} = fitRouteUnlockReadiness(row,source,owned);
+  const {checks} = fitRouteUnlockReadiness(row,source,owned,selected);
   if (row.practical.locked.some(id => !checks.some(check => check.id === id && check.canPrepare))) return;
 
   const key = compLevelIdentity(row.comp) + "|" + row.roster.map(member => member.unit).sort().join(",") + "|" + (holder || "");
@@ -46,8 +53,11 @@ function fitRouteEvaluation(row,source,selected,cache) {
   if (retained.length < Math.max(3,Math.ceil(fitDraft.level/2)) || bridgeCost > spendable) return;
 
   const holderReady = holder && early.has(holder) ? holder : undefined;
-  const starterGear = bridge.roster.find(member => member.unit === holderReady)?.items || [];
-  const itemFit = holderReady && starterGear.length ? 4 : 0;
+  const liveItems = new Set(bridge.assignments.filter(({unit}) => owned.includes(unit)).map(({record}) => record.id));
+  const heldItems = focusedGear.filter(item => item.status === "fit" && liveItems.has(item.record.id));
+  const itemFit = Math.min(6,heldItems.length*3);
+  const front = bridge.profile.units.filter(unit => unit.tank && unit.front && owned.includes(unit.id));
+  const upgradedTank = front.find(unit => fitKnownCopies(unit.id) >= 3)?.id;
   const linked = retained.filter(id => fromOpener.includes(id) || row.roster.some(member => member.unit === id));
   const partnerReady = row.ownedPartner && early.has(row.ownedPartner);
   const questProgress = Math.min(7,checks.filter(check => check.canPrepare).reduce((sum,check) =>
@@ -56,11 +66,12 @@ function fitRouteEvaluation(row,source,selected,cache) {
   const futureXp = Math.min(55,fitGoldToLevel(row.level).min,row.practical.shortfall);
   const stagedSpend = Math.max(0,futureXp-bridgeCost)*.19;
   const proof = quality + stagedSpend + Math.min(6,linked.length*1.5) +
-    (partnerReady ? Math.min(7,units[row.ownedPartner].cost + 2) : mainOwned ? 4 : 0) + itemFit + questProgress;
+    (partnerReady ? Math.min(7,units[row.ownedPartner].cost + 2) : mainOwned ? 4 : 0) +
+    itemFit + questProgress + Number(Boolean(upgradedTank))*3;
   const planningWindow = (fitDraft.stage <= 3 ? 1 : .62) * (1-weight) *
     Math.min(1,(spendable+6)/24)*gearFit;
   return {score:Math.max(0,proof*planningWindow),holder:holderReady,checks,bridgeCost,
-    linked,partner:partnerReady ? row.ownedPartner : undefined};
+    linked,upgradedTank,partner:partnerReady ? row.ownedPartner : undefined};
 }
 
 function fitRouteMarkup(route,detail = false) {
@@ -68,11 +79,20 @@ function fitRouteMarkup(route,detail = false) {
   const points = [];
   if (route.holder) points.push(unitLabel(route.holder) + " giữ đồ tạm");
   if (route.partner) points.push("Có sẵn " + unitLabel(route.partner));
+  if (route.upgradedTank) points.push(unitLabel(route.upgradedTank) + " đã " + fitProjectedStar(route.upgradedTank,1) + "★ giữ tuyến trước");
   if (detail && route.linked.length) points.push("Giữ " + route.linked.map(unitLabel).join(", ") + " lúc chuyển bài");
   for (const check of route.checks) {
     if (!check.own && !detail) continue;
-    points.push("Mở " + unitLabel(check.id) + " " + Math.min(check.own,check.goal) + "/" + check.goal +
-      (check.mode === "stars" ? " sao" : " tướng") + (check.optional ? " · nâng cấp sau" : ""));
+    const suffix = check.optional ? " · nâng cấp sau" : "";
+    const progress = Math.min(check.own,check.goal) + "/" + check.goal;
+    if (check.mode === "items" && check.holders.length) {
+      points.push("Mở " + unitLabel(check.id) + " bằng " + unitLabel(check.holders[0]) +
+        " · có " + progress + " món" + suffix);
+    } else if (check.mode === "copies" && check.holders.length) {
+      points.push("Mở " + unitLabel(check.id) + " · " + unitLabel(check.holders[0]) + " có " + progress + " bản" + suffix);
+    } else if (check.mode === "stars" || check.mode === "units") {
+      points.push("Mở " + unitLabel(check.id) + " " + progress + (check.mode === "stars" ? " sao" : " tướng") + suffix);
+    }
     if (detail && check.suggested.length) points.push("Có thể tìm " + check.suggested.map(unitLabel).join(", ") +
       " để mở " + unitLabel(check.id));
   }

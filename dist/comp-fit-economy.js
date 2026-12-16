@@ -99,18 +99,18 @@ function fitCanChaseThree(id) {
   return target.owned >= minimum;
 }
 
-function fitEconomyTargets(row) {
-  const rollGoals = row.rollTargets || [];
-  if (row.roll && rollGoals.length) {
-    const main = rollGoals.map(({id})=>fitRollTarget(id,3));
-    return [...main,...(row.optionalTargets || []).filter(({id})=>!main.some(target=>target.id === id))
-      .map(({id})=>fitRollTarget(id,3,true))];
-  }
+function fitEconomyUpgradeTargets(row) {
   const main = row.profile.main;
   const modeledTanks = new Set(row.profile.units.filter(member => member.tank).map(member => member.id));
-  const tank = row.roster.filter(member=>member.unit !== main && modeledTanks.has(member.unit))
-    .sort((a,b)=>b.items.length - a.items.length || fitKnownCopies(b.unit) - fitKnownCopies(a.unit))[0]?.unit;
-  return [main,tank].filter(id=>units[id]).map(id=>fitRollTarget(id,2));
+  const tank = row.roster.filter(member => member.unit !== main && modeledTanks.has(member.unit))
+    .sort((a,b) => b.items.length - a.items.length || fitKnownCopies(b.unit) - fitKnownCopies(a.unit))[0]?.unit;
+  return [main,tank].filter(id => units[id]).map(id => fitRollTarget(id,2));
+}
+
+function fitEconomyTargets(row) {
+  const plan = row.rerollPlan;
+  if (!row.roll || !plan.required.length) return fitEconomyUpgradeTargets(row);
+  return [...plan.required,...plan.optional];
 }
 
 function fitBinomialTail(slots,chance,needed) {
@@ -164,50 +164,30 @@ function fitTargetCollabChance(target,group) {
   return {stage,packageRate,sameCost:sameCost.length};
 }
 
-function fitTargetBudget(target,level,spend,otherPurchases = 0) {
+function fitTargetBudget(target,level,spend,otherPurchases = 0,estimateOdds = true) {
   const xp = fitGoldToLevel(level);
   const required = xp.max + target.purchase + otherPurchases;
   const rolls = Math.max(0,Math.floor((spend - required)/2));
-  return {required,rolls,shop:fitTargetShopChance(target,level,rolls)};
+  return {required,rolls,shop:estimateOdds ? fitTargetShopChance(target,level,rolls) : null};
 }
 
 function fitEconomy(row) {
   const targets = fitEconomyTargets(row);
   const main = targets.filter(target=>!target.optional);
   const pending = main.filter(target=>target.missing);
-  const chase = Boolean(row.roll && main.some(target=>target.stars === 3));
   const reserve = Math.max(0,Number(fitDraft.reserve ?? 20));
   const spend = Math.max(0,fitDraft.gold - reserve);
   const lowHealth = fitPracticalPressure().urgent;
+  const reroll = row.roll ? fitRerollDecision(row,spend) : null;
   const stage = fitDraft.stage;
   const first = pending[0];
-  const rollLevel = row.roll && first ?
-    Math.max(fitDraft.level,first.minLevel,!chase && lowHealth ? fitDraft.level : fitStandardRollLevels[first.cost] || 7) :
-    Math.max(fitDraft.level,row.level);
+  const rollLevel = reroll?.checks[0]?.level ?? Math.max(fitDraft.level,row.level);
   const xp = fitGoldToLevel(row.level);
-  const purchaseTotal = pending.reduce((sum,target) => sum + target.purchase,0);
-  const blocked = pending.find(target=>target.blocked);
-  const unconfirmed = pending.find(target=>target.unlock === "unconfirmed");
-  const budgetFor = target => fitTargetBudget(target,rollLevel,spend,purchaseTotal-target.purchase);
-  const budget = first ? budgetFor(first) : null;
-  let score = 0;
-  if (chase) {
-    score += main.reduce((sum,target,index)=>{
-      const weight = index === 0 ? 1 : .55;
-      if (!target.missing) return sum + 20*weight;
-      if (target.blocked) return sum - 55*weight;
-      const targetBudget = index === 0 ? budget : budgetFor(target);
-      const probability = targetBudget.shop ? (targetBudget.shop.low + targetBudget.shop.high)/2 : 0;
-      const affordability = Math.min(20,Math.max(0,targetBudget.required + 2 - spend)*.6);
-      const progress = target.owned >= 7 ? 22 : target.owned >= 6 ? 13 : target.owned >= 3 ? 6 : 0;
-      const contestPenalty = Math.min(10,target.contested * 15 / target.stock);
-      const timePenalty = stage >= 4 && target.owned < 3 ? 15 : 0;
-      const unlockPenalty = target.unlock === "unconfirmed" ? 13 : 0;
-      return sum + (progress + probability*18 - affordability - contestPenalty - timePenalty - unlockPenalty)*weight;
-    },0);
-    if (first && fitDraft.level > (fitStandardRollLevels[first.cost] || 7) && first.owned < 6) score -= 12;
-  } else if (first) {
-    score -= pending.reduce((sum,target)=>sum + (target.blocked ? 22 : target.contested / target.stock * 6) +
+  const blocked = pending.find(target => target.blocked);
+  const unconfirmed = pending.find(target => target.unlock === "unconfirmed");
+  let score = reroll ? fitRerollEconomyScore(row,reroll) : 0;
+  if (!reroll) {
+    score -= pending.reduce((sum,target) => sum + (target.blocked ? 22 : target.contested / target.stock * 6) +
       (target.unlock === "unconfirmed" ? 10 : 0),0);
   }
   const groupStatus = fitCollabGroupStatus();
@@ -218,7 +198,7 @@ function fitEconomy(row) {
   const fastestCombats = collabActive && collabCount ? Math.ceil(missingInspiration / collabCount) : null;
   const rewardTargets = pending.filter(target=>group.has(target.id));
   const collabRewards = collabActive && groupStatus === "complete";
-  if (collabRewards) {
+  if (collabRewards && (!lowHealth || fastestCombats === 1)) {
     score += Math.min(9,rewardTargets.reduce((bonus,target)=>{
       const drop = fitTargetCollabChance(target,group);
       return bonus + (drop && !target.blocked ? drop.packageRate / drop.sameCost / fastestCombats / 12 : 0);
@@ -238,51 +218,20 @@ function fitEconomy(row) {
     `Chưa có vàng dư trên mốc giữ ${reserve}.`;
   let action = "level";
   let advice;
-  if (blocked) {
+  if (reroll) {
+    ({action,advice} = fitRerollAdvice(row,reroll,reserveText));
+  } else if (blocked) {
     action = "pivot";
     advice = `${unitLabel(blocked.id)} còn thiếu ${blocked.missing} bản, quỹ cửa hàng ước còn tối đa ${blocked.available}. Giữ đồ trên quân đang mạnh, cân nhắc xoay bài hoặc đợi đối thủ bán quân.`;
   } else if (unconfirmed) {
     action = "unlock";
     advice = `Cần mở khóa ${unitLabel(unconfirmed.id)} trước khi roll tìm quân này. Dùng người cầm đồ tạm để giữ máu trong lúc làm điều kiện mở.`;
-  } else if (chase && first) {
-    const name = unitLabel(first.id);
-    if (lowHealth && (first.owned < 7 || budget.rolls < 2)) {
-      action = "stabilize";
-      advice = spend >= 2 ?
-        `Máu thấp. Ưu tiên nâng tank và người cầm đồ ở cấp ${fitDraft.level}. Chỉ đuổi ${name} 3★ khi gần đủ bản và bàn đã ổn định. ${reserveText}` :
-        `Máu thấp và đã chạm mốc vàng muốn giữ. Dùng quân đã nâng sao hoặc xoay sang bài ít tốn vàng hơn.`;
-    } else if (!budget.rolls) {
-      action = "save";
-      advice = `${reserveText} Tích thêm vàng. Để tìm ${name} 3★ ở cấp ${rollLevel}, cần để dành khoảng ${budget.required} vàng cho XP và mua quân, cộng tiền đổi cửa hàng.`;
-    } else if (fitDraft.level < rollLevel) {
-      action = "level";
-      advice = `Giữ các bản ${name}. Lên cấp ${rollLevel} trước khi roll sâu và dành ${purchaseTotal} vàng để mua các bản còn thiếu.`;
-    } else if (first.owned >= 7 && budget.rolls >= 2) {
-      action = "roll";
-      advice = `Ưu tiên roll cấp ${rollLevel} cho ${name} 3★ còn thiếu ${first.missing} bản. ${reserveText} Dừng khi đủ mốc hoặc chạm số vàng muốn giữ.`;
-    } else {
-      action = "slow-roll";
-      advice = `Giữ cấp ${rollLevel} để tìm ${name} 3★ còn thiếu ${first.missing} bản. ${reserveText} Tiêu phần dư sau khi giữ đủ tiền mua quân, tăng nhịp roll nếu máu giảm nhanh.`;
-    }
-    const follow = pending.slice(1).map(target=>{
-      const level = Math.max(rollLevel,target.minLevel,fitStandardRollLevels[target.cost] || 7);
-      return `${unitLabel(target.id)} ${target.stars}★${target.blocked ? " (quỹ thiếu)" : ` ở cấp ${level}`}`;
-    });
-    if (follow.length) advice += ` Mục tiêu tiếp theo gồm ${follow.join(", ")}.`;
-  } else if (row.roll && !chase && first) {
-    const upgrades = pending.map(target => unitLabel(target.id) + " 2★").join(" và ");
-    const next = fitDraft.level < rollLevel ? `Lên cấp ${rollLevel} rồi` : `Ở cấp ${rollLevel},`;
-    action = fitDraft.level < rollLevel ? "level" : "stabilize";
-    advice = `${next} ưu tiên ${upgrades} để giữ máu. ${reserveText}`;
-  } else if (row.roll && !chase) {
-    action = "save";
-    advice = "Chủ lực và chống chịu đã đủ 2★ để giữ máu. Giữ vàng, kiểm tra số bản còn thiếu trước khi chốt hướng reroll.";
   } else if (lowHealth && first) {
     action = "stabilize";
     advice = `Ổn định ở cấp ${fitDraft.level}. Dùng quân giữ đồ đã lên 2★ trước khi có ${pending.map(target=>unitLabel(target.id)+" "+target.stars+"★").join(" và ")}. ${reserveText}`;
   } else if (row.level > fitDraft.level) {
     const levelCost = xp.min === xp.max ? `${xp.max}` : `${xp.min}–${xp.max}`;
-    advice = `${chase ? "Đã hoàn tất mục tiêu 3★. " : ""}Nhắm cấp ${row.level}. Từ cấp ${fitDraft.level} cần khoảng ${levelCost} vàng XP nếu mua ngay, tùy thanh XP hiện tại. ${reserveText} Tích thêm vàng nếu mua cấp xong chưa đủ nâng bàn.`;
+    advice = `Nhắm cấp ${row.level}. Từ cấp ${fitDraft.level} cần khoảng ${levelCost} vàng XP nếu mua ngay, tùy thanh XP hiện tại. ${reserveText} Tích thêm vàng nếu mua cấp xong chưa đủ nâng bàn.`;
   } else if (first) {
     action = "stabilize";
     advice = `Giữ cấp ${fitDraft.level} và tìm ${pending.map(target=>`${unitLabel(target.id)} ${target.stars}★`).join(" và ")}. ${reserveText}`;
@@ -290,7 +239,7 @@ function fitEconomy(row) {
     action = "complete";
     advice = "Đã đủ mốc sao ưu tiên. Giữ vàng và bổ sung hệ, khống chế hoặc chống chịu khi lên cấp.";
   }
-  return {score,targets,advice,collabAdvice,rollLevel,reserve,spend,action,xp,collabActive,collabRewards,fastestCombats};
+  return {score,targets,advice,collabAdvice,rollLevel,reserve,spend,action,xp,collabActive,collabRewards,fastestCombats,reroll};
 }
 
 function fitEconomyMarkup(row) {

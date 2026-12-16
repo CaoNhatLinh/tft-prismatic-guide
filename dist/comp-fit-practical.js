@@ -36,6 +36,8 @@ function fitPractical(row) {
   let purchase = 0;
   let upgrades = 0;
   let readyCore = 0;
+  let upgradedTanks = 0;
+  let upgradedCarries = 0;
   let shopPressure = 0;
   for (const [id,members] of groups) {
     const copies = fitKnownCopies(id);
@@ -55,6 +57,10 @@ function fitPractical(row) {
     purchase += missing*unit.cost;
     upgrades += Math.max(0,fullNeed-Math.max(need,copies))*unit.cost;
     if (core && !missing) readyCore++;
+    if (copies >= 3) {
+      if (profile.units.some(member => member.id === id && member.tank && member.front)) upgradedTanks++;
+      if (core && !fitRoles(id).tank) upgradedCarries++;
+    }
     if (emptySlots) missingUnits.push(id);
     if (missing && unlock !== "new") {
       const tierRate = fitShopRates[row.level]?.[Math.min(5,unit.cost)-1] || 0;
@@ -76,7 +82,11 @@ function fitPractical(row) {
   const reserveNeeded = locked.includes("da_pyke19") ? 85 : 0;
   const reserveGap = reserveNeeded ? Math.max(0,reserveNeeded + fitGoldToLevel(7).min - fitDraft.gold) : 0;
   const liquidity = Math.max(0,goldNeeded+(xp.max-xp.min)/2-spendable);
-  const lockCost = (locked.length*3 + coreLocked.length*5 + blocked.length*10) * (1+weight);
+  const prepared = new Set(path.steps.filter(step => step.setup?.own >= step.setup?.goal &&
+    fitGoldToLevel(step.minLevel).min <= spendable && !step.blocked).map(step => step.id));
+  const unresolved = locked.filter(id => !prepared.has(id)).length;
+  const unresolvedCore = coreLocked.filter(id => !prepared.has(id)).length;
+  const lockCost = (unresolved*3 + unresolvedCore*5 + prepared.size*2 + blocked.length*10) * (1+weight);
   const thresholdCost = reserveNeeded ? (5 + Math.min(20,reserveGap*.26)) * (1+weight) : 0;
   const changeCost = observedRoster ? (row.level-ownedSlots) * (.65+weight) : 0;
   const economyCost = Math.min(42,liquidity*.22) * (1+weight*.75) +
@@ -84,7 +94,12 @@ function fitPractical(row) {
   const readyValue = ownedSlots * (1.6+weight*1.2) + readyCore * (3+weight*2);
   const reuse = row.assignments.filter(({unit}) => fitKnownCopies(unit) > 0).length;
   const setupCost = path.penalty * (1+weight) + (path.blocked ? 24 : 0);
-  const score = readyValue + Math.min(6,reuse*1.5) - changeCost - economyCost - lockCost - thresholdCost - setupCost;
+  const immediate = row.level === fitDraft.level && urgent ?
+    (Math.min(2,upgradedTanks)*2 + Math.min(2,upgradedCarries)*3)*(1+weight) : 0;
+  const delayed = urgent && row.level > fitDraft.level && shortfall > 0 ?
+    10 + Math.min(12,shortfall*.2) : 0;
+  const score = readyValue + immediate + Math.min(6,reuse*1.5) -
+    changeCost - economyCost - lockCost - thresholdCost - setupCost - delayed;
   const feasible = !locked.length && !blocked.length && shortfall === 0;
 
   const context = [];
@@ -103,6 +118,6 @@ function fitPractical(row) {
 
   return {
     score,ownedSlots,missingUnits,missingCopies,goldNeeded,spendable,shortfall,
-    locked,coreLocked,blocked,reserveNeeded,reserveGap,urgent,feasible,path,reason:context.join(" ")
+    locked,coreLocked,blocked,reserveNeeded,reserveGap,urgent,feasible,path,upgradedTanks,upgradedCarries,reason:context.join(" ")
   };
 }

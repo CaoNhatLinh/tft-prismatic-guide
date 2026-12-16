@@ -63,7 +63,8 @@
 .fit-result-variants { display:flex; flex-wrap:wrap; gap:6px; padding:2px 0 4px; }
 .fit-result-variants .btn { min-height:32px; padding:5px 8px; font-size:.68rem; border-radius:7px; }
 .fit-result-variants .btn[aria-pressed=true] { background:#373248; border-color:#a7dceb; color:#f3f7ff; }
-.fit-summary-roster { display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 10px; padding:12px 0 16px; }
+.fit-summary-roster-label { color:#c2b2d3; font-size:.68rem; font-weight:650; padding-top:9px; }
+.fit-summary-roster { display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 10px; padding:7px 0 16px; }
 .fit-summary-roster .preview-unit-piece { min-width:48px; gap:4px; }
 .fit-summary-roster .preview-hex { width:40px; }
 .fit-summary-roster .preview-unit-face { --preview-gear-size:15px; }

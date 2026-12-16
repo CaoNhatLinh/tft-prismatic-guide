@@ -247,21 +247,17 @@ function fitScore(comp,applied,selected) {
   const roll=/reroll/.test(comp.pace);
   const rerollPlan = fitRerollPlan(comp,roster,profile.main);
   const rollTargets = rerollPlan.required.filter(target => fitCanChaseThree(target.id));
-  const optionalTargets = rerollPlan.optional.filter(target => fitCanChaseThree(target.id));
   const natural=roster.filter(row=>fitUsableCollab().includes(row.unit));
   const ownedPartner = fitOwnedDamagePartner(comp,roster,profile.main);
-  const row = {...applied,comp,level,rollTargets,optionalTargets,natural,roll,rerollPlan,ownedPartner};
+  const row = {...applied,comp,level,rollTargets,natural,roll,rerollPlan,ownedPartner,selected};
   const economy = fitEconomy(row);
   const practical = fitPractical({...row,economy});
-  const upgradedCarry = fitKnownCopies(profile.main) >= 3;
-  const stabilizeHere = row.roll && economy.action === "stabilize" && row.level === fitDraft.level &&
-    (practical.urgent || upgradedCarry) ? 5 + Number(upgradedCarry)*5 : 0;
   const inventory = fitInventoryRelevance(row,selected);
   const score = (6-(grades[comp.tier]??4)) * (practical.urgent ? 2 : 4) +
     profile.combat * (practical.urgent ? .27 : .32) +
     inventory.score + used.filter(record => record.kind === "augment").length*10 +
     used.filter(record => record.kind === "emblem").length*5 +
-    practical.score + economy.score + stabilizeHere - fitRerollEffort(row,practical) - (profile.tankCount < 2 ? 30 : 0);
+    practical.score + economy.score - fitRerollEffort(row,practical) - (profile.tankCount < 2 ? 30 : 0);
   return {...row,economy,practical,inventory,score};
 }
 
@@ -290,25 +286,42 @@ function fitEarlyCollab(row,current,selected,level,required=[]) {
 function fitRankComps(selected) {
   const owns=new Set(fitDraft.units);
   fitActiveAugmentIds = new Set(selected.filter(record => record.kind === "augment").map(record => record.id));
-  const legal=comp=>{
-    if(!fitRequired(comp,selected))return false;
-    if(fitDraft.pace==='reroll' && !/reroll/.test(comp.pace) || fitDraft.pace==='levels' && /reroll/.test(comp.pace))return false;
-    const level=boardSize(comp.roster.map(row=>makeState(row.unit)));
-    if(level>9 && !fitSearchLevels().includes(10))return false;
-    return !comp.roster.some(row=>fitSearchRareUnlocks.has(units[row.unit].name) && !fitUnlocked(row.unit) &&
-      !(units[row.unit].name==='Sona' && fitDraft.allow10 && fitDraft.inspirations>=20 && fitDraft.hp>=60 && fitDraft.gold>=50));
-  };
+  const levels = fitSearchLevels();
+  const legal = comp => fitRequired(comp,selected) &&
+    (fitDraft.pace === "any" || (fitDraft.pace === "reroll") === /reroll/.test(comp.pace));
+  const playableUnlocks = row => !row.roster.some(({unit}) => {
+    const name = units[unit].name;
+    if (!fitSearchRareUnlocks.has(name) || fitUnlocked(unit)) return false;
+    return !(name === "Sona" && row.level === 10 && fitDraft.allow10 &&
+      fitDraft.inspirations >= 20 && fitDraft.hp >= 60 && fitDraft.gold >= 50);
+  });
   const guideBoards = catalogue.flatMap(comp => comp.boards ? comp.boards.flatMap(board =>
     [compWithBoard(comp,board.key),...(board.levelNine ? [compWithBoard(comp,board.key,"9")] : [])]) : [comp]);
-  const shortlist=guideBoards.filter(legal).map(comp=>({comp,quick:(6-(grades[comp.tier]??4))*2 +
+  const focused = selected.filter(record => ["gear","radiant","artifact"].includes(record.kind) &&
+    ["specialized","artifact"].includes(fitItemPriority(record)));
+  const seeds = guideBoards.filter(legal).map(comp => ({comp,quick:(6-(grades[comp.tier]??4))*2 +
     selected.reduce((sum,record) => sum + (record.matches?.has(comp.id) ? record.kind === "artifact" ? 16 : 10 : 0),0) +
-    comp.roster.reduce((n,row)=>n+(owns.has(row.unit)?Math.min(9,fitCopies(row.unit)):0) + (fitDraft.keep.includes(row.unit)?10:0),0)}))
-    .sort((a,b)=>b.quick-a.quick).slice(0,30);
+    focused.reduce((sum,record) => {
+      const targets = itemTargets.get(fitItemBase(record).key);
+      const match = comp.carries.some(id => targets?.get(id) && targets.get(id).basis !== "role");
+      return sum + (match ? record.kind === "artifact" ? 6 : 3 : 0);
+    },0) +
+    comp.roster.reduce((sum,row) => sum + (owns.has(row.unit) ? Math.min(9,fitCopies(row.unit)) : 0) +
+      (fitDraft.keep.includes(row.unit) ? 10 : 0),0)
+  })).sort((a,b) => b.quick-a.quick);
+  const seedCounts = new Map();
+  const shortlist = seeds.filter(({comp}) => {
+    const family = compPrimary(comp.id);
+    const count = seedCounts.get(family) || 0;
+    seedCounts.set(family,count+1);
+    return count < 4;
+  }).slice(0,30);
   const rows=shortlist.map(({comp})=>fitScore(comp,fitApplyInventory(comp,compLevelSourceBoard(comp),selected),selected)).sort((a,b)=>b.score-a.score);
   const sources = new Map(rows.map(row => [row.comp,row]));
   const bridgeCache = new Map();
   const candidates = fitSearchBoards(rows,selected)
-    .filter(row => row.level >= fitDraft.level && (!ui.flexAll || fitInventoryMatches(row,selected)) &&
+    .filter(row => row.level >= fitDraft.level && (row.level <= 9 || levels.includes(10)) &&
+      playableUnlocks(row) && (!ui.flexAll || fitInventoryMatches(row,selected)) &&
       row.profile.tankCount >= 2 && fitDraft.keep.every(id => row.roster.some(member => member.unit === id)) &&
       [...fitConditionIds(row.comp)].every(id => row.used.some(record => record.id === id)))
     .map(row => {
@@ -356,18 +369,28 @@ function fitResultTitle({comp,generated,profile,roster}) {
   const words = text => " " + normalize(text).replace(/[^\p{L}\p{N}]+/gu," ").trim() + " ";
   const title = words(comp.title);
   const present = new Set(roster.map(member => member.unit));
-  const named = comp.carries.filter(id => title.includes(words(units[id].name)) || title.includes(words(unitLabel(id))));
-  const traitLevels = new Map(profile.active.map(entry => [entry.id,entry.active]));
-  const unmet = Object.keys(traits).some(id => {
-    const indicated = title.match(new RegExp(" (\\d+) " + words(traitName(id)).trim() + " "));
-    return indicated && (traitLevels.get(id) || 0) < Number(indicated[1]);
+  const guideUnits = new Set([...comp.carries,...comp.roster.map(member => member.unit)]);
+  const named = [...guideUnits].filter(id => title.includes(words(units[id].name)) || title.includes(words(unitLabel(id))));
+  const active = new Map(profile.active.map(entry => [entry.id,entry]));
+  const namedTraits = Object.keys(traits).flatMap(id => {
+    const label = words(traitName(id)).trim();
+    const position = title.indexOf(" " + label + " ");
+    if (position < 0) return [];
+    const milestone = Number(title.slice(0,position).match(/ (\d+)$/)?.[1] || 1);
+    return [{id,milestone}];
   });
-  if (!unmet && named.every(id => present.has(id))) return comp.title;
-  const partner = comp.carries.find(id => id !== profile.main && present.has(id));
-  const trait = profile.active.find(entry => !entry.unique && title.includes(words(traitName(entry.id))));
-  const carryTrait = profile.active.find(entry => !entry.unique && entry.active >= 4 && entry.members.includes(profile.main) && entry.id !== trait?.id);
+  if (named.every(id => present.has(id)) &&
+      namedTraits.every(({id,milestone}) => (active.get(id)?.active || 0) >= milestone)) return comp.title;
+  const partner = [...comp.carries,...named].find(id => id !== profile.main && present.has(id));
+  const match = namedTraits.find(({id}) => active.has(id));
+  const trait = active.get(match?.id);
+  const carryTrait = profile.active.find(entry => !entry.unique && entry.active >= 4 &&
+    entry.members.includes(profile.main) && entry.id !== trait?.id);
+  const fallback = profile.active.find(entry => !entry.unique && entry.members.includes(profile.main));
+  const displayTrait = trait || (!carryTrait && fallback);
   return [unitLabel(profile.main),carryTrait ? carryTrait.active + " " + traitName(carryTrait.id) : partner && unitLabel(partner),
-    trait && (unmet ? trait.active + " " : "") + traitName(trait.id)].filter(Boolean).join(" · ");
+    displayTrait && (match && displayTrait.active < match.milestone ? displayTrait.active + " " : "") +
+      traitName(displayTrait.id)].filter(Boolean).join(" · ");
 }
 
 function fitPlanAdvice(row) {
@@ -385,16 +408,16 @@ function fitPlanAdvice(row) {
     return "Giữ quân đang cầm đồ và ưu tiên bàn ít điều kiện hơn. Chỉ xoay sang form này nếu đã hoàn thành các bước mở khóa.";
   }
   const unfinished = row.rerollPlan.required.filter(target => target.missing);
-  if (urgent && feasible && row.level === fitDraft.level && unfinished.length &&
+  if (urgent && feasible && row.level === fitDraft.level && unfinished.length && !row.economy.reroll?.blocked &&
       fitKnownCopies(row.profile.main) >= 3 && fitKnownCopies(row.profile.tankId) >= 3) {
     return "Bày khung hiện có để giữ máu. Nếu bàn đã ổn định và đủ vàng mới nhắm " + fitRerollTargetText(unfinished) + ".";
   }
-  if (row.roll && !row.rollTargets.some(target => target.missing) && unfinished.length && !locked.length &&
-      ["stabilize","save","level"].includes(row.economy.action)) {
-    if (row.economy.advice.includes("Đã hoàn tất mục tiêu 3★")) {
-      return "Giữ các quân đã nâng và gom những bản còn thiếu. Chỉ chốt bài khi có " + fitRerollTargetText(unfinished) + ".";
-    }
-    return row.economy.advice + " Chỉ chốt bài khi có " + fitRerollTargetText(unfinished) + ".";
+  if (row.roll) return row.economy.advice;
+  const prepared = path.steps.find(step => step.id === row.profile.main && step.setup?.mode === "items" &&
+    !step.uncertain && step.reason && fitGoldToLevel(step.minLevel).min <= row.practical.spendable);
+  if (prepared && !urgent) {
+    return prepared.reason + " Giữ quân đang cầm đồ đến khi tìm được " + unitLabel(prepared.id) +
+      ". Dành vàng để nâng cả chủ lực và chống chịu.";
   }
   if (!urgent) return row.economy.advice;
   if (feasible && row.level === fitDraft.level && row.economy.action === "complete") {
@@ -491,6 +514,8 @@ function fitResultCard(row,index,{family,indices=[index],recommended=index === 0
     '" aria-expanded="'+open+'" aria-controls="fit-detail-'+index+'">'+
     '<span class="fit-result-avatar">'+portrait(profile.main,50)+'</span><span><small>'+scoreLabel+'</small><b>'+esc(fitResultTitle(row))+'</b><span>'+esc(pace)+' · '+type+' · Cấp '+row.level+'</span></span><span class="fit-base-tier">Tier gốc '+comp.tier+'</span><span aria-hidden="true">⌄</span></button>'+
     fitVariantButtons(indices,index)+
+    '<div class="fit-summary-roster-label">Bàn mục tiêu' +
+    (practical.upgradedTanks && practical.upgradedCarries ? ' · Đã có chống chịu và chủ lực lên sao' : '') + '</div>' +
     '<div class="fit-summary-roster">'+roster.map(member=>tierPreviewUnit(member.unit,{items:member.items.map(referenceForBoardItem).filter(Boolean),goal:member.star>1?{star:member.star}:undefined})).join('')+'</div>'+
     fitRouteMarkup(row.route)+fitChosenGearMarkup(row)+fitRerollMarkup(row)+fitEmblemSwapMarkup(row.emblemSwap)+
     '<div class="fit-gauges" aria-label="Đánh giá gợi ý, thang 5">'+gauge('Hàng trước',profile.tankPower/25,'tank')+gauge('Chủ lực',profile.corePower/22,'carry')+gauge('Hợp đồ / lõi',fitInventoryProgress(row,fitSelected())*5,'items')+gauge('Khung sẵn có',owned/row.level*5,'owned',owned+'/'+row.level)+'</div>'+
