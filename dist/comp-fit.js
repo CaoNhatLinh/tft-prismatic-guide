@@ -164,7 +164,7 @@ function fitApplyInventory(comp,base,selected,{fast=false}={}) {
   const required = fitConditionIds(comp);
   used.push(...augments.filter(record => record.matches?.has(comp.id) || required.has(record.id) ||
     roster.some(member => fitHeroCombatRole(member.unit,[record.id]))));
-  const initial = {roster,used,assignments,augmentIds,replacementCost:0,profile:fitProfile(comp,roster,augmentIds)};
+  const initial = {roster,used,assignments,augmentIds,replacementCost:0,emblemAffinity:0,profile:fitProfile(comp,roster,augmentIds)};
   const emblems = [];
   for (const record of selected.filter(record => record.kind === "emblem").slice(0,3)) {
     const trait = traitForEmblem(record);
@@ -180,17 +180,20 @@ function fitApplyInventory(comp,base,selected,{fast=false}={}) {
       if (traits[trait].levels.some(level => level > step && level <= count + contribution)) emblems.push({record,trait});
     }
   }
-  const rank = state => state.profile.combat + state.used.length * 1.25 - state.replacementCost +
-    state.assignments.reduce((value,{record,unit}) => value + (record.kind === "emblem" ?
-      fitEmblemHolderMatch(unit,traitForEmblem(record),augmentIds) + Number(fitCopies(unit) > 0)*.65 : 0),0) +
+  const rank = state => state.profile.combat + state.used.length * 1.25 - state.replacementCost + state.emblemAffinity +
     state.used.filter(record => required.has(record.id) || ui.flexAll).length * 1000;
   let beam = [initial];
   for (const {record,trait} of emblems) {
-    const choices = [...beam];
+    const choices = beam.map(state => ({state,value:rank(state)}));
     const start = initial.profile.report.find(entry => entry.id === trait)?.active || 0;
+    const count = initial.profile.report.find(entry => entry.id === trait)?.count || 0;
+    const nextStep = traits[trait].levels.find(level => level > start);
+    const boardId = boardItem(record.id);
+    const holderAffinity = new Map(roster.map(({unit}) => [unit,fitEmblemHolderMatch(unit,trait,augmentIds)]));
     for (const state of beam) {
       for (const [index,member] of state.roster.entries()) {
         if (units[member.unit].traits.includes(trait) || member.grantedTraits?.includes(trait)) continue;
+        if (count + (trait === kda ? member.star : 1) < nextStep) continue;
         const replace = member.items.findLastIndex(item => {
           const existing = referenceForBoardItem(item);
           return existing?.kind !== "emblem" && !held.has(existing?.id);
@@ -199,20 +202,23 @@ function fitApplyInventory(comp,base,selected,{fast=false}={}) {
         const next = fitCopyRoster(state.roster);
         const swappingGear = member.items.length >= 3;
         if (swappingGear) next[index].items.splice(replace,1);
-        next[index].items.push(boardItem(record.id));
+        next[index].items.push(boardId);
         const profile = fitProfile(comp,next,augmentIds);
         const active = profile.report.find(entry => entry.id === trait)?.active || 0;
         if (active <= start) continue;
+        const affinity = holderAffinity.get(member.unit);
         const note = `Đạt mốc ${active} ${traitName(trait)}.` +
-          (trait === "da_swiftstriker19" && fitEmblemHolderMatch(member.unit,trait,augmentIds) >= 3 ?
+          (trait === "da_swiftstriker19" && affinity >= 3 ?
             " Quân này tận dụng tốc đánh và sát thương chuẩn theo đòn đánh." : "");
         const core = member.unit === initial.profile.main || member.unit === initial.profile.tankId;
         const replacementCost = state.replacementCost + (swappingGear ? core ? 4 : 2 : 0);
-        choices.push({roster:next,profile,augmentIds,replacementCost,used:[...state.used,record],
-          assignments:[...state.assignments,{record,unit:member.unit,note}]});
+        const emblemAffinity = state.emblemAffinity + affinity + Number(fitCopies(member.unit) > 0)*.65;
+        const option = {roster:next,profile,augmentIds,replacementCost,emblemAffinity,used:[...state.used,record],
+          assignments:[...state.assignments,{record,unit:member.unit,note}]};
+        choices.push({state:option,value:rank(option)});
       }
     }
-    beam = choices.sort((a,b) => rank(b) - rank(a)).slice(0,fast ? (ui.flexAll ? 4 : 1) : 6);
+    beam = choices.sort((a,b) => b.value-a.value).slice(0,fast ? (ui.flexAll ? 4 : 1) : 6).map(({state}) => state);
   }
   return beam[0];
 }
