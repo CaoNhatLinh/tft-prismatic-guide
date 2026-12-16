@@ -8,7 +8,7 @@ const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;
 const split = (value = "") => value ? value.split("|") : [];
 const sourceFilters = {
   datatft:"DataTFT", academy:"TFT Academy", tftflex:"TFT Flex", flow:"TFT Flow", casita:"La Casita",
-  opgg:"OP.GG", tftninja:"TFT Ninja", mobalytics:"Mobalytics", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
+  opgg:"OP.GG", lum:"LUM.GG", tftninja:"TFT Ninja", mobalytics:"Mobalytics", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
 };
 const dataTft = window.DATATFT_STATS;
 const viCount = new Intl.NumberFormat("vi-VN");
@@ -75,7 +75,7 @@ const guideDetails = Object.fromEntries(playbook.guides.map(row => {
 }));
 
 function latestCompTierReview(reviews) {
-  const patches = [livePatch.version,livePatch.metaVersion].filter(Boolean);
+  const patches = [livePatch.tierVersion,livePatch.metaVersion];
   return reviews.filter(review => patches.includes(review.patch) && !review.variant &&
     Object.hasOwn(grades,review.tier) && Number.isFinite(Date.parse(review.updated)))
     .sort((a,b) => patches.indexOf(a.patch) - patches.indexOf(b.patch) ||
@@ -446,13 +446,12 @@ document.addEventListener("click",event => {
 
 function renderCatalogue() {
   const f = ui.filter;
-  const hasLiveTiers = catalogue.some(comp => comp.tierReview?.patch === livePatch.version);
-  const tierSources = hasLiveTiers ? " · Tier " + livePatch.version + " khi có" : "";
-  const fallbackTiers = livePatch.metaVersion !== livePatch.version ? " · Tham chiếu " + livePatch.metaVersion : "";
+  const hasLiveTiers = catalogue.some(comp => comp.tierReview?.patch === livePatch.tierVersion);
+  const tierSources = hasLiveTiers ? "Tier " + livePatch.tierVersion + " khi có · Tham chiếu " + livePatch.metaVersion : "Dữ liệu " + livePatch.metaVersion;
   const tierFilters = [["", "Tất cả"], ...Object.keys(grades).map(tier => [tier,tier])];
   if (conditionalCount) tierFilters.push(["X", "X · Tình huống"]);
   getView().innerHTML = '<section class="view-section venue-catalogue">' +
-    seasonHeading("Đội hình mùa 19","Dữ liệu " + livePatch.version + tierSources + fallbackTiers,unitId("Smeech")) +
+    seasonHeading("Đội hình mùa 19",tierSources,unitId("Smeech")) +
     '<div class="control-panel"><div class="filter-line">' + searchInput("comp-search",f.text,"Tìm tướng, tộc/hệ hoặc đội hình") +
     '<select class="field" id="pace" aria-label="Nhịp lên cấp">' + option("","Mọi nhịp lên cấp",f.pace) + option("reroll","Reroll",f.pace) + ["fast8","fast9","fast10"].map(pace => option(pace,playbook.paces[pace],f.pace)).join("") + '</select>' +
     '<select class="field" id="damage" aria-label="Loại sát thương">' + option("","Mọi loại sát thương",f.damage) + ["AD","AP","Hỗn hợp"].map(t => option(t,t,f.damage)).join("") + '</select>' +
@@ -499,7 +498,7 @@ function renderCatalogueResults() {
   // Keep a single representative per family, including when looking for a conditional variant.
   candidates.sort((a,b) => Number(requiredMatches.has(b.id)) - Number(requiredMatches.has(a.id)) ||
     Number(Boolean(a.requirement)) - Number(Boolean(b.requirement)) ||
-    Number(b.tierReview?.patch === livePatch.version) - Number(a.tierReview?.patch === livePatch.version) ||
+    Number(b.tierReview?.patch === livePatch.tierVersion) - Number(a.tierReview?.patch === livePatch.tierVersion) ||
     grades[a.tier] - grades[b.tier] ||
     Number(compPrimary(a.id) !== a.id) - Number(compPrimary(b.id) !== b.id));
   const preferredBoards = new Map(candidates.filter(comp => preferredCatalogueBoards.has(comp.id) &&

@@ -27,3 +27,9 @@ for (const {id,...review} of [
 ]) {
   (window.PLAYBOOK.tierReviews[id] ||= []).push(review);
 }
+
+(window.PLAYBOOK.tierReviews["heartsteel-flex"] ||= []).push({
+  kind:"lum", name:"LUM.GG", title:"Aphelios Heartsteel", tier:"C", patch:"19.2",
+  updated:"2026-12-16", url:"https://lum.gg/tft/team/aphelios-heartsteel",
+  scope:"Rank Bạch Kim+ · 39.476 ván · Hạng TB 4,88 · Top 4 42,5% · Top 1 9,4%"
+});

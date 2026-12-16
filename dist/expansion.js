@@ -65,6 +65,12 @@ malou-ahri~Ahri · Nidalee Jazz Illbeats~AP~Ahri|Nidalee|Leona~Nhiều AP và đ
 `.trim().split("\n"));
 
 window.PLAYBOOK.socialSources = {
+  "aphelios-ding-192":{name:"ding#JTHG · TW · 3 Top 1 trong 13 ván Aphelios",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/tw/ding-JTHG"},
+  "aphelios-devote-192":{name:"devote#KR1 · KR · Top 2 bàn 7 Heartsteel cấp 9",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/kr/devote-KR1"},
+  "aphelios-recls-192":{name:"りくるす#Recls · JP · Top 4 cùng bàn cấp 9",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/jp/%E3%82%8A%E3%81%8F%E3%82%8B%E3%81%99-Recls"},
+  "aphelios-1557-192":{name:"꼴랑이하트뀨알#1557 · KR · Top 1 bàn 7 Heartsteel cấp 10",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/kr/%EA%BC%B4%EB%9E%91%EC%9D%B4%ED%95%98%ED%8A%B8%EB%80%A8%EC%95%8C-1557"},
+  "aphelios-jjames-192":{name:"jjames#prac · KR · 2 Top 1 với Aphelios",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/kr/jjames-prac"},
+  "aphelios-sojuuu-192":{name:"sojuuu#9999 · SEA · Top 2 rồi Top 1 với 5 Heartsteel",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/sea/sojuuu-9999"},
   "datatft-191b-renata":{name:"DataTFT · 6 Vệ Sĩ Renata · Tier B", kind:"datatft", platform:"DataTFT", url:"https://www.datatft.com/comps?season=19"},
   "casita-jax-edm":{name:"La Casita del TFT · JAXD", kind:"casita", platform:"La Casita del TFT", url:"https://lacasitadeltft.com/en/tierlist/comps/19/edm-jax"},
   "metasrc-jax-bard":{name:"METAsrc · Bàn Jax–Bard có Vi cấp 9", kind:"stats", platform:"METAsrc", url:"https://www.metasrc.com/tft/comps/bard-jax"},
@@ -79,6 +85,7 @@ window.PLAYBOOK.socialSources = {
   "taptap":{ name:"Cộng đồng TFT Trung Quốc",kind:"cn",platform:"TapTap",url:"https://www.taptap.cn/moment/876029578605235297" }
 };
 window.PLAYBOOK.sourceRefs = {
+  "heartsteel-flex":["aphelios-ding-192","aphelios-devote-192","aphelios-recls-192","aphelios-1557-192","aphelios-jjames-192","aphelios-sojuuu-192"],
   "ionic-jazz":["shikamemadoka"],"classical-jhin":["shikamemadoka","broseph"],"jazz-kayle":["broseph"],"draven-viego":["koyui"],
   "classic-vladimir":["wasian"],"encore-ezreal":["huaxi"],"hyperpop-reroll":["taptap","shuangrenlu"],"renata-bodyguards":["datatft-191b-renata","shuangrenlu"],"edm-jax":["casita-jax-edm"],"jax-bard-swiftstriker":["metasrc-jax-bard"],"gu-feng":["shikamemadoka","shuangrenlu"],"juggernaut-graves":["shuangrenlu"]
 };

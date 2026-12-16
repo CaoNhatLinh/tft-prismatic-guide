@@ -47,8 +47,8 @@ function metaImpactReport(filter) {
     (key === selected ? ' aria-current="page"' : '') + '>' + label + ' <span>' +
     (key ? patchMetaImpact.filter(row => row.direction === key).length : patchMetaImpact.length) + '</span></a>';
   return '<section aria-labelledby="meta-impact-heading"><div class="meta-intro"><h3 id="meta-impact-heading">Ảnh hưởng lên đội hình</h3>' +
-    '<p>Nhận định từ thay đổi ' + esc(livePatch.next.version) + ' trên từng khung bài. Tier hiển thị dùng dữ liệu ' +
-    esc(livePatch.metaVersion) + '.</p><a href="' + esc(livePatch.next.notes) +
+    '<p>Nhận định từ thay đổi ' + esc(livePatch.next.version) + ' trên từng khung bài. Tier theo nguồn ' +
+    esc(livePatch.tierVersion) + ' nếu có, còn lại tham chiếu ' + esc(livePatch.metaVersion) + '.</p><a href="' + esc(livePatch.next.notes) +
     '" target="_blank" rel="noopener">Ghi chú Riot ↗</a></div><nav class="patch-categories" aria-label="Lọc ảnh hưởng đội hình">' +
     navLink("Tất cả",null,"") + directions.map(([key,rule]) => navLink(rule.title,rule,key)).join("") + '</nav>' +
     '<div class="meta-search-row">' + searchInput("meta-impact-search","","Tìm đội hình hoặc thay đổi") +

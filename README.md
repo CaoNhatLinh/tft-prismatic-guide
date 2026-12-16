@@ -368,7 +368,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `hyperpop-fast-10` | Teemo · Hyperpop Fast 10 | [TFT Flow](https://tftflow.com/tables/set19/hyperpop) |
 | `jazz-3-an` | Jinx · Jazz 3 Ấn | [TFT Flow](https://tftflow.com/composition/set19/ionic-jazz) |
 | `true-damage` | Akali · True Damage | [Riot Games](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) |
-| `heartsteel-flex` | Aphelios · Heartsteel | [Riot Games](https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/) |
+| `heartsteel-flex` | Aphelios · 7 Heartsteel. Cấp 9 thêm Dr. Mundo, hoặc thêm Rell nếu có Ấn cho Nunu & Willump thay Ezreal. | [LUM.GG · Rank 19.2](https://lum.gg/tft/team/aphelios-heartsteel) · [OP.GG KR · devote#KR1](https://op.gg/tft/summoners/kr/devote-KR1) · [OP.GG TW · ding#JTHG](https://op.gg/tft/summoners/tw/ding-JTHG) |
 | `cn-mel-arcanist` | Mel · 4 Pháp Sư Cổ Điển | [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
 | `cn-true-heartsteel` | Yasuo · Yone 5 True Damage | [Douyin · Yunchan Liuhuanghuo](https://www.douyin.com/video/7710211365666901290) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-yunchan-liuhuanghuo-set19-pbe-strong-comps) |
 | `cn-hyper-singer` | Ziggs · Teemo 4 Hát Chính | [TapTap · Cộng đồng TFT Trung Quốc](https://www.taptap.cn/moment/876029578605235297) |
