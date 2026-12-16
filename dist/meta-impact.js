@@ -100,9 +100,13 @@ const metaHistoryDate = new Intl.DateTimeFormat("vi-VN",{
 });
 const metaHistoryAverage = new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2});
 
+function metaHistoryRegionLabel(region) {
+  return region === "SG" ? "Đông Nam Á (SEA)" : region;
+}
+
 function metaHistoryCard(row) {
   const {snapshot,comp,recent,matching,top,best,current,average,consistent} = row;
-  const heading = snapshot.player + " · " + snapshot.region;
+  const heading = snapshot.player + " · " + metaHistoryRegionLabel(snapshot.region);
   const compId = matching.find(match => match.compId && catalogueById[match.compId])?.compId;
   const form = compId ? '<a href="#doi-hinh/' + esc(compId) + '">' + esc(comp) + ' ↗</a>' : esc(comp);
   const hostname = new URL(snapshot.url).hostname;
@@ -146,7 +150,7 @@ function metaMatchReport() {
   const controls = rows.length ? '<div class="meta-history-filters">' +
     searchInput("meta-history-search","","Tìm người chơi hoặc đội hình") +
     '<select class="field" id="meta-history-region" aria-label="Máy chủ"><option value="">Mọi máy chủ</option>' +
-    regions.map(region => '<option value="' + esc(region) + '">' + esc(region) + '</option>').join("") +
+    regions.map(region => '<option value="' + esc(region) + '">' + esc(metaHistoryRegionLabel(region)) + '</option>').join("") +
     '</select><select class="field" id="meta-history-scope" aria-label="Loại mẫu"><option value="">Mọi loại mẫu</option>' +
     '<option value="profile">Lịch sử từng hồ sơ</option><option value="sample">Ván rời Explorer</option>' +
     '<option value="qualified">Đạt ngưỡng</option></select></div>' : "";
