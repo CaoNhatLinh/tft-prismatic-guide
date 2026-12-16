@@ -171,7 +171,7 @@ const livePatch = {
         ["Hiệu ứng riêng ở mốc 4", "Hiệu ứng mốc 4 cũ", "Tướng Jazz nhận thêm 50% hiệu ứng"],
       ],note:"Jazz có thêm hoạt ảnh ăn mừng riêng."},
       {name:"True Damage",type:"trait",direction:"buff",changes:[
-        ["Mức phạt khi thua ở Mặt B", "20%", "10%"],
+        ["Tỷ lệ trừ Bling ở Mặt B", "20%", "10%"],
         ["Bling mỗi trận thua ở Mặt B", "20", "22"],
         ["Thắng ở Mặt B sau khi hoàn thành nhiệm vụ Kim Cương", "Bị trừ Bling", "Giữ nguyên Bling"],
       ],note:"Hiệu ứng hình ảnh kích hệ hiển thị đúng ở Mặt A."},

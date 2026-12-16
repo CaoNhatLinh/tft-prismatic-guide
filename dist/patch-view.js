@@ -148,7 +148,9 @@ function patchSourceLinks() {
 function renderPatchView(section = "",search = "") {
   const archive = section === "19-1c";
   const news = section === "tin-moi";
-  const current = !archive && !news;
+  const impact = section === "doi-hinh";
+  const history = section === "lich-su-dau";
+  const current = !archive && !news && !impact && !history;
   const group = Object.entries(patchCategoryPaths).find(([,slug]) => slug === search)?.[0] || "";
   const matched = search && !group && livePatch.next.changes.find(change => change.id === search);
   const initial = group ? "" : matched ? patchEntity(matched).title : decodeURIComponentSafe(search);
@@ -156,9 +158,11 @@ function renderPatchView(section = "",search = "") {
   patchDirection = "all";
   const tab = (href,label,active) => '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
   getView().innerHTML = '<section class="subview utility-route patch-route">' +
-    seasonHeading(news ? "Tin cập nhật ĐTCL" : "Bản cập nhật " + (archive ? livePatch.version : patch.version),
+    seasonHeading(news ? "Tin cập nhật ĐTCL" : impact ? "Đội hình bản " + patch.version : history ? "Lịch sử đấu" :
+      "Bản cập nhật " + (archive ? livePatch.version : patch.version),
       archive ? "Nhạc Hội Muôn Màu · Ghi chú bản trước" : "Nhạc Hội Muôn Màu · Ghi chú Riot",unitId("Gwen")) +
     '<nav class="patch-tabs" aria-label="Nội dung bản vá">' + tab("#ban-va/thay-doi","Thay đổi " + patch.version,current) +
+    tab("#ban-va/doi-hinh","Ảnh hưởng đội hình",impact) + tab("#ban-va/lich-su-dau","Lịch sử đấu",history) +
     tab("#ban-va/tin-moi","Tin mới",news) + tab("#ban-va/19-1c","Thay đổi " + livePatch.version,archive) + '</nav>' +
     '<div class="patch-data-strip"><p><strong>' + (archive ? "Riot " + livePatch.version : "Riot " + patch.version) + '</strong>' +
     '<span>Đối chiếu ' + esc(archive ? livePatch.date : patch.checked) + '</span><a href="' +
@@ -166,9 +170,10 @@ function renderPatchView(section = "",search = "") {
     '<p><strong>Tier và điểm sức mạnh</strong><span>Dữ liệu ' + esc(livePatch.metaVersion) + '</span></p>' +
     '<p><strong>Mẫu DataTFT ' + esc(dataTft.patch) + '</strong><span>' + esc(dataTft.date) + ' · ' + esc(dataTft.rank) + '</span>' +
     '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p></div>' +
-    (archive ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() : patchFilterControls(archive,group,initial)) +
+    (archive || impact || history ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() :
+      impact ? metaImpactReport(search) : history ? metaMatchReport(search) : patchFilterControls(archive,group,initial)) +
     (archive && !group ? patchOverview() : "") + '</section>';
-  if (!news) renderPatchChanges();
+  if (current || archive) renderPatchChanges();
 }
 
 document.addEventListener("click",event => {

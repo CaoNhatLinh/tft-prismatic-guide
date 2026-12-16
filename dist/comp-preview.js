@@ -177,7 +177,7 @@ function tierPreviewMarkup(comp) {
     '<div class="preview-meta">' + tierBadge(comp.tier) + compTierSourceMarkup(comp) + '<span>' + esc(playbook.paces[comp.pace]) + ' · ' + esc(comp.damage) + '</span></div></div>' +
     (traitsOn ? '<div class="preview-traits" aria-label="Tộc hệ kích hoạt">' + traitsOn + '</div>' : '') + '</div>' +
     tierPreviewAugments(comp) + (comp.signal ? '<p class="preview-signal">' + esc(comp.signal) + '</p>' : '') + '</aside>' +
-    '<div class="preview-main">' + tierPreviewRoster(comp,stars,emblems) +
+    '<div class="preview-main">' + metaImpactPanel(comp) + tierPreviewRoster(comp,stars,emblems) +
     (utilities ? '<div class="preview-utilities">' + utilities + '</div>' : '') +
     '<div class="preview-formation"><section class="preview-stage" aria-label="Bàn đấu mẫu"><div class="preview-stage-head"><h4>Xếp bàn</h4><span>' +
     boardSize(board) + ' ô</span></div>' + compBoardMarkup(comp,goals,emblems) + '</section>' +
