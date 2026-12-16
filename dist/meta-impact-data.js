@@ -2849,5 +2849,524 @@ const patchMatchHistories = [
         ]
       }
     ]
+  },
+  {
+    "patch": "Trước 19.2",
+    "verifiedPatch": "19.1c",
+    "region": "LAS",
+    "player": "JustLuckyy#LUSHO",
+    "source": "OP.GG",
+    "url": "https://op.gg/tft/summoners/las/JustLuckyy-LUSHO",
+    "matches": [
+      {
+        "id": "LA2_1644101368",
+        "time": "2026-12-13T12:39:42.920Z",
+        "place": 2,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_galio19",
+          "da_thresh19",
+          "da_jhin19",
+          "da_ksante19",
+          "da_mel19",
+          "da_smeech19"
+        ]
+      },
+      {
+        "id": "LA2_1644098817",
+        "time": "2026-12-13T11:40:05.766Z",
+        "place": 5,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_thresh19",
+          "da_galio19",
+          "da_mel19",
+          "da_vladimir19",
+          "da_jhin19",
+          "da_ksante19",
+          "da_lucian19"
+        ]
+      },
+      {
+        "id": "LA2_1644098530",
+        "time": "2026-12-13T10:43:14.948Z",
+        "place": 3,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_ksante19",
+          "da_thresh19",
+          "da_galio19",
+          "da_lucian19",
+          "da_missfortune19",
+          "da_jhin19",
+          "da_vladimir19",
+          "da_mel19"
+        ]
+      },
+      {
+        "id": "LA2_1644096029",
+        "time": "2026-12-13T08:47:40.571Z",
+        "place": 1,
+        "comp": "",
+        "units": [
+          "da_lillia19",
+          "da_seraphine19_indie",
+          "da_jax19",
+          "da_ksante19",
+          "da_nasus19",
+          "da_leona19",
+          "da_mel19",
+          "da_leona19",
+          "da_vi19",
+          "da_zeri19"
+        ]
+      },
+      {
+        "id": "LA2_1644091446",
+        "time": "2026-12-13T07:52:40.186Z",
+        "place": 2,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_lucian19",
+          "da_ksante19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_galio19",
+          "da_jhin19",
+          "da_nasus19",
+          "da_mel19",
+          "da_smeech19"
+        ]
+      },
+      {
+        "id": "LA2_1644083060",
+        "time": "2026-12-13T06:36:02.093Z",
+        "place": 4,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_galio19",
+          "da_nasus19",
+          "da_lucian19",
+          "da_ksante19",
+          "da_thresh19",
+          "da_jhin19",
+          "da_mel19",
+          "da_vladimir19"
+        ]
+      },
+      {
+        "id": "LA2_1644035362",
+        "time": "2026-12-13T03:43:47.754Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_ksante19",
+          "da_jhin19",
+          "da_galio19",
+          "da_vladimir19",
+          "da_thresh19",
+          "da_lucian19",
+          "da_mel19",
+          "da_smeech19"
+        ]
+      },
+      {
+        "id": "LA2_1644003860",
+        "time": "2026-12-13T02:18:03.042Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_ksante19",
+          "da_galio19",
+          "da_jhin19",
+          "da_lucian19",
+          "da_smeech19",
+          "da_mel19"
+        ]
+      },
+      {
+        "id": "LA2_1643986019",
+        "time": "2026-12-13T01:19:28.787Z",
+        "place": 8,
+        "comp": "",
+        "units": [
+          "da_sett19",
+          "da_galio19",
+          "da_rell19",
+          "da_bard19",
+          "da_leona19",
+          "da_gragas19",
+          "da_mel19",
+          "da_drmundo19",
+          "da_vladimir19"
+        ]
+      },
+      {
+        "id": "LA2_1643975196",
+        "time": "2026-12-13T00:43:19.839Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_mel19",
+          "da_thresh19",
+          "da_lucian19",
+          "da_galio19",
+          "da_vladimir19",
+          "da_jhin19",
+          "da_ksante19"
+        ]
+      },
+      {
+        "id": "LA2_1643953070",
+        "time": "2026-12-12T23:06:24.522Z",
+        "place": 4,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_galio19",
+          "da_thresh19",
+          "da_ksante19",
+          "da_lucian19",
+          "da_vladimir19",
+          "da_jhin19",
+          "da_mel19",
+          "da_yone19"
+        ]
+      },
+      {
+        "id": "LA2_1643937659",
+        "time": "2026-12-12T22:12:20.586Z",
+        "place": 2,
+        "comp": "Kayle · Yorick Jazz",
+        "units": [
+          "da_olaf19",
+          "da_bard19",
+          "da_locke19",
+          "da_yorick19",
+          "da_kayle19",
+          "da_swain19",
+          "da_galio19",
+          "da_mel19"
+        ]
+      },
+      {
+        "id": "LA2_1643924841",
+        "time": "2026-12-12T21:26:42.906Z",
+        "place": 2,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_thresh19",
+          "da_nasus19",
+          "da_galio19",
+          "da_ksante19",
+          "da_vladimir19",
+          "da_jhin19",
+          "da_lucian19",
+          "da_mel19",
+          "da_smeech19",
+          "da_thresh19"
+        ]
+      },
+      {
+        "id": "LA2_1643915128",
+        "time": "2026-12-12T20:43:33.749Z",
+        "place": 7,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_ksante19",
+          "da_lucian19",
+          "da_jhin19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_nasus19",
+          "da_mel19",
+          "da_galio19"
+        ]
+      },
+      {
+        "id": "LA2_1643901854",
+        "time": "2026-12-12T19:55:09.991Z",
+        "place": 5,
+        "comp": "Vayne · Graves Dũng Sĩ",
+        "units": [
+          "da_olaf19",
+          "da_graves19",
+          "da_vayne19",
+          "da_zac19",
+          "da_pyke19",
+          "da_taric19",
+          "da_yorick19",
+          "da_twistedfate19"
+        ]
+      },
+      {
+        "id": "LA2_1643821650",
+        "time": "2026-12-12T07:04:19.469Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_ksante19",
+          "da_galio19",
+          "da_jhin19",
+          "da_vladimir19",
+          "da_thresh19",
+          "da_lucian19",
+          "da_smeech19",
+          "da_sona19",
+          "da_rell19"
+        ]
+      },
+      {
+        "id": "LA2_1643817428",
+        "time": "2026-12-12T06:17:26.111Z",
+        "place": 2,
+        "comp": "Vayne · Graves Dũng Sĩ",
+        "units": [
+          "da_taric19",
+          "da_gnar19",
+          "da_graves19",
+          "da_zac19",
+          "da_olaf19",
+          "da_vayne19",
+          "da_pyke19",
+          "da_yorick19",
+          "da_twistedfate19"
+        ]
+      },
+      {
+        "id": "LA2_1643811250",
+        "time": "2026-12-12T05:40:12.348Z",
+        "place": 2,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_ksante19",
+          "da_thresh19",
+          "da_lucian19",
+          "da_galio19",
+          "da_jhin19",
+          "da_vladimir19",
+          "da_mel19",
+          "da_smeech19"
+        ]
+      },
+      {
+        "id": "LA2_1643777885",
+        "time": "2026-12-12T04:00:09.675Z",
+        "place": 2,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_thresh19",
+          "da_galio19",
+          "da_vladimir19",
+          "da_jhin19",
+          "da_lucian19",
+          "da_ksante19",
+          "da_mel19",
+          "da_smeech19"
+        ]
+      },
+      {
+        "id": "LA2_1643765536",
+        "time": "2026-12-12T03:21:57.122Z",
+        "place": 5,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_ksante19",
+          "da_nasus19",
+          "da_thresh19",
+          "da_galio19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_jhin19",
+          "da_mel19",
+          "da_xayah19"
+        ]
+      },
+      {
+        "id": "LA2_1643752436",
+        "time": "2026-12-12T02:46:08.407Z",
+        "place": 7,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_galio19",
+          "da_nasus19",
+          "da_thresh19",
+          "da_lucian19",
+          "da_vladimir19",
+          "da_mel19",
+          "da_jhin19",
+          "da_rell19"
+        ]
+      },
+      {
+        "id": "LA2_1643733486",
+        "time": "2026-12-12T01:55:28.508Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_ksante19",
+          "da_lucian19",
+          "da_thresh19",
+          "da_nasus19",
+          "da_vladimir19",
+          "da_mel19",
+          "da_jhin19",
+          "da_galio19",
+          "da_smeech19",
+          "da_rell19"
+        ]
+      },
+      {
+        "id": "LA2_1643717723",
+        "time": "2026-12-12T01:10:46.597Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_ksante19",
+          "da_thresh19",
+          "da_mel19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_galio19",
+          "da_jhin19",
+          "da_smeech19",
+          "da_renataglasc19"
+        ]
+      },
+      {
+        "id": "LA2_1643709485",
+        "time": "2026-12-12T00:37:09.515Z",
+        "place": 5,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_jhin19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_mel19",
+          "da_ksante19",
+          "da_galio19",
+          "da_missfortune19"
+        ]
+      },
+      {
+        "id": "LA2_1643696593",
+        "time": "2026-12-11T23:41:04.517Z",
+        "place": 5,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_galio19",
+          "da_ksante19",
+          "da_jhin19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_mel19",
+          "da_bard19"
+        ]
+      },
+      {
+        "id": "LA2_1643595036",
+        "time": "2026-12-11T13:17:38.376Z",
+        "place": 1,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_ksante19",
+          "da_nasus19",
+          "da_thresh19",
+          "da_lucian19",
+          "da_vladimir19",
+          "da_jhin19",
+          "da_galio19",
+          "da_mel19",
+          "da_renataglasc19",
+          "da_garen19"
+        ]
+      },
+      {
+        "id": "LA2_1643590166",
+        "time": "2026-12-11T12:29:02.007Z",
+        "place": 5,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_galio19",
+          "da_thresh19",
+          "da_jhin19",
+          "da_ksante19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_smeech19",
+          "da_mel19"
+        ]
+      },
+      {
+        "id": "LA2_1643589298",
+        "time": "2026-12-11T11:34:57.461Z",
+        "place": 3,
+        "comp": "Qiyana · Evelynn Ngoại Đạo",
+        "units": [
+          "da_qiyana19",
+          "da_evelynn19",
+          "da_ekko19",
+          "da_gragas19",
+          "da_graves19",
+          "da_aurora19",
+          "da_ksante19",
+          "da_akali_truedamage19"
+        ]
+      },
+      {
+        "id": "LA2_1643588324",
+        "time": "2026-12-11T10:59:02.532Z",
+        "place": 2,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_nasus19",
+          "da_jhin19",
+          "da_ksante19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_lucian19",
+          "da_galio19",
+          "da_mel19",
+          "da_smeech19",
+          "da_sona19"
+        ]
+      },
+      {
+        "id": "LA2_1643584398",
+        "time": "2026-12-11T10:04:12.703Z",
+        "place": 3,
+        "comp": "Jhin · Cổ Điển Jazz",
+        "units": [
+          "da_ksante19",
+          "da_galio19",
+          "da_nasus19",
+          "da_lucian19",
+          "da_thresh19",
+          "da_vladimir19",
+          "da_mel19",
+          "da_jhin19",
+          "da_smeech19"
+        ]
+      }
+    ]
   }
 ];

@@ -114,7 +114,7 @@ function metaHistoryCard(row) {
     '<dl class="meta-history-stats"><div><dt>Ván chơi bài</dt><dd>' + matching.length + '/' + recent.length + '</dd></div>' +
     '<div><dt>Top 4</dt><dd>' + top + '/' + matching.length + '</dd></div><div><dt>Hạng TB</dt><dd>' +
     esc(metaHistoryAverage.format(average)) + '</dd></div><div><dt>Chuỗi Top 4</dt><dd>' + (snapshot.consecutive === false ? '—' : best) + '</dd></div></dl>' +
-    '<p class="meta-history-scope">' + esc(snapshot.patch) + (snapshot.consecutive === false ? " · Mẫu ván rời" : "") +
+    '<p class="meta-history-scope">' + esc(snapshot.verifiedPatch || snapshot.patch) + (snapshot.consecutive === false ? " · Mẫu ván rời" : "") +
     ' · <a href="' + esc(snapshot.url) + '" target="_blank" rel="noopener">Hồ sơ ' + esc(profileSource) + ' ↗</a>' + evidence + '</p>' +
     '<details><summary>' + recent.length + ' ván đã đối chiếu</summary><ol class="meta-match-list">' +
     placements + '</ol></details></article>';
