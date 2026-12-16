@@ -152,6 +152,7 @@ function economyPanel(comp) {
 
 function notesPanels(comp) {
   const tips = [comp.caution];
+  if (comp.levelSeven && ![comp.early,comp.mid,comp.late].includes(comp.levelSeven)) tips.push(comp.levelSeven);
   if (comp.id === "senna-reroll-4") {
     tips.push("Ghép Bùa Xanh cho Senna khi dùng " + displayOption("artifact","Silvermere Dawn") + " để bù nhịp hồi năng lượng.");
   }

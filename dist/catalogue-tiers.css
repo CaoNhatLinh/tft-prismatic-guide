@@ -61,7 +61,8 @@
 .comp-tier-track:focus-visible { outline-offset: -3px; }
 .comp-tier-track.is-dragging { scroll-snap-type: none; }
 .comp-tier-track.is-dragging, .comp-tier-track.is-dragging button { cursor: grabbing; }
-.comp-tier-tile { --portrait-width: clamp(51px,4.65vw,67px); position: relative; flex: 0 0 clamp(85px,7.5vw,106px); min-width: 0; scroll-snap-align: start; }
+.comp-tier-tile { --portrait-width: clamp(51px,4.65vw,67px); --signal-size: clamp(21px,2.1vw,25px); position: relative; flex: 0 0 clamp(85px,7.5vw,106px); min-width: 0; scroll-snap-align: start; }
+.comp-tier-portrait { position: relative; }
 .comp-tier-open {
   display: flex; position: relative; flex-direction: column; align-items: center; width: 100%;
   padding: 2px 1px 3px; border: 0; border-radius: 5px; background: transparent; text-align: center; color: #f4f4f6;
@@ -78,14 +79,25 @@
   clip-path: var(--hex); object-fit: cover;
 }
 .comp-tier-open .comp-tier-lock { top: calc(var(--portrait-width) / .88 - 17px); }
-.comp-tier-conditions {
-  position: relative; width: max-content; margin: -12px auto 3px; display: flex; gap: 2px;
+.comp-tier-portrait:has(.comp-tier-signal:nth-child(3)) .comp-tier-lock {
+  top: calc(var(--portrait-width) / .88 - var(--signal-size) - 8px);
 }
-.comp-tier-conditions .preview-item {
-  background: #17151e; border-radius: 4px; box-shadow: 0 1px 3px #000b;
+.comp-tier-signals {
+  position: absolute; inset-inline: 0; bottom: -4px; margin-inline: auto; width: max-content;
+  display: flex; gap: 3px; pointer-events: none;
 }
-.comp-tier-conditions .loot-icon { width: 24px; height: 24px; }
-.comp-tier-caption { display: grid; text-align: center; cursor: pointer; padding-bottom: 3px; }
+.comp-tier-signal {
+  display: grid; place-items: center; box-sizing: border-box; width: var(--signal-size); height: var(--signal-size);
+  border: 1px solid #b7a5e3; border-radius: 6px; background: #222139; box-shadow: 0 1px 4px #000b;
+  pointer-events: auto;
+}
+.comp-tier-signal[data-kind=trait] { color: #e5e9ff; border-color: #a4c1e1; }
+.comp-tier-signal[data-kind=artifact], .comp-tier-signal[data-kind=gear] { border-color: #f4bc7a; }
+.comp-tier-signal :is(.loot-icon,.comp-trait-icon) { display: block; margin: 0; }
+.comp-tier-signal .comp-trait-icon { width: 70%; height: 70%; }
+.comp-tier-signal .loot-icon { width: 100%; height: 100%; border: 0; border-radius: 5px; }
+.comp-tier-signal:is(:hover,:focus-visible) { outline: 2px solid #f0eeff; outline-offset: 1px; }
+.comp-tier-caption { display: grid; text-align: center; cursor: pointer; margin-top: 8px; padding-bottom: 3px; }
 .comp-tier-name { font-size: .76rem; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
 .comp-tier-variant { color: #c1c3cb; font-size: .68rem; line-height: 1.35; overflow-wrap: anywhere; }
 .comp-base-rank {

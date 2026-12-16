@@ -220,6 +220,12 @@
   text-shadow: 0 1px 1px #271400,0 0 3px #301900;
 }
 .arena-rink .hex-stars.optional { color: #e9d4b7; }
+.arena-rink .hex-add-slot {
+  position: absolute; z-index: 1; inset-block-start: 26%; inset-inline-start: 6%;
+  display: grid; place-items: center; width: clamp(13px,2.4cqw,20px); aspect-ratio: 1;
+  border: 1px solid #a4e0ce; border-radius: 50%; background: #1c4850; color: #e8fff7;
+  font: 750 clamp(10px,1.65cqw,15px)/1 system-ui,sans-serif; pointer-events: none;
+}
 .arena-rink .portrait-lock-icon {
   position: absolute;
   right: 4%;

@@ -50,8 +50,8 @@
   display: grid; margin-bottom: 10px; gap: 6px; padding: 9px 10px; border: 1px solid var(--sheet-line);
   background: var(--sheet-panel); border-radius: 3px 9px 3px 9px;
 }
-.sheet-pair-picker,.sheet-stage-picker { display: flex; flex-wrap: wrap; gap: 5px; }
-.sheet-stage-picker { border-top: 1px solid var(--sheet-line); padding-top: 6px; }
+.sheet-pair-picker,.sheet-special-picker { display: flex; flex-wrap: wrap; gap: 5px; }
+.sheet-pair-picker + .sheet-special-picker { border-top: 1px solid var(--sheet-line); padding-top: 6px; }
 .sheet-board-picker button {
   display: inline-flex; align-items: center; gap: 5px; min-height: 31px; padding: 3px 7px; border: 1px solid #505058;
   border-radius: 3px 6px 3px 6px; background: #25242b; color: #e7e5e0; font-size: .73rem; font-weight: 650;

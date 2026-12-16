@@ -8,28 +8,25 @@ function compTraitIcon(id) {
 
 function compBoardPicker(comp) {
   if (!comp.boards?.length) return "";
-  const stages = [["8","Cấp 8"]];
-  if (comp.levelNine) stages.push(["9","Cấp 9"]);
-  if (comp.smeechPlan) stages.push(["smeech","Mở Smeech"]);
-  let note = '<p>' + esc(comp.levelSeven) + '</p>';
-  if (comp.selectedStage === "9") note = '<p>' + esc(comp.levelNine.note) + '</p>';
-  if (comp.selectedStage === "smeech") {
+  const openingSmeech = comp.selectedStage === "smeech";
+  let note = "";
+  if (openingSmeech) {
     const {removed,added,note:extra} = comp.smeechPlan;
     const names = members => members.map(member => (member.copy ? "bản sao " : "") + unitLabel(member.unit)).join(", ");
-    note = '<p><strong>Đổi ' + removed.length + ' ô.</strong> Cất ' + esc(names(removed)) +
-      '. Thêm ' + esc(names(added)) + '.</p>' + (extra ? '<p>' + esc(extra) + '</p>' : '') +
-      '<p>Sau khi mua Smeech, bày lại các cặp ở bàn cấp 9. Nếu muốn dùng Smeech, có thể đặt hắn vào ô bổ sung của cấp 9.</p>';
+    note = '<div class="sheet-stage-note"><p>Cất <strong>' + esc(names(removed)) +
+      '</strong>. Thêm <strong>' + esc(names(added)) + '</strong>.</p>' + (extra ? '<p>' + esc(extra) + '</p>' : '') +
+      '<p>Sau khi mua Smeech, quay lại đội hình đầy đủ rồi chỉnh ô muốn thay.</p></div>';
   }
-  return '<div class="sheet-board-picker"><div class="sheet-pair-picker" role="group" aria-label="Chọn bàn đấu">' +
+  const picker = comp.boards.length > 1 ? '<div class="sheet-pair-picker" role="group" aria-label="Chọn nhánh đội hình">' +
     comp.boards.map(board => {
       const lead = board.carries[0] || board.roster[0].unit;
       return '<button type="button" data-comp-board="' + esc(board.key) +
         '" aria-pressed="' + (board.key === comp.selectedBoard) + '"' + sheetHintAttributes(board.label) + '>' +
         portrait(lead,24) + '<span>' + esc(board.label) + '</span></button>';
-    }).join("") + '</div><div class="sheet-stage-picker" role="group" aria-label="Chọn giai đoạn bàn đấu">' +
-    stages.map(([stage,label]) => '<button type="button" data-comp-stage="' + stage +
-      '" aria-pressed="' + (stage === comp.selectedStage) + '">' + label + '</button>').join("") +
-    '</div><div class="sheet-stage-note">' + note + '</div></div>';
+    }).join("") + '</div>' : "";
+  const special = comp.smeechPlan ? '<div class="sheet-special-picker"><button type="button" data-comp-stage="' +
+    (openingSmeech ? 'full">Về đội hình đầy đủ' : 'smeech">Xem bàn mở Smeech') + '</button></div>' : "";
+  return picker || special ? '<div class="sheet-board-picker">' + picker + special + note + '</div>' : "";
 }
 
 function tacticalCompBoard(comp, goals, emblems) {
@@ -38,7 +35,7 @@ function tacticalCompBoard(comp, goals, emblems) {
   const active = report.filter(trait => trait.active).sort((a,b) => Number(b.unique) - Number(a.unique));
   const inactive = report.filter(trait => !trait.active);
   const slots = boardSize(board);
-  const heading = comp.selectedStage === "smeech" ? "Bàn mở Smeech" : comp.selectedStage ? "Bàn cấp " + comp.selectedStage : "Bàn đấu cuối";
+  const heading = comp.selectedStage === "smeech" ? "Bàn mở Smeech" : "Bàn đấu";
   const count = comp.selectedStage === "smeech" ? ' · ' + countOrdinary(report) + '/9 hệ' : "";
   function traitList(rows) {
     return '<ul class="tactics-trait-list">' + rows.map(trait =>

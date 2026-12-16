@@ -158,9 +158,15 @@ function compWithBoard(comp, key, stage) {
   return {...comp,...plan,smeechPlan,roster,selectedBoard:plan.key,selectedStage};
 }
 
+function compViewBoard(comp,key,stage) {
+  const board = compWithBoard(comp,key,stage);
+  return !stage && board.selectedStage === "8" && board.levelNine ?
+    compWithBoard(comp,board.selectedBoard,"9") : board;
+}
+
 function compDetailHash(comp) {
   const branch = comp.selectedBoard ? "/" + comp.selectedBoard : "";
-  const stage = comp.selectedStage && comp.selectedStage !== "8" ? "/" + comp.selectedStage : "";
+  const stage = comp.selectedStage && (comp.selectedStage !== "8" || comp.levelNine) ? "/" + comp.selectedStage : "";
   return "#doi-hinh/" + comp.id + branch + stage;
 }
 
@@ -320,21 +326,56 @@ function compRequirements(comp) {
   return [...requirements];
 }
 
+const signatureTraits = {
+  "ahri-lv8":"da_choreographer19",
+  "academy-kayn-katarina":"da_mosher19",
+  "camille":"da_collab19",
+  "im-a-dj":"da_collab19",
+  "i-love-u-yunara":"da_swiftstriker19",
+};
+
+function compTierSignature(comp) {
+  const report = teamTraits(compViewBoard(comp));
+  const signature = signatureTraits[comp.id];
+  if (signature) return report.find(trait => trait.id === signature && trait.active) || {id:signature};
+  const words = text => " " + normalize(text).replace(/[^a-z0-9]+/g," ").trim() + " ";
+  const title = words(comp.title);
+  const named = report.filter(trait => trait.active && !trait.unique).map(trait => ({
+    trait,position:title.indexOf(words(traitName(trait.id)))
+  }));
+  return named.filter(({position}) => position >= 0).sort((a,b) => a.position - b.position)[0]?.trait;
+}
+
+function compTierSignals(comp) {
+  const required = compRequirements(comp);
+  if (required.length) {
+    return '<div class="comp-tier-signals" role="group" aria-label="Điều kiện bắt buộc">' +
+      required.map(record => {
+        const name = displayOption(record.kind,record.name);
+        return '<a class="comp-tier-signal" data-kind="' + esc(record.kind) +
+          '" href="' + itemRoute(record) + '" aria-label="' + esc("Cần " + name) + '"' +
+          sheetHintItemAttributes(record) + '>' + optionImage(record,25,{hint:false}) + '</a>';
+      }).join("") + '</div>';
+  }
+  const trait = compTierSignature(comp);
+  if (!trait) return "";
+  const label = [traitName(trait.id),trait.active && traitCounter(trait.id,trait.active)].filter(Boolean).join(" · ");
+  return '<div class="comp-tier-signals"><span class="comp-tier-signal" data-kind="trait" tabindex="0" role="img" aria-label="' +
+    esc(label) + '"' + traitHintAttributes(trait.id,trait) + '>' + compTraitIcon(trait.id) + '</span></div>';
+}
+
 function compTierTile(comp) {
   const lead = comp.carries.find(id => units[id]) || comp.roster[0].unit;
   const [name, ...variants] = comp.title.split(" · ");
-  const requirements = compRequirements(comp);
-  const badges = requirements.length ? '<div class="comp-tier-conditions" role="group" aria-label="Điều kiện cần có cho ' +
-    esc(comp.title) + '">' + requirements.map(record => tierPreviewItem(record,24)).join("") + '</div>' : "";
   const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.name, comp.tierReview?.patch, comp.requirement,
     units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
   const buttonId = "tier-preview-open-" + esc(comp.id);
-  return '<li class="comp-tier-tile"><button class="comp-tier-open" type="button" id="' + buttonId + '" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
+  return '<li class="comp-tier-tile"><div class="comp-tier-portrait"><button class="comp-tier-open" type="button" id="' + buttonId + '" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
     ' aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(unitAvatar(lead)) + '" loading="lazy" decoding="async" width="64" height="64" alt=""></span>' +
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
-    '</button>' + badges + '<label class="comp-tier-caption" for="' + buttonId + '"><span class="comp-tier-name">' + esc(name) + '</span>' +
+    '</button>' + compTierSignals(comp) + '</div><label class="comp-tier-caption" for="' + buttonId + '"><span class="comp-tier-name">' + esc(name) + '</span>' +
     (variants.length ? '<span class="comp-tier-variant">' + esc(variants.join(" · ")) + '</span>' : '') + '</label>' + markButton(comp) + '</li>';
 }
 function compTierRows(comps) {
@@ -515,10 +556,12 @@ function compBoardMarkup(comp,goals,emblems,unitBadges) {
     (suggested ? 'Vị trí gợi ý. ' : 'Vị trí trên bàn mẫu. ') +
     'Dùng nhạc cụ Beach Pop xuất hiện trong ván.' +
     (source ? ' <a href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">Đối chiếu ↗</a>' : '') + '</p>' : '';
-  return boardMarkup(comp.roster,goals,emblems,{unitBadges,instruments:entries}) + note;
+  const addSlots = new Set(comp.selectedStage === "9" ?
+    previewLevelExtensions(comp).map(member => member.position) : []);
+  return boardMarkup(comp.roster,goals,emblems,{unitBadges,instruments:entries,addSlots}) + note;
 }
 
-function boardMarkup(roster,goals,emblems,{unitBadges,instruments = []} = {}) {
+function boardMarkup(roster,goals,emblems,{unitBadges,instruments = [],addSlots} = {}) {
   const positions = new Map(roster.map(member => [member.position,member]));
   const instrumentPositions = new Map(instruments.filter(row => window.TFT_BEACH_INSTRUMENTS?.[row.id])
     .map(instrument => [instrument.position,instrument]));
@@ -532,18 +575,20 @@ function boardMarkup(roster,goals,emblems,{unitBadges,instruments = []} = {}) {
       if (!member) return '<span class="hex empty-hex" aria-hidden="true"><span class="stage-core"></span></span>';
       const id = member.unit;
       const name = unitLabel(id);
+      const extra = addSlots?.has(position);
       const badge = member.copy || member.requiredStar ? {star:member.star} : stars.get(id);
       const emblem = emblems[id] && referenceItem(traits[emblems[id]].name + " Emblem");
       const gear = (emblem ? '<span' + sheetHintItemAttributes(emblem) + '>' + optionImage(emblem,15) + '</span>' : "") +
         member.items.map(itemIcon).join("");
       const equipped = [emblem,...member.items.map(key => referenceForBoardItem(key) || buildRecord(key.toLowerCase()))].filter(Boolean);
-      const label = [name, "Hàng " + (row + 1) + ", cột " + (col + 1), units[id].cost + " vàng",
+      const label = [name, extra && "Thêm khi có ô trống", "Hàng " + (row + 1) + ", cột " + (col + 1), units[id].cost + " vàng",
         units[id].unlock && "Cần mở khóa", badge && (member.copy ? "Bản sao " : badge.priority === "optional" ? "Tùy chọn " : "") + badge.star + " sao",
         emblem && displayOption(emblem.kind,emblem.name), ...member.items.filter(key => items[key]).map(key => itemName(items[key].name))
       ].filter(Boolean).join(" · ");
       return '<a class="hex filled cost-' + units[id].cost + '" href="' + unitRoute(id) + '" aria-label="' + esc(label) + '"' +
         unitHintAttributes(id,{items:equipped,star:badge?.star}) + '>' +
         '<span class="stage-core">' + arenaPortrait(id) + '</span>' + (unitBadges ? unitBadges(id) : '') +
+        (extra ? '<span class="hex-add-slot" aria-hidden="true">+</span>' : '') +
         (badge ? '<span class="hex-stars' + (badge.priority === "optional" ? ' optional' : '') + '" aria-hidden="true">' + '★'.repeat(badge.star) + '</span>' : '') +
         (units[id].unlock ? portraitLockIcon() : '') +
         '<small class="hex-name' + (name.length > 11 ? ' long-name' : '') + '">' + esc(name) + '</small>' +
@@ -566,7 +611,7 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
   if (!base) return;
   const unlockBranch = jumpToSmeech && base.boards?.filter(plan => smeechAuthoredPlan(plan))
     .sort((a,b) => a.smeechPlan.removed.length - b.smeechPlan.removed.length)[0];
-  const comp = compWithBoard(base,unlockBranch?.key || boardKey,unlockBranch ? "smeech" : boardStage);
+  const comp = compViewBoard(base,unlockBranch?.key || boardKey,unlockBranch ? "smeech" : boardStage);
   ui.detail = id;
   ui.smeechChoice = 0;
   const goals = compStars(comp);
@@ -990,12 +1035,14 @@ document.addEventListener("click", e => {
     return;
   }
   if (d.compBoard || d.compStage) {
-    const board = d.compBoard || $('[data-comp-board][aria-pressed="true"]')?.dataset.compBoard;
-    const stage = d.compStage || $('[data-comp-stage][aria-pressed="true"]')?.dataset.compStage;
+    const current = $("#comp-detail");
+    const board = d.compBoard || current.dataset.selectedBoard;
+    const stage = d.compStage === "full" ? undefined : d.compStage ||
+      (current.dataset.selectedStage === "smeech" ? "smeech" : undefined);
     const comp = renderCompPage(ui.detail,false,board,stage);
     if (comp) history.replaceState(null,"",compDetailHash(comp));
-    const selector = d.compStage ? '[data-comp-stage][aria-pressed="true"]' : '[data-comp-board][aria-pressed="true"]';
-    $(selector)?.focus({preventScroll:true});
+    const selector = d.compStage ? "[data-comp-stage]" : '[data-comp-board][aria-pressed="true"]';
+    ($(selector) || $("#detail-title"))?.focus({preventScroll:true});
     return;
   }
   if (d.useSmeech) {

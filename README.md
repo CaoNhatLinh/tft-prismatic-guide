@@ -18,6 +18,8 @@ Trong trang đội hình, chọn **Chỉnh bàn** để thử vị trí, tướn
 
 ## Mốc bàn giao
 
+**Bàn đấu và biểu tượng lối chơi.** Xem nhanh và trang chi tiết mở sẵn bàn đầy đủ nếu bài có bàn mở rộng. Dấu **+** trên quân bổ sung và thẻ **Flex** cho biết quân thêm hoặc đổi. Bàn mở Smeech có nút riêng. Có thể dùng **Chỉnh bàn** để thử quân, đồ và vị trí. Biểu tượng dưới chân dung trong tier list ghi tộc/hệ đặc trưng hoặc điều kiện cần như lõi, Ấn hay Tạo Tác.
+
 **Tìm bài phù hợp, Ahri–Alune và mẹo · 16/12/2026.** Bài có điều kiện kiểm tra đủ lõi, Ấn hoặc tạo tác trước khi xếp. Điểm bàn đích dùng đồ mẫu và mốc sao mục tiêu, còn dự toán roll dùng số bản đang có, đối thủ giữ, XP, vàng và tình trạng mở khóa. Chọn **Đã mở khóa** nếu tướng có thể xuất hiện trong cửa hàng. Đánh dấu **Vừa mở** nếu lượt đổi cửa hàng kế tiếp còn bản bảo đảm. Công cụ đối chiếu 40 nhóm Collab và chỉ hiện tỷ lệ gói quà theo giá khi đã chọn đủ nhóm và bàn kích Collab. Lộ trình giữ tướng đã ghim, báo khi thiếu ô và hiện sao trên từng bàn.
 
 Ahri–Alune dùng một nhánh với bàn cấp 8 và cấp 9 thêm Nidalee. Link cũ vẫn mở bàn cấp 9. Mẹo DataTFT, mẹo cơ bản và ghi chú Raptor diễn giải lại bằng tên trong game và giữ ID, nguồn cùng ngày cập nhật. Mục Bản vá dẫn ghi chú 19.2 chính thức. Tier và ước tính giao tranh của công cụ dựa trên dữ liệu 19.1c. [TFT Academy · Ahri Alune](https://tftacademy.com/tierlist/comps/set-19-ahri-alune) · [Nhóm Collab](https://mobalytics.gg/tft/guides/set-19-collab-combinations) · [Ghi chú Riot 19.2](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/)

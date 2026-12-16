@@ -82,6 +82,24 @@ function previewLineupDifference(first, second) {
   });
 }
 
+function previewLevelExtensions(comp) {
+  const plan = comp.boards?.find(board => board.key === comp.selectedBoard);
+  if (!plan?.levelNine || comp.selectedStage === "smeech") return [];
+  const unmatched = [...plan.levelNine.roster];
+  const moved = [];
+  for (const member of plan.roster) {
+    const index = unmatched.findIndex(next => next.unit === member.unit && next.position === member.position);
+    if (index >= 0) unmatched.splice(index,1);
+    else moved.push(member.unit);
+  }
+  for (const id of moved) {
+    const index = unmatched.findIndex(next => next.unit === id);
+    if (index === -1) return [];
+    unmatched.splice(index,1);
+  }
+  return unmatched;
+}
+
 function previewFlexSignature(comp) {
   const roster = new Set(comp.roster.map(member => member.unit));
   const carries = comp.carries.filter(id => roster.has(id));
@@ -118,36 +136,45 @@ function previewFlexSignature(comp) {
   return {board,active,anchors,core,emblems,emblemKey};
 }
 
-function previewKeepsFlexCore(before,after) {
+function previewKeepsFlexCore(before,after,exactGear = true) {
   return Boolean(after && before.emblemKey === after.emblemKey &&
     before.core.every(({id,gear,stars},index) => {
       const next = after.core[index];
-      return next.id === id && next.gear === gear && next.stars.length === stars.length &&
+      return next.id === id && (!exactGear || next.gear === gear) && next.stars.length === stars.length &&
         stars.every((star,position) => next.stars[position] >= star);
     }) &&
     before.anchors.every(({id,active}) => after.active.some(entry => entry.id === id && entry.active >= active)));
 }
 
-function previewFlexReplacements(comp,branches) {
+function previewFlexReplacements(comp,branches,showExtension = true) {
   const current = previewFlexSignature(comp);
   if (!current) return [];
   const lineup = comp.roster.map(member => member.unit);
   const currentSize = boardSize(current.board);
   const rows = new Map();
-  function add(candidate,label,branch) {
-    if ((comp.requirement || "") !== (candidate.requirement || "")) return;
+  const requirements = entry => (playbook.requiredConditions?.[entry.id] || []).slice().sort().join("|");
+  function add(candidate,label,branch,before = current,from = lineup,slots = currentSize,authored = false) {
+    if ((comp.requirement || "") !== (candidate.requirement || "") ||
+        comp.requiredAugment !== candidate.requiredAugment || requirements(comp) !== requirements(candidate)) return;
     const other = candidate.roster.map(member => member.unit);
-    const out = previewLineupDifference(lineup,other);
-    const incoming = previewLineupDifference(other,lineup);
-    const levelNine = currentSize === 8 && !out.length && incoming.length === 1;
-    if (!levelNine && (!out.length || out.length > 2 || out.length !== incoming.length || comp.pace !== candidate.pace)) return;
+    const out = previewLineupDifference(from,other);
+    const incoming = previewLineupDifference(other,from);
+    if (!incoming.length || out.length > 2 || incoming.length > out.length + 1 || comp.pace !== candidate.pace) return;
     const next = previewFlexSignature(candidate);
-    if (!previewKeepsFlexCore(current,next) || boardSize(next.board) !== currentSize + Number(levelNine)) return;
+    if (!previewKeepsFlexCore(before,next,!authored)) return;
+    const extra = boardSize(next.board) - slots;
+    if (extra < 0 || extra > 1 || boardSize(next.board) > 10 || (!extra && !out.length)) return;
     const key = [...out].sort().join("+") + ">" + [...incoming].sort().join("+");
-    if (!rows.has(key)) rows.set(key,{out,in:incoming,label,branch,levelNine});
+    if (!rows.has(key)) rows.set(key,{out,in:incoming,label,branch,extra});
+  }
+  if (showExtension && previewLevelExtensions(comp).length) {
+    const base = compWithBoard(comp,comp.selectedBoard,"8");
+    const full = compWithBoard(comp,comp.selectedBoard,"9");
+    const before = previewFlexSignature(base);
+    if (before) add(full,comp.levelNine.note,null,before,base.roster.map(member => member.unit),boardSize(before.board),true);
   }
   for (const [id,label] of branches) {
-    if (id !== comp.id && catalogueById[id]) add(compWithBoard(catalogueById[id]),label,id);
+    if (id !== comp.id && catalogueById[id]) add(compViewBoard(catalogueById[id]),label,id);
   }
   for (const {out,in:options,name,flex} of window.COMP_NOTES[comp.id]?.variants || []) {
     const beachJazz = comp.id === "beach-pop" && name === "Jazz" && out.length === 2 && options.length === 2;
@@ -164,7 +191,6 @@ function previewFlexReplacements(comp,branches) {
       add({...comp,roster},name);
     }
   }
-  if (comp.levelNine && currentSize === 8) add({...comp,roster:comp.levelNine.roster},comp.levelNine.note);
   return [...rows.values()].sort((a,b) => a.out.length - b.out.length);
 }
 

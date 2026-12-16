@@ -66,13 +66,15 @@ function tierPreviewAugments(comp) {
 }
 
 function tierPreviewRoster(comp,stars,emblems) {
-  const current = new Set(comp.roster.map(member => member.unit));
-  const levelUp = comp.levelNine?.roster.filter(member => !current.has(member.unit)) || [];
-  return '<ul class="preview-roster" aria-label="Tướng trên bàn">' + comp.roster.map(member => {
+  const extensions = previewLevelExtensions(comp);
+  const isExtension = member => extensions.some(extra => member.unit === extra.unit && member.position === extra.position);
+  return '<ul class="preview-roster" aria-label="Tướng trên bàn">' + comp.roster.filter(member => !isExtension(member)).map(member => {
     const goal = member.copy || member.requiredStar ? {star:member.star} : stars.get(member.unit);
     return '<li class="preview-roster-unit">' + tierPreviewUnit(member.unit,{items:tierPreviewEquipped(member,emblems),goal}) + '</li>';
-  }).join("") + (levelUp.length ? '<li class="preview-level-up" aria-label="Thêm ở cấp 9"><b>Cấp 9</b>' +
-    levelUp.map(member => tierPreviewUnit(member.unit,{items:tierPreviewEquipped(member,emblems)})).join("") + '</li>' : '') + '</ul>';
+  }).join("") + (extensions.length ? '<li class="preview-level-up" aria-label="Thêm ' +
+    esc(extensions.map(member => unitLabel(member.unit)).join(", ")) + ' khi có ô trống"><b aria-hidden="true">+</b>' +
+    extensions.map(member => tierPreviewUnit(member.unit,{items:tierPreviewEquipped(member,emblems),
+      goal:comp.selectedStage === "9" ? stars.get(member.unit) : undefined})).join("") + '</li>' : '') + '</ul>';
 }
 
 function tierPreviewOpener(comp) {
@@ -88,20 +90,22 @@ function tierPreviewOpener(comp) {
   return tierPreviewSection("Tướng mở đầu",starter);
 }
 
-function tierPreviewFlex(comp,branches) {
-  const swaps = previewFlexReplacements(comp,branches);
+function tierPreviewFlex(comp,branches,showExtension = true) {
+  const swaps = previewFlexReplacements(comp,branches,showExtension);
   if (!swaps.length) return "";
   const portraits = ids => ids.map(id => '<span class="preview-swap-portrait">' + tierPreviewPortrait(id) + '</span>').join("");
-  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,levelNine}) => {
+  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,extra}) => {
     const additions = incoming.map(unitLabel).join(", ");
-    const instruction = levelNine ? "Thêm " + additions + " ở cấp 9" :
-      "Rút " + out.map(unitLabel).join(", ") + " → Thêm " + additions;
-    const detail = levelNine || branch ? label : "";
-    const corner = levelNine ? '<span class="preview-swap-level">+1</span>' :
-      '<span class="preview-swap-out">' + portraits(out) + '</span>';
+    const removals = out.map(unitLabel).join(", ");
+    const instruction = !out.length ? "Thêm " + additions + " khi có ô trống" :
+      extra ? "Rút " + removals + " rồi thêm " + additions + " khi có thêm 1 ô" :
+      "Thay " + removals + " bằng " + additions;
+    const detail = !out.length || branch ? label : "";
+    const corner = out.length ? '<span class="preview-swap-out">' + portraits(out) + '</span>' : '';
+    const plus = extra ? '<b class="preview-swap-more">+</b>' : '';
     return '<li class="preview-swap-row"><button type="button" class="preview-swap-open" data-preview-swap-tip aria-label="' +
       esc(instruction) + '"' + sheetHintAttributes(instruction,detail) + '><span class="preview-swap-in" aria-hidden="true">' +
-      portraits(incoming) + corner + '</span></button></li>';
+      portraits(incoming) + corner + plus + '</span></button></li>';
   }).join("");
   return tierPreviewSection("Flex",'<ul class="preview-swap-list">' + rows + '</ul>',"preview-swaps");
 }
@@ -110,6 +114,12 @@ document.addEventListener("click",event => {
   const swap = event.target.closest("[data-preview-swap-tip]");
   if (swap) showSheetHint(swap);
 });
+
+document.addEventListener("keydown",event => {
+  if (event.key !== "Escape" || !sheetHintAnchor?.hasAttribute("data-preview-swap-tip")) return;
+  event.preventDefault();
+  hideSheetHint();
+},true);
 
 function tierPreviewAlternates(comp,emblems) {
   const choices = compAlternateLoadouts(comp,emblems);
@@ -153,7 +163,7 @@ function tierPreviewMarkup(comp) {
   }).join("") + '</div>' : "";
   const traitsOn = report.map(trait => traitBadge(trait,{compact:true})).join("");
   const utilities = tierPreviewOpener(comp) + tierPreviewGear(comp);
-  const rail = tierPreviewFlex(comp,branches) + tierPreviewAlternates(comp,emblems);
+  const rail = tierPreviewFlex(comp,branches,false) + tierPreviewAlternates(comp,emblems);
   const leadGear = tierPreviewEquipped(comp.roster.find(member => member.unit === lead),emblems);
   return '<section id="tier-preview" class="tier-preview" data-rank="' + esc(comp.tier) + '" aria-labelledby="tier-preview-title">' +
     '<div class="preview-head">' + tabs + '<div class="preview-actions">' +
@@ -188,7 +198,7 @@ function renderTierPreview() {
     else button.removeAttribute("aria-controls");
   }
   if (!anchor) return;
-  const comp = compWithBoard(catalogueById[ui.preview.id]);
+  const comp = compViewBoard(catalogueById[ui.preview.id]);
   anchor.closest(".comp-tier-row").insertAdjacentHTML("afterend",tierPreviewMarkup(comp));
 }
 
