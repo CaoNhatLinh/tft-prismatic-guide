@@ -9,7 +9,7 @@
 .flex-route .route-shortlist { scroll-margin-top:85px; }
 .flex-route :is(input.field,.search-field) { padding-inline:12px; }
 .flex-route select.field { padding-inline:12px 34px; }
-.fit-fields { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); align-items:end; gap:12px 14px; }
+.fit-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr)); align-items:end; gap:12px 14px; }
 .fit-fields > label { display:grid; min-width:0; gap:8px; font-size:.73rem; color:#c9bedb; font-weight:650; }
 .fit-fields .field { width:100%; border-radius:8px; min-height:42px; }
 .fit-fields .fit-check { display:flex; align-items:center; gap:8px; min-height:42px; line-height:1.4; }
@@ -60,6 +60,9 @@
 .fit-result-open small { color:#b5e1e8; font-size:.63rem; }
 .fit-result-open span span { font-size:.69rem; color:#c2b2d3; }
 .fit-base-tier { flex:0 0 auto; font-size:.62rem; color:#b8a6cb; padding:4px 6px; border:1px solid #675272; border-radius:6px; }
+.fit-result-variants { display:flex; flex-wrap:wrap; gap:6px; padding:2px 0 4px; }
+.fit-result-variants .btn { min-height:32px; padding:5px 8px; font-size:.68rem; border-radius:7px; }
+.fit-result-variants .btn[aria-pressed=true] { background:#373248; border-color:#a7dceb; color:#f3f7ff; }
 .fit-summary-roster { display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 10px; padding:12px 0 16px; }
 .fit-summary-roster .preview-unit-piece { min-width:48px; gap:4px; }
 .fit-summary-roster .preview-hex { width:40px; }
@@ -76,6 +79,9 @@
 .fit-gauge[data-tone=tank] { --fit-tone:#9ae3d5; }.fit-gauge[data-tone=carry] { --fit-tone:#f0b1bd; }.fit-gauge[data-tone=items] { --fit-tone:#e8d196; }.fit-gauge[data-tone=owned] { --fit-tone:#b4d7f0; }
 .fit-gauge[data-tone=tank] { color:#9ae3d5; }.fit-gauge[data-tone=carry] { color:#f0b1bd; }.fit-gauge[data-tone=items] { color:#e8d196; }.fit-gauge[data-tone=owned] { color:#b4d7f0; }
 .fit-card-reason { font-size:.72rem; color:#bbadcb; line-height:1.6; margin:12px 0 0; }
+.fit-card-practical { margin:12px 0 0; color:#b4dae4; font-size:.73rem; line-height:1.55; }
+.fit-result[data-fit-feasible=false] .fit-card-practical { color:#e7d29f; }
+.fit-card-practical + .fit-card-reason { margin-top:5px; }
 .fit-result-detail { margin-top:16px; border-top:1px solid #6e587d; padding-top:16px; }
 .fit-detail-columns { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 .fit-result-detail h4 { font-size:.8rem; color:#e8d2ac; margin:12px 0 9px; }

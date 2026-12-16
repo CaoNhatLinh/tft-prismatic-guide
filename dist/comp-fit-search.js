@@ -11,15 +11,16 @@ function fitSearchLevels() {
   const levels = [7,8,9].filter(level => level >= minimum);
   if (fitDraft.level >= 5 && fitDraft.level < 7 && fitDraft.units.length) levels.unshift(fitDraft.level);
   const canAimForTen = fitDraft.level >= 10 ||
-    (fitDraft.allow10 && fitDraft.level >= 8 && fitDraft.hp >= 55 && fitDraft.gold >= 50);
+    (fitDraft.allow10 && fitDraft.level >= 8 && fitDraft.hp >= 55 && fitDraft.gold >= 50 && !fitPracticalPressure().urgent);
   if (canAimForTen) levels.push(10);
   return levels;
 }
 
-function fitSearchMemberAllowed(id, level, source) {
+function fitSearchMemberAllowed(id, level, source, practical = false) {
   const unit = units[id];
   const owned = fitDraft.units.includes(id);
   if ((unit.unlock?.level || (unit.name === "Sona" ? 10 : unit.name === "Rakan" ? 8 : 0)) > level) return false;
+  if (practical && (unit.unlock && !fitUnlocked(id) || unit.cost >= 5 && !owned)) return false;
   if (fitSearchRareUnlocks.has(unit.name) && !fitUnlocked(id)) {
     return unit.name === "Sona" && level === 10 && source &&
       fitDraft.allow10 && fitDraft.inspirations >= 20;
@@ -44,6 +45,11 @@ function fitSearchSeeds(rows, emblemTraits) {
     seeds.push(row);
   };
   offer(rows[0]);
+  if (fitDraft.units.length) {
+    const byCopies = [...rows].sort((a,b) => Math.min(3,fitCopies(b.profile.main)) - Math.min(3,fitCopies(a.profile.main)) ||
+      b.practical.ownedSlots-a.practical.ownedSlots || b.score-a.score);
+    offer(byCopies[0]);
+  }
   if (emblemTraits.length) {
     const affinity = row => {
       const covered = emblemTraits.filter(trait => row.profile.report.some(entry => entry.id === trait));
@@ -57,17 +63,28 @@ function fitSearchSeeds(rows, emblemTraits) {
     if (seeds.length >= 5) break;
     offer(row);
   }
+  // Keep one distinct recipe from an anchored family so a cheaper trait line
+  // can be assembled even when its authored full board includes a late unlock.
+  const alternate = rows.find(row => seeds.some(seed =>
+    seed.comp.id !== row.comp.id && seed.profile.main === row.profile.main &&
+    compPrimary(seed.comp.id) === compPrimary(row.comp.id) && fitCopies(seed.profile.main) > 0));
+  if (alternate) seeds.push(alternate);
   return seeds;
 }
 
-function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
+function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline, practical = false) {
   const {comp} = row;
   const source = compLevelSourceBoard(comp);
   const sourceIds = new Set(source.map(member => member.unit));
-  const immediate = level === fitDraft.level && level <= 7;
+  const immediate = level === fitDraft.level && (level <= 7 || practical);
   const carry = row.profile.main;
-  const tank = source.filter(member => fitRoles(member.unit).tank && fitSearchMemberAllowed(member.unit,level,true))
-    .sort((a,b) => b.items.length-a.items.length || units[b.unit].cost-units[a.unit].cost)[0]?.unit;
+  const allowed = id => fitSearchMemberAllowed(id,level,sourceIds.has(id),practical);
+  const tankChoices = source.filter(member => fitRoles(member.unit).tank)
+    .sort((a,b) => b.items.length-a.items.length || units[b.unit].cost-units[a.unit].cost);
+  const tank = tankChoices.find(member => allowed(member.unit) && (!practical || fitCopies(member.unit)))?.unit ||
+    (practical && fitDraft.units.filter(id => fitRoles(id).tank && allowed(id))
+      .sort((a,b) => fitCopies(b)-fitCopies(a) || units[b].cost-units[a].cost)[0]) ||
+    tankChoices.find(member => allowed(member.unit))?.unit;
   const authoredEmblemTraits = new Set(source.flatMap(member => [
     ...(member.grantedTraits || []),...member.items.map(editorTraitForItem).filter(Boolean)
   ]));
@@ -75,7 +92,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
   for (const member of source) {
     if (member.items.some(id => editorTraitForItem(id)) || fitCopies(member.unit) >= 9) pinned.add(member.unit);
   }
-  if ([...pinned].some(id => !fitSearchMemberAllowed(id,level,sourceIds.has(id)))) return [];
+  if ([...pinned].some(id => !allowed(id))) return [];
 
   const ownIds = new Set(fitDraft.units);
   const collabIds = new Set(fitUsableCollab());
@@ -101,7 +118,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
       (collabIds.has(id) ? 4 : 0) + (fitRoles(id).tank ? 2 : 0) +
       (units[id].cost <= 4 ? units[id].cost : level >= 9 ? 5 : 1);
   };
-  const ids = unitList.filter(id => fitSearchMemberAllowed(id,level,sourceIds.has(id)))
+  const ids = unitList.filter(allowed)
     .sort((a,b) => affinity(b)-affinity(a));
   // Keep all eligible source units and requested units in the pool, even when a
   // cheap unit scores low in this target level.
@@ -114,7 +131,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
 
   const movable = candidates.filter(member => !pinned.has(member.id) || member.model?.copy);
   const seed = candidates.filter(member => pinned.has(member.id) && !member.model?.copy);
-  const empty = {members:[],size:0,tanks:0,four:0,five:0,counts:new Map(),owned:0,retained:0,quality:0,collab:0};
+  const empty = {members:[],size:0,tanks:0,four:0,five:0,counts:new Map(),owned:0,retained:0,quality:0,collab:0,buy:0};
   const maxFour = level === 7 ? 3 : level === 8 ? 5 : level;
   const maxFive = level >= 9 ? Math.min(level,level-6) : level === 8 ? 2 : 1;
 
@@ -135,7 +152,8 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
     return {members:[...state.members,member],size,four,five,counts,tanks:state.tanks+Number(member.tank),
       retained:state.retained+Number(sourceIds.has(member.id)),owned:state.owned+Math.min(9,fitCopies(member.id)),
       quality:state.quality + (member.star-1)*2 + Math.min(5,member.cost) - Number(Boolean(units[member.id].unlock) && !ownIds.has(member.id)),
-      collab:counts.get(fitSearchCollabTrait) || 0};
+      collab:counts.get(fitSearchCollabTrait) || 0,
+      buy:state.buy + (fitCopies(member.id) > Number(member.model?.copy || false) ? 0 : member.cost)};
   };
 
   let initial = empty;
@@ -166,6 +184,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
   const structuralScore = (state, emblemWeight) => {
     let score = state.retained * (immediate ? .85 : 1.75) + state.owned * (immediate ? 4 : 1.1) + state.quality*.8;
     score += Math.min(state.tanks,3)*6;
+    if (practical) score -= state.buy * 3;
     score -= 25*Math.max(0,2-state.tanks-(level-state.size));
     for (const [trait,count] of state.counts) score += weight(trait,count);
     for (const trait of emblemTraits) score += emblemWeight*emblemPotential(state,trait);
@@ -196,7 +215,7 @@ function fitSearchCandidates(row, level, emblemTraits, requireAll, deadline) {
       .sort((a,b) => b.value-a.value);
   };
   const finalists = scan(.65,9);
-  const candidatesByStyle = new Set(finalists.slice(0,2));
+  const candidatesByStyle = new Set(finalists.slice(0,practical ? 3 : 2));
   if (emblemTraits.length) {
     for (const option of scan(requireAll ? 5 : 2.9,7).slice(0,2)) candidatesByStyle.add(option);
   }
@@ -223,12 +242,14 @@ function fitSearchBoards(rows, selected) {
   if (!rows.length || !levels.length) return rows;
   const emblemTraits = [...new Set(selected.filter(record => record.kind === "emblem").map(traitForEmblem).filter(Boolean))];
   const seeds = fitSearchSeeds(rows,emblemTraits);
+  const pressure = fitPracticalPressure();
   const deadline = performance.now()+1350;
   const output = [...rows];
   for (const level of levels) {
     for (const row of seeds) {
       if (performance.now() >= deadline) return output;
-      const candidates = fitSearchCandidates(row,level,emblemTraits,ui.flexAll,deadline);
+      const near = level === fitDraft.level && (fitDraft.units.length > 0 || pressure.urgent);
+      const candidates = fitSearchCandidates(row,level,emblemTraits,ui.flexAll,deadline,near);
       const scored = [];
       for (const candidate of candidates) {
         if (performance.now() >= deadline) break;

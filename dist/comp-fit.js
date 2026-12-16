@@ -2,11 +2,12 @@
 
 const fitDefaults = () => ({level:6,stage:3,hp:70,gold:40,pace:"any",allow10:true,inspirations:0,
   reserve:20,xp:null,units:[],collab:[],unlocks:[],justUnlocked:[],scouted:[],contested:{},copies:{},
-  keep:[],query:"",pool:"units",cost:0,trueDamageSide:"A"});
+  keep:[],query:"",pool:"units",cost:0,trueDamageSide:"A",pressure:"normal"});
 const fitDraft = fitDefaults();
 let fitResults = [];
 let fitEpoch = 0;
 let fitLevelFilter = 0;
+const fitVariantSelection = new Map();
 let fitActiveAugmentIds = new Set();
 function fitRoles(id, augmentIds = fitActiveAugmentIds) {
   const role = fitHeroCombatRole(id,augmentIds);
@@ -24,6 +25,8 @@ function fitContextMarkup() {
     [2,3,4,5,6].map(stage => option(stage,"Vòng " + stage + (stage === 6 ? "+" : ""),fitDraft.stage)).join("") + '</select></label>' +
     input("hp","Máu",1,100) + input("gold","Vàng",0,200) +
     '<label>Hướng chơi<select class="field" data-fit-field="pace">' + [["any","Tự so sánh"],["reroll","Reroll"],["levels","Lên cấp"]].map(([key,label]) => option(key,label,fitDraft.pace)).join("") +
+    '</select></label><label>Tình trạng bàn<select class="field" data-fit-field="pressure">' +
+    option("normal","Chưa cần roll gấp",fitDraft.pressure) + option("behind","Đang thua · Cần giữ máu",fitDraft.pressure) +
     '</select></label><label class="fit-check"><input type="checkbox" data-fit-field="allow10"' + (fitDraft.allow10 ? ' checked' : '') + '> Cân nhắc cấp 10</label></div>' +
     '<div id="fit-owned">' + fitOwnedMarkup() + '</div><details class="fit-picker"><summary>Thêm tướng đang có / nhóm Collab</summary><div class="fit-picker-tools">' +
     '<div role="group" aria-label="Thêm vào nhóm">' + [["units","Tướng đang có"],["collab","Collab của trận"],["unlocks","Đã mở khóa"],["scouted","Tướng bị tranh"]].map(([key,label]) =>
@@ -226,22 +229,17 @@ function fitScore(comp,applied,selected) {
     rollTargets.push({id:profile.main,star:3});
   }
   const optionalTargets = roll ? goals.filter(goal => goal.priority === "optional" && !rollTargets.some(target => target.id === goal.id)) : [];
-  const own=roster.filter(row=>fitDraft.units.includes(row.unit));
-  const ownedScore=own.reduce((sum,row)=>sum+Math.min(3,fitCopies(row.unit))*(comp.carries.includes(row.unit)?3:1),0);
   const natural=roster.filter(row=>fitUsableCollab().includes(row.unit));
   const row = {...applied,comp,level,rollTargets,optionalTargets,natural,roll};
   const economy = fitEconomy(row);
-  const sourceUnits = new Set(comp.roster.map(member => member.unit));
-  const changeCost = roster.filter(member => !sourceUnits.has(member.unit) && !fitCopies(member.unit)).length * 1.5;
-  const starDebt = roster.reduce((sum,member) => member.star >= 3 && fitCopies(member.unit) < 9 ?
-    sum + (member.unit === profile.main ? 8 : 4) : sum,0);
-  const reachability = starDebt * (economy.action === "stabilize" || economy.action === "pivot" ? 1 : .55);
+  const practical = fitPractical({...row,economy});
   const stabilizeHere = row.roll && economy.action === "stabilize" && row.level === fitDraft.level ?
-    6 + Number(fitCopies(profile.main) > 0)*5 + own.length*1.5 : 0;
-  const score = (6-(grades[comp.tier]??4))*4 + profile.combat*.32 +
+    5 + Number(fitCopies(profile.main) > 0)*5 : 0;
+  const score = (6-(grades[comp.tier]??4)) * (practical.urgent ? 2 : 4) +
+    profile.combat * (practical.urgent ? .27 : .32) +
     used.filter(record=>record.kind!=="emblem").length*10 + used.filter(record=>record.kind==="emblem").length*5 +
-    ownedScore + economy.score + stabilizeHere - changeCost - reachability - (profile.tankCount < 2 ? 30 : 0);
-  return {...row,economy,score};
+    practical.score + economy.score + stabilizeHere - (profile.tankCount < 2 ? 30 : 0);
+  return {...row,economy,practical,score};
 }
 
 function fitEarlyCollab(row,current,selected,level,required=[]) {
@@ -289,26 +287,36 @@ function fitRankComps(selected) {
       row.profile.tankCount >= 2 && fitDraft.keep.every(id => row.roster.some(member => member.unit === id)) &&
       [...fitConditionIds(row.comp)].every(id => row.used.some(record => record.id === id)))
     .sort((a,b) => b.score-a.score);
-  const seen = new Set(), groups = new Map();
+  const seen = new Set();
   const distinct = candidates.filter(row => {
     const key = row.roster.map(member => member.unit).sort().join("|") + ":" + [...fitConditionIds(row.comp)].sort().join("|");
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
-  const currentGroups = new Set(distinct.filter(row => row.level === fitDraft.level).map(row => compPrimary(row.comp.id)));
-  const options = distinct.filter(row => {
-    const group = compPrimary(row.comp.id);
-    const levels = groups.get(group) || new Set();
-    const later = levels.size - Number(levels.has(fitDraft.level));
-    if (levels.has(row.level) || row.level !== fitDraft.level && later >= (currentGroups.has(group) ? 1 : 2)) return false;
-    levels.add(row.level);
-    groups.set(group,levels);
-    return true;
-  });
-  const top = options.slice(0,12);
-  const byLevel = [...new Set(distinct.map(row => row.level))].map(level => distinct.find(row => row.level === level));
-  return [...new Set([...top,...byLevel])];
+  const families = new Map();
+  const byLevel = new Map();
+  for (const row of distinct) {
+    const key = compPrimary(row.comp.id);
+    const options = families.get(key) || [];
+    options.push(row);
+    families.set(key,options);
+    if (!byLevel.has(row.level)) byLevel.set(row.level,key);
+  }
+  const familyKeys = new Set([...Array.from(families.keys()).slice(0,10),...byLevel.values()]);
+  const variants = new Set();
+  for (const key of familyKeys) {
+    const options = families.get(key);
+    const best = options[0];
+    const selected = new Set([best]);
+    const offer = row => { if (row && selected.size < 5) selected.add(row); };
+    offer(options.find(row => row.level === fitDraft.level && row.practical.feasible));
+    offer(options.find(row => !row.generated));
+    for (const level of new Set(options.map(row => row.level))) offer(options.find(row => row.level === level));
+    offer(options.find(row => row.comp.id !== best.comp.id));
+    for (const row of selected) variants.add(row);
+  }
+  return distinct.filter(row => variants.has(row));
 }
 
 function fitResultTitle({comp,generated,profile,roster}) {
@@ -317,10 +325,30 @@ function fitResultTitle({comp,generated,profile,roster}) {
   const title = words(comp.title);
   const present = new Set(roster.map(member => member.unit));
   const named = comp.carries.filter(id => title.includes(words(units[id].name)) || title.includes(words(unitLabel(id))));
-  if (named.every(id => present.has(id))) return comp.title;
+  const traitLevels = new Map(profile.active.map(entry => [entry.id,entry.active]));
+  const unmet = Object.keys(traits).some(id => {
+    const indicated = title.match(new RegExp(" (\\d+) " + words(traitName(id)).trim() + " "));
+    return indicated && (traitLevels.get(id) || 0) < Number(indicated[1]);
+  });
+  if (!unmet && named.every(id => present.has(id))) return comp.title;
   const partner = comp.carries.find(id => id !== profile.main && present.has(id));
   const trait = profile.active.find(entry => !entry.unique && title.includes(words(traitName(entry.id))));
-  return [unitLabel(profile.main),partner && unitLabel(partner),trait && traitName(trait.id)].filter(Boolean).join(" · ");
+  const carryTrait = profile.active.find(entry => !entry.unique && entry.active >= 4 && entry.members.includes(profile.main) && entry.id !== trait?.id);
+  return [unitLabel(profile.main),carryTrait ? carryTrait.active + " " + traitName(carryTrait.id) : partner && unitLabel(partner),
+    trait && (unmet ? trait.active + " " : "") + traitName(trait.id)].filter(Boolean).join(" · ");
+}
+
+function fitPlanAdvice(row) {
+  const {urgent,feasible,locked,blocked,ownedSlots} = row.practical;
+  if (!urgent) return row.economy.advice;
+  if (feasible && row.level === fitDraft.level && row.economy.action === "complete") {
+    return "Bày khung này để giữ máu. Nếu bàn vẫn thua, dùng vàng nâng các quân đang có trước khi mua cấp.";
+  }
+  if (feasible || (!locked.length && !blocked.length && row.level === fitDraft.level && ownedSlots >= row.level-1)) return row.economy.advice;
+  const mainOwned = fitCopies(row.profile.main) > 0;
+  return mainOwned ? "Giữ cấp hiện tại, ưu tiên nâng " + unitLabel(row.profile.main) +
+    " và chống chịu đang có. Chỉ trở lại bàn này khi ổn định máu và đủ điều kiện." :
+    "Dùng chủ lực và chống chịu đã có để giữ máu. Chỉ chuyển sang bàn này khi đủ điều kiện.";
 }
 
 function fitDamageType(profile) {
@@ -330,19 +358,64 @@ function fitDamageType(profile) {
   return type || (profile.ad > profile.ap*1.4 ? "Vật lý" : profile.ap > profile.ad*1.4 ? "Phép" : "Hỗn hợp");
 }
 
-function fitResultCard(row,index) {
+function fitResultGroups(level) {
+  const groups = new Map();
+  fitResults.forEach((row,index) => {
+    if (level && row.level !== level) return;
+    const family = String(row.family ?? compPrimary(row.comp.id));
+    if (!groups.has(family)) groups.set(family,[]);
+    groups.get(family).push(index);
+  });
+  return groups;
+}
+
+function fitVariantButtons(indices,active) {
+  if (indices.length < 2) return "";
+  return '<div class="fit-result-variants" role="group" aria-label="Chọn bàn trong cùng hướng chơi">' +
+    indices.map(index => {
+      const row = fitResults[index];
+      const title = fitResultTitle(row);
+      const otherAtLevel = indices.filter(other => other !== index && fitResults[other].level === row.level);
+      const peers = otherAtLevel.filter(other => fitResultTitle(fitResults[other]) === title);
+      const shared = new Set(peers.flatMap(other => fitResults[other].roster.map(member => member.unit)));
+      const changed = row.roster.filter(member => !shared.has(member.unit)).map(member => unitLabel(member.unit)).slice(0,2);
+      const switchLock = row.practical?.locked?.[0];
+      const detail = otherAtLevel.length && switchLock ? "Cần mở " + unitLabel(switchLock) :
+        peers.length && changed.length ? changed.join(", ") :
+        peers.length ? "Bàn " + (indices.indexOf(index)+1) : otherAtLevel.length ? title : "";
+      const label = "Cấp " + row.level + (detail ? " · " + detail : "");
+      return '<button type="button" class="btn" data-fit-variant="' + index + '" aria-pressed="' + (index === active) +
+        '" aria-label="' + esc(otherAtLevel.length ? label : label + " · " + title) + '">' + esc(label) + '</button>';
+    }).join("") + '</div>';
+}
+
+function fitResultCard(row,index,{family,indices=[index],recommended=index === 0,open=false}={}) {
   const {comp,profile}=row;
   const carry = profile.units.find(unit => unit.id === profile.main);
   const damage = fitDamageType(profile);
   const type = [carry?.assassin ? 'Sát Thủ' : carry?.fighter ? 'Đấu Sĩ' : '',damage].filter(Boolean).join(' · ');
-  const scoreLabel = index === 0 ? 'Hướng ưu tiên' : row.generated ? 'Bàn ghép theo trận' : row.roll ? 'Reroll' : 'Lên cấp';
+  const best = recommended && index === indices[0];
+  const scoreLabel = best && row.practical.urgent && !row.practical.feasible ? 'Bàn cần thêm tài nguyên' :
+    best ? 'Hướng ưu tiên' : row.generated ? 'Bàn ghép theo trận' : row.roll ? 'Reroll' : 'Lên cấp';
   const pace = row.roll && !row.rollTargets.length ? "Ưu tiên 2★" : playbook.paces[comp.pace];
-  const gauge=(name,value,tone)=>'<span class="fit-gauge" data-tone="'+tone+'"><b>'+name+'</b><meter min="0" max="5" value="'+Math.min(5,Math.max(0,value))+'" aria-label="'+name+'"></meter></span>';
-  return '<article class="fit-result"><button type="button" class="fit-result-open" data-fit-result="'+index+'" aria-expanded="false">'+
+  const gauge=(name,value,tone,detail="")=>'<span class="fit-gauge" data-tone="'+tone+'"><b>'+name+
+    (detail ? " " + esc(detail) : "") + '</b><meter min="0" max="5" value="'+Math.min(5,Math.max(0,value))+'" aria-label="'+
+    name+'"'+(detail?' aria-valuetext="'+esc(detail)+'"':'')+'></meter></span>';
+  const practical = row.practical;
+  const advice = fitPlanAdvice(row);
+  const owned = practical?.ownedSlots ?? boardSize(row.roster.filter(member => fitDraft.units.includes(member.unit)).map(member => makeState(member.unit)));
+  const reason = practical?.reason && !advice.includes(practical.reason) ?
+    '<p class="fit-card-practical">' + esc(practical.reason) + '</p>' : '';
+  return '<article class="fit-result"' + (family !== undefined ? ' data-fit-family="' + esc(family) +
+    '" data-fit-recommended="' + recommended + '"' : '') + (practical ? ' data-fit-feasible="' + practical.feasible + '"' : '') +
+    '><button type="button" class="fit-result-open" data-fit-result="'+index+
+    '" aria-expanded="'+open+'" aria-controls="fit-detail-'+index+'">'+
     '<span class="fit-result-avatar">'+portrait(profile.main,50)+'</span><span><small>'+scoreLabel+'</small><b>'+esc(fitResultTitle(row))+'</b><span>'+esc(pace)+' · '+type+' · Cấp '+row.level+'</span></span><span class="fit-base-tier">Tier gốc '+comp.tier+'</span><span aria-hidden="true">⌄</span></button>'+
+    fitVariantButtons(indices,index)+
     '<div class="fit-summary-roster">'+row.roster.map(member=>tierPreviewUnit(member.unit,{items:member.items.map(referenceForBoardItem).filter(Boolean),goal:member.star>1?{star:member.star}:undefined})).join('')+'</div>'+
-    '<div class="fit-gauges" aria-label="Đánh giá gợi ý, thang 5; không phải xác suất thắng">'+gauge('Hàng trước',profile.tankPower/25,'tank')+gauge('Chủ lực',profile.corePower/22,'carry')+gauge('Hợp đồ / lõi',row.used.length/Math.max(1,fitSelected().length)*5,'items')+gauge('Khung sẵn có',row.roster.filter(member=>fitDraft.units.includes(member.unit)).length/row.roster.length*5,'owned')+'</div>'+
-    '<p class="fit-card-reason">'+esc((row.used.length?'Dùng '+row.used.length+'/'+fitSelected().length+' món, Ấn hoặc lõi đã chọn. ':'')+row.economy.advice)+'</p><div class="fit-result-detail" id="fit-detail-'+index+'" hidden></div></article>';
+    '<div class="fit-gauges" aria-label="Đánh giá gợi ý, thang 5">'+gauge('Hàng trước',profile.tankPower/25,'tank')+gauge('Chủ lực',profile.corePower/22,'carry')+gauge('Hợp đồ / lõi',row.used.length/Math.max(1,fitSelected().length)*5,'items')+gauge('Khung sẵn có',owned/row.level*5,'owned',owned+'/'+row.level)+'</div>'+
+    reason+'<p class="fit-card-reason">'+esc((row.used.length?'Dùng '+row.used.length+'/'+fitSelected().length+' món, Ấn hoặc lõi đã chọn. ':'')+advice)+'</p><div class="fit-result-detail" id="fit-detail-'+index+
+    '"'+(open?'':' hidden')+'>'+(open?fitResultDetail(row):'')+'</div></article>';
 }
 
 function renderFitResults(selected=fitSelected()) {
@@ -351,6 +424,7 @@ function renderFitResults(selected=fitSelected()) {
   target.innerHTML='<p class="fit-loading" role="status">Đang so sánh hướng chơi và điều kiện…</p>';
   setTimeout(()=>{
     if(epoch!==fitEpoch || !target.isConnected)return;
+    fitVariantSelection.clear();
     if(selected.filter(record=>record.kind==='emblem').length>3){
       fitResults=[];
       $('#flex-count').textContent="";
@@ -358,23 +432,29 @@ function renderFitResults(selected=fitSelected()) {
       return;
     }
     fitResults=fitRankComps(selected);
-    $('#flex-count').textContent=fitResults.length+' phương án · Xếp theo thế trận và sức mạnh ước tính';
     fitPaintResults(target);
   },0);
 }
 
 function fitPaintResults(target) {
   if (!fitResults.length) {
+    $('#flex-count').textContent="";
     target.innerHTML = '<p class="empty">Chưa có khung đủ điều kiện. Thử nới tướng cần giữ, hướng chơi hoặc Ấn/lõi bắt buộc.</p>';
     return;
   }
   const levels = [...new Set(fitResults.map(row => row.level))].sort((a,b) => a-b);
   if (!levels.includes(fitLevelFilter)) fitLevelFilter = 0;
+  const groups = fitResultGroups(fitLevelFilter);
+  $('#flex-count').textContent=groups.size+' hướng chơi · Xếp theo mức phù hợp với thế trận';
   target.innerHTML = '<div class="fit-level-filter" role="group" aria-label="Lọc theo cấp đích">' +
     [[0,"Tất cả"],...levels.map(level => [level,"Cấp " + level])].map(([level,label]) =>
       '<button type="button" class="btn" data-fit-result-level="' + level + '" aria-pressed="' +
       (fitLevelFilter === level) + '">' + label + '</button>').join("") + '</div>' +
-    fitResults.map((row,index) => !fitLevelFilter || row.level === fitLevelFilter ? fitResultCard(row,index) : "").join("");
+    [...groups].map(([family,indices],position) => {
+      const chosen = fitVariantSelection.get(family);
+      const active = indices.includes(chosen) ? chosen : indices[0];
+      return fitResultCard(fitResults[active],active,{family,indices,recommended:position === 0});
+    }).join("");
 }
 
 function fitCombatMarkup(profile) {
@@ -422,7 +502,8 @@ function fitResultDetail(row) {
   return '<div class="fit-detail-columns"><section><h4>Ai cầm đồ đang có?</h4><div class="fit-item-assignments">'+row.assignments.map(({record,unit,note})=>
     '<span'+(note?sheetHintAttributes('Vì sao '+unitLabel(unit)+' cầm món này?',note):'')+'>'+tierPreviewItem(record,30)+'<span aria-hidden="true">→</span>'+swapPiece(unit)+'</span>').join('')+'</div>'+
     (unused.length?'<p>Để dành / không cần dùng: '+unused.map(record=>tierPreviewItem(record,27)).join(' ')+'</p>':'')+
-    '<h4>Khi nào roll, khi nào lên cấp?</h4><p>'+esc(row.economy.advice)+'</p><h4>Điểm mạnh</h4><p>'+esc(unitLabel(row.profile.main)+' chủ lực, '+row.profile.tankCount+' quân chống chịu và '+row.profile.coreSynergies+' hệ trên chủ lực.'+(!row.generated && row.comp.signal ? " " + row.comp.signal : ""))+'</p>'+
+    '<h4>Khả năng xoay bài</h4><p>'+esc(row.practical.reason)+'</p>'+
+    '<h4>Khi nào roll, khi nào lên cấp?</h4><p>'+esc(fitPlanAdvice(row))+'</p><h4>Điểm mạnh</h4><p>'+esc(unitLabel(row.profile.main)+' chủ lực, '+row.profile.tankCount+' quân chống chịu và '+row.profile.coreSynergies+' hệ trên chủ lực.'+(!row.generated && row.comp.signal ? " " + row.comp.signal : ""))+'</p>'+
     (threats.length ? '<h4>Điểm cần bù</h4><ul>'+threats.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ul>' : '')+'</section><section><h4>Collab trong trận</h4><p>'+esc(row.economy.collabAdvice || "Có thể chơi hướng này với khung tộc hệ gốc.")+'</p>'+
     '<p><a href="#tra-cuu/phan-thuong/collab">Quà theo giai đoạn ↗</a> · <a href="https://lolchess.gg/rewards/set19/collab?hl=en" target="_blank" rel="noopener">Đối chiếu cơ chế ↗</a></p>'+
     '<h4>Các nhánh quyết định</h4><ol>'+scenarios.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol>'+
@@ -483,6 +564,18 @@ document.addEventListener('click',event=>{
     fitPaintResults($("#flex-results"));
     document.querySelector('[data-fit-result-level="' + fitLevelFilter + '"]')?.focus({preventScroll:true});
   }
+  if (data.fitVariant !== undefined) {
+    const article=button.closest(".fit-result");
+    const family=article?.dataset.fitFamily;
+    const index=Number(data.fitVariant);
+    const indices=fitResultGroups(fitLevelFilter).get(family);
+    if (!indices?.includes(index) || button.getAttribute("aria-pressed") === "true") return;
+    fitVariantSelection.set(family,index);
+    const open=article.querySelector(".fit-result-open").getAttribute("aria-expanded") === "true";
+    article.outerHTML=fitResultCard(fitResults[index],index,{family,indices,open,recommended:article.dataset.fitRecommended === "true"});
+    document.querySelector('[data-fit-variant="' + index + '"]')?.focus({preventScroll:true});
+    return;
+  }
   if(data.fitShow!==undefined)document.querySelector('.route-shortlist')?.scrollIntoView({behavior:'smooth',block:'start'});
   if(data.fitResult!==undefined){const detail=$('#fit-detail-'+data.fitResult);const open=detail.hidden;detail.hidden=!open;button.setAttribute('aria-expanded',String(open));if(open && !detail.hasChildNodes())detail.innerHTML=fitResultDetail(fitResults[Number(data.fitResult)]);}
 });
@@ -495,7 +588,7 @@ document.addEventListener('change',event=>{
   if (control.dataset.fitField) {
     const key = control.dataset.fitField;
     if (control.type === "checkbox") fitDraft[key] = control.checked;
-    else if (key === "pace" || key === "trueDamageSide") fitDraft[key] = control.value;
+    else if (key === "pace" || key === "trueDamageSide" || key === "pressure") fitDraft[key] = control.value;
     else if (key === "xp" && control.value === "") fitDraft.xp = null;
     else {
       const min = Number(control.min) || 0;

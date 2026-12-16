@@ -18,6 +18,8 @@ Trong trang đội hình, chọn **Chỉnh bàn** để thử vị trí, tướn
 
 ## Mốc bàn giao
 
+**Xếp gợi ý theo bàn đang có.** Tìm bài phù hợp trình bày mỗi hướng một lần và cho đổi bàn theo cấp ngay trong thẻ. Điểm xét sức mạnh, số ô sẵn có, đồ dùng lại, vàng lên cấp, vàng mua quân và điều kiện mở khóa. Chọn **Đang thua · Cần giữ máu** nếu bàn yếu hơn đối thủ. Bàn giữ máu và bàn hoàn thiện được so theo giá trị hiện tại. Mốc giữ 85 vàng của Pyke được tính riêng với tiền mua quân.
+
 **Bàn đấu và biểu tượng lối chơi.** Xem nhanh và trang chi tiết mở sẵn bàn đầy đủ nếu bài có bàn mở rộng. Dấu **+** trên quân bổ sung và thẻ **Flex** cho biết quân thêm hoặc đổi. Bàn mở Smeech có nút riêng. Có thể dùng **Chỉnh bàn** để thử quân, đồ và vị trí. Biểu tượng dưới chân dung trong tier list ghi tộc/hệ đặc trưng hoặc điều kiện cần như lõi, Ấn hay Tạo Tác.
 
 **Tìm bài phù hợp, Ahri–Alune và mẹo · 16/12/2026.** Bài có điều kiện kiểm tra đủ lõi, Ấn hoặc tạo tác trước khi xếp. Điểm bàn đích dùng đồ mẫu và mốc sao mục tiêu, còn dự toán roll dùng số bản đang có, đối thủ giữ, XP, vàng và tình trạng mở khóa. Chọn **Đã mở khóa** nếu tướng có thể xuất hiện trong cửa hàng. Đánh dấu **Vừa mở** nếu lượt đổi cửa hàng kế tiếp còn bản bảo đảm. Công cụ đối chiếu 40 nhóm Collab và chỉ hiện tỷ lệ gói quà theo giá khi đã chọn đủ nhóm và bàn kích Collab. Lộ trình giữ tướng đã ghim, báo khi thiếu ô và hiện sao trên từng bàn.

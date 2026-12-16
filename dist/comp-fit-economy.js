@@ -178,7 +178,7 @@ function fitEconomy(row) {
   const chase = Boolean(row.roll && main.some(target=>target.stars === 3));
   const reserve = Math.max(0,Number(fitDraft.reserve ?? 20));
   const spend = Math.max(0,fitDraft.gold - reserve);
-  const lowHealth = fitDraft.hp <= 35;
+  const lowHealth = fitPracticalPressure().urgent;
   const stage = fitDraft.stage;
   const first = pending[0];
   const rollLevel = row.roll && first ?
@@ -210,13 +210,6 @@ function fitEconomy(row) {
     score -= pending.reduce((sum,target)=>sum + (target.blocked ? 22 : target.contested / target.stock * 6) +
       (target.unlock === "unconfirmed" ? 10 : 0),0);
   }
-  const investment = xp.min + purchaseTotal;
-  if (row.level > fitDraft.level && investment > spend) {
-    score -= Math.min(30,(investment-spend)*.23 + (row.level-fitDraft.level)*2);
-  }
-  if (row.level > fitDraft.level && lowHealth && spend < xp.min + 12) score -= 6 * (row.level - fitDraft.level);
-  if (row.level === 10 && fitDraft.level < 10 && spend < xp.min + 15) score -= stage >= 5 ? 22 : 12;
-
   const groupStatus = fitCollabGroupStatus();
   const group = new Set(fitUsableCollab());
   const collabCount = new Set(row.roster.map(member=>member.unit).filter(id=>group.has(id) || id === "da_sona19")).size;
