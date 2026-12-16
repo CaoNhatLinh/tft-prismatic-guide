@@ -141,7 +141,7 @@
   .preview-formation > .preview-board-rail { grid-column: 2; grid-row: 1 / span 2; }
 }
 .preview-swap-list {
-  display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 0 4px; margin: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0; list-style: none;
 }
 .preview-swap-row { max-width: 100%; min-width: 0; }
 .preview-swap-open {
@@ -151,8 +151,8 @@
 .preview-swap-open:hover { background: #332a41; border-color: #59486f; }
 .preview-swap-open:focus-visible { outline: 2px solid #efd0fa; outline-offset: 2px; }
 .preview-swap-in { position: relative; display: flex; align-items: center; gap: 2px; min-width: 0; }
-.preview-swap-portrait { position: relative; display: block; }
-.preview-swap-portrait > .preview-hex { width: 36px; }
+.preview-swap-portrait { position: relative; display: block; min-width: 0; }
+.preview-swap-portrait > .preview-hex { width: 36px; max-width: 100%; }
 .preview-swap-in:has(> :nth-child(3 of .preview-swap-portrait)) > .preview-swap-portrait > .preview-hex { width: 28px; }
 .preview-swap-portrait .portrait-lock-icon {
   position: absolute; right: 0; bottom: 2px; width: 12px; height: 12px;

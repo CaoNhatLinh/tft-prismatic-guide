@@ -109,7 +109,7 @@ body:has(.comp-page)::before { background: radial-gradient(ellipse at 85% 8%,#29
 #comp-detail .preview-flex { gap:9px; }
 #comp-detail .preview-unit-face { --preview-gear-size:21px; }
 #comp-detail .preview-unit-link { padding-bottom:7px; }
-#comp-detail .preview-hex { width:47px; }
+#comp-detail :where(.preview-unit-piece) .preview-hex { width:47px; }
 #comp-detail .preview-unit-name { max-width:65px; font-size:.65rem; }
 #comp-detail .preview-item-priority img { width:33px; height:33px; }
 #comp-detail .preview-priority-arrow { color:#b4a0d3; }
