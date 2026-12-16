@@ -984,7 +984,7 @@ function route() {
     renderUnlock(segments[1] === "smeech");
   }
   if (page === "meo") renderTips();
-  if (page === "ban-va") renderPatchView(segments[1]);
+  if (page === "ban-va") renderPatchView(segments[1],segments[2]);
   syncSiteNav(segments);
   if (categoryFocused) $("[data-gear-tab][aria-current]")?.focus({preventScroll:true});
   const heading = getView().querySelector("h2");

@@ -6,7 +6,7 @@ const patchDirections = {
   nerf: {title:"Giảm sức mạnh", symbol:"↓"},
   adjust: {title:"Điều chỉnh", symbol:"↕"},
 };
-const patchTypes = {unit:"Tướng",trait:"Tộc hệ",item:"Trang bị",augment:"Lõi"};
+const patchTypes = {unit:"Tướng",trait:"Tộc hệ",item:"Trang bị và Tạo tác",augment:"Lõi",system:"Kỳ ngộ",mode:"Cặp Đôi Hoàn Hảo",fix:"Sửa lỗi"};
 let patchDirection = "all";
 
 function patchEntity(change) {
@@ -19,11 +19,12 @@ function patchEntity(change) {
     return {title:id ? traitName(id) : change.name,trait:id,image:"",type:patchTypes.trait};
   }
   const record = referenceById.get(change.id);
+  if (!record) return {title:change.name || change.id,image:"",type:patchTypes[change.type]};
   return {title:record.vi || record.name,image:optionImage(record,48),route:itemRoute(record),type:patchTypes[change.type],
     item:change.type === "item" ? record : null};
 }
 
-function renderPatchCard(change, entity) {
+function renderPatchCard(change, entity, heading = "h3") {
   const kind = patchDirections[change.direction];
   const title = entity.trait ? traitBadge({id:entity.trait}) :
     entity.route ? '<a href="' + esc(entity.route) + '">' + esc(entity.title) + '</a>' : esc(entity.title);
@@ -32,48 +33,65 @@ function renderPatchCard(change, entity) {
   const art = entity.image ? '<span class="patch-entity-art"' + hint + '>' + entity.image + '</span>' : "";
   const rows = change.changes.map(([label,before,after,direction = change.direction]) =>
     '<div class="patch-delta" data-tone="' + direction + '"><dt>' + esc(label) + '</dt>' +
-    '<dd><span class="patch-value-before">' + esc(before) + '</span><span aria-label="đổi thành">→</span>' +
+    '<dd>' + (before == null ? "" : '<span class="patch-value-before">' + esc(before) + '</span><span aria-label="đổi thành">→</span>') +
     '<strong class="patch-value-after">' + esc(after) + '</strong></dd></div>').join("");
   return '<article class="patch-card" data-tone="' + change.direction + '">' +
     '<header class="patch-card-heading' + (art ? '' : ' patch-card-heading--text') + '">' + art + '<div><span>' +
-    esc(entity.type) + '</span><h3>' + title + '</h3></div><span class="patch-polarity"><i aria-hidden="true">' +
+    esc(entity.type) + '</span><' + heading + '>' + title + '</' + heading + '></div><span class="patch-polarity"><i aria-hidden="true">' +
     kind.symbol + '</i> ' + kind.title + '</span></header><dl>' + rows + '</dl>' +
     (change.note ? '<p class="patch-card-note">' + esc(change.note) + '</p>' : '') + '</article>';
 }
 
-function renderPatchChanges() {
-  const filters = document.getElementById("patch-type");
-  if (!filters) return;
-  const changes = filters.closest("[data-patch-changes]").dataset.patchChanges === "next" ? livePatch.next.changes : livePatch.changes;
-  const type = filters.value;
-  const query = normalize(document.getElementById("patch-search").value.trim()).replace(/[’']/g,"");
-  const visible = changes.map(change => ({change,entity:patchEntity(change)}))
-    .filter(({change,entity}) => (patchDirection === "all" || change.direction === patchDirection) &&
-      (type === "all" || type === change.type) &&
-      normalize([entity.title,change.name,change.id,...change.changes.map(row => row[0])].join(" ")).replace(/[’']/g,"").includes(query));
-  for (const button of document.querySelectorAll("button[data-patch-direction]")) {
-    button.setAttribute("aria-pressed",String(button.dataset.patchDirection === patchDirection));
-  }
-  document.getElementById("patch-change-count").textContent = visible.length + " / " + changes.length + " mục";
-  document.getElementById("patch-changes").innerHTML = visible.length ?
-    visible.map(({change,entity}) => renderPatchCard(change,entity)).join("") :
-    '<p class="patch-empty">Không có thay đổi khớp bộ lọc. Thử tên tướng hoặc chọn Tất cả.</p>';
+function patchMatchesDirection(change,direction) {
+  return direction === "all" || change.direction === direction || change.changes.some(row => row[3] === direction);
 }
 
-function patchFilterControls(next = false) {
-  const changes = next ? livePatch.next.changes : livePatch.changes;
-  const directions = Object.entries(patchDirections).map(([key,{title,symbol}]) => {
-    const count = key === "all" ? changes.length : changes.filter(row => row.direction === key).length;
-    return '<button type="button" data-patch-direction="' + key + '" data-tone="' + key +
-      '" aria-pressed="' + (patchDirection === key) + '">' + (symbol ? '<i aria-hidden="true">' + symbol + '</i> ' : '') +
-      title + ' <span>' + count + '</span></button>';
+function renderPatchChanges() {
+  const filter = document.getElementById("patch-type");
+  if (!filter) return;
+  const changes = filter.closest("[data-patch-archive]").dataset.patchArchive === "true" ?
+    livePatch.changes : livePatch.next.changes;
+  const searchable = value => normalize(value).replace(/[’']/g,"");
+  const search = document.getElementById("patch-search");
+  const query = searchable(search.value.trim());
+  const matches = changes.filter(change => filter.value === "all" || filter.value === change.type)
+    .map(change => ({change,entity:patchEntity(change)}))
+    .filter(({change,entity}) => searchable([entity.title,change.name,change.aliases,change.id,...change.changes.flatMap(row => row.slice(0,3))]
+      .join(" ")).includes(query));
+  const visible = matches.filter(({change}) => patchMatchesDirection(change,patchDirection));
+  for (const button of document.querySelectorAll("button[data-patch-direction]")) {
+    const direction = button.dataset.patchDirection;
+    button.setAttribute("aria-pressed",String(direction === patchDirection));
+    button.querySelector("span").textContent = matches.filter(({change}) => patchMatchesDirection(change,direction)).length;
+  }
+  const count = document.getElementById("patch-change-count");
+  count.textContent = visible.length + " / " + changes.length + " mục";
+  document.getElementById("patch-reset").hidden = !query && filter.value === "all" && patchDirection === "all";
+  document.getElementById("patch-changes").innerHTML = visible.length ? Object.entries(patchTypes).map(([type,title]) => {
+    const group = visible.filter(({change}) => change.type === type);
+    if (!group.length) return "";
+    return '<section class="patch-change-group"><h3>' + title + ' <small>' + group.length + '</small></h3><div class="patch-changes">' +
+      group.map(({change,entity}) => renderPatchCard(change,entity,"h4")).join("") + '</div></section>';
+  }).join("") : '<p class="patch-empty">Không có mục khớp bộ lọc.</p>';
+}
+
+function patchFilterControls(archive = false,initial = "") {
+  const changes = archive ? livePatch.changes : livePatch.next.changes;
+  const directions = Object.entries(patchDirections).map(([key,{title,symbol}]) =>
+    '<button type="button" data-patch-direction="' + key + '" data-tone="' + key +
+    '" aria-pressed="false">' + (symbol ? '<i aria-hidden="true">' + symbol + '</i> ' : '') +
+    title + ' <span></span></button>').join("");
+  const types = Object.entries(patchTypes).map(([key,label]) => {
+    const total = changes.filter(change => change.type === key).length;
+    return total ? '<option value="' + key + '">' + label + ' · ' + total + '</option>' : "";
   }).join("");
-  return '<div data-patch-changes="' + (next ? "next" : "live") + '"><div class="patch-filters"><div class="patch-directions" role="group" aria-label="Lọc theo thay đổi">' + directions + '</div>' +
-    '<div class="patch-lookups"><label><span class="patch-field-label">Nhóm</span><select id="patch-type">' +
-    '<option value="all">Tất cả nhóm</option>' + Object.entries(patchTypes).map(([key,label]) =>
-      '<option value="' + key + '">' + label + '</option>').join("") + '</select></label>' +
-    searchInput("patch-search","","Tìm tên tướng, tộc hệ, trang bị…") + '</div></div>' +
-    '<p class="patch-match-count" id="patch-change-count" role="status"></p><div class="patch-changes" id="patch-changes"></div></div>';
+  return '<div data-patch-archive="' + archive + '"><div class="patch-filters"><div class="patch-directions" role="group" aria-label="Lọc theo thay đổi">' +
+    directions + '</div><div class="patch-lookups"><label><span class="patch-field-label">Nhóm</span><select id="patch-type">' +
+    '<option value="all">Tất cả nhóm</option>' + types + '</select></label>' +
+    searchInput("patch-search",initial,"Tìm tướng, tộc hệ, trang bị, lõi…") + '</div></div>' +
+    '<div class="patch-result-bar"><p class="patch-match-count" id="patch-change-count" role="status"></p>' +
+    '<button type="button" class="btn" id="patch-reset" hidden>Xóa bộ lọc</button></div>' +
+    '<div id="patch-changes"></div></div>';
 }
 
 function patchList(rows) {
@@ -83,9 +101,9 @@ function patchList(rows) {
 function patchReleaseStatus(showLink = true) {
   return '<section class="patch-release-status" aria-labelledby="patch-release-title"><div><p class="eyebrow">19.2 · Ghi chú chính thức</p>' +
     '<h3 id="patch-release-title">Riot đã công bố thay đổi 19.2</h3>' +
-    '<p>' + esc(livePatch.next.note) + ' Xem phiên bản đang chạy ở Việt Nam trong client.</p>' +
+    '<p>' + esc(livePatch.next.note) + '</p>' +
     '<p>Dữ liệu xếp hạng đội hình hiện đối chiếu bản <strong>' + esc(livePatch.metaVersion) + '</strong>.</p></div>' +
-    (showLink ? '<a class="btn" href="#ban-va/sap-toi">Xem chỉ số 19.2 ↗</a>' : '') + '</section>';
+    (showLink ? '<a class="btn" href="#ban-va/thay-doi">Xem chỉ số 19.2 ↗</a>' : '') + '</section>';
 }
 
 function patchNewsMarkup() {
@@ -98,62 +116,57 @@ function patchNewsMarkup() {
       '<a href="' + esc(news.url) + '" target="_blank" rel="noopener">' + esc(news.source) + ' ↗</a></article>').join('') + '</div></section>';
 }
 
-function upcomingPatchOverview() {
-  return patchReleaseStatus(false) + '<section class="patch-overview-notes" aria-labelledby="patch-next-changes-title">' +
-    '<h3 id="patch-next-changes-title">Thay đổi chỉ số 19.2</h3>' + patchFilterControls(true) + '</section>' +
-    '<section class="patch-overview-notes"><h3>Thông tin 19.2</h3><div class="patch-news-grid patch-upcoming-details">' +
-    '<article class="patch-news-card"><header><span>Đã xác nhận</span></header><h3>Lịch phát hành</h3>' +
-    '<dl class="patch-schedule"><div><dt>Ngày Riot công bố</dt><dd>' + esc(livePatch.next.scheduledDate) + '</dd></div>' +
-    '<div><dt>Múi giờ của lịch</dt><dd>' + esc(livePatch.next.scheduledTimezone) + '</dd></div>' +
-    '<div><dt>Khoảng ngày ở Việt Nam</dt><dd>' + esc(livePatch.next.date) + '</dd></div></dl>' +
-    '<p>Lịch ngày không phải thông báo máy chủ đã cập nhật. Chưa chốt một giờ phát hành cụ thể cho Việt Nam.</p>' +
-    '<a href="' + esc(livePatch.next.source) + '" target="_blank" rel="noopener">Lịch chính thức Riot ↗</a></article>' +
-    '<article class="patch-news-card"><header><span>Riot · 16/12</span></header><h3>Thay đổi cân bằng chính thức</h3>' +
-    '<p>True Damage tích Bling nhanh hơn ở Mặt B. Jazz 4 tăng thêm hiệu quả lên tướng Jazz. Mũ Thích Nghi tăng phần giáp và kháng phép cộng thêm từ 30 lên 35.</p>' +
-    '<p>Ghi chú Riot ghi Aurora giảm tầm nhảy và Kayle đổi thời lượng kỹ năng. Mục Alistar trong ảnh chia sẻ chưa có trong bảng chính thức này.</p>' +
-    '<a href="' + esc(livePatch.next.notes) + '" target="_blank" rel="noopener">Đọc ghi chú bản 19.2 của Riot ↗</a></article>' +
-    '<article class="patch-news-card"><header><span>Thông báo từ TFT APAC</span></header><h3>Chibi DJ Yasuo trong 19.2</h3>' +
-    '<p>Kênh Teamfight Tactics APAC đã giới thiệu Chibi DJ Yasuo, chưởng lực riêng và một sân đấu cao cấp cùng bản 19.2.</p>' +
-    '<a href="' + esc(livePatch.next.cosmetics) + '" target="_blank" rel="noopener">Video chính thức TFT APAC ↗</a></article>' +
-    '<article class="patch-news-card"><header><span>Đang chơi Live</span></header><h3>Tra đội hình hiện tại</h3>' +
-    '<p>Tier có tên nguồn và thời điểm nguồn chỉnh sửa. Neeko K/DA, Evelynn–Kai’Sa và Lillia lõi anh hùng là các bài riêng.</p>' +
-    '<div class="patch-comp-links">' + ['k-da-reroll','not-solo-evelynn','edm-jax','academy-ashe-lulu'].map(id =>
-      '<a href="#doi-hinh/' + id + '">' + esc(catalogueById[id].title) + ' ↗</a>').join('') + '</div></article></div></section>';
-}
-
 function patchOverview() {
-  const featured = ["da_smeech19","da_vayne19","da_yone19","da_gwen19"];
-  const keyChanges = featured.map(id => livePatch.changes.find(change => change.id === id));
-  return '<section class="patch-overview-notes"><div><h3>Thay đổi đáng chú ý</h3>' +
-    '<a href="#ban-va/thay-doi" data-patch-direction="all">Xem mọi thay đổi ↗</a></div><div class="patch-changes">' +
-    keyChanges.map(change => renderPatchCard(change,patchEntity(change))).join("") + '</div></section>' +
-    '<section class="patch-overview-notes"><h3>Sửa lỗi ngày ' + esc(livePatch.released) + '</h3>' +
+  return '<section class="patch-overview-notes"><h3>Sửa lỗi ngày ' + esc(livePatch.released) + '</h3>' +
     patchList(livePatch.fixes) + '</section>' +
     '<details class="patch-overview-notes"><summary>Cân bằng và sửa lỗi ' + esc(livePatch.previous.version) + '</summary>' +
     patchList([...livePatch.previous.changes.map(([title,note]) => title + ' · ' + note),...livePatch.previous.fixes]) + '</details>';
 }
 
-function renderPatchView(section = "") {
-  const changes = section === "thay-doi";
-  const upcoming = section === "sap-toi";
+function patchSourceLinks() {
+  return '<details class="patch-source-links"><summary>Nguồn đối chiếu</summary>' +
+    '<p>Dùng ghi chú Riot cho bản Live. Trên OP.GG, chọn Mùa 19 và kiểm tra nhãn Live hoặc PBE trước khi đối chiếu.</p>' +
+    '<div class="patch-comp-links"><a href="' + esc(livePatch.next.notes) + '" target="_blank" rel="noopener">Riot 19.2 ↗</a>' +
+    '<a href="' + esc(livePatch.next.source) + '" target="_blank" rel="noopener">Lịch Riot ↗</a>' +
+    Object.entries({champion:"Tướng",synergy:"Tộc hệ",item:"Trang bị",augments:"Lõi"}).map(([path,label]) =>
+      '<a href="https://op.gg/vi/tft/buff-and-nerf/' + path + '" target="_blank" rel="noopener">OP.GG · ' + label + ' ↗</a>').join("") +
+    '</div></details>';
+}
+
+function renderPatchView(section = "",search = "") {
+  const archive = section === "19-1c";
+  const news = section === "tin-moi";
+  const current = !archive && !news;
+  const matched = search && livePatch.next.changes.find(change => change.id === search);
+  const initial = matched ? patchEntity(matched).title : decodeURIComponentSafe(search);
+  const patch = livePatch.next;
+  patchDirection = "all";
   const tab = (href,label,active) => '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
   getView().innerHTML = '<section class="subview utility-route patch-route">' +
-    seasonHeading(upcoming ? "Bản cập nhật " + livePatch.next.version : changes ? "Bản cập nhật " + livePatch.version : "Tin cập nhật ĐTCL",
-      upcoming ? "Thay đổi chính thức do Riot công bố" : "Nhạc Hội Muôn Màu · Dữ liệu " + livePatch.version,unitId("Gwen")) +
-    '<nav class="patch-tabs" aria-label="Nội dung bản vá">' + tab("#ban-va","Tin mới",!changes && !upcoming) +
-    tab("#ban-va/sap-toi","Thay đổi " + livePatch.next.version,upcoming) + tab("#ban-va/thay-doi","Thay đổi " + livePatch.version,changes) + '</nav>' +
-    '<div class="patch-data-strip"><p><strong>Đã đối chiếu ' + esc(upcoming ? livePatch.next.checked : livePatch.date) + '</strong>' +
-    '<a href="' + esc(upcoming ? livePatch.next.source : livePatch.source) + '" target="_blank" rel="noopener">' +
-    (upcoming ? "Lịch Riot" : "Thông báo Riot") + " ↗</a></p>" +
+    seasonHeading(news ? "Tin cập nhật ĐTCL" : "Bản cập nhật " + (archive ? livePatch.version : patch.version),
+      archive ? "Nhạc Hội Muôn Màu · Ghi chú bản trước" : "Nhạc Hội Muôn Màu · Ghi chú Riot",unitId("Gwen")) +
+    '<nav class="patch-tabs" aria-label="Nội dung bản vá">' + tab("#ban-va/thay-doi","Thay đổi " + patch.version,current) +
+    tab("#ban-va/tin-moi","Tin mới",news) + tab("#ban-va/19-1c","Thay đổi " + livePatch.version,archive) + '</nav>' +
+    '<div class="patch-data-strip"><p><strong>' + (archive ? "Riot " + livePatch.version : "Riot " + patch.version) + '</strong>' +
+    '<span>Đối chiếu ' + esc(archive ? livePatch.date : patch.checked) + '</span><a href="' +
+    esc(archive ? livePatch.source : patch.notes) + '" target="_blank" rel="noopener">Ghi chú chính thức ↗</a></p>' +
+    '<p><strong>Tier và điểm sức mạnh</strong><span>Dữ liệu ' + esc(livePatch.metaVersion) + '</span></p>' +
     '<p><strong>Mẫu DataTFT ' + esc(dataTft.patch) + '</strong><span>' + esc(dataTft.date) + ' · ' + esc(dataTft.rank) + '</span>' +
-    '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p>' +
-    '<p><strong>Ghi chú ' + esc(livePatch.next.version) + '</strong><a href="' + esc(livePatch.next.notes) +
-    '" target="_blank" rel="noopener">Ghi chú chính thức Riot ↗</a></p></div>' +
-    (upcoming ? upcomingPatchOverview() : changes ? patchFilterControls() : patchReleaseStatus() + patchNewsMarkup() + patchOverview()) + '</section>';
-  if (changes || upcoming) renderPatchChanges();
+    '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p></div>' +
+    (archive ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() : patchFilterControls(archive,initial)) +
+    (archive ? patchOverview() : "") + '</section>';
+  if (!news) renderPatchChanges();
 }
 
 document.addEventListener("click",event => {
+  if (event.target.closest("#patch-reset")) {
+    document.getElementById("patch-search").value = "";
+    document.getElementById("patch-type").value = "all";
+    patchDirection = "all";
+    renderPatchChanges();
+    document.getElementById("patch-search").focus();
+    return;
+  }
   const direction = event.target.closest("[data-patch-direction]");
   if (!direction) return;
   patchDirection = direction.dataset.patchDirection;

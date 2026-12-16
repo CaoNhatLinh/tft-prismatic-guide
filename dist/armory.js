@@ -329,7 +329,7 @@ function officialPatchChange(id) {
 
 function profilePatchChange(change) {
   if (!change) return "";
-  const entity = {title:"Thay đổi " + livePatch.next.version,type:"Ghi chú Riot",route:"#ban-va/sap-toi"};
+  const entity = {title:"Thay đổi " + livePatch.next.version,type:"Ghi chú Riot",route:"#ban-va/thay-doi/" + encodeURIComponent(change.id)};
   return '<section class="patch-route profile-patch-change">' + renderPatchCard(change,entity) + "</section>";
 }
 
@@ -347,7 +347,7 @@ function championCombat(id, build, baselinePatch = "") {
     '<p class="skill-label">Kỹ năng' + (baselinePatch ? ' · Bản ' + esc(baselinePatch) : '') + '</p><h3 id="ability-name">' + esc(ability?.name || unitLabel(id)) + '</h3>' +
     '<div class="skill-description">' + (paragraphs.length ? paragraphs.map(line => '<p>' + esc(line) + '</p>').join("") :
       '<p>Chưa có mô tả kỹ năng ở bản dữ liệu này.</p>') + '</div></section></div>' +
-    '<section class="module stat-panel" aria-labelledby="stat-heading"><header><h3 id="stat-heading">Chỉ số cơ bản</h3>' +
+    '<section class="module stat-panel" aria-labelledby="stat-heading"><header><h3 id="stat-heading">Chỉ số cơ bản' + (baselinePatch ? ' · ' + esc(baselinePatch) : '') + '</h3>' +
     '<span class="base-star" aria-label="1 sao">1★</span></header>' +
     (stats ? '<dl class="champion-stats">' + championStatRows.map(([key,label,suffix]) => {
       const value = Number.isFinite(stats[key]) ? championNumber.format(stats[key]) + (suffix ? ' <small>' + suffix + '</small>' : '') :

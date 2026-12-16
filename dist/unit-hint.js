@@ -32,7 +32,7 @@ function unitHintMarkup(anchor) {
   const duplicates = equipped.length === recommended.length && equipped.map(item => item.id).sort().join(" ") ===
     recommended.map(item => item.id).sort().join(" ");
   const mana = Number.isFinite(stats?.maxMana) ? '<span class="unit-hint-mana">' +
-    (stats.maxMana === 0 ? 'Không dùng năng lượng' : 'Năng lượng ' + championNumber.format(stats.startMana) + '/' +
+    (stats.maxMana === 0 ? 'Không dùng năng lượng' : 'Năng lượng' + (patchHint ? ' ' + esc(livePatch.version) : '') + ' ' + championNumber.format(stats.startMana) + '/' +
       championNumber.format(stats.maxMana)) + '</span>' : '';
   const baseStats = stats ? '<div class="unit-hint-base"><h4>Chỉ số 1★' + (patchHint ? ' · ' + esc(livePatch.version) : '') + '</h4><dl>' +
     championStatRows.filter(([key]) => key !== "startMana" && key !== "maxMana").map(([key,label,suffix]) =>
