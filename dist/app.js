@@ -164,7 +164,7 @@ function compWithBoard(comp, key, stage) {
 
 function compViewBoard(comp,key,stage) {
   const board = compWithBoard(comp,key,stage);
-  return !stage && board.selectedStage === "8" && board.levelNine ?
+  return !stage && !board.showBaseFirst && board.selectedStage === "8" && board.levelNine ?
     compWithBoard(comp,board.selectedBoard,"9") : board;
 }
 
@@ -1054,8 +1054,9 @@ document.addEventListener("click", e => {
       (current.dataset.selectedStage === "smeech" ? "smeech" : undefined);
     const comp = renderCompPage(ui.detail,false,board,stage);
     if (comp) history.replaceState(null,"",compDetailHash(comp));
+    const selectedStage = $('[data-comp-stage][aria-pressed="true"]');
     const selector = d.compStage ? "[data-comp-stage]" : '[data-comp-board][aria-pressed="true"]';
-    ($(selector) || $("#detail-title"))?.focus({preventScroll:true});
+    ((d.compStage && selectedStage) || $(selector) || $("#detail-title"))?.focus({preventScroll:true});
     return;
   }
   if (d.useSmeech) {

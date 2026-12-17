@@ -160,10 +160,10 @@ window.PLAYBOOK.extra.push(
   {id:"malou-ahri",tier:"A",pace:"fast9",sourceKeys:["shikamemadoka","ahri-yuumi-unlock"],
     credit:"Bàn cấp 9 theo hướng Nidalee, Mundo và Nunu. Xem bàn mở Smeech để giữ Yuumi và Illaoi đúng lúc cần đủ 9 hệ.",
     boards:[{
-      key:"nidalee-jazz",label:"Ahri · Nidalee Jazz",carries:"Ahri|Nidalee|Leona",
+      key:"nidalee-jazz",label:"Ahri · Nidalee Jazz",showBaseFirst:true,carries:"Ahri|Nidalee|Leona",
       board:"Leona@1:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Illaoi@2|Galio@3|K'Sante@4|Garen@5|Ahri@21:SpearOfShojin,JeweledGauntlet,RabadonsDeathcap|Yuumi@23:Morellonomicon|Lucian@27",
       levelNine:{bench:[2,5,23],add:"Dr. Mundo@2|Nunu & Willump@5:Morellonomicon|Smeech@14:Bloodthirster,SteraksGage,EdgeOfNight|Nidalee@25:HandOfJustice,JeweledGauntlet",
-        note:"Nidalee 2★ thay Garen. Mundo và Nunu thay Illaoi và Yuumi. Thêm Smeech sau khi đã mở."},
+        note:"Garen → Nidalee 2★ · Illaoi → Dr. Mundo · Yuumi → Nunu & Willump · + Smeech sau khi mở."},
       smeechPlan:{bench:[5,14],add:"Illaoi@5|Yuumi@23:Morellonomicon",
         note:"Giữ Yuumi và Illaoi, thêm Mundo để đủ 9 hệ. Nếu chưa có Nidalee, dùng Garen 2★ ở ô Biên Đạo. Sau khi mua Smeech, đổi Yuumi và Illaoi lấy Nunu và Smeech."}
     }]},

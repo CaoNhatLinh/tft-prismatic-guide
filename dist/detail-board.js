@@ -24,6 +24,20 @@ function compBoardPicker(comp) {
         '" aria-pressed="' + (board.key === comp.selectedBoard) + '"' + sheetHintAttributes(board.label) + '>' +
         portrait(lead,24) + '<span>' + esc(board.label) + '</span></button>';
     }).join("") + '</div>' : "";
+  if (comp.showBaseFirst && comp.levelNine) {
+    if (openingSmeech && comp.smeechPlan.note) {
+      note = '<div class="sheet-stage-note"><p>' + esc(comp.smeechPlan.note) + '</p></div>';
+    }
+    const stages = [["8","Bàn chuẩn"],["9","Lên 9 · Đổi tướng"]];
+    if (comp.smeechPlan) stages.push(["smeech","Bàn mở Smeech"]);
+    if (comp.selectedStage === "9" && comp.levelNine.note) {
+      note = '<div class="sheet-stage-note"><p>' + esc(comp.levelNine.note) + '</p></div>';
+    }
+    const buttons = stages.map(([stage,label]) => '<button type="button" data-comp-stage="' + stage +
+      '" aria-pressed="' + (comp.selectedStage === stage) + '">' + label + '</button>').join("");
+    return '<div class="sheet-board-picker">' + picker +
+      '<div class="sheet-special-picker" role="group" aria-label="Bàn theo giai đoạn">' + buttons + '</div>' + note + '</div>';
+  }
   const opening = comp.smeechPlan ? '<button type="button" data-comp-stage="' +
     (openingSmeech ? 'full">Về đội hình đầy đủ' : 'smeech">Xem bàn mở Smeech') + '</button>' : "";
   const transition = comp.levelNine && comp.levelEightLabel ? '<button type="button" data-comp-stage="' +
