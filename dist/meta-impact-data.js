@@ -270,7 +270,7 @@ const patchMatchHistories = [
     "matches": [
       {"id":"EUW1_8078415324","place":7,"time":"2026-12-16T16:18:33.048Z","patch":"19.2","comp":"","units":["da_olaf19","da_kayle19","da_bard19","da_swain19","da_galio19","da_mel19","da_locke19","da_yorick19"]},
       {"id":"EUW1_8078385065","place":1,"time":"2026-12-16T15:36:50.046Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_zac19","da_graves19","da_pyke19","da_vayne19","da_yorick19","da_twistedfate19","da_rell19","da_olaf19","da_vi19"]},
-      {"id":"EUW1_8078361691","place":7,"time":"2026-12-16T15:05:13.151Z","patch":"19.2","comp":"","units":["da_karthus19","da_annie19","da_olaf19","da_seraphine19_indie","da_yorick19","da_yorick19","da_zac19"]},
+      {"id":"EUW1_8078361691","place":7,"time":"2026-12-16T15:05:13.151Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_karthus19","da_annie19","da_olaf19","da_seraphine19_indie","da_yorick19","da_yorick19","da_zac19"]},
       {"id":"EUW1_8078331369","place":8,"time":"2026-12-16T14:38:28.727Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_jax19","da_seraphine19_indie","da_lillia19","da_nasus19","da_ksante19","da_leona19","da_kennen19"]},
       {"id":"EUW1_8078311466","place":1,"time":"2026-12-16T13:51:24.131Z","patch":"19.2","comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["da_qiyana19","da_kennen19","da_evelynn19","da_aurora19","da_gragas19","da_ekko19","da_ksante19","da_graves19"]},
       {"id":"EUW1_8078277242","place":5,"time":"2026-12-16T13:19:12.742Z","patch":"19.2","comp":"Graves · Zac","units":["da_taric19","da_olaf19","da_kayle19","da_pyke19","da_zac19","da_locke19","da_yorick19","da_graves19"]},
@@ -2555,6 +2555,23 @@ const patchMatchHistories = [
   },
   {
     "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "SG",
+    "player": "Kureaa#Kirei",
+    "url": "https://tactics.tools/player/sg/Kureaa/Kirei",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"II","points":24,"source":"Tactics.tools","observed":"2026-12-17T03:28:55.171238+00:00"},
+    "matches": [
+      {"id":"SG2_190075295","place":7,"time":"2026-12-16T08:00:02.485Z","patch":"19.2","comp":"","units":["da_swain19","da_annie19","da_missfortune19","da_sona19","da_galio19","da_smeech19","da_drmundo19","da_smeech19","da_garen19","da_leona19"]},
+      {"id":"SG2_190070196","place":6,"time":"2026-12-16T07:26:56.884Z","patch":"19.2","comp":"Kayle · Yorick Jazz","compId":"jazz-kayle","units":["da_galio19","da_swain19","da_kayle19","da_bard19","da_olaf19","da_locke19","da_yorick19","da_mel19"]},
+      {"id":"SG2_190066086","place":2,"time":"2026-12-16T06:43:36.657Z","patch":"19.2","comp":"","units":["da_lucian19","da_leona19","da_galio19","da_missfortune19","da_mel19","da_garen19","da_smeech19","da_drmundo19","da_rell19","da_rakan19"]},
+      {"id":"SG2_190057106","place":3,"time":"2026-12-16T05:13:23.766Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_galio19","da_jax19","da_vi19","da_smeech19","da_drmundo19","da_leona19","da_zeri19","da_nunu19","da_bard19"]},
+      {"id":"SG2_190050625","place":4,"time":"2026-12-16T04:32:45.219Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_galio19","da_jax19","da_bard19","da_zeri19","da_nunu19","da_smeech19","da_drmundo19","da_vi19","da_leona19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
     "region": "SG",
     "server": "SG2",
     "player": "Kuze#2912",
@@ -2659,10 +2676,20 @@ const patchMatchHistories = [
     "verifiedPatch": "19.2",
     "region": "SG",
     "player": "Ryukana#7128",
-    "url": "https://op.gg/tft/summoners/sea/Ryukana-7128",
-    "source": "OP.GG",
+    "url": "https://tactics.tools/player/sg/Ryukana/7128",
+    "source": "Tactics.tools",
     "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"I","points":43,"source":"Tactics.tools","observed":"2026-12-17T03:28:47.594470+00:00"},
     "matches": [
+      {"id":"SG2_190105313","place":1,"time":"2026-12-16T11:37:06.158Z","patch":"19.2","comp":"Kayle · Yorick Jazz","compId":"jazz-kayle","units":["da_olaf19","da_ziggs19","da_locke19","da_yorick19","da_galio19","da_swain19","da_kayle19","da_zeri19","da_bard19"]},
+      {"id":"SG2_190097956","place":6,"time":"2026-12-16T10:56:26.296Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_19_ahri","da_drmundo19","da_alune19","da_leona19","da_yone19","da_viego19","da_garen19","da_nidalee19"]},
+      {"id":"SG2_190091960","place":2,"time":"2026-12-16T10:12:03.703Z","patch":"19.2","comp":"","units":["da_bard19","da_swain19","da_lucian19","da_kayle19","da_galio19","da_nunu19","da_mel19"]},
+      {"id":"SG2_190084928","place":2,"time":"2026-12-16T09:20:09.540Z","patch":"19.2","comp":"","units":["da_ziggs19","da_kobuko19","da_tristana19","da_seraphine19_indie","da_lulu19","da_swain19","da_teemo19","da_nunu19","da_sett19"]},
+      {"id":"SG2_190079949","place":7,"time":"2026-12-16T08:44:51.066Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_alune19","da_yone19","da_ksante19","da_garen19","da_viego19","da_malzahar19","da_leona19"]},
+      {"id":"SG2_190075320","place":2,"time":"2026-12-16T08:03:24.881Z","patch":"19.2","comp":"","units":["da_ziggs19","da_kobuko19","da_lulu19","da_tristana19","da_seraphine19_indie","da_swain19","da_teemo19","da_nunu19","da_shyvana19"]},
+      {"id":"SG2_190066864","place":1,"time":"2026-12-16T07:13:11.660Z","patch":"19.2","comp":"Malzahar · Baron Nashor","compId":"malzahar-reroll-3","units":["da_neeko19","da_amumu19","da_malzahar19","da_drmundo19","da_alune19","da_leona19","da_lux19","da_baronnashor19"]},
+      {"id":"SG2_190063681","place":4,"time":"2026-12-16T06:36:02.373Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_malzahar19","da_alune19","da_garen19","da_19_ahri","da_leona19","da_yone19","da_viego19"]},
+      {"id":"SG2_190059672","place":6,"time":"2026-12-16T05:59:58.374Z","patch":"19.2","comp":"Aphelios · Heartsteel","compId":"heartsteel-flex","units":["da_kayn19","da_sett19","da_ezreal19","da_ksante19","da_leona19","da_alune19","da_yone19","da_aphelios19","da_nunu19"]},
       {"id":"SG2_190055770","time":"2026-12-16T04:46:24.254Z","place":7,"comp":"Malzahar · Phi Thường","compId":"malzahar-reroll-3","units":["da_malzahar19","da_neeko19","da_lux19","da_ekko19","da_alune19","da_leona19","da_kennen19"]},
       {"id":"SG2_190050746","time":"2026-12-16T04:00:16.758Z","place":2,"comp":"Nidalee · Alune Biên Đạo","units":["da_garen19","da_alune19","da_viego19","da_ksante19","da_19_ahri","da_yone19","da_nidalee19","da_leona19","da_malzahar19","da_renataglasc19"]}
     ]
@@ -2737,6 +2764,32 @@ const patchMatchHistories = [
       {"id":"SG2_190048361","time":"2026-12-16T03:38:50.749Z","place":3,"comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_graves19","da_olaf19","da_pyke19","da_taric19","da_vayne19","da_yorick19","da_zac19"]},
       {"id":"SG2_190045457","time":"2026-12-16T03:06:23.347Z","place":5,"comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_jhin19","da_ksante19","da_lucian19","da_mel19","da_nasus19","da_senna19","da_thresh19","da_vladimir19"]},
       {"id":"SG2_190042173","time":"2026-12-16T02:28:51.786Z","place":7,"comp":"Draven · Kai’Sa","units":["da_braum19","da_draven19","da_galio19","da_gragas19","da_illaoi19","da_kaisa19","da_lucian19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "SG",
+    "player": "Velarven#4528",
+    "url": "https://tactics.tools/player/sg/Velarven/4528",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":0,"source":"Tactics.tools","observed":"2026-12-17T03:28:47.324998+00:00"},
+    "matches": [
+      {"id":"SG2_190158154","place":6,"time":"2026-12-16T16:22:57.727Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_gragas19","da_braum19","da_seraphine19_indie","da_olaf19","da_annie19","da_karthus19"]},
+      {"id":"SG2_190141247","place":1,"time":"2026-12-16T15:05:28.815Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_gragas19","da_karthus19","da_seraphine19_indie","da_annie19","da_yorick19","da_mordekaiser19","da_vladimir19"]},
+      {"id":"SG2_190133302","place":2,"time":"2026-12-16T14:24:49.885Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_nasus19","da_jax19","da_lillia19","da_renataglasc19","da_seraphine19_indie","da_kennen19","da_leona19","da_ksante19"]},
+      {"id":"SG2_190122546","place":2,"time":"2026-12-16T13:48:11.360Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_karthus19","da_annie19","da_seraphine19_indie","da_gragas19","da_yorick19","da_braum19","da_zac19","da_yuumi19","da_rell19"]},
+      {"id":"SG2_190116917","place":7,"time":"2026-12-16T13:09:31.869Z","patch":"19.2","comp":"Renata · Vệ Sĩ","compId":"renata-bodyguards","units":["da_lillia19","da_nasus19","da_renataglasc19","da_jax19","da_seraphine19_indie","da_kennen19"]},
+      {"id":"SG2_190113157","place":3,"time":"2026-12-16T12:33:47.330Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_annie19","da_karthus19","da_seraphine19_indie","da_braum19","da_gragas19","da_yorick19"]},
+      {"id":"SG2_190106260","place":1,"time":"2026-12-16T11:51:36.610Z","patch":"19.2","comp":"Renata · Vệ Sĩ","compId":"renata-bodyguards","units":["da_nasus19","da_kennen19","da_renataglasc19","da_lillia19","da_seraphine19_indie","da_leona19","da_jax19","da_ksante19"]},
+      {"id":"SG2_190100875","place":4,"time":"2026-12-16T11:18:23.644Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_karthus19","da_seraphine19_indie","da_annie19","da_yorick19","da_braum19","da_yuumi19"]},
+      {"id":"SG2_190095903","place":6,"time":"2026-12-16T10:41:44.170Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_karthus19","da_olaf19","da_braum19","da_annie19","da_seraphine19_indie","da_gragas19"]},
+      {"id":"SG2_190091480","place":2,"time":"2026-12-16T09:59:53.591Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_karthus19","da_annie19","da_seraphine19_indie","da_gragas19","da_yorick19","da_zac19","da_braum19"]},
+      {"id":"SG2_190088061","place":3,"time":"2026-12-16T09:23:02.822Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_annie19","da_seraphine19_indie","da_karthus19","da_gragas19","da_yorick19","da_zac19","da_ekko19"]},
+      {"id":"SG2_190082104","place":8,"time":"2026-12-16T08:49:39.382Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_olaf19","da_taric19","da_annie19","da_gragas19","da_seraphine19_indie","da_karthus19"]},
+      {"id":"SG2_190077326","place":3,"time":"2026-12-16T08:16:49.604Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_annie19","da_karthus19","da_gragas19","da_olaf19","da_seraphine19_indie","da_yorick19","da_yuumi19","da_zac19","da_braum19"]},
+      {"id":"SG2_190067828","place":2,"time":"2026-12-16T07:17:16.916Z","patch":"19.2","comp":"Seraphine · Dàn Dũng Sĩ","units":["da_karthus19","da_olaf19","da_annie19","da_gragas19","da_seraphine19_indie","da_braum19","da_zac19","da_yorick19","da_mordekaiser19"]}
     ]
   },
   {
@@ -3690,6 +3743,47 @@ const patchMatchHistories = [
   },
   {
     "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "28 09 19 91 HA#vn2",
+    "url": "https://tactics.tools/player/vn/28%2009%2019%2091%20HA/vn2",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":48,"source":"Tactics.tools","observed":"2026-12-17T03:28:51.145068+00:00"},
+    "matches": [
+      {"id":"VN2_1674675698","place":4,"time":"2026-12-16T15:20:10.704Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_bard19","da_aurora19","da_alistar19","da_pyke19","da_locke19","da_swain19","da_galio19","da_mel19"]},
+      {"id":"VN2_1674644099","place":8,"time":"2026-12-16T14:54:32.923Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_galio19","da_bard19","da_mel19","da_aurora19","da_pyke19","da_swain19","da_alistar19","da_locke19"]},
+      {"id":"VN2_1674575947","place":1,"time":"2026-12-16T14:09:25.721Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_galio19","da_swain19","da_bard19","da_mel19","da_alistar19","da_pyke19","da_aurora19","da_locke19","da_graves19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "Anh Sáu Liều#6666",
+    "url": "https://tactics.tools/player/vn/Anh%20S%C3%A1u%20Li%E1%BB%81u/6666",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"MASTER","division":"I","points":39,"source":"Tactics.tools","observed":"2026-12-17T03:28:55.563494+00:00"},
+    "matches": [
+      {"id":"VN2_1674927529","place":1,"time":"2026-12-16T20:42:16.632Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_lucian19","da_thresh19","da_vladimir19","da_jhin19","da_ksante19","da_mel19","da_missfortune19","da_rakan19"]},
+      {"id":"VN2_1674915504","place":6,"time":"2026-12-16T20:05:43.885Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_lucian19","da_thresh19","da_ksante19","da_vladimir19","da_mel19","da_jhin19","da_galio19","da_rell19"]},
+      {"id":"VN2_1674899731","place":8,"time":"2026-12-16T19:32:33.003Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_thresh19","da_vladimir19","da_lucian19","da_mel19","da_ksante19","da_missfortune19","da_jhin19","da_nasus19"]},
+      {"id":"VN2_1674883429","place":6,"time":"2026-12-16T19:04:24.809Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_ksante19","da_thresh19","da_lucian19","da_jhin19","da_mel19","da_vladimir19","da_nasus19","da_galio19","da_rell19"]},
+      {"id":"VN2_1674863010","place":1,"time":"2026-12-16T18:15:44.203Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_lucian19","da_thresh19","da_missfortune19","da_vladimir19","da_jhin19","da_mel19","da_galio19","da_ksante19","da_nasus19","da_rell19"]},
+      {"id":"VN2_1674838253","place":7,"time":"2026-12-16T17:47:04.211Z","patch":"19.2","comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_braum19","da_yuumi19","da_annie19","da_galio19","da_jinx19","da_lucian19","da_shyvana19","da_mel19","da_sett19"]},
+      {"id":"VN2_1674806951","place":7,"time":"2026-12-16T17:20:32.994Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_ksante19","da_lucian19","da_thresh19","da_vladimir19","da_nasus19","da_mel19","da_galio19","da_jhin19"]},
+      {"id":"VN2_1674774710","place":4,"time":"2026-12-16T16:45:31.330Z","patch":"19.2","comp":"","units":["da_tibbers19","da_jinx19","da_gwen19","da_twistedfate19","da_drmundo19","da_missfortune19","da_rell19","da_leona19","da_kaisa19"]},
+      {"id":"VN2_1674480753","place":3,"time":"2026-12-16T12:34:57.086Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_ksante19","da_jhin19","da_mel19","da_thresh19","da_vladimir19","da_lucian19","da_rakan19"]},
+      {"id":"VN2_1674227190","place":1,"time":"2026-12-16T07:19:59.154Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_thresh19","da_ksante19","da_lucian19","da_vladimir19","da_jhin19","da_missfortune19","da_mel19","da_rell19"]},
+      {"id":"VN2_1674198053","place":3,"time":"2026-12-16T06:41:30.103Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_graves19","da_gnar19","da_vayne19","da_zac19","da_pyke19","da_twistedfate19","da_yorick19","da_rakan19"]},
+      {"id":"VN2_1674166545","place":7,"time":"2026-12-16T06:09:27.629Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_lucian19","da_nasus19","da_ksante19","da_thresh19","da_galio19","da_vladimir19","da_jhin19","da_mel19","da_bard19"]},
+      {"id":"VN2_1674145818","place":8,"time":"2026-12-16T05:47:24.665Z","patch":"19.2","comp":"","units":["da_nasus19","da_thresh19","da_galio19","da_ksante19","da_lucian19","da_mel19","da_vladimir19","da_missfortune19"]},
+      {"id":"VN2_1673945941","place":3,"time":"2026-12-15T21:12:41.596Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_ksante19","da_galio19","da_thresh19","da_vladimir19","da_nasus19","da_lucian19","da_jhin19","da_mel19","da_smeech19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
     "region": "VN",
     "server": "VN2",
     "player": "ATIRASHA#2006",
@@ -3699,6 +3793,62 @@ const patchMatchHistories = [
     "matches": [
       {"id":"VN2_1674025801","time":"2026-12-16T02:53:25.559Z","place":8,"comp":"Qiyana · Evelynn","units":["da_aurora19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_kennen19","da_qiyana19"]},
       {"id":"VN2_1674006764","time":"2026-12-16T02:19:47.630Z","place":5,"comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_aurora19","da_bard19","da_galio19","da_locke19","da_mel19","da_pyke19","da_swain19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "Babyasasin#2310",
+    "url": "https://tactics.tools/player/vn/Babyasasin/2310",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":15,"source":"Tactics.tools","observed":"2026-12-17T03:28:51.441110+00:00"},
+    "matches": [
+      {"id":"VN2_1674774637","place":8,"time":"2026-12-16T16:41:44.747Z","patch":"19.2","comp":"","units":["da_taric19","da_kayn19","da_leona19","da_ekko19","da_yasuo19","da_ksante19","da_graves19","da_yone19"]},
+      {"id":"VN2_1674727514","place":1,"time":"2026-12-16T16:00:48.918Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_jhin19","da_thresh19","da_lucian19","da_vladimir19","da_mel19","da_nasus19","da_ksante19","da_galio19","da_smeech19","da_missfortune19"]},
+      {"id":"VN2_1674593968","place":1,"time":"2026-12-16T14:20:22.747Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_mel19","da_galio19","da_thresh19","da_jhin19","da_vladimir19","da_smeech19","da_lucian19","da_ksante19"]},
+      {"id":"VN2_1674219986","place":7,"time":"2026-12-16T07:24:09.824Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_draven19","da_kaisa19","da_illaoi19","da_galio19","da_braum19","da_gragas19","da_lucian19"]},
+      {"id":"VN2_1674171730","place":5,"time":"2026-12-16T06:17:51.769Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_ksante19","da_galio19","da_thresh19","da_lucian19","da_vladimir19","da_mel19","da_jhin19","da_nunu19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "Bắc Minh Hữu Ngư#lovet",
+    "url": "https://tactics.tools/player/vn/B%E1%BA%AFc%20Minh%20H%E1%BB%AFu%20Ng%C6%B0/lovet",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":43,"source":"Tactics.tools","observed":"2026-12-17T03:28:47.502868+00:00"},
+    "matches": [
+      {"id":"VN2_1674635194","place":6,"time":"2026-12-16T14:45:11.383Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_jhin19","da_nasus19","da_thresh19","da_vladimir19","da_galio19","da_lucian19","da_mel19","da_ksante19","da_bard19"]},
+      {"id":"VN2_1674582828","place":7,"time":"2026-12-16T14:13:46.050Z","patch":"19.2","comp":"","units":["da_garen19","da_alune19","da_malzahar19","da_ksante19","da_yone19","da_drmundo19","da_19_ahri","da_leona19"]},
+      {"id":"VN2_1674546254","place":3,"time":"2026-12-16T13:36:07.080Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_garen19","da_karthus19","da_alune19","da_drmundo19","da_leona19","da_yone19","da_19_ahri","da_ksante19"]},
+      {"id":"VN2_1674522063","place":8,"time":"2026-12-16T13:11:12.414Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_alune19","da_malzahar19","da_leona19","da_19_ahri","da_drmundo19","da_ksante19","da_yone19","da_garen19"]},
+      {"id":"VN2_1674492532","place":8,"time":"2026-12-16T12:42:33.333Z","patch":"19.2","comp":"","units":["da_lillia19","da_alune19","da_malzahar19","da_ksante19","da_viego19","da_19_ahri","da_yone19","da_garen19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "BF ĐẹpTraiChimTo#0808",
+    "url": "https://tactics.tools/player/vn/BF%20%C4%90%E1%BA%B9pTraiChimTo/0808",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"III","points":11,"source":"Tactics.tools","observed":"2026-12-17T03:28:49.174240+00:00"},
+    "matches": [
+      {"id":"VN2_1674654577","place":4,"time":"2026-12-16T15:04:05.312Z","patch":"19.2","comp":"Ahri · Yuumi Encore","units":["da_illaoi19","da_lucian19","da_galio19","da_ksante19","da_leona19","da_yuumi19","da_garen19","da_19_ahri","da_smeech19"]},
+      {"id":"VN2_1674607149","place":1,"time":"2026-12-16T14:26:26.780Z","patch":"19.2","comp":"Ahri · Yuumi Encore","units":["da_lucian19","da_leona19","da_illaoi19","da_19_ahri","da_galio19","da_yuumi19","da_ksante19","da_garen19"]},
+      {"id":"VN2_1674552572","place":2,"time":"2026-12-16T13:42:30.939Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_nasus19","da_jax19","da_lillia19","da_seraphine19_indie","da_kennen19","da_leona19","da_ksante19","da_bard19"]},
+      {"id":"VN2_1674515475","place":5,"time":"2026-12-16T13:07:39.695Z","patch":"19.2","comp":"Kayle · Yorick Jazz","compId":"jazz-kayle","units":["da_olaf19","da_galio19","da_locke19","da_swain19","da_bard19","da_kayle19","da_yorick19","da_mel19"]},
+      {"id":"VN2_1674480396","place":1,"time":"2026-12-16T12:30:48.978Z","patch":"19.2","comp":"Ahri · Yuumi Encore","units":["da_illaoi19","da_19_ahri","da_leona19","da_yuumi19","da_ksante19","da_garen19","da_lucian19","da_galio19","da_smeech19"]},
+      {"id":"VN2_1674448778","place":7,"time":"2026-12-16T11:58:57.791Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_alistar19","da_locke19","da_pyke19","da_galio19","da_aurora19","da_bard19","da_swain19","da_mel19"]},
+      {"id":"VN2_1674194362","place":4,"time":"2026-12-16T06:48:39.493Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_swain19","da_bard19","da_alistar19","da_pyke19","da_aurora19","da_locke19","da_mel19","da_galio19"]},
+      {"id":"VN2_1674170378","place":7,"time":"2026-12-16T06:14:01.411Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_locke19","da_galio19","da_pyke19","da_bard19","da_alistar19","da_mel19","da_aurora19","da_swain19"]},
+      {"id":"VN2_1674128081","place":4,"time":"2026-12-16T05:10:14.612Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_galio19","da_swain19","da_alistar19","da_pyke19","da_aurora19","da_mel19","da_bard19","da_locke19"]},
+      {"id":"VN2_1674098727","place":5,"time":"2026-12-16T04:44:24.962Z","patch":"19.2","comp":"Locke · Aurora Jazz","compId":"rb-jazz-mel-locke-duo","units":["da_swain19","da_aurora19","da_galio19","da_alistar19","da_pyke19","da_locke19","da_bard19","da_mel19"]}
     ]
   },
   {
@@ -3806,6 +3956,26 @@ const patchMatchHistories = [
       {"id":"tt-f72bb8edebb29cc9","place":3,"comp":"Ashe · Lulu Tốc Kích","compId":"academy-ashe-lulu","units":["Ziggs","Taric","Annie","Ashe","Lulu","Syndra","Vi","Zac","Zac"]},
       {"id":"tt-01da32dfd24b5201","place":8,"comp":"","units":["Nasus","Draven","Samira","Galio","Jax","Illaoi","Bard"]},
       {"id":"tt-c61b4095759b31dd","place":1,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["Garen","Nidalee","K’Sante","Ahri","Malzahar","Alune","Leona","Yone","Viego"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "CuaC3n#vn2",
+    "url": "https://tactics.tools/player/vn/CuaC3n/vn2",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":0,"source":"Tactics.tools","observed":"2026-12-17T03:28:54.737479+00:00"},
+    "matches": [
+      {"id":"VN2_1674384673","place":8,"time":"2026-12-16T10:38:26.992Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_jax19","da_kennen19","da_nasus19","da_seraphine19_indie","da_ksante19","da_leona19"]},
+      {"id":"VN2_1674337571","place":7,"time":"2026-12-16T09:35:14.070Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_leona19","da_gragas19","da_nunu19","da_zeri19","da_ezreal19","da_galio19","da_bard19","da_drmundo19","da_vi19"]},
+      {"id":"VN2_1674309394","place":4,"time":"2026-12-16T09:02:53.096Z","patch":"19.2","comp":"","units":["da_elise19","da_annie19","da_shyvana19","da_jinx19","da_gwen19","da_aurora19","da_mel19","da_tibbers19"]},
+      {"id":"VN2_1674283098","place":5,"time":"2026-12-16T08:24:01.275Z","patch":"19.2","comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_lucian19","da_braum19","da_shyvana19","da_jinx19","da_galio19","da_yuumi19","da_mel19","da_rakan19"]},
+      {"id":"VN2_1674250249","place":7,"time":"2026-12-16T07:54:14.576Z","patch":"19.2","comp":"","units":["da_olaf19","da_gnar19","da_vayne19","da_pyke19","da_graves19","da_zac19","da_kayle19","da_twistedfate19","da_taric19"]},
+      {"id":"VN2_1674217776","place":5,"time":"2026-12-16T07:19:57.384Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_mel19","da_ksante19","da_thresh19","da_galio19","da_jhin19","da_vladimir19","da_lucian19"]},
+      {"id":"VN2_1674192947","place":6,"time":"2026-12-16T06:48:19.360Z","patch":"19.2","comp":"","units":["da_leona19","da_ksante19","da_mel19","da_19_ahri","da_swain19","da_garen19","da_galio19","da_rell19"]},
+      {"id":"VN2_1674171793","place":7,"time":"2026-12-16T06:17:32.359Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_lucian19","da_ksante19","da_nasus19","da_jhin19","da_galio19","da_thresh19","da_vladimir19","da_mel19"]}
     ]
   },
   {
@@ -3968,12 +4138,65 @@ const patchMatchHistories = [
   },
   {
     "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "HwU#4027",
+    "url": "https://tactics.tools/player/vn/HwU/4027",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":0,"source":"Tactics.tools","observed":"2026-12-17T03:28:53.154829+00:00"},
+    "matches": [
+      {"id":"VN2_1674437633","place":5,"time":"2026-12-16T11:39:32.764Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_nasus19","da_jhin19","da_thresh19","da_ksante19","da_vladimir19","da_lucian19","da_mel19","da_rell19"]},
+      {"id":"VN2_1674389232","place":8,"time":"2026-12-16T10:32:12.480Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_jhin19","da_thresh19","da_lucian19","da_vladimir19","da_galio19","da_mel19","da_ksante19"]},
+      {"id":"VN2_1674361125","place":3,"time":"2026-12-16T09:54:42.306Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_thresh19","da_vladimir19","da_galio19","da_mel19","da_lucian19","da_ksante19","da_jhin19","da_rell19"]},
+      {"id":"VN2_1674324807","place":7,"time":"2026-12-16T09:23:52.517Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_ksante19","da_lucian19","da_mel19","da_thresh19","da_galio19","da_vladimir19","da_jhin19","da_samira19"]},
+      {"id":"VN2_1674289741","place":1,"time":"2026-12-16T08:44:18.568Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_ksante19","da_lucian19","da_galio19","da_thresh19","da_mel19","da_vladimir19","da_jhin19","da_rell19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "Life Next#vn2",
+    "url": "https://tactics.tools/player/vn/Life%20Next/vn2",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":56,"source":"Tactics.tools","observed":"2026-12-17T03:28:57.336422+00:00"},
+    "matches": [
+      {"id":"VN2_1674759226","place":7,"time":"2026-12-16T16:27:00.890Z","patch":"19.2","comp":"","units":["da_swain19","da_galio19","da_alistar19","da_aurora19","da_mel19","da_bard19","da_locke19","da_ksante19"]},
+      {"id":"VN2_1674713883","place":4,"time":"2026-12-16T15:50:37.270Z","patch":"19.2","comp":"","units":["da_swain19","da_bard19","da_rell19","da_mel19","da_alistar19","da_vladimir19","da_aurora19","da_galio19"]},
+      {"id":"VN2_1674603719","place":4,"time":"2026-12-16T14:26:43.905Z","patch":"19.2","comp":"","units":["da_draven19","da_samira19","da_gragas19","da_braum19","da_ekko19","da_kaisa19","da_vayne19","da_yorick19"]},
+      {"id":"VN2_1674554871","place":7,"time":"2026-12-16T13:49:55.706Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_yorick19","da_twistedfate19"]},
+      {"id":"VN2_1674529216","place":7,"time":"2026-12-16T13:20:52.307Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_19_ahri","da_malzahar19","da_drmundo19","da_alune19","da_yone19","da_leona19","da_garen19"]},
+      {"id":"VN2_1674509076","place":8,"time":"2026-12-16T12:57:27.191Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_ekko19","da_zac19","da_pyke19","da_vayne19","da_graves19","da_twistedfate19"]},
+      {"id":"VN2_1674276057","place":5,"time":"2026-12-16T08:19:08.133Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_vayne19","da_zac19","da_yorick19","da_pyke19","da_graves19","da_twistedfate19"]},
+      {"id":"VN2_1674197373","place":3,"time":"2026-12-16T06:49:15.187Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_lucian19","da_galio19","da_ksante19","da_thresh19","da_jhin19","da_mel19","da_vladimir19","da_rell19"]},
+      {"id":"VN2_1674170300","place":5,"time":"2026-12-16T06:11:44.958Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_samira19","da_graves19","da_zac19","da_vayne19","da_pyke19","da_yorick19","da_twistedfate19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
     "region": "VN",
     "player": "Mesut#1802",
     "url": "https://tactics.tools/player/vn/Mesut/1802",
     "source": "Tactics.tools",
     "matches": [
       {"id":"tt-c846b31e6263c0f1","place":5,"comp":"Ahri · Alune","compId":"ahri-lv8","units":["Lillia","Malzahar","Alune","K’Sante","Nidalee","Ahri","Leona","Garen"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "MP HuyMe1#2607",
+    "url": "https://tactics.tools/player/vn/MP%20HuyMe1/2607",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"II","points":69,"source":"Tactics.tools","observed":"2026-12-17T03:28:53.206412+00:00"},
+    "matches": [
+      {"id":"VN2_1674726381","place":2,"time":"2026-12-16T15:57:44.212Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_19_ahri","da_leona19","da_ksante19","da_viego19","da_alune19","da_yone19","da_garen19","da_ksante19","da_nidalee19"]},
+      {"id":"VN2_1674674123","place":2,"time":"2026-12-16T15:17:48.113Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_alune19","da_19_ahri","da_yone19","da_malzahar19","da_viego19","da_garen19","da_leona19","da_nidalee19"]},
+      {"id":"VN2_1674222497","place":7,"time":"2026-12-16T07:24:20.341Z","patch":"19.2","comp":"Kayle · Yorick Jazz","compId":"jazz-kayle","units":["da_olaf19","da_bard19","da_swain19","da_galio19","da_kayle19","da_locke19","da_yorick19","da_mel19","da_vladimir19"]}
     ]
   },
   {
@@ -4050,6 +4273,62 @@ const patchMatchHistories = [
     "patch": "19.2",
     "verifiedPatch": "19.2",
     "region": "VN",
+    "player": "Né Hộ Án Tử#mtAce",
+    "url": "https://tactics.tools/player/vn/N%C3%A9%20H%E1%BB%99%20%C3%81n%20T%E1%BB%AD/mtAce",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":79,"source":"Tactics.tools","observed":"2026-12-17T03:28:49.472922+00:00"},
+    "matches": [
+      {"id":"VN2_1674658951","place":5,"time":"2026-12-16T15:13:17.727Z","patch":"19.2","comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_lucian19","da_galio19","da_braum19","da_jinx19","da_yuumi19","da_shyvana19","da_annie19","da_mel19"]},
+      {"id":"VN2_1674600525","place":2,"time":"2026-12-16T14:25:03.833Z","patch":"19.2","comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["da_kennen19","da_qiyana19","da_ekko19","da_evelynn19","da_gragas19","da_ksante19","da_aurora19","da_neeko19"]},
+      {"id":"VN2_1674475046","place":5,"time":"2026-12-16T12:17:56.284Z","patch":"19.2","comp":"","units":["da_swain19","da_annie19","da_karthus19","da_mel19","da_yorick19","da_vladimir19","da_ziggs19","da_viego19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "pháo311#2940",
+    "url": "https://tactics.tools/player/vn/ph%C3%A1o311/2940",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"II","points":0,"source":"Tactics.tools","observed":"2026-12-17T03:28:55.388957+00:00"},
+    "matches": [
+      {"id":"VN2_1675060123","place":8,"time":"2026-12-17T03:22:58.264Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_gragas19","da_galio19","da_zeri19","da_jax19","da_missfortune19","da_drmundo19","da_vi19","da_lucian19","da_leona19"]},
+      {"id":"VN2_1675038583","place":8,"time":"2026-12-17T03:02:43.441Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_bard19","da_jax19","da_vi19","da_galio19","da_leona19","da_rell19","da_zeri19","da_drmundo19","da_nunu19"]},
+      {"id":"VN2_1675027093","place":3,"time":"2026-12-17T02:23:41.293Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_jhin19","da_lucian19","da_thresh19","da_vladimir19","da_galio19","da_ksante19","da_smeech19","da_katarina19"]},
+      {"id":"VN2_1675000686","place":1,"time":"2026-12-17T01:44:16.220Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_illaoi19","da_draven19","da_olaf19","da_swain19","da_kaisa19","da_vayne19","da_braum19","da_mel19"]},
+      {"id":"VN2_1674991406","place":4,"time":"2026-12-17T01:12:24.674Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_thresh19","da_aurora19","da_mel19","da_jhin19","da_shyvana19","da_vladimir19","da_lucian19","da_samira19","da_smeech19"]},
+      {"id":"VN2_1674982110","place":2,"time":"2026-12-17T00:23:39.207Z","patch":"19.2","comp":"","units":["da_qiyana19","da_gragas19","da_evelynn19","da_braum19","da_ekko19","da_yasuo19","da_kayn19","da_yorick19"]},
+      {"id":"VN2_1674964943","place":6,"time":"2026-12-16T23:52:36.425Z","patch":"19.2","comp":"","units":["da_draven19","da_kennen19","da_illaoi19","da_yone19","da_leona19","da_drmundo19","da_twistedfate19","da_nunu19","da_sona19"]},
+      {"id":"VN2_1674969256","place":8,"time":"2026-12-16T23:28:21.411Z","patch":"19.2","comp":"","units":["da_taric19","da_gragas19","da_illaoi19","da_gnar19","da_galio19","da_19_ahri","da_nidalee19","da_graves19"]},
+      {"id":"VN2_1674959450","place":1,"time":"2026-12-16T22:45:56.559Z","patch":"19.2","comp":"","units":["da_leona19","da_braum19","da_vi19","da_drmundo19","da_zeri19","da_nunu19","da_jax19","da_sona19","da_smeech19","da_rakan19"]},
+      {"id":"VN2_1674949476","place":1,"time":"2026-12-16T22:08:40.214Z","patch":"19.2","comp":"Jax · Seraphine EDM","compId":"edm-jax","units":["da_kennen19","da_nasus19","da_jax19","da_lillia19","da_seraphine19_indie","da_ksante19","da_vi19","da_leona19","da_drmundo19","da_zeri19"]},
+      {"id":"VN2_1674935811","place":3,"time":"2026-12-16T21:28:11.319Z","patch":"19.2","comp":"Aphelios · Heartsteel","compId":"heartsteel-flex","units":["da_kayn19","da_yone19","da_alune19","da_ksante19","da_leona19","da_aphelios19","da_drmundo19","da_rell19"]},
+      {"id":"VN2_1674928970","place":8,"time":"2026-12-16T21:10:06.989Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_olaf19","da_illaoi19","da_braum19","da_draven19","da_kaisa19","da_vayne19","da_swain19"]},
+      {"id":"VN2_1674899461","place":4,"time":"2026-12-16T19:24:34.174Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_ksante19","da_jax19","da_lillia19","da_seraphine19_indie","da_kennen19","da_nasus19","da_tibbers19","da_bard19"]},
+      {"id":"VN2_1674873838","place":2,"time":"2026-12-16T18:45:56.876Z","patch":"19.2","comp":"Malzahar · Baron Nashor","compId":"malzahar-reroll-3","units":["da_amumu19","da_ekko19","da_malzahar19","da_annie19","da_alune19","da_leona19","da_baronnashor19"]},
+      {"id":"VN2_1674855669","place":6,"time":"2026-12-16T18:16:44.916Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_olaf19","da_swain19","da_illaoi19","da_braum19","da_draven19","da_vayne19","da_kaisa19"]},
+      {"id":"VN2_1674829813","place":5,"time":"2026-12-16T17:44:15.374Z","patch":"19.2","comp":"Jinx · Shyvana Ionic Spark","compId":"ionic-spark","units":["da_elise19","da_galio19","da_lucian19","da_annie19","da_swain19","da_jinx19","da_lux19","da_shyvana19","da_gwen19"]},
+      {"id":"VN2_1674793962","place":2,"time":"2026-12-16T17:05:55.643Z","patch":"19.2","comp":"Bard · Amumu Jazz","compId":"bardxophone","units":["da_bard19","da_jax19","da_mel19","da_ksante19","da_amumu19","da_galio19","da_swain19"]},
+      {"id":"VN2_1674755711","place":3,"time":"2026-12-16T16:30:02.687Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_thresh19","da_ksante19","da_lucian19","da_vladimir19","da_jhin19","da_mel19","da_rakan19"]},
+      {"id":"VN2_1674719854","place":6,"time":"2026-12-16T15:58:24.010Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_braum19","da_gnar19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_yorick19","da_annie19"]},
+      {"id":"VN2_1674679200","place":2,"time":"2026-12-16T15:18:56.855Z","patch":"19.2","comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["da_gragas19","da_qiyana19","da_evelynn19","da_kennen19","da_ekko19","da_graves19","da_leona19","da_pyke19","da_aurora19"]},
+      {"id":"VN2_1674358578","place":5,"time":"2026-12-16T09:58:41.309Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_ksante19","da_lucian19","da_thresh19","da_jhin19","da_mel19","da_vladimir19","da_senna19"]},
+      {"id":"VN2_1674075079","place":5,"time":"2026-12-16T03:49:39.516Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_gragas19","da_leona19","da_galio19","da_bard19","da_vi19","da_jax19","da_drmundo19","da_zeri19","da_nunu19"]},
+      {"id":"VN2_1674038834","place":5,"time":"2026-12-16T03:15:22.407Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_olaf19","da_illaoi19","da_swain19","da_vayne19","da_draven19","da_kaisa19","da_braum19"]},
+      {"id":"VN2_1674028176","place":5,"time":"2026-12-16T02:38:44.870Z","patch":"19.2","comp":"Ziggs · Hyperpop reroll","compId":"hyperpop-reroll","units":["da_ziggs19","da_kobuko19","da_seraphine19_indie","da_lulu19","da_tristana19","da_swain19","da_garen19","da_teemo19"]},
+      {"id":"VN2_1674010242","place":7,"time":"2026-12-16T02:06:00.784Z","patch":"19.2","comp":"","units":["da_olaf19","da_illaoi19","da_draven19","da_swain19","da_braum19","da_kaisa19","da_vayne19"]},
+      {"id":"VN2_1673999209","place":8,"time":"2026-12-16T01:38:28.944Z","patch":"19.2","comp":"Zeri · Fast 9","compId":"zeri-fast-9","units":["da_jax19","da_leona19","da_zeri19","da_drmundo19","da_galio19","da_nunu19","da_vi19","da_bard19","da_smeech19"]},
+      {"id":"VN2_1673980835","place":8,"time":"2026-12-16T01:07:31.110Z","patch":"19.2","comp":"","units":["da_illaoi19","da_swain19","da_olaf19","da_draven19","da_kaisa19","da_vayne19","da_braum19"]},
+      {"id":"VN2_1673962672","place":8,"time":"2026-12-15T22:00:11.414Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_olaf19","da_swain19","da_draven19","da_braum19","da_illaoi19","da_kaisa19","da_vayne19"]},
+      {"id":"VN2_1673961135","place":1,"time":"2026-12-15T21:20:31.888Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_illaoi19","da_olaf19","da_kaisa19","da_draven19","da_vayne19","da_braum19","da_swain19","da_twistedfate19","da_yuumi19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
     "player": "PlayDuo Akiraz#9999",
     "url": "https://op.gg/tft/summoners/vn/PlayDuo%20Akiraz-9999",
     "source": "OP.GG",
@@ -4098,6 +4377,25 @@ const patchMatchHistories = [
     "patch": "19.2",
     "verifiedPatch": "19.2",
     "region": "VN",
+    "player": "PlayDuoHariAir1#1999",
+    "url": "https://tactics.tools/player/vn/PlayDuoHariAir1/1999",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"I","points":82,"source":"Tactics.tools","observed":"2026-12-17T03:28:49.423622+00:00"},
+    "matches": [
+      {"id":"VN2_1674815622","place":3,"time":"2026-12-16T17:23:39.883Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_ksante19","da_lucian19","da_thresh19","da_vladimir19","da_galio19","da_mel19","da_jhin19","da_swain19","da_missfortune19"]},
+      {"id":"VN2_1674782386","place":4,"time":"2026-12-16T16:47:57.814Z","patch":"19.2","comp":"","units":["da_senna19","da_yasuo19","da_drmundo19","da_leona19","da_akali_truedamage19","da_xayah19","da_twistedfate19","da_wukong19","da_missfortune19"]},
+      {"id":"VN2_1674745251","place":4,"time":"2026-12-16T16:12:50.170Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_lillia19","da_jax19","da_kennen19","da_nasus19","da_seraphine19_indie","da_ksante19","da_locke19","da_tibbers19"]},
+      {"id":"VN2_1674395378","place":2,"time":"2026-12-16T10:40:25.590Z","patch":"19.2","comp":"","units":["da_illaoi19","da_qiyana19","da_draven19","da_sett19","da_braum19","da_samira19","da_kaisa19","da_vayne19","da_yuumi19"]},
+      {"id":"VN2_1674359747","place":8,"time":"2026-12-16T10:02:23.557Z","patch":"19.2","comp":"","units":["da_kennen19","da_locke19","da_bard19","da_swain19","da_twistedfate19","da_galio19","da_olaf19","da_mel19"]},
+      {"id":"VN2_1674326807","place":3,"time":"2026-12-16T09:26:16.004Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_lucian19","da_thresh19","da_ksante19","da_jhin19","da_mel19","da_vladimir19"]},
+      {"id":"VN2_1674291757","place":2,"time":"2026-12-16T08:45:09.170Z","patch":"19.2","comp":"Draven · Kai’Sa Illbeats","compId":"illbeats-draven","units":["da_draven19","da_gragas19","da_olaf19","da_braum19","da_yorick19","da_kaisa19","da_illaoi19","da_nunu19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
     "player": "pna1#3101",
     "url": "https://tactics.tools/player/vn/pna1/3101",
     "source": "Tactics.tools",
@@ -4120,6 +4418,73 @@ const patchMatchHistories = [
       {"id":"VN2_1674312603","place":1,"time":"2026-12-16T09:04:43.517Z","patch":"19.2","comp":"Senna · Amumu True Damage","compId":"academy-senna-amumu","units":["da_senna19","da_amumu19","da_yasuo19","da_ekko19","da_twistedfate19","da_akali_truedamage19","da_missfortune19","da_yorick19","da_yone19"]},
       {"id":"VN2_1673956732","place":6,"time":"2026-12-15T21:41:56.428Z","patch":"19.2","comp":"","units":["da_olaf19","da_bard19","da_swain19","da_kayle19","da_galio19","da_mel19","da_yorick19","da_locke19"]},
       {"id":"VN2_1673947821","place":2,"time":"2026-12-15T21:05:48.396Z","patch":"19.2","comp":"","units":["da_yasuo19","da_yasuo19","da_yasuo19","da_yasuo19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "PNP#777",
+    "url": "https://tactics.tools/player/vn/PNP/777",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"II","points":90,"source":"Tactics.tools","observed":"2026-12-17T03:28:51.150486+00:00"},
+    "matches": [
+      {"id":"VN2_1674829697","place":2,"time":"2026-12-16T17:40:05.429Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_graves19","da_zac19","da_vayne19","da_pyke19","da_twistedfate19","da_yorick19","da_gnar19"]},
+      {"id":"VN2_1674786526","place":1,"time":"2026-12-16T16:54:10.358Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_yorick19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_twistedfate19","da_gnar19"]},
+      {"id":"VN2_1674717562","place":2,"time":"2026-12-16T15:57:32.350Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_taric19","da_olaf19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_yorick19","da_twistedfate19","da_yone19"]},
+      {"id":"VN2_1674367396","place":4,"time":"2026-12-16T10:03:42.213Z","patch":"19.2","comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_braum19","da_lucian19","da_galio19","da_jinx19","da_shyvana19","da_annie19","da_yuumi19","da_mel19","da_smeech19"]},
+      {"id":"VN2_1674332811","place":3,"time":"2026-12-16T09:30:53.211Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_olaf19","da_taric19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_yorick19","da_twistedfate19"]},
+      {"id":"VN2_1674286219","place":3,"time":"2026-12-16T08:27:50.002Z","patch":"19.2","comp":"","units":["da_braum19","da_taric19","da_ashe19","da_annie19","da_ziggs19","da_syndra19","da_lulu19","da_zac19"]},
+      {"id":"VN2_1674247617","place":4,"time":"2026-12-16T07:53:28.415Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_graves19","da_zac19","da_vayne19","da_pyke19","da_yorick19","da_twistedfate19"]},
+      {"id":"VN2_1674181728","place":5,"time":"2026-12-16T06:30:33.617Z","patch":"19.2","comp":"Ziggs · Hyperpop reroll","compId":"hyperpop-reroll","units":["da_ziggs19","da_kobuko19","da_seraphine19_indie","da_taric19","da_lulu19","da_tristana19","da_swain19","da_teemo19","da_shyvana19"]},
+      {"id":"VN2_1674128468","place":3,"time":"2026-12-16T05:17:01.768Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_vayne19","da_zac19","da_pyke19","da_yorick19","da_graves19","da_twistedfate19"]},
+      {"id":"VN2_1674096626","place":2,"time":"2026-12-16T04:33:43.816Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_yorick19","da_vayne19","da_pyke19","da_zac19","da_graves19","da_twistedfate19","da_rakan19"]},
+      {"id":"VN2_1674075642","place":4,"time":"2026-12-16T03:59:41.484Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_gnar19","da_taric19","da_zac19","da_vayne19","da_twistedfate19","da_graves19","da_yorick19","da_pyke19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "QCQ 171#99999",
+    "url": "https://tactics.tools/player/vn/QCQ%20171/99999",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"III","points":7,"source":"Tactics.tools","observed":"2026-12-17T03:28:53.197484+00:00"},
+    "matches": [
+      {"id":"VN2_1674828390","place":5,"time":"2026-12-16T17:38:55.630Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_thresh19","da_ksante19","da_lucian19","da_galio19","da_jhin19","da_vladimir19","da_mel19"]},
+      {"id":"VN2_1674791243","place":1,"time":"2026-12-16T16:54:53.032Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_ksante19","da_lucian19","da_nasus19","da_thresh19","da_galio19","da_jhin19","da_mel19","da_vladimir19","da_missfortune19","da_rell19"]},
+      {"id":"VN2_1674761022","place":7,"time":"2026-12-16T16:23:33.879Z","patch":"19.2","comp":"Senna · Amumu True Damage","compId":"academy-senna-amumu","units":["da_senna19","da_ekko19","da_amumu19","da_qiyana19","da_kennen19","da_yasuo19","da_xayah19"]},
+      {"id":"VN2_1674713563","place":7,"time":"2026-12-16T15:50:33.517Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_jax19","da_nasus19","da_kennen19","da_lillia19","da_seraphine19_indie","da_leona19"]},
+      {"id":"VN2_1674661601","place":2,"time":"2026-12-16T15:12:53.478Z","patch":"19.2","comp":"Senna · True Damage","units":["da_senna19","da_ekko19","da_kennen19","da_yasuo19","da_leona19","da_akali_truedamage19","da_xayah19","da_wukong19","da_leesin19"]},
+      {"id":"VN2_1674621246","place":6,"time":"2026-12-16T14:38:14.298Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_ksante19","da_galio19","da_shyvana19","da_thresh19","da_jhin19","da_nasus19","da_vladimir19","da_mel19","da_ezreal19"]},
+      {"id":"VN2_1674587057","place":7,"time":"2026-12-16T14:09:02.387Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_nasus19","da_galio19","da_mel19","da_thresh19","da_ksante19","da_jhin19","da_lucian19","da_vladimir19"]},
+      {"id":"VN2_1674539401","place":1,"time":"2026-12-16T13:30:30.756Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_lucian19","da_nasus19","da_thresh19","da_jhin19","da_ksante19","da_mel19","da_vladimir19"]},
+      {"id":"VN2_1674341611","place":4,"time":"2026-12-16T09:36:08.121Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_lucian19","da_thresh19","da_ksante19","da_vladimir19","da_galio19","da_mel19","da_nasus19","da_jhin19"]},
+      {"id":"VN2_1674309715","place":4,"time":"2026-12-16T09:02:27.549Z","patch":"19.2","comp":"Jhin · Thresh Cổ Điển","compId":"classical-jhin","units":["da_galio19","da_ksante19","da_jhin19","da_lucian19","da_thresh19","da_nasus19","da_vladimir19","da_mel19"]},
+      {"id":"VN2_1674279668","place":7,"time":"2026-12-16T08:30:16.969Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_kennen19","da_jax19","da_lillia19","da_nasus19","da_seraphine19_indie","da_seraphine19_indie","da_ksante19","da_zeri19"]},
+      {"id":"VN2_1674248395","place":3,"time":"2026-12-16T07:52:43.593Z","patch":"19.2","comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["da_qiyana19","da_gragas19","da_ekko19","da_evelynn19","da_aurora19","da_kennen19","da_akali_truedamage19","da_senna19"]},
+      {"id":"VN2_1674227037","place":5,"time":"2026-12-16T07:18:02.860Z","patch":"19.2","comp":"Jax · Nasus Vệ Sĩ","units":["da_lillia19","da_kennen19","da_nasus19","da_jax19","da_seraphine19_indie","da_ksante19","da_leona19"]},
+      {"id":"VN2_1674154894","place":4,"time":"2026-12-16T06:02:38.836Z","patch":"19.2","comp":"Qiyana · Evelynn Ngoại Đạo","compId":"academy-samira-qiyana","units":["da_gragas19","da_kennen19","da_qiyana19","da_evelynn19","da_ekko19","da_aurora19","da_ksante19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "Red Black#249",
+    "url": "https://tactics.tools/player/vn/Red%20Black/249",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":31,"source":"Tactics.tools","observed":"2026-12-17T03:28:49.131532+00:00"},
+    "matches": [
+      {"id":"VN2_1674782327","place":2,"time":"2026-12-16T16:49:36.487Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_vayne19","da_pyke19","da_yorick19","da_zac19","da_graves19","da_twistedfate19"]},
+      {"id":"VN2_1674743898","place":8,"time":"2026-12-16T16:18:56.171Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_zac19","da_vayne19","da_pyke19","da_graves19","da_yorick19","da_twistedfate19"]},
+      {"id":"VN2_1674658831","place":1,"time":"2026-12-16T15:09:50.739Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_gnar19","da_taric19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_yorick19","da_twistedfate19"]},
+      {"id":"VN2_1674201591","place":6,"time":"2026-12-16T06:52:42.364Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_vayne19","da_zac19","da_pyke19","da_yorick19","da_twistedfate19","da_graves19"]},
+      {"id":"VN2_1674172704","place":4,"time":"2026-12-16T06:19:08.402Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_graves19","da_zac19","da_pyke19","da_gnar19","da_vayne19","da_yorick19","da_twistedfate19","da_locke19"]},
+      {"id":"VN2_1674079452","place":8,"time":"2026-12-16T04:04:33.673Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_gnar19","da_olaf19","da_zac19","da_vayne19","da_pyke19","da_graves19","da_yorick19"]}
     ]
   },
   {
@@ -4321,6 +4686,23 @@ const patchMatchHistories = [
     "patch": "19.2",
     "verifiedPatch": "19.2",
     "region": "VN",
+    "player": "SuChoLaiCuaSuper#vn2",
+    "url": "https://tactics.tools/player/vn/SuChoLaiCuaSuper/vn2",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":27,"source":"Tactics.tools","observed":"2026-12-17T03:28:56.463562+00:00"},
+    "matches": [
+      {"id":"VN2_1675002908","place":2,"time":"2026-12-17T01:59:45.567Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_gnar19","da_taric19","da_vayne19","da_zac19","da_pyke19","da_twistedfate19","da_graves19","da_yorick19","da_samira19"]},
+      {"id":"VN2_1675002074","place":5,"time":"2026-12-17T01:24:54.501Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_taric19","da_olaf19","da_yorick19","da_vayne19","da_zac19","da_graves19","da_pyke19"]},
+      {"id":"VN2_1674535732","place":8,"time":"2026-12-16T13:36:13.153Z","patch":"19.2","comp":"","units":["da_braum19","da_olaf19","da_draven19","da_gragas19","da_gnar19"]},
+      {"id":"VN2_1674527363","place":8,"time":"2026-12-16T13:17:25.875Z","patch":"19.2","comp":"","units":["da_gnar19","da_olaf19","da_tibbers19","da_annie19"]},
+      {"id":"VN2_1674506175","place":8,"time":"2026-12-16T12:56:14.532Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_olaf19","da_samira19","da_yorick19","da_graves19","da_zac19","da_vayne19","da_pyke19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
     "player": "TGB Gnut#EA7",
     "url": "https://tactics.tools/player/vn/TGB%20Gnut/EA7",
     "source": "Tactics.tools",
@@ -4334,6 +4716,47 @@ const patchMatchHistories = [
       {"id":"VN2_1674186040","place":6,"time":"2026-12-16T06:27:10.169Z","patch":"19.2","comp":"Ahri · Yuumi Encore","units":["da_19_ahri","da_illaoi19","da_lucian19","da_galio19","da_garen19","da_ksante19","da_yuumi19","da_leona19"]},
       {"id":"VN2_1674104171","place":3,"time":"2026-12-16T04:33:31.398Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_malzahar19","da_lillia19","da_19_ahri","da_alune19","da_garen19","da_yone19","da_viego19","da_leona19","da_aphelios19","da_rell19"]},
       {"id":"VN2_1674076008","place":1,"time":"2026-12-16T03:47:55.611Z","patch":"19.2","comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_annie19","da_lucian19","da_shyvana19","da_braum19","da_jinx19","da_galio19","da_yuumi19","da_mel19","da_rakan19","da_yone19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "TianQing#Tian",
+    "url": "https://tactics.tools/player/vn/TianQing/Tian",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":30,"source":"Tactics.tools","observed":"2026-12-17T03:28:53.552595+00:00"},
+    "matches": [
+      {"id":"VN2_1674968961","place":6,"time":"2026-12-17T00:12:09.266Z","patch":"19.2","comp":"","units":["da_malzahar19","da_garen19","da_viego19","da_alune19","da_ksante19","da_19_ahri","da_yone19","da_leona19","da_rakan19"]},
+      {"id":"VN2_1674660237","place":6,"time":"2026-12-16T15:06:00.951Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_malzahar19","da_leona19","da_alune19","da_viego19","da_garen19","da_19_ahri","da_yone19","da_ksante19","da_nidalee19"]},
+      {"id":"VN2_1674624028","place":6,"time":"2026-12-16T14:34:06.916Z","patch":"19.2","comp":"","units":["da_malzahar19","da_19_ahri","da_ksante19","da_alune19","da_garen19","da_viego19","da_leona19","da_yone19"]},
+      {"id":"VN2_1674553843","place":2,"time":"2026-12-16T13:47:17.547Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_leona19","da_viego19","da_malzahar19","da_alune19","da_yone19","da_19_ahri","da_garen19","da_drmundo19"]},
+      {"id":"VN2_1674308447","place":3,"time":"2026-12-16T08:59:49.470Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_malzahar19","da_alune19","da_garen19","da_viego19","da_yone19","da_19_ahri","da_leona19","da_19_ahri"]},
+      {"id":"VN2_1674241890","place":3,"time":"2026-12-16T07:50:01.933Z","patch":"19.2","comp":"","units":["da_varus19","da_olaf19","da_camille19","da_lucian19","da_swain19","da_galio19","da_vayne19","da_vi19","da_pyke19"]},
+      {"id":"VN2_1674209997","place":5,"time":"2026-12-16T07:12:27.400Z","patch":"19.2","comp":"Ziggs · Hyperpop reroll","compId":"hyperpop-reroll","units":["da_ziggs19","da_kobuko19","da_seraphine19_indie","da_lulu19","da_tristana19","da_swain19","da_teemo19","da_nidalee19"]},
+      {"id":"VN2_1674136838","place":3,"time":"2026-12-16T05:33:52.477Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_malzahar19","da_ksante19","da_viego19","da_alune19","da_yone19","da_garen19","da_leona19","da_19_ahri","da_drmundo19"]},
+      {"id":"VN2_1674095289","place":5,"time":"2026-12-16T04:27:23.208Z","patch":"19.2","comp":"","units":["da_ekko19","da_annie19","da_karthus19","da_olaf19","da_gragas19","da_braum19","da_yorick19"]},
+      {"id":"VN2_1674035415","place":4,"time":"2026-12-16T02:52:20.650Z","patch":"19.2","comp":"Ahri · Alune","compId":"ahri-lv8","units":["da_ksante19","da_malzahar19","da_garen19","da_alune19","da_yone19","da_19_ahri","da_viego19","da_leona19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "tôi gà lắm#6699",
+    "url": "https://tactics.tools/player/vn/t%C3%B4i%20g%C3%A0%20l%E1%BA%AFm/6699",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"II","points":10,"source":"Tactics.tools","observed":"2026-12-17T03:28:47.399143+00:00"},
+    "matches": [
+      {"id":"VN2_1674693616","place":7,"time":"2026-12-16T15:32:10.293Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_graves19","da_zac19","da_vayne19","da_pyke19","da_taric19","da_yorick19","da_twistedfate19"]},
+      {"id":"VN2_1674641415","place":4,"time":"2026-12-16T14:55:16.832Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_gnar19","da_taric19","da_olaf19","da_vayne19","da_zac19","da_pyke19","da_graves19","da_twistedfate19","da_yorick19"]},
+      {"id":"VN2_1674608060","place":8,"time":"2026-12-16T14:23:54.426Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_gnar19","da_zac19","da_vayne19","da_pyke19","da_graves19","da_yorick19"]},
+      {"id":"VN2_1674543982","place":2,"time":"2026-12-16T13:43:25.785Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_taric19","da_olaf19","da_gnar19","da_zac19","da_pyke19","da_vayne19","da_yorick19","da_twistedfate19","da_graves19","da_rell19"]},
+      {"id":"VN2_1674503516","place":1,"time":"2026-12-16T13:00:28.878Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_gnar19","da_yorick19","da_zac19","da_vayne19","da_pyke19","da_twistedfate19","da_graves19","da_samira19"]},
+      {"id":"VN2_1674431264","place":1,"time":"2026-12-16T11:24:11.801Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_vayne19","da_graves19","da_zac19","da_pyke19","da_twistedfate19","da_yorick19","da_kayle19","da_locke19"]},
+      {"id":"VN2_1674399183","place":4,"time":"2026-12-16T10:42:09.607Z","patch":"19.2","comp":"","units":["da_renekton19","da_ashe19","da_jax19","da_bard19","da_ksante19","da_galio19","da_kayle19","da_lucian19"]}
     ]
   },
   {
@@ -4408,6 +4831,20 @@ const patchMatchHistories = [
       {"id":"VN2_1674042051","place":6,"time":"2026-12-16T02:20:26.059Z","patch":"19.2","compId":"classical-jhin","comp":"Jhin · Thresh Cổ Điển","units":["da_nasus19","da_galio19","da_thresh19","da_vladimir19","da_mel19","da_jhin19","da_ksante19","da_lucian19"]},
       {"id":"VN2_1674006764","place":4,"time":"2026-12-16T01:43:28.383Z","patch":"19.2","compId":"ionic-jazz","comp":"Jinx · Mel Jazz","units":["da_annie19","da_galio19","da_jinx19","da_lucian19","da_yuumi19","da_mel19","da_braum19","da_shyvana19","da_smeech19"]},
       {"id":"VN2_1673995558","place":5,"time":"2026-12-16T01:07:13.439Z","patch":"19.2","compId":"rock-trickshot","comp":"Vayne · 4 Xạ Thuật Sư","units":["da_olaf19","da_gnar19","da_vayne19","da_braum19","da_vi19","da_yorick19","da_twistedfate19","da_rell19","da_draven19"]}
+    ]
+  },
+  {
+    "patch": "19.2",
+    "verifiedPatch": "19.2",
+    "region": "VN",
+    "player": "아인 득#nvad",
+    "url": "https://tactics.tools/player/vn/%EC%95%84%EC%9D%B8%20%EB%93%9D/nvad",
+    "source": "Tactics.tools",
+    "consecutive": true,
+    "rank": {"tier":"DIAMOND","division":"IV","points":0,"source":"Tactics.tools","observed":"2026-12-17T03:28:57.641230+00:00"},
+    "matches": [
+      {"id":"VN2_1674299719","place":8,"time":"2026-12-16T08:51:36.969Z","patch":"19.2","comp":"Jinx · Mel Jazz","compId":"ionic-jazz","units":["da_jinx19","da_yuumi19","da_mel19","da_lucian19","da_braum19","da_annie19","da_galio19","da_shyvana19"]},
+      {"id":"VN2_1674269846","place":5,"time":"2026-12-16T08:17:54.078Z","patch":"19.2","comp":"Vayne · Graves Dũng Sĩ","compId":"academy-vayne-graves","units":["da_olaf19","da_taric19","da_graves19","da_zac19","da_vayne19","da_pyke19","da_yorick19","da_gnar19","da_twistedfate19"]}
     ]
   }
 ];
