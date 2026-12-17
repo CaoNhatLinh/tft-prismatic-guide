@@ -91,21 +91,25 @@ function tierPreviewOpener(comp) {
 }
 
 function tierPreviewFlex(comp,branches,showExtension = true) {
-  const swaps = previewFlexReplacements(comp,branches,showExtension);
+  const authored = comp.levelNine?.flex;
+  const swaps = authored?.length ? authored.map(({from,to,note}) => ({
+    out:[unitId(from)],in:[unitId(to)],label:note,showCurrent:true
+  })) : previewFlexReplacements(comp,branches,showExtension);
   if (!swaps.length) return "";
   const portraits = ids => ids.map(id => '<span class="preview-swap-portrait">' + tierPreviewPortrait(id) + '</span>').join("");
-  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,extra}) => {
+  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,extra,showCurrent}) => {
     const additions = incoming.map(unitLabel).join(", ");
     const removals = out.map(unitLabel).join(", ");
     const instruction = !out.length ? "Thêm " + additions + " khi có ô trống" :
       extra ? "Rút " + removals + " rồi thêm " + additions + " khi có thêm 1 ô" :
       "Thay " + removals + " bằng " + additions;
-    const detail = !out.length || branch ? label : "";
-    const corner = out.length ? '<span class="preview-swap-out">' + portraits(out) + '</span>' : '';
+    const detail = !out.length || branch || showCurrent ? label : "";
+    const [main,small] = showCurrent ? [out,incoming] : [incoming,out];
+    const corner = small.length ? '<span class="preview-swap-out">' + portraits(small) + '</span>' : '';
     const plus = extra ? '<b class="preview-swap-more">+</b>' : '';
     return '<li class="preview-swap-row"><button type="button" class="preview-swap-open" data-preview-swap-tip aria-label="' +
       esc(instruction) + '"' + sheetHintAttributes(instruction,detail) + '><span class="preview-swap-in" aria-hidden="true">' +
-      portraits(incoming) + corner + plus + '</span></button></li>';
+      portraits(main) + corner + plus + '</span></button></li>';
   }).join("");
   return tierPreviewSection("Flex",'<ul class="preview-swap-list">' + rows + '</ul>',"preview-swaps");
 }

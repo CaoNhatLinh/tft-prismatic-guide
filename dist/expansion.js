@@ -62,7 +62,7 @@ ahri-lv8~Ahri · Alune cấp 8~AP~Ahri|Alune|Garen~Có Ahri, Alune và một hà
 beach-pop-lv8~Graves · Beach Pop cấp 8~Hỗn hợp~Graves|Zac|Ashe~Có 5 Beach Pop nhưng Taliyah còn khóa.~Dùng Taric, Zoe và Renekton. Ghép món cận chiến để chuyển sang Graves.~Cấp 7 hoàn thành nhiệm vụ mở Zac. Cấp 8 ghép 5 Beach Pop và 2 Jazz, Ashe giữ đồ đánh xa.~Lên 9 chuyển sang Taliyah khi mở được. Các ô Jazz có thể đổi sang Illaoi và Yuumi để kích Illbeats.~Xếp các tướng cần tiến độ Taliyah lên ô Beach Pop khi chuẩn bị vào giao tranh.~beach-pop|juggernaut-graves
 beach-pop-emblem~Graves · Ấn Beach Pop~AD~Graves|Zac|Pyke~Có Ấn Beach Pop và tìm được Graves/Zac. Dùng Pyke cầm ấn khi đã mở.~Dùng Taric, Zoe và Renekton bật Beach Pop. Cho một quân 2★ giữ đồ Graves.~Cấp 8 nâng Graves và Zac. Pyke mang Ấn Beach Pop để đi với đội hình nhiều tướng Rock/Pentakill.~Lên 9 bổ sung Taliyah khi mở khóa hoặc giữ một quân 2★ để hoàn thiện hệ đang thiếu.~Giữ Ấn cho tướng lên sân lâu. Nếu Pyke còn khóa, ưu tiên đánh nhánh 5 Beach Pop để giữ máu.~beach-pop|juggernaut-graves|rock~Cần Ấn Beach Pop cho bàn mẫu.
 broseph-aurora~Aurora · Locke bắn tuyến sau~AP~Aurora|Locke|Shyvana~Nhiều đồ AP, ra Aurora và Locke. Dùng khi đối thủ có carry đứng góc.~Dùng quân Rock hoặc Ionic Spark 2★ giữ đồ, ghép đồ cần thiết để giữ máu.~Roll cấp 8, đặt Locke cùng góc định bắt và Aurora có đường bắn qua carry đối thủ.~Có Pyke khi đủ 85 vàng. Nếu lên 9 và có điều kiện, dùng khung mở Smeech bên dưới.~Gặp bàn quá mạnh ở hàng trước, ưu tiên duy trì tank Shyvana đã lên sao.~rb-jazz-mel-locke-duo|alistar-aurora|broseph-vayne
-malou-ahri~Ahri · Yuumi / Nidalee Jazz~AP~Ahri|Nidalee|Leona~Có đồ phép cho Ahri và Leona đủ đồ tank. Yuumi cùng Illaoi giữ bàn trong lúc tìm tướng cuối trận.~Dùng khung K/DA để giữ máu. Tích Illaoi, Lucian và các cặp chống chịu, ưu tiên ghép đồ sớm cho quân đã lên sao.~Cấp 8 ưu tiên Ahri và Leona 2★. Dùng Garen 2★ để giữ tuyến trước. Có thể đổi sang Nidalee trước khi lên 9 nếu gặp sớm, có đồ phép và Leona vẫn đủ sức chống chịu.~Lên 9, giữ Yuumi và Illaoi rồi thêm Mundo để đủ 9 hệ mở Smeech. Mua được Smeech thì thay Yuumi và Illaoi bằng Nunu và Smeech. Giữ Mundo và nâng Nidalee 2★.~Ahri và Leona cần ít nhất 3 sao K/DA cộng lại để mở Smeech. Nidalee nhận đồ phép dư. Chuyển đồ giảm hồi máu từ Yuumi sang Nunu nếu có.~choreographer-ahri|kda-flex-duo|ionic-jazz
+malou-ahri~Ahri · Yuumi Jazz~AP~Ahri|Yuumi|Garen~Có đồ phép cho Ahri và đồ chống chịu cho Garen. Yuumi và Illaoi giúp giữ nhịp với khung Illbeats.~Dùng khung K/DA để giữ máu. Giữ Illaoi, Lucian và các cặp chống chịu để nối sang bàn Ahri–Yuumi.~Cấp 8 ưu tiên Ahri và Garen 2★. Giữ Garen cầm đồ tank, dùng Yuumi cầm đồ hiệu ứng. Bày Lucian với Yuumi để bật Encore.~Cấp 9 thêm Dr. Mundo tạm để đủ 9 hệ mở Smeech. Mua được Smeech thì thay Mundo bằng Smeech để chốt bàn chuẩn. Khi đã ổn định, có thể đổi Yuumi lấy Nidalee 2★, Illaoi lấy Nunu và Lucian lấy Mundo.~Giữ Garen trên sân. Nếu bàn đang yếu hoặc Mundo chưa có thời gian tích Máu từ Hợp Đồng, dùng vàng nâng sao khung hiện tại trước. Ahri và Leona cần ít nhất 3 sao cộng lại cho K/DA lúc mở Smeech.~choreographer-ahri|kda-flex-duo|ionic-jazz
 `.trim().split("\n"));
 
 window.PLAYBOOK.socialSources = {
@@ -158,14 +158,21 @@ window.PLAYBOOK.extra.push(
   {id:"broseph-vayne",tier:"A",pace:"fast8",sourceKeys:["broseph"],smeech:true,board:"Galio@1|Yorick@2:WarmogsArmor,GargoyleStoneplate,SpiritVisage|Olaf@3|Swain@4|Vayne@21:GuinsoosRageblade,KrakensFury,KrakensFury|Mel@22:SpearOfShojin,Morellonomicon,VoidStaff|Bard@26|Gnar@27"},
   {id:"broseph-aurora",tier:"B",pace:"fast8",sourceKeys:["broseph-x","broseph"],smeech:true,board:"Shyvana@0:GargoyleStoneplate,SpiritVisage,WarmogsArmor|Pyke@1:EdgeOfNight|Elise@2|Galio@3|Swain@4|Locke@14:JeweledGauntlet,HandOfJustice|Aurora@22:BlueBuff,RabadonsDeathcap,Morellonomicon|Bard@27"},
   {id:"malou-ahri",tier:"A",pace:"fast9",sourceKeys:["shikamemadoka","ahri-yuumi-unlock"],
-    credit:"Bàn cấp 9 theo hướng Nidalee, Mundo và Nunu. Xem bàn mở Smeech để giữ Yuumi và Illaoi đúng lúc cần đủ 9 hệ.",
+    credit:"Bàn chuẩn và vị trí theo ảnh người dùng. Ô Flex ghi các phương án đổi sau khi đã mở Smeech.",
     boards:[{
-      key:"nidalee-jazz",label:"Ahri · Nidalee Jazz",showBaseFirst:true,carries:"Ahri|Nidalee|Leona",
-      board:"Leona@1:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Illaoi@2|Galio@3|K'Sante@4|Garen@5|Ahri@21:SpearOfShojin,JeweledGauntlet,RabadonsDeathcap|Yuumi@23:Morellonomicon|Lucian@27",
-      levelNine:{bench:[2,5,23],add:"Dr. Mundo@2|Nunu & Willump@5:Morellonomicon|Smeech@14:Bloodthirster,SteraksGage,EdgeOfNight|Nidalee@25:HandOfJustice,JeweledGauntlet",
-        note:"Garen → Nidalee 2★ · Illaoi → Dr. Mundo · Yuumi → Nunu & Willump · + Smeech sau khi mở."},
-      smeechPlan:{bench:[5,14],add:"Illaoi@5|Yuumi@23:Morellonomicon",
-        note:"Giữ Yuumi và Illaoi, thêm Mundo để đủ 9 hệ. Nếu chưa có Nidalee, dùng Garen 2★ ở ô Biên Đạo. Sau khi mua Smeech, đổi Yuumi và Illaoi lấy Nunu và Smeech."}
+      key:"nidalee-jazz",label:"Ahri · Yuumi Jazz",carries:"Ahri|Yuumi|Garen",
+      board:"Garen@4:GargoyleStoneplate,SteraksGage,Bloodthirster|Leona@20|Illaoi@21|Lucian@22|Galio@23|K'Sante@24|Yuumi@26:VoidStaff,Morellonomicon|Ahri@27:SpearOfShojin,NashorsTooth,JeweledGauntlet",
+      levelNine:{
+        add:"Smeech@25:Bloodthirster,SteraksGage,EdgeOfNight",
+        note:"Thêm Smeech khi đã mở. Giữ Garen, Yuumi và Illaoi trong bàn chuẩn.",
+        flex:[
+          {from:"Yuumi",to:"Nidalee",note:"Đổi khi Nidalee 2★ có đồ phép. Giữ Garen để bật 3 Biên Đạo."},
+          {from:"Illaoi",to:"Nunu & Willump",note:"Đổi khi đã có Nunu để giữ Hát Chính với Galio."},
+          {from:"Lucian",to:"Dr. Mundo",note:"Ưu tiên sau khi bàn giữ được máu và còn thời gian tích Máu cho Mundo. Bàn yếu thì giữ Lucian và nâng sao trước."}
+        ]
+      },
+      smeechPlan:{bench:[25],add:"Dr. Mundo@3",
+        note:"Giữ Lucian, Yuumi và Illaoi. Thêm Mundo để bật 2 Quản Lý, đủ 9 hệ. Khi mua được Smeech, đổi Mundo lấy Smeech để về bàn chuẩn."}
     }]},
   {id:"data-vayne-rock-jazz",tier:"B",pace:"fast9",family:"datatft",smeech:true,board:"Camille@1|Swain@2:GargoyleStoneplate,SpiritVisage,WarmogsArmor|Galio@3|Smeech@5|Pyke@9|Vayne@21:GuinsoosRageblade,InfinityEdge,LastWhisper|Vladimir@23:Morellonomicon|Samira@25|Aurora@27"},
   {id:"rock-lv8",tier:"B",pace:"fast8",family:"flow",url:"https://tftflow.com/composition/set19/rock",board:"Olaf@1|Shyvana@2:GargoyleStoneplate,SpiritVisage,Crownguard|Swain@3|Yorick@4|Camille@7|Locke@9:HandOfJustice,EdgeOfNight|Vayne@21:GuinsoosRageblade,KrakensFury,LastWhisper|Gnar@26"},
