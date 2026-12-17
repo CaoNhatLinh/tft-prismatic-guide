@@ -92,23 +92,27 @@ function tierPreviewOpener(comp) {
 
 function tierPreviewFlex(comp,branches,showExtension = true) {
   const authored = comp.levelNine?.flex;
+  if (authored?.length && comp.selectedStage !== "9") return "";
   const swaps = authored?.length ? authored.map(({from,to,note}) => ({
-    out:[unitId(from)],in:[unitId(to)],label:note,showCurrent:true
+    out:[from],in:[to],label:note,swapId:to
   })) : previewFlexReplacements(comp,branches,showExtension);
   if (!swaps.length) return "";
   const portraits = ids => ids.map(id => '<span class="preview-swap-portrait">' + tierPreviewPortrait(id) + '</span>').join("");
-  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,extra,showCurrent}) => {
+  const rows = swaps.slice(0,3).map(({out,in:incoming,branch,label,extra,swapId}) => {
     const additions = incoming.map(unitLabel).join(", ");
     const removals = out.map(unitLabel).join(", ");
     const instruction = !out.length ? "Thêm " + additions + " khi có ô trống" :
       extra ? "Rút " + removals + " rồi thêm " + additions + " khi có thêm 1 ô" :
       "Thay " + removals + " bằng " + additions;
-    const detail = !out.length || branch || showCurrent ? label : "";
-    const [main,small] = showCurrent ? [out,incoming] : [incoming,out];
+    const detail = !out.length || branch || swapId ? label : "";
+    const applied = Boolean(swapId && comp.substitutions.includes(swapId));
+    const [main,small] = swapId && !applied ? [out,incoming] : [incoming,out];
+    const action = applied ? "Đưa " + removals + " trở lại thay " + additions : instruction;
+    const control = swapId ? ' data-board-swap="' + esc(swapId) + '" aria-pressed="' + applied + '"' : ' data-preview-swap-tip';
     const corner = small.length ? '<span class="preview-swap-out">' + portraits(small) + '</span>' : '';
     const plus = extra ? '<b class="preview-swap-more">+</b>' : '';
-    return '<li class="preview-swap-row"><button type="button" class="preview-swap-open" data-preview-swap-tip aria-label="' +
-      esc(instruction) + '"' + sheetHintAttributes(instruction,detail) + '><span class="preview-swap-in" aria-hidden="true">' +
+    return '<li class="preview-swap-row"><button type="button" class="preview-swap-open"' + control + ' aria-label="' +
+      esc(action) + '"' + sheetHintAttributes(action,applied ? "" : detail) + '><span class="preview-swap-in" aria-hidden="true">' +
       portraits(main) + corner + plus + '</span></button></li>';
   }).join("");
   return tierPreviewSection("Flex",'<ul class="preview-swap-list">' + rows + '</ul>',"preview-swaps");
@@ -202,7 +206,7 @@ function renderTierPreview() {
     else button.removeAttribute("aria-controls");
   }
   if (!anchor) return;
-  const comp = compViewBoard(catalogueById[ui.preview.id]);
+  const comp = compViewBoard(catalogueById[ui.preview.id],undefined,undefined,ui.preview.substitutions);
   anchor.closest(".comp-tier-row").insertAdjacentHTML("afterend",tierPreviewMarkup(comp));
 }
 

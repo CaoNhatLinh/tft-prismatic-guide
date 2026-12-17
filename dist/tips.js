@@ -140,7 +140,8 @@ document.addEventListener("click",event => {
   const button = event.target.closest('[data-comp-tip-filter]');
   if (!button) return;
   const section = button.closest('#sheet-related-tips');
-  const comp = compWithBoard(catalogueById[section.dataset.comp],section.dataset.board,section.dataset.stage);
+  const substitutions = section.closest("#comp-detail")?.dataset.selectedSubstitutions?.split("+");
+  const comp = compWithBoard(catalogueById[section.dataset.comp],section.dataset.board,section.dataset.stage,substitutions);
   const category = button.dataset.compTipFilter;
   hideSheetHint();
   section.outerHTML = compRelatedTipsMarkup(comp,category);

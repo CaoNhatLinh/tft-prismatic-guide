@@ -140,7 +140,8 @@ function chooseLoadout(control,id) {
   const panel = control.closest(".loadout-desk");
   const base = catalogueById[panel?.dataset.loadoutComp];
   if (!base) return;
-  const comp = compWithBoard(base,panel.dataset.boardKey,panel.dataset.boardStage);
+  const substitutions = panel.closest("#comp-detail")?.dataset.selectedSubstitutions?.split("+");
+  const comp = compWithBoard(base,panel.dataset.boardKey,panel.dataset.boardStage,substitutions);
   if (!comp.roster.some(row => row.unit === id)) return;
   for (const button of panel.querySelectorAll("[data-loadout-pick]")) {
     button.setAttribute("aria-pressed",String(button.dataset.loadoutPick === id));

@@ -148,7 +148,7 @@
   display: block; max-width: 100%; min-width: 44px; min-height: 44px; padding: 2px;
   border: 1px solid transparent; border-radius: 7px; background: transparent;
 }
-.preview-swap-open:hover { background: #332a41; border-color: #59486f; }
+.preview-swap-open:hover, .preview-swap-open[aria-pressed="true"] { background: #332a41; border-color: #59486f; }
 .preview-swap-open:focus-visible { outline: 2px solid #efd0fa; outline-offset: 2px; }
 .preview-swap-in { position: relative; display: flex; align-items: center; gap: 2px; min-width: 0; }
 .preview-swap-portrait { position: relative; display: block; min-width: 0; }

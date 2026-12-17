@@ -54,6 +54,9 @@ function parseCompBoard(plan) {
   });
   const levelNine = plan.levelNine && {
     ...plan.levelNine,
+    flex:plan.levelNine.flex?.map(({from,to,items = [],...swap}) => ({
+      ...swap,from:unitId(from),to:unitId(to),items:items.map(name => boardItem("DA_" + name))
+    })),
     roster:[
       ...roster.filter(member => !plan.levelNine.bench?.includes(member.position)),
       ...parseBoard(plan.levelNine.add).map(member => ({...member,star:plan.levelNine.star ?? 2}))
@@ -152,26 +155,39 @@ const emblemTraits = Object.keys(traits).filter(id => !traits[id].tags.includes(
 const kda = traitId("K/DA");
 const requiredTraits = 9;
 
-function compWithBoard(comp, key, stage) {
+function compWithBoard(comp, key, stage, substitutions = []) {
   const plan = comp.boards?.find(board => board.key === key) || comp.boards?.[0];
   if (!plan) return comp;
   const smeechPlan = smeechAuthoredPlan(plan);
   const selectedStage = stage === "smeech" && smeechPlan ? "smeech" :
     (stage === "9" || stage === "smeech") && plan.levelNine ? "9" : "8";
-  const roster = selectedStage === "smeech" ? smeechPlan.roster : selectedStage === "9" ? plan.levelNine.roster : plan.roster;
-  return {...comp,...plan,smeechPlan,roster,selectedBoard:plan.key,selectedStage};
+  const sample = selectedStage === "smeech" ? smeechPlan.roster : selectedStage === "9" ? plan.levelNine.roster : plan.roster;
+  const roster = [...sample];
+  const applied = new Map();
+  for (const swap of selectedStage === "9" && substitutions.length ? plan.levelNine.flex || [] : []) {
+    if (!substitutions.includes(swap.to)) continue;
+    const index = roster.findIndex(member => member.unit === swap.from);
+    if (index === -1 || roster.some(member => member.unit === swap.to)) continue;
+    const position = swap.position ?? roster[index].position;
+    if (roster.some((member,slot) => slot !== index && member.position === position)) continue;
+    roster[index] = {unit:swap.to,position,star:swap.star ?? 2,items:swap.items};
+    applied.set(swap.from,swap.to);
+  }
+  const carries = plan.carries.map(id => applied.get(id) || id);
+  return {...comp,...plan,smeechPlan,roster,carries,selectedBoard:plan.key,selectedStage,substitutions:[...applied.values()]};
 }
 
-function compViewBoard(comp,key,stage) {
-  const board = compWithBoard(comp,key,stage);
+function compViewBoard(comp,key,stage,substitutions) {
+  const board = compWithBoard(comp,key,stage,substitutions);
   return !stage && board.selectedStage === "8" && board.levelNine ?
-    compWithBoard(comp,board.selectedBoard,"9") : board;
+    compWithBoard(comp,board.selectedBoard,"9",substitutions) : board;
 }
 
 function compDetailHash(comp) {
   const branch = comp.selectedBoard ? "/" + comp.selectedBoard : "";
   const stage = comp.selectedStage && (comp.selectedStage !== "8" || comp.levelNine) ? "/" + comp.selectedStage : "";
-  return "#doi-hinh/" + comp.id + branch + stage;
+  const substitutions = comp.substitutions?.length ? "/" + comp.substitutions.join("+") : "";
+  return "#doi-hinh/" + comp.id + branch + stage + substitutions;
 }
 
 function compMembers(comp) {
@@ -618,13 +634,13 @@ function unlockRow(id, rule) {
     '<p>' + esc(rule || unlockText(id)) + '</p></div></article>';
 }
 
-function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
+function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage, substitutions) {
   hideSheetHint();
   const base = catalogueById[id];
   if (!base) return;
   const unlockBranch = jumpToSmeech && base.boards?.filter(plan => smeechAuthoredPlan(plan))
     .sort((a,b) => a.smeechPlan.removed.length - b.smeechPlan.removed.length)[0];
-  const comp = compViewBoard(base,unlockBranch?.key || boardKey,unlockBranch ? "smeech" : boardStage);
+  const comp = compViewBoard(base,unlockBranch?.key || boardKey,unlockBranch ? "smeech" : boardStage,substitutions);
   ui.detail = id;
   ui.smeechChoice = 0;
   const goals = compStars(comp);
@@ -632,7 +648,8 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
   const unlocks = activeUnlocks(comp);
   const roster = comp.roster.map(row => unitLabel(row.unit)).join(", ");
   const boardAttribute = comp.selectedBoard ? ' data-board-key="' + esc(comp.selectedBoard) +
-    '" data-board-stage="' + esc(comp.selectedStage) + '"' : '';
+    '" data-board-stage="' + esc(comp.selectedStage) +
+    '" data-board-substitutions="' + esc(comp.substitutions.join("+")) + '"' : '';
   const smeech = showSmeech ? '<section class="detail-section smeech-inline" id="detail-smeech" aria-labelledby="smeech-title"></section>' : '';
   const unlockPanel = unlocks.length ? '<section class="sheet-panel sheet-unlocks"><h3>Tướng cần mở khóa</h3><div class="unlock-list">' +
     unlocks.map(id => unlockRow(id,comp.unlockNotes?.[id])).join("") + '</div></section>' : '';
@@ -641,7 +658,8 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
       '<button type="button" data-sheet-jump="' + target + '"' + (index === 0 ? ' aria-current="location"' : '') + '>' + label + '</button>').join("") +
     (showSmeech ? '<button type="button" data-jump-smeech>Bàn mở Smeech</button>' : '') + '</nav>';
   getView().innerHTML = '<article class="comp-page" id="comp-detail" aria-labelledby="detail-title" data-comp-id="' + esc(comp.id) +
-    '" data-selected-board="' + esc(comp.selectedBoard || '') + '" data-selected-stage="' + esc(comp.selectedStage || '') + '"><div id="detail-body">' +
+    '" data-selected-board="' + esc(comp.selectedBoard || "") + '" data-selected-stage="' + esc(comp.selectedStage || "") +
+    '" data-selected-substitutions="' + esc(comp.substitutions?.join("+") || "") + '"><div id="detail-body">' +
     sheetHeader(comp) + '<div class="detail-scroll">' + nav + compFlexSelector(comp) + metaImpactPanel(comp) +
     '<div class="sheet-layout"><div class="sheet-main"><div id="sheet-formation" tabindex="-1">' +
     (comp.selectedStage === "smeech" ? smeechGuFengToggle("authored") : '') +
@@ -665,7 +683,7 @@ function renderCompPage(id, jumpToSmeech = false, boardKey, boardStage) {
 }
 
 async function copyTeam(id, button, link = false) {
-  const comp = compWithBoard(catalogueById[id],button.dataset.boardKey,button.dataset.boardStage);
+  const comp = compWithBoard(catalogueById[id],button.dataset.boardKey,button.dataset.boardStage,button.dataset.boardSubstitutions?.split("+"));
   const text = link ? new URL(compDetailHash(comp),location.href).href : comp.roster.map(row => unitLabel(row.unit)).join(", ");
   try {
     await writeClipboard(text,button);
@@ -978,7 +996,7 @@ function route() {
   }
   if (!detail) ui.detail = null;
   $("#home-hero").hidden = page !== "doi-hinh" || Boolean(detail);
-  if (detail) renderCompPage(detail,segments[2] === "smeech",alias?.key || segments[2],alias?.stage || segments[3]);
+  if (detail) renderCompPage(detail,segments[2] === "smeech",alias?.key || segments[2],alias?.stage || segments[3],segments[4]?.split("+"));
   else if (page === "doi-hinh") renderCatalogue();
   if (page === "xoay-bai") renderFlex();
   if (page === "tra-cuu") renderArmory(segments);
@@ -1018,6 +1036,7 @@ document.addEventListener("click", e => {
     if (d.tierPreview) {
       ui.preview = anchor === d.tierPreview ? null : {anchor:d.tierPreview,id:d.tierPreview};
     } else if (d.tierPreviewFlex && ui.preview) {
+      if (ui.preview.id !== d.tierPreviewFlex) ui.preview.substitutions = [];
       ui.preview.id = d.tierPreviewFlex;
     } else {
       ui.preview = null;
@@ -1033,6 +1052,22 @@ document.addEventListener("click", e => {
     if (d.closeTierPreview !== undefined && anchor) {
       $('[data-tier-preview="' + anchor + '"]')?.focus({preventScroll:true});
     }
+    return;
+  }
+  if (d.boardSwap) {
+    const preview = b.closest("#tier-preview") && ui.preview;
+    const detail = b.closest("#comp-detail");
+    const active = new Set(preview ? preview.substitutions : detail?.dataset.selectedSubstitutions?.split("+").filter(Boolean));
+    if (!active.delete(d.boardSwap)) active.add(d.boardSwap);
+    if (preview) {
+      preview.substitutions = [...active];
+      renderTierPreview();
+    } else if (detail) {
+      const comp = renderCompPage(ui.detail,false,detail.dataset.selectedBoard,detail.dataset.selectedStage,[...active]);
+      if (comp) history.replaceState(null,"",compDetailHash(comp));
+    }
+    const panel = preview ? "#tier-preview" : "#comp-detail";
+    $(panel + ' [data-board-swap="' + d.boardSwap + '"]')?.focus({preventScroll:true});
     return;
   }
   if (d.open) { location.hash = "#doi-hinh/" + d.open; return; }

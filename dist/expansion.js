@@ -166,9 +166,9 @@ window.PLAYBOOK.extra.push(
         add:"Smeech@25:Bloodthirster,SteraksGage,EdgeOfNight",
         note:"Thêm Smeech khi đã mở. Giữ Garen, Yuumi và Illaoi trong bàn chuẩn.",
         flex:[
-          {from:"Yuumi",to:"Nidalee",note:"Đổi khi Nidalee 2★ có đồ phép. Giữ Garen để bật 3 Biên Đạo."},
-          {from:"Illaoi",to:"Nunu & Willump",note:"Đổi khi đã có Nunu để giữ Hát Chính với Galio."},
-          {from:"Lucian",to:"Dr. Mundo",note:"Ưu tiên sau khi bàn giữ được máu và còn thời gian tích Máu cho Mundo. Bàn yếu thì giữ Lucian và nâng sao trước."}
+          {from:"Yuumi",to:"Nidalee",items:["HandOfJustice","JeweledGauntlet"],note:"Đổi khi Nidalee 2★ có đồ phép. Giữ Garen để bật 3 Biên Đạo."},
+          {from:"Illaoi",to:"Nunu & Willump",star:1,note:"Đổi khi đã có Nunu để giữ Hát Chính với Galio."},
+          {from:"Lucian",to:"Dr. Mundo",position:3,star:1,note:"Ưu tiên sau khi bàn giữ được máu và còn thời gian tích Máu cho Mundo. Bàn yếu thì giữ Lucian và nâng sao trước."}
         ]
       },
       smeechPlan:{bench:[25],add:"Dr. Mundo@3",

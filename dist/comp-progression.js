@@ -259,7 +259,8 @@ document.addEventListener("click",event => {
   const button = event.target.closest("[data-comp-level],[data-comp-level-edit]");
   if (!button || !ui.detail) return;
   const page = $("#comp-detail");
-  const comp = compWithBoard(catalogueById[ui.detail],page.dataset.selectedBoard || undefined,page.dataset.selectedStage || undefined);
+  const comp = compWithBoard(catalogueById[ui.detail],page.dataset.selectedBoard,page.dataset.selectedStage,
+    page.dataset.selectedSubstitutions?.split("+"));
   const level = Number(button.dataset.compLevel || button.dataset.compLevelEdit);
   const plan = compLevelPlans(comp).find(row => row.level === level);
   if (!plan) return;
