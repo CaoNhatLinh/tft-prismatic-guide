@@ -171,9 +171,10 @@ function renderPatchView(section = "",search = "") {
     '<p><strong>Mẫu DataTFT ' + esc(dataTft.patch) + '</strong><span>' + esc(dataTft.date) + ' · ' + esc(dataTft.rank) + '</span>' +
     '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p></div>' +
     (archive || impact || history ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() :
-      impact ? metaImpactReport(search) : history ? metaMatchReport() : patchFilterControls(archive,group,initial)) +
+      impact ? metaImpactReport(search) : history ? metaMatchReport(search === "kim-cuong" ? search : "") : patchFilterControls(archive,group,initial)) +
     (archive && !group ? patchOverview() : "") + '</section>';
   if (current || archive) renderPatchChanges();
+  if (history && search === "kim-cuong" && document.getElementById("meta-history-rank")) filterMetaHistory();
 }
 
 document.addEventListener("click",event => {

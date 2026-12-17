@@ -100,12 +100,20 @@ const metaHistoryDate = new Intl.DateTimeFormat("vi-VN",{
 });
 const metaHistoryAverage = new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2});
 
+const metaHistoryRankLabels = {DIAMOND:"Kim Cương", MASTER:"Cao Thủ", GRANDMASTER:"Đại Cao Thủ", CHALLENGER:"Thách Đấu"};
+
 function metaHistoryRegionLabel(region) {
   return region === "SG" ? "Đông Nam Á (SEA)" : region;
 }
 
 function metaHistoryCard(row) {
   const {snapshot,comp,recent,matching,top,best,current,average,consistent} = row;
+  const rank = snapshot.rank;
+  const rankName = rank && Object.hasOwn(metaHistoryRankLabels,rank.tier) ? metaHistoryRankLabels[rank.tier] : "";
+  const rankText = rankName ? [rankName,rank.tier === "DIAMOND" ? rank.division : "",Number.isInteger(rank.points) ? rank.points + " LP" : ""].filter(Boolean).join(" ") : "";
+  const rankDate = rank?.observed && Number.isFinite(Date.parse(rank.observed)) ? metaHistoryDate.format(new Date(rank.observed)) : "";
+  const rankMarkup = rankText ? '<span title="' + esc(["Bậc hồ sơ",rank.source,rankDate].filter(Boolean).join(" · ")) + '">' + esc(rankText) + '</span>' +
+    (rank.url && rank.url !== snapshot.url ? ' <a href="' + esc(rank.url) + '" target="_blank" rel="noopener">↗</a>' : '') + ' · ' : "";
   const heading = snapshot.player + " · " + metaHistoryRegionLabel(snapshot.region);
   const compId = matching.find(match => match.compId && catalogueById[match.compId])?.compId;
   const form = compId ? '<a href="#doi-hinh/' + esc(compId) + '">' + esc(comp) + ' ↗</a>' : esc(comp);
@@ -124,20 +132,21 @@ function metaHistoryCard(row) {
   }).join("");
   return '<article class="meta-history-card" data-history-card data-history-region="' + esc(snapshot.region) +
     '" data-history-scope="' + (snapshot.consecutive === false ? "sample" : "profile") +
-    '" data-history-qualified="' + consistent + '"><header><div><h4>' + esc(heading) + '</h4><p>' + form + '</p></div>' +
+    '" data-history-rank="' + esc(rankName ? rank.tier : "") + '" data-history-qualified="' + consistent +
+    '"><header><div><h4>' + esc(heading) + '</h4><p>' + form + '</p></div>' +
     '<span class="meta-impact-badge" data-impact="' + (consistent ? "buff" : "mixed") + '">' +
     (consistent ? "Đạt ngưỡng" : snapshot.consecutive === false ? "Ván rời" : current >= 3 ? "Đang có chuỗi Top 4" : best >= 3 ? "Từng có chuỗi Top 4" : "Theo dõi") + '</span></header>' +
     '<dl class="meta-history-stats"><div><dt>Ván chơi bài</dt><dd>' + matching.length + '/' + recent.length + '</dd></div>' +
     '<div><dt>Top 4</dt><dd>' + top + '/' + matching.length + '</dd></div><div><dt>Hạng TB</dt><dd>' +
     esc(metaHistoryAverage.format(average)) + '</dd></div><div><dt>Chuỗi hiện tại</dt><dd>' + (snapshot.consecutive === false ? '—' : current) +
     (best > current ? '<small>Dài nhất ' + best + '</small>' : "") + '</dd></div></dl>' +
-    '<p class="meta-history-scope">' + esc(snapshot.verifiedPatch || snapshot.patch) + (snapshot.consecutive === false ? " · Mẫu ván rời" : "") +
+    '<p class="meta-history-scope">' + rankMarkup + esc(snapshot.verifiedPatch || snapshot.patch) + (snapshot.consecutive === false ? " · Mẫu ván rời" : "") +
     ' · <a href="' + esc(snapshot.url) + '" target="_blank" rel="noopener">Hồ sơ ' + esc(profileSource) + ' ↗</a>' + evidence + '</p>' +
     '<details><summary>' + recent.length + ' ván đã đối chiếu</summary><ol class="meta-match-list">' +
     placements + '</ol></details></article>';
 }
 
-function metaMatchReport() {
+function metaMatchReport(initialRank = "") {
   const patch = livePatch.next.version;
   const sample = patchMatchHistories.filter(snapshot => (snapshot.verifiedPatch || snapshot.patch) === patch);
   const rows = sample.flatMap(metaHistoryRows).sort((a,b) =>
@@ -146,23 +155,28 @@ function metaMatchReport() {
   const confirmed = rows.filter(row => row.consistent).length;
   const regions = [...new Set(sample.map(snapshot => snapshot.region))].sort();
   const loose = sample.filter(snapshot => snapshot.consecutive === false);
+  const ranked = sample.filter(snapshot => Object.hasOwn(metaHistoryRankLabels,snapshot.rank?.tier));
   const countMatches = snapshots => snapshots.reduce((sum,row) => sum+new Set(row.matches.map(match=>match.id)).size,0);
   const controls = rows.length ? '<div class="meta-history-filters">' +
     searchInput("meta-history-search","","Tìm người chơi hoặc đội hình") +
     '<select class="field" id="meta-history-region" aria-label="Máy chủ"><option value="">Mọi máy chủ</option>' +
     regions.map(region => '<option value="' + esc(region) + '">' + esc(metaHistoryRegionLabel(region)) + '</option>').join("") +
+    '</select><select class="field" id="meta-history-rank" aria-label="Bậc xếp hạng">' +
+    option("","Mọi bậc",initialRank) + option("kim-cuong","Kim Cương trở lên",initialRank) +
+    Object.entries(metaHistoryRankLabels).map(([tier,label]) => option(tier,label,initialRank)).join("") +
     '</select><select class="field" id="meta-history-scope" aria-label="Loại mẫu"><option value="">Mọi loại mẫu</option>' +
     '<option value="profile">Lịch sử từng hồ sơ</option><option value="sample">Ván rời Explorer</option>' +
     '<option value="qualified">Đạt ngưỡng</option></select></div>' : "";
   return '<section aria-labelledby="meta-history-heading"><div class="meta-intro"><h3 id="meta-history-heading">Người chơi lặp bài · ' + esc(patch) + '</h3>' +
     '<p>Chỉ tính các ván xếp hạng đã xác nhận phiên bản ' + esc(patch) + '. Đạt ngưỡng khi có ít nhất 5 ván cùng bài, ' +
     'chiếm ít nhất 50% mẫu, đạt 70% Top 4 trở lên và có chuỗi Top 4 cùng bài từ 3 ván.</p>' +
-    '<p>Chuỗi tính từ lịch sử theo thứ tự ván. Ván rời từ Explorer chỉ hiện số trận quan sát được.</p>' +
+    '<p>Bậc xếp hạng lấy từ hồ sơ lúc đối chiếu. Chuỗi tính theo thứ tự ván, với các ván ngoài Top 4 và đổi bài vẫn nằm trong mẫu.</p>' +
     '<a href="https://tactics.tools/leaderboards" target="_blank" rel="noopener">Bảng xếp hạng Tactics.tools ↗</a> · ' +
     '<a href="https://op.gg/tft/leaderboards/ranked" target="_blank" rel="noopener">Bảng xếp hạng OP.GG ↗</a> · ' +
     '<a href="https://www.metatft.com/explorer" target="_blank" rel="noopener">MetaTFT Explorer ↗</a></div>' +
     '<p class="patch-match-count">' + sample.length + ' hồ sơ ở ' + regions.length + ' máy chủ · ' +
     countMatches(sample) + ' kết quả, gồm ' + countMatches(loose) + ' ván rời · ' + confirmed + ' trường hợp đạt ngưỡng</p>' +
+    (ranked.length ? '<p class="patch-match-count">' + ranked.length + ' hồ sơ Kim Cương trở lên đã xác minh · ' + countMatches(ranked) + ' kết quả rank</p>' : "") +
     controls + (rows.length ? '<p class="patch-match-count" id="meta-history-count" role="status">' + rows.length +
       ' kết quả theo bài</p><div class="meta-grid">' + rows.map(metaHistoryCard).join("") + '</div>' : '') +
     '<p class="patch-empty" id="meta-history-empty"' + (rows.length ? ' hidden' : '') + '>Không có hồ sơ cùng bài khớp bộ lọc trong mẫu ' +
@@ -173,10 +187,12 @@ function filterMetaHistory() {
   const query = normalize(document.getElementById("meta-history-search").value.trim());
   const region = document.getElementById("meta-history-region").value;
   const scope = document.getElementById("meta-history-scope").value;
+  const rank = document.getElementById("meta-history-rank").value;
   let matches = 0;
   for (const row of document.querySelectorAll("[data-history-card]")) {
     const kindMatch = !scope || (scope === "qualified" ? row.dataset.historyQualified === "true" : scope === row.dataset.historyScope);
-    row.hidden = !(kindMatch && (!region || region === row.dataset.historyRegion) &&
+    const rankMatch = !rank || (rank === "kim-cuong" ? Boolean(row.dataset.historyRank) : rank === row.dataset.historyRank);
+    row.hidden = !(kindMatch && rankMatch && (!region || region === row.dataset.historyRegion) &&
       normalize(row.querySelector("header").textContent).includes(query));
     matches += Number(!row.hidden);
   }
@@ -198,5 +214,5 @@ document.addEventListener("input",event => {
 });
 
 document.addEventListener("change",event => {
-  if (["meta-history-region","meta-history-scope"].includes(event.target.id)) filterMetaHistory();
+  if (["meta-history-region","meta-history-scope","meta-history-rank"].includes(event.target.id)) filterMetaHistory();
 });
