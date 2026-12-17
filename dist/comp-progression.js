@@ -178,6 +178,8 @@ function compLevelPlans(comp) {
   if (compLevelCache.has(key)) return compLevelCache.get(key);
   const source = compLevelSourceBoard(comp);
   const sourceLevel = boardSize(source.map(row => makeState(row.unit)));
+  const eight = comp.levelNine && compWithBoard(comp,comp.selectedBoard,"8");
+  const authoredEight = eight && boardSize(eight.roster.map(row => makeState(row.unit))) === 8 ? eight : null;
   const opener = previewStarterSlots(comp,compOpener(comp)?.examples?.[comp.id] || compOpener(comp)?.slots || []).filter(id => units[id]);
   const plans = [];
   let previous;
@@ -186,6 +188,7 @@ function compLevelPlans(comp) {
     let roster;
     let authored = false;
     if (level === sourceLevel) { roster = source; authored = true; }
+    else if (level === 8 && authoredEight) { roster = compLevelSourceBoard(authoredEight); authored = true; }
     else if (level === 9 && comp.levelNine?.roster?.length) {
       roster = compLevelSourceBoard({...comp,roster:comp.levelNine.roster}); authored = true;
     } else {

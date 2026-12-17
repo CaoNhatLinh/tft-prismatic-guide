@@ -33,3 +33,15 @@ for (const {id,...review} of [
   updated:"2026-12-16", url:"https://lum.gg/tft/team/aphelios-heartsteel",
   scope:"Rank Bạch Kim+ · 39.476 ván · Hạng TB 4,88 · Top 4 42,5% · Top 1 9,4%"
 });
+
+(window.PLAYBOOK.tierReviews["renata-bodyguards"] ||= []).push({
+  kind:"tftcoach", name:"TFT Coach", title:"Bodyguard · Renata Glasc", tier:"B", patch:"19.2",
+  updated:"2026-12-16", url:"https://tftcoach.com/comps/bodyguard-renata-glasc",
+  scope:"Bạch Kim–Thách Đấu · 214 ván ngày 15–16/12 · Hạng TB 4,84 · Top 4 44% · Top 1 11%. Mẫu chung cho Renata và 6 Vệ Sĩ, ô cuối linh hoạt."
+});
+
+(window.PLAYBOOK.tierReviews["aphelios-choreographer"] ||= []).push({
+  kind:"tftup", name:"tftup", title:"Quản Lý Aphelios", tier:"A", patch:"19.2",
+  updated:"2026-12-17", url:"https://tftup.com/zh-CN/meta-comps-tier-list/manager-aphelios-a769e9ca2a4f",
+  scope:"Xếp Hạng · Lục Bảo+ · Tham chiếu nhóm bàn Quản Lý, cùng khung 9 tướng"
+});

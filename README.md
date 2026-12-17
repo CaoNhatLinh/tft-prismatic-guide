@@ -344,7 +344,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `zeri-fast-9` | Zeri · Fast 9 | [TFT Flow](https://tftflow.com/composition/set19/zeri-fast-9) |
 | `punch-line-sett` | Sett · Cú Chốt. Roll 5 cho Sett 3★. Bàn 8 gồm 7 Heartsteel + Leona theo ảnh TFT Academy. Thêm Nunu ở cấp 9 để bật Hát Chính. | [TFT Academy](https://tftacademy.com/tierlist/comps/set-19-punch-line-sett) · [OP.GG · Mẫu 19.1c](https://op.gg/tft/meta-trends/comps?deckId=19c43bdfd1320ff6316d916db15712a3&region=global&runId=20261209T110705Z&tier=PLATINUM%2B&version=set19-v44&window=72) · [TFT Flow](https://tftflow.com/composition/set19/punch-line-sett) |
 | `choreographer-ahri` | Ahri · Biên đạo | [TFT Flow](https://tftflow.com/composition/set19/choreographer-ahri) |
-| `renata-bodyguards` | Jax · Renata Vệ Sĩ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) |
+| `renata-bodyguards` | Jax · Renata Vệ Sĩ | [TFT Flow](https://tftflow.com/composition/set19/renata-bodyguards) · [Douyin · 奇怪的双人路](https://www.douyin.com/video/7710625195429481769) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-shuangrenlu-set19-pbe-12-comps) · [TFT Coach 19.2](https://tftcoach.com/comps/bodyguard-renata-glasc) |
 | `dancin-n-prancin-lillia` | Lillia · Lõi anh hùng | [TFT Flow](https://tftflow.com/composition/set19/dancin-n-prancin-lillia) |
 | `k-da-reroll` | Neeko · K/DA reroll | [TFT Flow](https://tftflow.com/composition/set19/k-da-reroll) |
 | `bite-marks-elise` | Elise · Vết Cắn | [TFT Flow](https://tftflow.com/composition/set19/bite-marks-elise) |
@@ -377,7 +377,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `cn-gu-feng-jazz` | Xayah · Cổ Phong Jazz | [Douyin · Yunchan Liuhuanghuo](https://www.douyin.com/video/7710211365666901290) · [Bản ghi đối chiếu](https://toongchadaily.com/v/douyin-yunchan-liuhuanghuo-set19-pbe-strong-comps) |
 | `broseph-vayne` | Vayne · Mel Rock Jazz | [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
 | `broseph-aurora` | Aurora · Locke bắn tuyến sau | [X · Broseph · TFTCoaching](https://x.com/TFTCoachingcom/status/2126405707335598552) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-28) · [YouTube · Broseph](https://www.youtube.com/watch?v=Ktq7lylkP44) · [Bản ghi đối chiếu](https://toongchadaily.com/v/brosephtech-set-19-pbe-comp-guide) |
-| `malou-ahri` | Ahri · Nidalee Jazz Illbeats | [X · Shikamemadoka · SBI](https://x.com/shikamemadokaa/status/2125823625689502018) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-27) |
+| `malou-ahri` | Ahri · Yuumi / Nidalee Jazz. Giữ Yuumi và Illaoi đến khi thêm Mundo đủ 9 hệ mở Smeech. Chốt Nidalee 2★, Mundo, Nunu và Smeech. | [TFT Flow · Cách mở Smeech](https://tftflow.com/composition/set19/choreographer-ahri) · [Bàn gốc](https://x.com/shikamemadokaa/status/2125823625689502018) |
 | `classic-vladimir` | Vladimir · Zeri Jazz | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/classic-vladimir) · [X · Wasian · Clement Chu](https://x.com/ClementKChu/status/2127136774304735300) · [Bản ghi đối chiếu](https://toongchadaily.com/x/2026-11-30) |
 | `rb-jazz-mel-locke-duo` | Locke · Aurora Jazz R&B | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/rb-jazz-mel-locke-duo) |
 | `full-tanky-malzahar` | Malzahar · Dàn Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/full-tanky-malzahar) |
@@ -388,6 +388,7 @@ Danh mục dưới đây lấy từ `entries`, `extra`, `sourceRefs` và `social
 | `juggernatu-is-back` | Yuumi · Taliyah Dũng Sĩ | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/juggernatu-is-back) |
 | `legendary-nidalee-flex` | Nidalee · AP Fast 9 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-nidalee-flex) |
 | `legendary-aphelios` | Aphelios · Vi Fast 9 | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/legendary-aphelios) |
+| `aphelios-choreographer` | Aphelios · Biên Đạo Fast 9. Hai bàn cấp 8 theo ảnh người dùng, cấp 9 thêm Nidalee. | [tftup 19.2](https://tftup.com/zh-CN/meta-comps-tier-list/manager-aphelios-a769e9ca2a4f) · [Điều kiện mở khóa](https://tft.ninja/sets/19/units/aphelios) |
 | `camille` | Camille · Karthus Collab | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/camille) |
 | `good-collab-karthus` | Karthus · Zoe Pháp Sư | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/good-collab-karthus) |
 | `illbeats-ashe` | Ashe · Illaoi Illbeats | [La Casita del TFT](https://lacasitadeltft.com/en/tierlist/comps/19/illbeats-ashe) |

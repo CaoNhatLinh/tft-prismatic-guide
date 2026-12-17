@@ -57,13 +57,14 @@ const previewAcademyOpeners = {
   "set-19-ap-juggs-yuumi":[["da_taric19"],["da_zoe19","DA_BlueBuff","DA_ArchangelsStaff"],["da_annie19"],["da_renekton19"]]
 };
 
-function previewAcademyOpener(comp) {
+function previewStarterExample(comp) {
+  if (comp.starterRows?.length) return {rows:comp.starterRows};
   const source = comp.tierReviews?.find(review => review.kind === "academy")?.url;
   return {source,rows:previewAcademyOpeners[source?.split("/").pop()] || []};
 }
 
 function previewStarterSlots(comp, flowSlots = []) {
-  const {rows} = previewAcademyOpener(comp);
+  const {rows} = previewStarterExample(comp);
   const publishedHolders = rows.filter(([, ...items]) => items.length);
   if (rows.length && (!flowSlots.length || publishedHolders.length &&
       !publishedHolders.some(([unit]) => flowSlots.includes(unit)))) {
@@ -213,7 +214,7 @@ function previewCanHoldGear(starter, owner) {
 }
 
 function previewStarterGear(comp,slots) {
-  const {source,rows} = previewAcademyOpener(comp);
+  const {source,rows} = previewStarterExample(comp);
   const gear = new Map();
   for (const [unit,...itemIds] of rows) {
     if (!slots.includes(unit)) continue;

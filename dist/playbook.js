@@ -17,7 +17,7 @@ gu-feng~Xayah · Cổ Phong~Hỗn hợp~Xayah|Janna|Wukong|Lee Sin~Có đồ Xay
 `.trim().split("\n");
 
 window.PLAYBOOK.guides.push(...`
-renata-bodyguards~Jax · Renata Vệ Sĩ~AP~Renata Glasc|Jax|Nasus~Có nhiều Jax, Nasus hoặc Renata. Khung này cần cả đồ đấu sĩ cho Jax và đồ mana/phép cho Renata.~Giữ Kennen, Lillia và Nasus làm tuyến trước. Jax và Renata 2★ nhận đồ sớm để giữ máu.~Lên 6 ở 3-2, nâng Jax, Nasus, Renata 2★ trước. Roll phần vàng dư khi giữ được máu. Có Ấn Vệ Sĩ thì bày Kennen, Lillia, Nasus, Jax, K’Sante và Renata cầm Ấn để bật 6 Vệ Sĩ ngay ở cấp 6.~Cấp 8 bày Jax, Nasus, Kennen, Lillia, K’Sante, Leona, Garen và Renata để có 6 Vệ Sĩ. Cấp 9 thêm Vi bật EDM hoặc Zeri bật Tốc Kích.~Để Nasus nhận sát thương đầu, Jax lệch phía tank. Nasus có thể cầm Áo Choàng Lửa và Nỏ Sét để Renata còn ô lên đồ sát thương. Khi đủ sáu Vệ Sĩ gốc và có món thứ ba cho Renata, chuyển Ấn khỏi cô nàng. Bàn thường đã xuống C theo TFT Flow ngày 13/12.~classical-jhin|choreographer-ahri|bardxophone
+renata-bodyguards~Renata · Nasus Vệ Sĩ~AP~Renata Glasc|Nasus|Seraphine|Jax~Có nhiều bản sao Renata và Nasus, cùng Nước Mắt hoặc Gậy Quá Khổ để ghép đồ cho Renata. Ưu tiên lõi cho trang bị như Trang Bị Pandora hoặc Trượng Đại Thiên Sứ.~Muốn dùng Seraphine, đổi cửa hàng 4 lần trước chợ 2-4. Dùng Kennen, Lillia, Nasus và Jax để bật 4 Vệ Sĩ. Renata giữ đồ phép, Nasus nhận đồ chống chịu.~Lên 6 ở 3-2, tìm Renata và Nasus 2★ để giữ máu rồi tích lại 50 vàng. Roll phần dư cho cả hai lên 3★. Sau đó chọn thêm hai tướng 3★ trong Seraphine, Jax và Lillia. Ưu tiên Seraphine và Jax, chỉ theo Lillia khi cô gần đủ bản hơn.~Cấp 8 bày 6 Vệ Sĩ cùng Renata và Seraphine. Quỷ Thư Morello và Trượng Hư Vô trên Seraphine giúp Renata dành ba ô đồ cho sát thương và hồi phục. Nếu chưa mở Seraphine, dùng Garen để kích Biên Đạo với Renata.~Ưu tiên Bùa Xanh, Quyền Trượng Thiên Thần và Kiếm Súng Hextech cho Renata. Nếu Renata đủ đồ, Nasus có thể cầm Quyền Trượng Thiên Thần bên cạnh hai món chống chịu. Jax đứng cạnh Nasus và nhận đồ vật lý dư sau khi hai chủ lực đủ đồ.~classical-jhin|choreographer-ahri|bardxophone
 alistar-aurora~Aurora · Alistar~AP~Aurora|Mel|Alistar~Nhiều gậy/nước mắt, có tạo tác phép hoặc tank tốt.~Từ cấp 7, cho một Thuật Sư hoặc Xạ Thủ cầm Giáp Lưới để mở Alistar, chẳng hạn Varus hoặc Yunara.~Roll cấp 8 cho Aurora/dàn tank. Xếp Aurora vào góc có đường bắn tốt.~Lên 9 bổ sung Rell cho Mel. Đổi Pyke lấy một quân 2★ nếu không mở.~Đừng giữ 85 vàng để đợi Pyke khi đang cần roll cứu máu.~choreographer-ahri|ionic-spark|rock
 malzahar-reroll-3~Malzahar · Phi Thường~AP~Malzahar|Ekko|Alune~Malzahar nhiều bản sao và có đồ sát thương phép. Ấn Phi Thường giúp mở mốc cao sớm.~Giữ Ekko cầm tank. Mua nhạc cụ khi không mất nhịp nâng bàn.~Roll cấp 7 cho Malzahar và Ekko. Có nhiều Amumu hoặc Ấn Phi Thường thì cân nhắc dùng Amumu. Nếu đang dùng Ấn trên Amumu, chuyển sang quân khác khi đã có đủ ba đồ tank cho hắn.~Đủ 5 nhạc cụ và 60.000 sát thương từ Malzahar thì mở Baron. Chừa hai ô khi đưa Baron vào sân. Có 5 Phi Thường thì ưu tiên đồ sát thương và hồi phục cho Malzahar.~Malzahar có sẵn giảm kháng phép. Ưu tiên giảm hồi máu trên Alune hoặc Yuumi nếu bàn chưa có.~choreographer-ahri|alistar-aurora|k-da-reroll|double-trouble-flex
 emo-slayers~Viego · Briar Đồ Tể~AD~Viego|Briar|Amumu~Nhiều kiếm/áo choàng và đấu sĩ ra tự nhiên.~Kayn, Camille giữ đồ. Cho Amumu đứng tách để tận dụng Emo.~Cấp 7 nâng Viego, Briar và Amumu. Chọn quân 3★ dựa trên bản sao.~Yone hoặc Yasuo nhận đồ dư. Garen thêm độ bền tuyến trước.~Tránh để toàn bộ đấu sĩ cùng một góc chịu dồn sát thương.~draven-viego|pentakill|true-damage|double-trouble-flex
@@ -128,6 +128,7 @@ emblem~Heartsteel Emblem~Nếu Alune hoặc Yone lên 2★, có hướng vào Ap
 artifact~Manazane~Ưu tiên Ahri khi thiên AP. Mel hợp nếu đã dành đồ AD cho Jinx.~choreographer-ahri|ionic-jazz|alistar-aurora|jazz-3-an
 artifact~Gold Collector~Hợp Jhin, Draven hoặc Zeri. Chỉ lên 9 nếu tiền cộng thêm đi cùng thế giữ máu.~zeri-fast-9|classical-jhin|illbeats-draven
 artifact~Blighting Jewel~Xem Renata hoặc cho Seraphine cầm ở bài lõi Anh Chàng Sấm Sét.~renata-bodyguards|hes-electric-kennen|dancin-n-prancin-lillia
+augment~Seraphim's Staff~Lõi Trượng Đại Thiên Sứ cho một Quyền Trượng Thiên Thần. Renata là người cầm đầu tiên. Nếu Renata đã đủ đồ, cho Nasus cầm cùng hai món chống chịu. Khi người cầm đạt 110% SMPT, Quyền Trượng tăng thêm 2 hồi năng lượng.~renata-bodyguards
 artifact~Titanic Hydra~Graves dùng khi có Zac cầm tank. Renekton là nhánh khi có lõi cứu hộ.~beach-pop|lifeguard-on-duty-renekton
 artifact~Silvermere Dawn~Cân nhắc Senna, Viego hoặc Sett khi đã có tín hiệu của bài.~senna-reroll-4|draven-viego|punch-line-sett
 artifact~Statikk Shiv~Hợp hướng tốc đánh phép Ziggs hoặc Kayle.~hyperpop-reroll|jazz-kayle|pentakill
@@ -189,6 +190,25 @@ window.PLAYBOOK.requiredConditions = {
 };
 
 window.PLAYBOOK.flowBoards = {
+  "renata-bodyguards":{
+    core:["Blue Buff","Archangel's Staff","Hextech Gunblade","Spirit Visage"],
+    reroll:["Renata Glasc|Nasus","Seraphine|Jax"],
+    credit:"Ảnh minh họa dùng các phiên bản Ánh Sáng của ba bộ đồ trên Renata, Nasus và Seraphine. Bàn bên dưới dùng các món thường cùng tên để bạn có thể ghép từ mảnh. TFT Coach xếp B cho khung Renata 6 Vệ Sĩ ở 19.2. Tỉ lệ Top 4 44% tính trên 214 ván của cả khung, gồm nhiều lựa chọn ở ô thứ tám.",
+    boards:[
+      {
+        key:"seraphine",label:"Seraphine hỗ trợ",damage:"AP",carries:"Renata Glasc|Nasus|Seraphine|Jax",
+        reroll:["Renata Glasc|Nasus","Seraphine|Jax"],
+        levelSeven:"Cấp 6 dùng Kennen, Lillia, Nasus, Jax, Renata và Seraphine. Cấp 7 thêm K’Sante, cấp 8 thêm Leona để đạt 6 Vệ Sĩ. Hướng tới bốn tướng 3★ cho Siêu Sao của Seraphine. Sau Renata và Nasus, chọn hai trong Seraphine, Jax và Lillia theo số bản đang giữ. Lillia có ưu tiên thấp nhất.",
+        board:"Jax@1|Nasus@2:TitansResolve,SpiritVisage,Crownguard|Kennen@3|Leona@4|K'Sante@5|Lillia@6|Renata Glasc@21:BlueBuff,ArchangelsStaff,HextechGunblade|Seraphine@26:BlueBuff,Morellonomicon,VoidStaff",
+      },
+      {
+        key:"garen",label:"Garen · 2 Biên Đạo",damage:"AP",carries:"Renata Glasc|Nasus|Jax",
+        reroll:["Renata Glasc|Nasus","Jax|Lillia"],
+        levelSeven:"Dùng Garen nếu bỏ lỡ điều kiện mở Seraphine. Có Ấn Vệ Sĩ thì cho Renata cầm để đạt 6 Vệ Sĩ ngay ở cấp 6 với Kennen, Lillia, Nasus, Jax và K’Sante. Khi đã có đủ sáu Vệ Sĩ gốc, chuyển Ấn sang Garen và trả ô đồ thứ ba cho Renata. Cấp 9 có thể thêm Vi để kích EDM cùng Jax.",
+        board:"Jax@0:SpearOfShojin,TitansResolve,Bloodthirster|Nasus@1:SunfireCape,IonicSpark,WarmogsArmor|Kennen@2|Leona@3|K'Sante@4|Lillia@5|Garen@6|Renata Glasc@21:BlueBuff,ArchangelsStaff,HextechGunblade",
+      },
+    ],
+  },
   "pentakill":{
     core:["Guinsoo's Rageblade","Bloodthirster","Gargoyle Stoneplate","Void Staff"],
     credit:"Đối chiếu 13/12/2026 trên Live 19.1c. Bàn 9 tướng thường theo TFT Flow. Bàn 8 có Ấn theo TFT Academy 19.1c, sửa lúc 04:06 ngày 11/12 giờ Việt Nam. Bàn thường cấp 8 là lộ trình biên soạn bằng cách giữ Swain ở ghế đến cấp 9.",

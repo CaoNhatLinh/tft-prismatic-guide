@@ -1,6 +1,7 @@
 "use strict";
 
 const compGroups = {
+  "legendary-aphelios": [["aphelios-choreographer","Aphelios Biên Đạo"]],
   "kda-flex-duo": [["ahri-lv8","Ahri và Alune"],["malou-ahri","Nidalee Jazz"],["academy-ahri-kda","Akali K/DA dọc"],["im-a-dj","Sona Collab"]],
   "rock": [["rock-lv8","Chưa mở Pyke"],["rock-lv8-pyke","7 Rock sớm"],["rock-trickshot","4 Xạ Thuật Sư"],["data-vayne-rock-jazz","Vladimir Jazz"],["broseph-vayne","Mel Jazz"]],
   "beach-pop": [["beach-pop-lv8","Ashe và Bard"],["beach-pop-emblem","Ấn Beach Pop"],["juggernaut-graves","Zac Dũng Sĩ"],["academy-swiftstriker-graves","Ấn Tốc Kích"],["juggernatu-is-back","Yuumi và Taliyah"],["jhin-on-the-beach","Jhin Encore"]],

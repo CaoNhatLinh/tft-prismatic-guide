@@ -24,8 +24,11 @@ function compBoardPicker(comp) {
         '" aria-pressed="' + (board.key === comp.selectedBoard) + '"' + sheetHintAttributes(board.label) + '>' +
         portrait(lead,24) + '<span>' + esc(board.label) + '</span></button>';
     }).join("") + '</div>' : "";
-  const special = comp.smeechPlan ? '<div class="sheet-special-picker"><button type="button" data-comp-stage="' +
-    (openingSmeech ? 'full">Về đội hình đầy đủ' : 'smeech">Xem bàn mở Smeech') + '</button></div>' : "";
+  const opening = comp.smeechPlan ? '<button type="button" data-comp-stage="' +
+    (openingSmeech ? 'full">Về đội hình đầy đủ' : 'smeech">Xem bàn mở Smeech') + '</button>' : "";
+  const transition = comp.levelNine && comp.levelEightLabel ? '<button type="button" data-comp-stage="' +
+    (comp.selectedStage === "8" ? 'full">Xem bàn hoàn thiện' : '8">' + esc(comp.levelEightLabel)) + '</button>' : "";
+  const special = opening || transition ? '<div class="sheet-special-picker">' + transition + opening + '</div>' : "";
   return picker || special ? '<div class="sheet-board-picker">' + picker + special + note + '</div>' : "";
 }
 

@@ -120,7 +120,8 @@ function compStars(comp) {
   }
   const primaryTank = comp.roster.find(member => tankPool.has(member.unit) && member.items.length >= 2)?.unit;
   for (const id of [...carryIds.slice(0,2),primaryTank].filter(Boolean)) {
-    if (!entries.has(id)) entries.set(id,{id,star:2,priority:"upgrade"});
+    const star = comp.selectedStage === "8" ? comp.stars?.[unitLabel(id)] ?? 2 : 2;
+    if (star >= 2 && !entries.has(id)) entries.set(id,{id,star,priority:"upgrade"});
   }
   return [...entries.values()];
 }

@@ -8,7 +8,7 @@ const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;
 const split = (value = "") => value ? value.split("|") : [];
 const sourceFilters = {
   datatft:"DataTFT", academy:"TFT Academy", tftflex:"TFT Flex", flow:"TFT Flow", casita:"La Casita",
-  opgg:"OP.GG", lum:"LUM.GG", tftninja:"TFT Ninja", mobalytics:"Mobalytics", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
+  opgg:"OP.GG", lum:"LUM.GG", tftup:"tftup", tftcoach:"TFT Coach", tftninja:"TFT Ninja", mobalytics:"Mobalytics", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
 };
 const dataTft = window.DATATFT_STATS;
 const viCount = new Intl.NumberFormat("vi-VN");
@@ -50,10 +50,14 @@ function parseCompBoard(plan) {
   const roster = parseBoard(plan.board).map(member => {
     const copy = seen.has(member.unit);
     seen.add(member.unit);
-    return {...member, star:2, copy};
+    return {...member, star:plan.stars?.[unitLabel(member.unit)] ?? 2, copy};
   });
   const levelNine = plan.levelNine && {
-    ...plan.levelNine, roster:[...roster,...parseBoard(plan.levelNine.add).map(member => ({...member,star:plan.levelNine.star ?? 2}))]
+    ...plan.levelNine,
+    roster:[
+      ...roster.filter(member => !plan.levelNine.bench?.includes(member.position)),
+      ...parseBoard(plan.levelNine.add).map(member => ({...member,star:plan.levelNine.star ?? 2}))
+    ].map(member => ({...member,star:plan.levelNine.stars?.[unitLabel(member.unit)] ?? member.star}))
   };
   let smeechPlan;
   if (plan.smeechPlan) {

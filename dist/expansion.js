@@ -8,6 +8,7 @@ bardxophone~Bard · Amumu reroll~AP~Bard|Amumu|Mel~Có nhiều Bard và Amumu, g
 jhin-on-the-beach~Jhin · Beach Pop~Hỗn hợp~Jhin|Graves|Zac~Đã chơi Beach Pop nhưng đồ rơi thiên AD và gặp Jhin 2★.~Taric, Renekton và một thành viên Beach Pop giữ máu. Chuẩn bị đồ đấu sĩ nếu vẫn giữ Graves.~Mở Zac cấp 7. Cấp 8 mua Jhin để dùng đồ đánh xa, giữ Samira tạo 2 Cổ Điển.~Taliyah hoặc Nunu dùng đồ phép/hiệu ứng dư. Nếu Zac yếu, dùng tank 2★ tạm trong lúc roll.~Nếu đã tích đủ tiến độ Thresh và có quân Cổ Điển, nhánh Jhin Jazz dễ nâng trần.~beach-pop|classical-jhin|juggernaut-graves
 juggernatu-is-back~Yuumi · Taliyah Dũng Sĩ~AP~Yuumi|Taliyah|Zac~Nhiều mana/AP, Zac hoặc Braum đã lên sao, cần chuyển từ Graves sang carry phép.~Dùng Beach Pop rẻ và ghép đồ cho Zoe/Syndra nếu có.~Cấp 8 ưu tiên Yuumi, Zac và mở Taliyah. Chia đồ giữa carry chính và đồ hiệu ứng.~Braum kích Illbeats với Yuumi. Bàn nguồn dùng Ekko để ghép 2 Phi Thường với Taliyah; Vi là lựa chọn đổi một ô khi đã mở và cần EDM.~Nếu Taliyah chưa vào được, vẫn có thể dùng Yuumi và quân phép đã lên 2★.~beach-pop|cn-mel-arcanist|ionic-jazz
 legendary-nidalee-flex~Nidalee · AP Fast 9~AP~Nidalee|Rell|Twisted Fate~Có lõi vàng/XP, nhiều trang bị và còn máu khi lên 9.~Giữ bàn 2★ bằng bất kỳ carry AP rẻ, dùng Illaoi/Braum nếu nhiều bản sao.~Ở cấp 8 tìm Rell nếu cửa hàng cho, dùng Mel/Ahri giữ đồ tới lúc thấy Nidalee.~Roll cấp 9 tìm Nidalee 2★. Rakan chỉ vào nếu mở được. Đồ nhiều tốc đánh có thể giao Twisted Fate.~Không nên giữ ghế cho nhiều tướng 5 vàng khi một carry 4 vàng 2★ có thể cứu bàn.~choreographer-ahri|zeri-fast-9|juggernatu-is-back
+aphelios-choreographer~Aphelios · Biên Đạo Fast 9~AD~Aphelios|Garen|Ahri~Có đồ tốc đánh cho Aphelios, Ashe đang giữ máu tốt và có đường lên Alune hoặc Yone 2★.~Ghép hai trang bị lên Renekton hoặc một tướng Beach Pop để mở Ashe. Cho Ashe cầm Cuồng Đao Guinsoo và đồ AD. Giữ Sett, Ezreal, Kayn hoặc K’Sante để mở Alune ở cấp 7.~Cấp 8 tìm Alune 2★ hoặc Yone 2★ để mở Aphelios. Dùng bàn Ashe giữ đồ cho đến khi mua được Aphelios, rồi chuyển đồ và giữ Alune nếu ra.~Khi Aphelios 1★ và Garen 2★ đã giữ được máu, lên cấp 9 thêm Nidalee và nâng Aphelios 2★. Chuyển đồ phép dư cho Ahri hoặc Nidalee.~Nếu mở bằng Yone 2★, giữ chừng nào Yone còn giúp thắng. Có thể bán lấy ô khi đã hoàn tất mở khóa và khung cuối đủ mạnh. Nếu chưa có Twisted Fate, giữ Syndra đã nâng sao để còn 3 Biên Đạo.~legendary-aphelios|heartsteel-flex|zeri-fast-9
 legendary-aphelios~Aphelios · Vi Fast 9~AD~Aphelios|Vi|Dr. Mundo~Giàu, có đồ tốc đánh và sắp nâng Alune/Yone 2★.~Ezreal hoặc tướng Heartsteel rẻ giữ đồ. Dùng K’Sante khi cần Vệ Sĩ.~Lên 8 nâng Alune hoặc Yone 2★ để mở Aphelios. Giữ người cầm đồ trong lúc roll.~Cấp 9 tìm Aphelios, Vi và Mundo. Leona kích Manager với Mundo, Jax mở EDM cùng Vi.~Nếu Aphelios bị tranh, đưa một phần đồ sang Zeri hoặc giữ Yone với bàn Heartsteel.~heartsteel-flex|zeri-fast-9|edm-jax
 camille~Camille · Karthus Collab~Hỗn hợp~Camille|Karthus|Swain~Camille/Karthus có Collab trong ván hoặc ra nhiều bản, đồ chia được hai bộ.~Dùng Olaf/Swain kích Rock; dùng Karthus giữ đồ phép.~Roll theo số bản Camille và Karthus. Chỉ đuổi Swain/Braum 3★ khi kinh tế tốt.~Cấp 8 giữ Swain cầm tank. Nếu lên 9 có thể thử Smeech bằng khung dưới bàn.~Chỉ xem là bài Collab khi giao diện trận xác nhận các tướng cần thiết thuộc nhóm.~good-collab-karthus|emo-slayers|rock
 good-collab-karthus~Karthus · Zoe Pháp Sư~AP~Karthus|Zoe|Annie~Có Karthus/Zoe nhiều bản sao và đồ AP/mana; đặc biệt hợp nếu cả hai nối Collab.~Lấy Olaf và một quân Pentakill thứ ba. Annie cầm đồ tank khi đã 2★.~Roll theo bản Karthus, Zoe và Annie. Chỉ chuyển sang tank đắt khi thực sự nâng được.~Kẹp Zac/Renekton với Zoe để nối Beach Pop, giữ Swain làm cầu nối Pháp Sư.~Không tính Collab nếu danh sách từng ván không có quân này.~camille|cn-mel-arcanist|hyperpop-reroll
@@ -61,10 +62,14 @@ ahri-lv8~Ahri · Alune cấp 8~AP~Ahri|Alune|Garen~Có Ahri, Alune và một hà
 beach-pop-lv8~Graves · Beach Pop cấp 8~Hỗn hợp~Graves|Zac|Ashe~Có 5 Beach Pop nhưng Taliyah còn khóa.~Dùng Taric, Zoe và Renekton. Ghép món cận chiến để chuyển sang Graves.~Cấp 7 hoàn thành nhiệm vụ mở Zac. Cấp 8 ghép 5 Beach Pop và 2 Jazz, Ashe giữ đồ đánh xa.~Lên 9 chuyển sang Taliyah khi mở được. Các ô Jazz có thể đổi sang Illaoi và Yuumi để kích Illbeats.~Xếp các tướng cần tiến độ Taliyah lên ô Beach Pop khi chuẩn bị vào giao tranh.~beach-pop|juggernaut-graves
 beach-pop-emblem~Graves · Ấn Beach Pop~AD~Graves|Zac|Pyke~Có Ấn Beach Pop và tìm được Graves/Zac. Dùng Pyke cầm ấn khi đã mở.~Dùng Taric, Zoe và Renekton bật Beach Pop. Cho một quân 2★ giữ đồ Graves.~Cấp 8 nâng Graves và Zac. Pyke mang Ấn Beach Pop để đi với đội hình nhiều tướng Rock/Pentakill.~Lên 9 bổ sung Taliyah khi mở khóa hoặc giữ một quân 2★ để hoàn thiện hệ đang thiếu.~Giữ Ấn cho tướng lên sân lâu. Nếu Pyke còn khóa, ưu tiên đánh nhánh 5 Beach Pop để giữ máu.~beach-pop|juggernaut-graves|rock~Cần Ấn Beach Pop cho bàn mẫu.
 broseph-aurora~Aurora · Locke bắn tuyến sau~AP~Aurora|Locke|Shyvana~Nhiều đồ AP, ra Aurora và Locke. Dùng khi đối thủ có carry đứng góc.~Dùng quân Rock hoặc Ionic Spark 2★ giữ đồ, ghép đồ cần thiết để giữ máu.~Roll cấp 8, đặt Locke cùng góc định bắt và Aurora có đường bắn qua carry đối thủ.~Có Pyke khi đủ 85 vàng. Nếu lên 9 và có điều kiện, dùng khung mở Smeech bên dưới.~Gặp bàn quá mạnh ở hàng trước, ưu tiên duy trì tank Shyvana đã lên sao.~rb-jazz-mel-locke-duo|alistar-aurora|broseph-vayne
-malou-ahri~Ahri · Nidalee Jazz Illbeats~AP~Ahri|Nidalee|Leona~Nhiều AP và đã có Leona 2★, dàn Jazz hoặc Illbeats ra tốt.~Chơi K/DA giữ đồ phép, dùng Illaoi làm cầu nối nếu có Yuumi.~Lv8 ưu tiên Ahri 2★ và Leona. Có thể để Yuumi cầm đồ hiệu ứng trước khi tìm Nidalee.~Lv9 bật bàn mở Smeech. Nidalee nhận bộ AP dư, Leona và K’Sante giữ tuyến trước.~K/DA cần ít nhất 3 sao cộng dồn. Giữ đủ sao khi thay quân giữa trận.~choreographer-ahri|kda-flex-duo|ionic-jazz
+malou-ahri~Ahri · Yuumi / Nidalee Jazz~AP~Ahri|Nidalee|Leona~Có đồ phép cho Ahri và Leona đủ đồ tank. Yuumi cùng Illaoi giữ bàn trong lúc tìm tướng cuối trận.~Dùng khung K/DA để giữ máu. Tích Illaoi, Lucian và các cặp chống chịu, ưu tiên ghép đồ sớm cho quân đã lên sao.~Cấp 8 ưu tiên Ahri và Leona 2★. Dùng Garen 2★ để giữ tuyến trước. Có thể đổi sang Nidalee trước khi lên 9 nếu gặp sớm, có đồ phép và Leona vẫn đủ sức chống chịu.~Lên 9, giữ Yuumi và Illaoi rồi thêm Mundo để đủ 9 hệ mở Smeech. Mua được Smeech thì thay Yuumi và Illaoi bằng Nunu và Smeech. Giữ Mundo và nâng Nidalee 2★.~Ahri và Leona cần ít nhất 3 sao K/DA cộng lại để mở Smeech. Nidalee nhận đồ phép dư. Chuyển đồ giảm hồi máu từ Yuumi sang Nunu nếu có.~choreographer-ahri|kda-flex-duo|ionic-jazz
 `.trim().split("\n"));
 
 window.PLAYBOOK.socialSources = {
+  "ahri-yuumi-unlock":{name:"TFT Flow · Ahri Yuumi và cách mở Smeech",kind:"flow",platform:"TFT Flow",url:"https://tftflow.com/composition/set19/choreographer-ahri"},
+  "tftup-manager-aphelios-192":{name:"Quản Lý Aphelios · cấp 9 · tier A",kind:"tftup",platform:"tftup",url:"https://tftup.com/zh-CN/meta-comps-tier-list/manager-aphelios-a769e9ca2a4f"},
+  "ninja-aphelios-192":{name:"Aphelios · dữ liệu mở khóa bản 19.2",kind:"tftninja",platform:"TFT Ninja",url:"https://tft.ninja/sets/19/units/aphelios"},
+  "moba-unlocks-19":{name:"Điều kiện mở Ashe, Alune và Aphelios",kind:"mobalytics",platform:"Mobalytics",url:"https://mobalytics.gg/tft/guides/set-19-unlockable-champions"},
   "aphelios-ding-192":{name:"ding#JTHG · TW · 3 Top 1 trong 13 ván Aphelios",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/tw/ding-JTHG"},
   "aphelios-devote-192":{name:"devote#KR1 · KR · Top 2 bàn 7 Heartsteel cấp 9",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/kr/devote-KR1"},
   "aphelios-recls-192":{name:"りくるす#Recls · JP · Top 4 cùng bàn cấp 9",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/jp/%E3%82%8A%E3%81%8F%E3%82%8B%E3%81%99-Recls"},
@@ -152,7 +157,16 @@ window.PLAYBOOK.extra.push(
   {id:"cn-gu-feng-jazz",tier:"B",pace:"fast9",sourceKeys:["liuhuanghuo"],smeech:true,board:"Galio@0|Thresh@1|Ngộ Không@2:GargoyleStoneplate,SpiritVisage,WarmogsArmor|Dr. Mundo@8|Xayah@21:InfinityEdge,SpearOfShojin,GiantSlayer|Janna@22:BlueBuff,JeweledGauntlet|Alune@23|Lucian@24|Jhin@25"},
   {id:"broseph-vayne",tier:"A",pace:"fast8",sourceKeys:["broseph"],smeech:true,board:"Galio@1|Yorick@2:WarmogsArmor,GargoyleStoneplate,SpiritVisage|Olaf@3|Swain@4|Vayne@21:GuinsoosRageblade,KrakensFury,KrakensFury|Mel@22:SpearOfShojin,Morellonomicon,VoidStaff|Bard@26|Gnar@27"},
   {id:"broseph-aurora",tier:"B",pace:"fast8",sourceKeys:["broseph-x","broseph"],smeech:true,board:"Shyvana@0:GargoyleStoneplate,SpiritVisage,WarmogsArmor|Pyke@1:EdgeOfNight|Elise@2|Galio@3|Swain@4|Locke@14:JeweledGauntlet,HandOfJustice|Aurora@22:BlueBuff,RabadonsDeathcap,Morellonomicon|Bard@27"},
-  {id:"malou-ahri",tier:"A",pace:"fast9",sourceKeys:["shikamemadoka"],board:"Leona@1:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Illaoi@2|Galio@3|K'Sante@4|Smeech@14:Bloodthirster,SteraksGage,EdgeOfNight|Ahri@21:SpearOfShojin,JeweledGauntlet,RabadonsDeathcap|Yuumi@23:Morellonomicon|Nidalee@25:HandOfJustice,JeweledGauntlet|Lucian@27"},
+  {id:"malou-ahri",tier:"A",pace:"fast9",sourceKeys:["shikamemadoka","ahri-yuumi-unlock"],
+    credit:"Bàn cấp 9 theo hướng Nidalee, Mundo và Nunu. Xem bàn mở Smeech để giữ Yuumi và Illaoi đúng lúc cần đủ 9 hệ.",
+    boards:[{
+      key:"nidalee-jazz",label:"Ahri · Nidalee Jazz",carries:"Ahri|Nidalee|Leona",
+      board:"Leona@1:GargoyleStoneplate,WarmogsArmor,SpiritVisage|Illaoi@2|Galio@3|K'Sante@4|Garen@5|Ahri@21:SpearOfShojin,JeweledGauntlet,RabadonsDeathcap|Yuumi@23:Morellonomicon|Lucian@27",
+      levelNine:{bench:[2,5,23],add:"Dr. Mundo@2|Nunu & Willump@5:Morellonomicon|Smeech@14:Bloodthirster,SteraksGage,EdgeOfNight|Nidalee@25:HandOfJustice,JeweledGauntlet",
+        note:"Nidalee 2★ thay Garen. Mundo và Nunu thay Illaoi và Yuumi. Thêm Smeech sau khi đã mở."},
+      smeechPlan:{bench:[5,14],add:"Illaoi@5|Yuumi@23:Morellonomicon",
+        note:"Giữ Yuumi và Illaoi, thêm Mundo để đủ 9 hệ. Nếu chưa có Nidalee, dùng Garen 2★ ở ô Biên Đạo. Sau khi mua Smeech, đổi Yuumi và Illaoi lấy Nunu và Smeech."}
+    }]},
   {id:"data-vayne-rock-jazz",tier:"B",pace:"fast9",family:"datatft",smeech:true,board:"Camille@1|Swain@2:GargoyleStoneplate,SpiritVisage,WarmogsArmor|Galio@3|Smeech@5|Pyke@9|Vayne@21:GuinsoosRageblade,InfinityEdge,LastWhisper|Vladimir@23:Morellonomicon|Samira@25|Aurora@27"},
   {id:"rock-lv8",tier:"B",pace:"fast8",family:"flow",url:"https://tftflow.com/composition/set19/rock",board:"Olaf@1|Shyvana@2:GargoyleStoneplate,SpiritVisage,Crownguard|Swain@3|Yorick@4|Camille@7|Locke@9:HandOfJustice,EdgeOfNight|Vayne@21:GuinsoosRageblade,KrakensFury,LastWhisper|Gnar@26"},
   {id:"rock-lv8-pyke",tier:"B",pace:"fast8",family:"flow",url:"https://tftflow.com/composition/set19/rock",board:"Olaf@1|Swain@3:GargoyleStoneplate,SpiritVisage,Crownguard|Camille@7|Locke@9:HandOfJustice,EdgeOfNight|Pyke@11:SteraksGage,Bloodthirster|Vayne@21:GuinsoosRageblade,KrakensFury,LastWhisper|Twisted Fate@23|Varus@27"},
@@ -182,6 +196,33 @@ augment~Level Up!~~classic-vladimir|legendary-nidalee-flex|legendary-aphelios
 `.trim().split("\n"));
 
 
+window.PLAYBOOK.extra.push({
+  id:"aphelios-choreographer", tier:"A", pace:"fast9",
+  sourceKeys:["tftup-manager-aphelios-192","ninja-aphelios-192","moba-unlocks-19"],
+  core:["Guinsoo's Rageblade","Infinity Edge","Kraken's Fury","Gargoyle Stoneplate"],
+  credit:"Hai bàn cấp 8 dựng lại theo ảnh trận. Vị trí và đồ là gợi ý. Tier A tham khảo bàn cấp 9 Quản Lý Aphelios của tftup, bản 19.2, xếp hạng Lục Bảo trở lên, mọi khu vực.",
+  boards:[
+    {
+      key:"bien-dao", label:"Aphelios · Biên Đạo", levelEightLabel:"Vừa mở Aphelios", damage:"AD", carries:"Aphelios|Garen|Ahri",
+      stars:{Aphelios:1,"Twisted Fate":1,"Dr. Mundo":1},
+      starterRows:[["da_ashe19","DA_GuinsoosRageblade","DA_InfinityEdge"],["da_renekton19"],["da_taric19"],["da_sett19"]],
+      levelSeven:"Mở Ashe bằng cách cho một tướng Beach Pop như Renekton cầm hai trang bị. Cấp 7 bày bốn tướng Heartsteel hoặc Phi Thường khác nhau để mở Alune. Có thể dùng Sett, Kayn, Ezreal và K’Sante. Trong lúc đó dùng Ashe giữ đồ.",
+      board:"Garen@3:GargoyleStoneplate,SteraksGage,SteraksGage|Leona@4|K\'Sante@2|Dr. Mundo@5:WarmogsArmor,SpiritVisage|Alune@21|Ahri@23:SpearOfShojin,JeweledGauntlet|Twisted Fate@26|Aphelios@27:GuinsoosRageblade,InfinityEdge,KrakensFury",
+      levelNine:{
+        add:"Nidalee@24:JeweledGauntlet,SpearOfShojin", star:1, stars:{Aphelios:2},
+        note:"Thêm Nidalee để đạt 3 Biên Đạo cùng Garen và Ahri. Ưu tiên Aphelios 2★ và Garen 2★. Đặt Twisted Fate sát Aphelios khi muốn nối Tango cho chủ lực và dời cả hai sang cánh kia để né kỹ năng nhắm góc.",
+      },
+    },
+    {
+      key:"ashe-giu-do", label:"Ashe giữ đồ", damage:"AD", carries:"Ashe|Garen|Ahri",
+      stars:{Alune:1,Ahri:1},
+      starterRows:[["da_ashe19","DA_GuinsoosRageblade","DA_InfinityEdge"],["da_renekton19"],["da_taric19"],["da_sett19"]],
+      levelSeven:"Thêm Syndra và K’Sante nếu có. Giữ đủ ba Beach Pop để Ashe giữ máu, hoặc bày tạm bốn Heartsteel/Phi Thường nhằm mở Alune. Nhặt cả Yone nếu thấy nhiều bản sao.",
+      board:"Garen@3:GargoyleStoneplate,SteraksGage|Sett@10|Leona@12|Renekton@19|Alune@21|Syndra@23|Ahri@26:SpearOfShojin,JeweledGauntlet|Ashe@27:GuinsoosRageblade,InfinityEdge,KrakensFury",
+      note:"Bàn giữ máu trước khi mua Aphelios. Giữ Garen, Leona, Ahri và Alune. Chuyển đồ của Ashe sang Aphelios khi đã mua được. Đổi Sett, Renekton và Syndra theo K’Sante, Dr. Mundo và Twisted Fate khi các quân mới đủ mạnh.",
+    },
+  ],
+});
 // Board rosters and tier references from the linked PBE guides.
 window.PLAYBOOK.extra.push(
   {"id":"classic-vladimir","tier":"B","pace":"fast9","url":"https://lacasitadeltft.com/en/tierlist/comps/19/classic-vladimir","family":"casita","roster":[
