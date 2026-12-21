@@ -239,11 +239,11 @@ window.PLAYBOOK.extra.push(
 );
 
 window.PLAYBOOK.guides.push(...`
-academy-senna-amumu~Senna · Amumu True Damage~AD~Senna|Amumu|Yasuo~Có nhiều Senna/Amumu hoặc bàn True Damage lên sao sớm. Chuẩn bị Shojin và Vô Cực Kiếm cho Senna.~Giữ Kennen, Qiyana và Senna, thêm Lillia cầm đồ tank. Dùng Mặt A với bàn thắng. Chỉ chọn Mặt B khi chủ động đi chuỗi thua và còn đủ máu.~Cấp 7 ở 4-1, roll lấy Senna 2★ và tank 2★. Nếu đang thua nặng, có thể lên 7 ở 3-5 để nâng bàn, nhận hũ rồi về Mặt A. Giữ vàng roll Senna và Amumu 3★ khi đủ bản.~Cấp 8 bày 5 True Damage với Yasuo và Akali. Dùng Qiyana đến khi kiếm đủ 320 Hào Nhoáng mở Akali True Damage. Cấp 9 thêm K’Sante để kích Vệ Sĩ hoặc Rell khi cần thêm chống chịu.~Cho Amumu đứng một mình hàng đầu, chừa trống các ô kề cạnh để nhận thêm kháng từ Emo. Yasuo cần cấp 7 và tổng 6★ từ các tướng True Damage hoặc Đồ Tể khác nhau.~true-damage|emo-slayers|bardxophone
+academy-senna-amumu~Senna · Amumu True Damage~AD~Senna|Amumu|Yasuo~Có nhiều Senna/Amumu hoặc bàn True Damage lên sao sớm. Chuẩn bị Shojin và Vô Cực Kiếm cho Senna.~Giữ Kennen, Qiyana và Senna, thêm Lillia cầm đồ tank. Dùng Mặt A với bàn thắng. Chỉ chọn Mặt B khi chủ động đi chuỗi thua và còn đủ máu.~Cấp 7 ở 4-1, roll lấy Senna 2★ và tank 2★. Nếu đang thua nặng, có thể lên 7 ở 3-5 để nâng bàn, nhận hũ rồi về Mặt A. Giữ vàng roll Senna và Amumu 3★ khi đủ bản.~Cấp 8 bày 5 True Damage với Yasuo và Akali. Dùng Qiyana đến khi kiếm đủ 320 Hào Nhoáng mở Akali True Damage. Cấp 9 thêm K’Sante để kích Vệ Sĩ hoặc Rell khi cần thêm chống chịu.~Cho Amumu đứng một mình hàng đầu, chừa trống các ô kề cạnh để nhận thêm kháng từ Emo. Yasuo cần cấp 7 và tổng 6★ từ các tướng True Damage hoặc Đồ Tể khác nhau. Khi có Tạo Tác Chùy Bạch Ngân, Senna dùng hai Shojin theo TFT Flow.~true-damage|emo-slayers|bardxophone
 academy-swiftstriker-graves~Graves · Ấn Tốc Kích~AD~Graves|Zac|Kayle~Có Ấn Tốc Kích, đồ cận chiến cho Graves và đồ chống chịu cho Zac.~Chơi Beach Pop với Taric, Zoe và Renekton. Cho tướng cận chiến đã 2★ cầm hộ đồ Graves.~Cấp 7 mở Zac và Kayle. Cấp 8 roll Graves và Zac 2★, gắn Ấn Tốc Kích cho Graves để cùng Kayle và Locke bật mốc 3.~Cấp 9 thêm Zeri để lên 4 Tốc Kích. Dùng Swain thế Pyke để giữ Rock trong lúc chờ đạt điều kiện 85 vàng.~Đặt Zac lên trước chịu đòn. Graves đứng hàng ba phía gần nhạc cụ Beach Pop, có thể đổi cánh theo tuyến trước đối thủ.~juggernaut-graves|rock|academy-vayne-graves~Cần Ấn Tốc Kích cho Graves.
 academy-vayne-graves~Vayne · Graves Dũng Sĩ~AD~Vayne|Graves|Zac~Có đồ tốc đánh cho Vayne, thêm đồ cận chiến cho Graves và chống chịu cho Zac.~Dùng Gnar với Olaf, Taric và Karthus. Gnar giữ đồ Vayne, ưu tiên bàn lên sao để giữ máu.~Cấp 7 hoàn thành nhiệm vụ Vayne và Zac. Cấp 8 tìm Vayne 2★, Graves 2★ và Zac 2★. Bàn này có 4 Dũng Sĩ, 3 Beach Pop, 3 Rock và 2 Xạ Thuật Sư.~Lên 9 thêm Twisted Fate nếu giữ Graves. Chọn bàn Flex 4 Xạ nếu đồ đánh xa nhiều hơn đồ đấu sĩ.~Nếu chưa đạt 85 vàng để mở Pyke, dùng Swain tạm để giữ 3 Rock. Đặt Graves sau Zac và gần nhạc cụ Beach Pop.~rock|beach-pop|illbeats-draven
 academy-vayne-juggernauts~Vayne · 4 Xạ Thuật Sư Dũng Sĩ~AD~Vayne|Zac|Twisted Fate~Có hai bộ đồ đánh xa và đội Dũng Sĩ đã nâng. Hợp khi thiếu đồ cận chiến cho Graves.~Gnar giữ đồ với Olaf và Taric. Ghép đồ chống chịu để giữ chuỗi.~Cấp 7 mở Vayne và Zac, lên 8 roll hai quân này lên 2★. Giữ Gnar đến lúc đủ nhóm Xạ Thuật Sư.~Cấp 9 dùng Vayne, Gnar, Draven và Twisted Fate để kích 4 Xạ Thuật Sư. Zac cầm đồ tank, Draven hoặc Twisted Fate nhận đồ dư.~Cần mở Pyke để giữ 3 Rock trong bàn mẫu. Nếu đội yếu ở cấp 8, dùng vàng nâng tướng đang bày trước khi lên 9.~academy-vayne-graves|rock-trickshot|illbeats-draven
-academy-samira-qiyana~Qiyana · Evelynn Ngoại Đạo~Hỗn hợp~Qiyana|Evelynn|Gragas~Có nhiều Qiyana, mở Evelynn sớm và đủ đồ cho hai chủ lực cận chiến cùng một bộ đồ tank.~Bày 3 tướng K/DA hoặc Ngoại Đạo khác nhau, ví dụ Lillia, Neeko và Qiyana, để mở Evelynn. Giữ Kennen, Qiyana, Ekko cho 3 True Damage. Chọn Mặt A khi bàn giữ được chuỗi thắng.~Lên 6 ở 3-2, roll Qiyana, Evelynn và Gragas lên 2★. Ưu tiên Qiyana 3★ ở cấp 6. Lên 7 để tìm Evelynn và Gragas 3★ nếu còn nhiều bản cần mua.~Cấp 8 chốt 4 Ngoại Đạo, 3 True Damage và 2 Vệ Sĩ. Cấp 9 thêm Pyke để lên 5 Ngoại Đạo khi đã kết thúc giao tranh với 85 vàng.~Cho Gragas đón đòn. Qiyana ưu tiên Áo Choàng Bóng Tối cùng hai Bàn Tay Công Lý. Evelynn dùng Nanh Nashor và đồ chí mạng phép. Chỉ giữ hũ True Damage tới 400 Hào Nhoáng khi còn đủ máu.~special-qiyana-rng|not-solo-evelynn|true-damage
+academy-samira-qiyana~Qiyana · Evelynn Ngoại Đạo~Hỗn hợp~Qiyana|Evelynn|Gragas~Có nhiều Qiyana, mở Evelynn sớm và đủ đồ cho hai chủ lực cận chiến cùng một bộ đồ tank.~Bày 3 tướng K/DA hoặc Ngoại Đạo khác nhau, ví dụ Lillia, Neeko và Qiyana, để mở Evelynn. Giữ Kennen, Qiyana, Ekko cho 3 True Damage. Chọn Mặt A khi bàn giữ được chuỗi thắng.~Lên 6 ở 3-2, roll Qiyana, Evelynn và Gragas lên 2★. Ưu tiên Qiyana 3★ ở cấp 6. Lên 7 để tìm Evelynn và Gragas 3★ nếu còn nhiều bản cần mua.~Cấp 8 chốt 4 Ngoại Đạo, 3 True Damage và 2 Vệ Sĩ. Cấp 9 thêm Pyke để lên 5 Ngoại Đạo khi đã kết thúc giao tranh với 85 vàng.~Cho Gragas đón đòn. Qiyana ưu tiên Áo Choàng Bóng Tối cùng hai Bàn Tay Công Lý. Evelynn dùng Nanh Nashor và đồ chí mạng phép. Nếu gặp Tạo Tác Chùy Bạch Ngân, dùng với Bùa Xanh và Áo Choàng Bóng Tối. Giữ máu bằng khung 2★ rồi chốt Qiyana và Gragas 3★ trước khi tính đường mở Pyke.~special-qiyana-rng|not-solo-evelynn|true-damage
 academy-ashe-lulu~Ashe · Lulu Tốc Kích reroll~Hỗn hợp~Ashe|Lulu|Annie~Gặp nhiều Ashe, Lulu và Annie, đã có khung Beach Pop/Hyperpop. Ưu tiên đồ chống chịu cho Annie và đồ AD cho Ashe trước, rồi hoàn thiện mana/AP của Lulu.~Có thể mở Kobuko hoặc Ashe từ vòng quái đầu nếu đủ điều kiện. Trang bị hai món trên một quân Beach Pop để mở Ashe; dùng Ziggs và Kobuko tích lượt tung chiêu để mở Lulu.~Ở cấp 6 bày khung 3 Beach Pop, 2 Hyperpop và 2 Tốc Kích. Nâng hai chủ lực lên 2★ rồi roll phần vàng trên 50 khi đang giữ được máu.~Hoàn thành các chủ lực 3★ rồi lên cấp thêm Dũng Sĩ. Cấp 7 mở Zac bằng năm quân Beach Pop hoặc Dũng Sĩ khác nhau; cấp 8 thêm Yorick. Lõi trang bị giúp đủ ba món cho cả Ashe, Annie và Lulu.~Annie giữ đồ tank và lên 3★ khi có đủ bản. Nếu Ashe bị tranh mạnh, giữ Lulu và khung đã nâng rồi tìm đường xoay.~illbeats-ashe|hyperpop-reroll|beach-pop
 academy-ahri-kda~Ahri · Akali K/DA dọc~AP~Ahri|Akali (K/DA)|Leona~Có dàn K/DA lên sao sớm và bộ đồ mana, SMPT cho Ahri. Ấn K/DA giúp bàn chạm mốc lớn.~Giữ Lillia, Neeko, Gragas để bật K/DA. Neeko cầm đồ phép tạm, mua Evelynn khi mở được.~Cấp 8 roll Ahri 2★ và Leona 2★. Đếm tổng sao K/DA để mở Akali. Đuổi Evelynn hoặc Kai’Sa 3★ khi đã có nhiều bản và đồ phù hợp.~Lên 9 dùng Garen để nối Biên Đạo với Ahri. Mẫu này gắn Ấn K/DA lên Garen và cho Akali cầm đồ sát thương cận chiến.~Nếu đã mở Akali True Damage, dùng chủ lực thứ hai theo quân đang lên sao. Chỉ dồn vàng vào các mốc 3★ khả thi.~kda-flex-duo|k-da-reroll|choreographer-ahri
 academy-true-damage-cashout~Yasuo · Akali True Damage nổ hũ~AD~Yasuo|Akali True Damage|Yorick~Có 3 True Damage sớm, đồ đấu sĩ và đủ máu để tích Hào Nhoáng.~Kennen, Qiyana và Ekko làm nền. Khi bàn mạnh, dùng mặt A lấy chuỗi thắng. Chọn mặt B nếu cần tích qua chuỗi thua.~Cấp 7 nuôi tổng sao True Damage hoặc Đồ Tể để mở Yasuo. Lấy hũ khi cần vàng để nâng hàng trước và chủ lực.~Cấp 8 giữ 5 True Damage với Yasuo và Akali, thêm Yone, Yorick, Pyke. Yorick giữ đồ tank, Pyke dùng đồ đấu sĩ dư.~Akali cần tích đủ Hào Nhoáng và Pyke cần 85 vàng cuối giao tranh. Giữ Senna hoặc quân 2★ trong lúc chờ điều kiện.~true-damage|cn-true-heartsteel|emo-slayers
@@ -300,4 +300,139 @@ window.PLAYBOOK.tierReviews["heartsteel-flex"].push({
   kind:"academy",name:"TFT Academy",patch:"19.1c",tier:"C",updated:"2026-12-10T21:06:29.622Z",
   title:"Heartsteel · bản ghi trước 14/12",scope:"Đánh giá cũ; B mới dành cho nhánh Ấn Heartsteel trên Leona",
   url:"https://tftacademy.com/tierlist/comps/set-19-heartsteel",
+});
+
+
+// Academy’s 4 Xạ Thuật Sư board keeps the same Draven/Kai’Sa reroll core.
+const academyDravenKaiSa19_2b = {
+  kind:"academy",name:"TFT Academy",patch:"19.2b",tier:"A",updated:"2026-12-20T09:23:24.034Z",
+  title:"Draven Kai’Sa",variant:"4 Xạ Thuật Sư với Twisted Fate",
+  url:"https://tftacademy.com/tierlist/comps/set-19-draven-kaisa"
+};
+(window.PLAYBOOK.tierReviews["illbeats-draven"] ||= []).push(academyDravenKaiSa19_2b);
+window.PLAYBOOK.flowBoards ||= {};
+window.PLAYBOOK.flowBoards["illbeats-draven"] = {boards:[
+  {
+    key:"illbeats",label:"Draven · Kai’Sa Illbeats",carries:"Draven|Kai'Sa|Braum",
+    board:"Braum@3:Crownguard,GargoyleStoneplate,WarmogsArmor|Swain@8|Olaf@12|Illaoi@13|Draven@21:InfinityEdge,StrikersFlail,BlueBuff|Kai'Sa@22:GuinsoosRageblade,LastWhisper,RedBuff|Yuumi@25|Vayne@27"
+  },
+  {
+    key:"twisted-fate",label:"4 Xạ Thuật Sư · Twisted Fate",carries:"Draven|Kai'Sa|Braum",
+    tier:"A",tierReview:academyDravenKaiSa19_2b,
+    stars:{Braum:3,Draven:3,"Kai'Sa":3,"Twisted Fate":1},
+    board:"Illaoi@1|Swain@2|Olaf@3|Braum@4:GargoyleStoneplate,Crownguard,ProtectorsVow|Vayne@21|Kai'Sa@25:GuinsoosRageblade,KrakensFury,LastWhisper|Draven@26:InfinityEdge,SpearOfShojin,Deathblade|Twisted Fate@27",
+    signal:"Dùng chung khung reroll Draven và Braum. Đổi Yuumi sang Twisted Fate để bật 4 Xạ Thuật Sư khi có đủ Vayne và hai chủ lực.",
+    late:"Giữ Draven và Braum 3★ làm mục tiêu chính. Tìm Kai’Sa 3★ nếu đã có nhiều bản. Ở cấp 8 thêm Vayne và Twisted Fate để đủ 4 Xạ Thuật Sư. Dồn đồ chống chịu cho Braum rồi mới chia đồ đánh xa cho Kai’Sa."
+  }
+]};
+
+// Set 19 Live comp sources reviewed on 21/12/2026. Timestamps reflect the published source.
+const december21TierSources = {
+  academy:["TFT Academy","19.2b","https://tftacademy.com/tierlist/comps/"],
+  casita:["La Casita","19.2b","https://lacasitadeltft.com/en/tierlist/comps/19/"],
+  flow:["TFT Flow","19.2","https://tftflow.com/composition/set19/"],
+  tftflex:["TFT Flex","19.2","https://tftflex.com/en/meta/set-19/"]
+};
+for (const [id,kind,slug,title,tier,updated,variant] of [
+  ["academy-samira-qiyana","academy","set-19-samira-qiyana","Renegade Reroll","S","2026-12-20T09:23:24.034Z"],
+  ["edm-jax","academy","set-19-jaxdd","JAXDD","A","2026-12-20T09:23:24.034Z"],
+  ["rb-jazz-mel-locke-duo","academy","set-19-backstage-access","Backstage Access","A","2026-12-20T09:23:24.046Z"],
+  ["alistar-aurora","academy","set-19-backstage-access","Backstage Access","A","2026-12-20T09:23:24.046Z","Khung Backstage Access của Academy có Mel và Pyke"],
+  ["malou-ahri","academy","set-19-ahri-yuumi","Ahri Yuumi","A","2026-12-20T09:23:24.046Z"],
+  ["academy-ashe-lulu","academy","set-19-ashe-lulu","Ashe Lulu","A","2026-12-20T09:23:24.154Z"],
+  ["academy-vayne-graves","academy","set-19-vayne-graves","Vayne Graves","A","2026-12-20T09:23:24.361Z"],
+  ["ionic-jazz","academy","set-19-ionic-spazz","Jazz Jinx Yuumi","B","2026-12-20T09:23:24.127Z"],
+  ["ionic-spark","academy","set-19-ionic-spark","Ionic Spark","B","2026-12-20T09:23:24.156Z","Khung dùng K’Sante thay Leona"],
+  ["classical-jhin","academy","set-19-jhin-flex","Jazz Jhin","B","2026-12-20T09:23:24.155Z","Bàn cấp 8, thêm Smeech để đủ khung cấp 9"],
+  ["heartsteel-flex","academy","set-19-heartsteel","Heartsteel Aphelios","B","2026-12-20T09:23:24.426Z"],
+  ["zeri-fast-9","academy","set-19-goth-baddie","Goth Baddie","B","2026-12-20T09:23:24.285Z"],
+  ["beach-pop","academy","set-19-beach-rock","Beach Beats","B","2026-12-20T09:23:24.416Z","Nhánh Beach Pop có Zoe và Taliyah cùng Illaoi–Yuumi"],
+  ["k-da-reroll","academy","set-19-kda-reroll","K/DA RE/ROLL","B","2026-12-20T09:23:24.395Z"],
+  ["malzahar-reroll-3","academy","set-19-malzahar-prodigy","Malzahar Prodigy","B","2026-12-20T09:23:24.397Z","Nhánh có Amumu"],
+  ["academy-xayah-flex","academy","set-19-xayah-flex","Xayah Flex","B","2026-12-20T09:23:24.417Z"],
+  ["academy-senna-amumu","academy","set-19-sad-senna","Sad Senna","B","2026-12-20T09:23:24.390Z"],
+  ["emo-slayers","academy","set-19-slayer-viego","Slayer Viego","B","2026-12-20T09:23:24.393Z"],
+  ["im-a-dj","academy","set-19-sona-max-cap","Sona Max Cap","B","2026-12-20T09:23:24.363Z","Bàn Sona có ba Rakan và khung riêng"],
+  ["hyperpop-reroll","academy","set-19-hyperpop-reroll","Hyperpop Reroll","C","2026-12-20T09:23:24.352Z","Bàn 7 tướng, thêm Garen ở cấp 8"],
+  ["bardxophone","academy","set-19-sad-sax","Sad Sax","B","2026-12-20T09:23:24.415Z"],
+  ["pentakill","academy","set-19-chordekaiser","Chordekaiser","C","2026-12-20T09:23:24.345Z","Mordekaiser Biên Đạo với Nidalee ở cấp 8"],
+  ["academy-true-damage-cashout","academy","set-19-gu-damage","True Damage Cashout","C","2026-12-20T09:23:24.390Z"],
+  ["encore-ezreal","academy","set-19-lucian-ez","Encore Ezreal","C","2026-12-20T09:23:24.378Z"],
+  ["academy-ahri-kda","academy","set-19-firestarter","FIRE/STARTER","C","2026-12-20T09:23:24.386Z"],
+  ["academy-kayn-katarina","academy","set-19-kaynarina","Kaynarina","C","2026-12-20T09:23:24.431Z"],
+  ["rock","academy","set-19-rock-idol","Rock Idol","C","2026-12-20T09:23:24.377Z","Bàn Rock có Ấn Rock cho Nunu ở cấp 9"],
+  ["academy-karthus-juggernaut","academy","set-19-jugg-karthus","Karthus Juggs","C","2026-12-20T09:23:24.326Z"],
+  ["gu-feng","academy","set-19-gu-feng","BEAST Gu Feng","X","2026-12-20T09:23:24.156Z","Nhánh tình huống Cổ Phong"],
+  ["aphelios-choreographer","academy","set-19-max-cap-aphelios","Max Cap Aphelios","X","2026-12-20T09:23:24.172Z","Nhánh có Rell thay Ahri"],
+  ["not-solo-evelynn","academy","set-19-kda-eve-kaisa","100% Chance of Slay","X","2026-12-20T09:23:24.430Z","Cần lõi 100% Chance of Slay"],
+  ["hes-electric-kennen","academy","set-19-hes-electric-kennen","He's Electric Kennen","X","2026-12-20T09:23:24.211Z","Nhánh True Damage của lõi Kennen"],
+  ["lifeguard-on-duty-renekton","academy","set-19-lifeguard-on-duty-renekton","Lifeguard on Duty Renekton","X","2026-12-20T09:23:24.413Z","Đội hình cần lõi anh hùng"],
+  ["dancin-n-prancin-lillia","academy","set-19-dancin-n-prancin-lillia","Dancin N Prancin Lillia","X","2026-12-20T09:23:24.415Z","Đội hình cần lõi anh hùng"],
+  ["axe-crescendo-olaf","academy","set-19-axe-crescendo-olaf","Axe Crescendo Olaf","X","2026-12-20T09:23:24.404Z","Đội hình cần lõi anh hùng"],
+  ["punch-line-sett","academy","set-19-punch-line-sett","Punch Line Sett","X","2026-12-20T09:23:24.434Z","Đội hình cần lõi anh hùng"],
+  ["bite-marks-elise","academy","set-19-bite-marks-elise","Bite Marks Elise","X","2026-12-20T09:23:24.386Z","Đội hình cần lõi anh hùng"],
+  ["tibbers-i-cant-see-the-stage","academy","set-19-tibbers-i-cant-see-the-stage-annie","Tibbers, I Can't See the Stage Annie","X","2026-12-20T09:23:24.264Z","Đội hình cần lõi anh hùng"],
+  ["pentakill","academy","set-19-pentakayle","PentaKayle","B","2026-12-20T09:23:24.046Z","Bàn cấp 8 có Ấn Pentakill trên Locke"],
+  ["illbeats-ashe","academy","set-19-ashe-reroll","Ashe Strikers","C","2026-12-20T09:23:24.336Z","Nhánh Ashe Tốc Kích"],
+  ["draven-viego","academy","set-19-draven-viego","DIEGO","B","2026-12-20T09:23:24.035Z"],
+  ["academy-vayne-juggernauts","academy","set-19-ad-juggs-vayne","Trickshot Juggs","A","2026-12-20T09:23:24.160Z"],
+  ["classic-vladimir","academy","set-19-vlad-romance","Goth Vladdies","B","2026-12-20T09:23:24.378Z"],
+  ["academy-swiftstriker-graves","academy","set-19-swiftstriker-graves","Swiftstriker Graves","B","2026-12-20T09:23:24.431Z"],
+  ["ahri-lv8","academy","set-19-ahri-alune","Ahri Alune","B","2026-12-20T09:23:24.376Z"],
+  ["data-vayne-rock-jazz","academy","set-19-jazz-vayne","Jazz Vayne","B","2026-12-20T09:23:24.185Z","Nhánh có Rell và Yone"],
+  ["juggernaut-graves","academy","set-19-graves-juggs","ReneGraves","C","2026-12-20T09:23:24.164Z","Nhánh Ngoại Đạo có Samira, Evelynn và Aurora"],
+  ["jazz-kayle","academy","set-19-jazz-pentakill","Swiftstriker Kayle","A","2026-12-20T09:23:24.037Z","Bàn cấp 8 chưa có Smeech; cấp 9 có thể thêm Smeech"],
+  ["academy-samira-qiyana","casita","qiyana-special-rng-v1","RNG Qiyana Reroll","S","2026-12-20T11:45:16.275Z"],
+  ["academy-vayne-graves","casita","graves-vayne","An expensive composition","S","2026-12-20T19:03:31.302Z"],
+  ["jazz-kayle","casita","too-fast-kayle","Too fast Kayle","S","2026-12-20T19:03:35.861Z","Bàn có Rell thay Smeech"],
+  ["ashe-lulu-juggernauts","casita","campfire-ashe","Campfire Ashe","A","2026-12-20T11:46:14.805Z","Thêm Taliyah cấp 9"],
+  ["heartsteel-flex","casita","max-heartsteel","Max Heartsteel","A","2026-12-20T11:46:50.515Z","Nhánh Nunu cầm Ấn Heartsteel thay Ezreal"],
+  ["bardxophone","casita","bardxophone","Bardxophone","B","2026-12-20T11:45:33.400Z"],
+  ["pentakill","casita","legendary-nidalee-flex","Nidakaiser","B","2026-12-20T11:45:48.238Z","Mordekaiser Biên Đạo cấp 9 có Rell"],
+  ["hyperpop-reroll","casita","ziggy-ziggs-seraphine","Ziggy-Ziggs Seraphine","C","2026-12-20T11:45:42.781Z","Bàn 8 tướng chưa có Nunu"],
+  ["edm-jax","casita","edm-jax","JAXD","A","2026-12-18T22:55:19.770Z","Bàn cấp 9 thêm Zeri"],
+  ["ahri-lv8","casita","ahri-alune","Ahri Alune","A","2026-12-16T12:14:17.560Z"],
+  ["classical-jhin","casita","jazz-jhin-flex","Jazz Jhin Flex","A","2026-12-02T01:48:08.127Z"],
+  ["im-a-dj","casita","im-a-dj","I'm a DJ!","A","2026-12-17T21:35:41.010Z","Bàn Sona có ba Rakan và khung riêng"],
+  ["ionic-jazz","casita","jinx-jazz","Jazz Jinx","A","2026-12-17T22:19:53.288Z"],
+  ["academy-classic-rock","casita","yummi-like-jhin","Classic Rock Jhin","B","2026-12-20T19:06:23.447Z"],
+  ["kda-flex-duo","casita","kda-flex-duo","Jazz Ahri","B","2026-12-20T19:06:23.447Z","Bàn có Viego thay Dr. Mundo"],
+  ["classic-vladimir","casita","classic-vladimir","Jazz Vlad Max Cap","B","2026-12-17T19:42:44.734Z"],
+  ["renata-bodyguards","casita","bodyguard-jax","Renata Guards","C","2026-12-16T23:12:58.445Z","Khung cấp 7 có Tibbers"],
+  ["illbeats-draven","casita","max-cap-draaaaven","Trick Shot Draven","A","2026-12-16T10:12:02.402Z","Nhánh 4 Xạ Thuật Sư cấp 9 có Yorick"],
+  ["classical-jhin","flow","classical-jhin","Classical Jhin","B","2026-12-16T11:57:11+00:00"],
+  ["heartsteel-flex","flow","heartsteel","Heartsteel","C","2026-12-16T12:29:23+00:00","Bàn cấp 9 kèm Mundo"],
+  ["ionic-jazz","flow","ionic-jazz","Ionic Jazz","B","2026-12-05T13:50:21+00:00"],
+  ["ionic-spark","flow","ionic-spark","Ionic Spark","B","2026-12-16T12:03:06+00:00"],
+  ["academy-vayne-graves","flow","juggernaut-trickshots","Juggernaut Trickshots","A","2026-12-17T03:34:38+00:00","Cấp 9 thêm Twisted Fate vào khung Vayne Graves"],
+  ["pentakill","flow","rb-pentakill","R&B Pentakill","B","2026-12-18T10:10:25+00:00","Bàn R&B Pentakill có Nidalee, Mel và Rell"],
+  ["academy-samira-qiyana","flow","renegade-reroll","Renegade Reroll","A","2026-12-16T11:07:56+00:00"],
+  ["rock","flow","rock","Rock","C","2026-12-18T17:09:46+00:00"],
+  ["academy-senna-amumu","flow","senna-reroll-4","Senna Reroll","B","2026-12-07T02:59:21+00:00"],
+  ["im-a-dj","flow","sona-max-cap","Sona Max Cap","A","2026-12-08T17:03:37+00:00"],
+  ["zeri-fast-9","flow","zeri-fast-9","Zeri Fast 9","B","2026-12-16T12:08:03+00:00"],
+  ["trickshot-draven","tftflex","draven-viego-kaisa-reroll","Draven và Kai’Sa","A","2026-12-20T06:09:04.011Z"],
+  ["juggernatu-is-back","tftflex","juggernaut-ap-20261201","Dũng Sĩ AP","B","2026-12-19T12:17:27.444Z"],
+  ["academy-ashe-lulu","tftflex","ashe-beach-pop-20261201","Ashe và Lulu","B","2026-12-20T14:22:06.431Z"],
+  ["classical-jhin","tftflex","classical-jhin","Jhin Cổ Điển","B","2026-12-20T15:09:10.948Z"],
+  ["zeri-fast-9","tftflex","zeri-fast-9-exodia","Zeri Fast 9","B","2026-12-20T08:12:42.512Z"],
+  ["ionic-spark","tftflex","ionic-sparks-20261124","Jinx và Gwen Ionic Spark","C","2026-12-20T12:23:39.808Z"],
+  ["academy-vayne-graves","tftflex","graves-beach-pop-20261124","Graves và Vayne","A","2026-12-20T04:02:36.722Z"],
+]) {
+  const [name,patch,base] = december21TierSources[kind];
+  (window.PLAYBOOK.tierReviews[id] ||= []).push({kind,name,patch,title,tier,updated,variant,url:base + slug});
+}
+
+const mordekaiserNidaleeReview = window.PLAYBOOK.tierReviews.pentakill.find(review =>
+  review.kind === "casita" && review.patch === "19.2b" && review.title === "Nidakaiser");
+window.PLAYBOOK.flowBoards.pentakill.boards.push({
+  key:"nidalee-rb",label:"Mordekaiser · Nidalee Biên Đạo",damage:"Hỗn hợp",
+  carries:"Mordekaiser|Nidalee|Mel|Rell",tier:"B",tierReview:mordekaiserNidaleeReview,
+  board:"Garen@0|Viego@1|Olaf@2|Yorick@3|Mordekaiser@20:Bloodthirster,GuinsoosRageblade,TitansResolve|Karthus@21|Nidalee@26:ThiefsGloves|Mel@27:VoidStaff,Morellonomicon,BlueBuff",
+  signal:"Hợp khi có Cuồng Đao sớm, khung Pentakill đã lên sao và đủ vàng tìm tướng 5 vàng. Khung cấp 9 từ TFT Flow và La Casita.",
+  early:"Dùng Gnar giữ Cuồng Đao, Viego cầm đồ cận chiến và tank đã nâng sao giữ máu. Giữ đủ các tướng Pentakill để nâng mốc sao.",
+  mid:"Ở cấp 8, hoàn thành tổng 9 sao trên các quân Pentakill khác nhau để mở Mordekaiser. Ưu tiên Mordekaiser và hàng trước đủ mạnh rồi mới tính lên 9.",
+  late:"Thêm Rell khi lên 9. Chuyển đồ chống chịu sang Rell nếu đã lên 2★. Mel cầm đồ giảm hồi máu và kháng phép, Nidalee nhận đồ phép dư hoặc Găng Đạo Tặc.",
+  levelNine:{add:"Rell@4:Crownguard,GargoyleStoneplate,SpiritVisage",
+    note:"Rell nhận đồ chống chịu. Ưu tiên Cuồng Đao và một món hồi phục cho Mordekaiser."}
 });

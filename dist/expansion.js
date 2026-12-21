@@ -310,6 +310,54 @@ window.PLAYBOOK.extra.push(
 Object.assign(window.TFT_DATA.items, {"DA_SteadfastHeart": {"name": "Steadfast Heart", "image": "assets/items/da_steadfastheart.jpg"}, "DA_GiantSlayer": {"name": "Giant Slayer", "image": "assets/items/da_giantslayer.jpg"}, "DA_Quicksilver": {"name": "Quicksilver", "image": "assets/items/da_quicksilver.jpg"}, "DA_Artifact_StatikkShiv": {"name": "Statikk Shiv", "image": "assets/items/da_artifact_statikkshiv.jpg"}, "DA_Artifact_RapidFirecannon": {"name": "Rapid Firecannon", "image": "assets/items/da_artifact_rapidfirecannon.jpg"}});
 // La Casita publication 1123. Each selected guide's main roster matches the local board.
 window.PLAYBOOK.tierReviews ||= {};
+
+const digOnThisCasita = {
+  kind:"casita", name:"La Casita", title:"Dig On This Jazz", tier:"A", patch:"19.2b",
+  updated:"2026-12-20T19:06:23.44766Z", url:"https://lacasitadeltft.com/en/tierlist/comps/19/dig-on-this-jazz",
+  scope:"Ấn bản r1541 · Bàn cấp 7 dùng Swain và Ezreal · Cần lõi Tận Hưởng Nào."
+};
+const digOnThisFlex = {
+  kind:"tftflex", name:"TFT Flex", title:"Lucian Bard Jazz", tier:"B", patch:"19.2",
+  updated:"2026-12-19T13:30:52.825Z", url:"https://tftflex.com/vi/meta/set-19/lucian-bard-jazz",
+  variant:"Bàn cấp 7 dùng Illaoi và Yuumi"
+};
+window.PLAYBOOK.tierReviews["dig-on-this-jazz"] = [digOnThisCasita,digOnThisFlex,{
+  kind:"academy", name:"TFT Academy", title:"Dig On This Jazz", tier:"X", patch:"19.2b",
+  updated:"2026-12-20T09:23:24.186Z", url:"https://tftacademy.com/tierlist/comps/set-19-dig-on-this-jazz",
+  scope:"Bài tình huống · Bắt buộc có Tận Hưởng Nào · Roll ở cấp 7."
+}];
+window.PLAYBOOK.requiredConditions["dig-on-this-jazz"] = ["da_jazz19_digonthis2"];
+window.PLAYBOOK.guides.push([
+  "dig-on-this-jazz","Lucian · Galio Jazz","Hỗn hợp","Lucian|Galio|Bard",
+  "Chọn bài khi có lõi Tận Hưởng Nào. Lõi cho một Lucian và một Galio, đồng thời tăng phần Máu và Khuếch Đại Sát Thương mà các tướng Jazz nhận từ hệ.",
+  "Ghép Ngọn Giáo Shojin cho Lucian, giữ đồ tank cho Galio. Dùng Ziggs 2★ cầm một món để mở Kobuko, rồi kiếm 5 mạng khi đang bật Hyperpop để mở Tristana.",
+  "Lên cấp 7 ở 4-1, hoặc từ 3-5 nếu dư vàng. Tìm Lucian, Galio và Bard 2★ để giữ máu. Khi bàn đã ổn, tích lại 50 vàng rồi roll phần dư để nâng cả ba lên 3★.",
+  "Sau khi chốt các tướng 3★, lên cấp để thêm hệ cho Jazz. Ở cấp 9, bày Mel và K’Sante vào hai ô trống để mở Smeech. Khi mua được Smeech, đổi K’Sante lấy Smeech để đạt 4 Jazz. Sau đó có thể thay Tristana bằng Miss Fortune để giữ Hitmaker và đổi phần thưởng Hyperpop lấy sát thương cuối trận.",
+  "Cho Galio đứng trước, tách Lucian và Bard ra sau. Ghép đồ phép dư cho Bard và tháo kèn khi dùng Bard gây sát thương, vì cầm kèn sẽ khiến kỹ năng của Bard ngừng gây sát thương.",
+  "bardxophone|trickshot-draven|classical-jhin","Cần lõi Tận Hưởng Nào."
+].join("~"));
+window.PLAYBOOK.extra.push({
+  id:"dig-on-this-jazz", family:"casita", pace:"reroll3", tier:"A", url:digOnThisCasita.url,
+  requiredAugment:"Dig on This", conditions:[{kind:"augment",name:"Dig on This"}],
+  reroll:["Lucian|Galio|Bard",""], core:["Spear of Shojin","Gargoyle Stoneplate","Infinity Edge"],
+  credit:"La Casita xếp A cho bàn Swain–Ezreal trong 19.2b. TFT Academy xếp bài vào nhóm tình huống và yêu cầu lõi Tận Hưởng Nào.",
+  boards:[
+    {
+      key:"swain-ezreal", label:"Swain · Ezreal", damage:"Hỗn hợp", carries:"Lucian|Galio|Bard",
+      board:"Galio@3:WarmogsArmor,SpiritVisage,GargoyleStoneplate|Swain@9|Bard@21:SpearOfShojin,Morellonomicon,JeweledGauntlet|Ezreal@22|Lucian@23:SpearOfShojin,LastWhisper,InfinityEdge|Tristana@24|Ziggs@25",
+      levelSeven:"Swain đứng sau Galio và bật Pháp Sư cùng Ziggs. Ezreal kích Encore với Lucian và Heartsteel. Bàn có sẵn tám hệ thường. Thêm Mel để lấy R&B và đủ chín hệ khi đạt cấp 9."
+    },
+    {
+      key:"illaoi-yuumi", label:"Illaoi · Yuumi", damage:"Hỗn hợp", carries:"Lucian|Galio|Bard",
+      tier:"B", tierReview:digOnThisFlex, reroll:["Lucian|Galio","Bard"],
+      mid:"Lên cấp 7, roll Lucian, Galio và Bard 2★ trước. Tích lại 50 vàng rồi dùng phần dư ưu tiên Lucian và Galio 3★. Mua thêm Bard khi gần đủ bản.",
+      credit:"TFT Flex xếp B cho biến thể Illaoi–Yuumi ở 19.2. Bàn mẫu đánh dấu Lucian và Galio 3★. Tristana cầm Cung Xanh để Lucian dành ô thứ ba cho Chùy Đoản Côn.",
+      board:"Illaoi@2|Galio@4:GargoyleStoneplate|Bard@21|Ziggs@22|Yuumi@23|Tristana@25:LastWhisper|Lucian@27:InfinityEdge,SpearOfShojin,StrikersFlail",
+      levelSeven:"Đổi Swain và Ezreal lấy Illaoi và Yuumi để bật Illbeats, giữ Encore cho Lucian. Khi lên 9, Mel kích Pháp Sư với Ziggs và thêm R&B, đủ chín hệ thường trước khi mua Smeech."
+    }
+  ]
+});
+window.PLAYBOOK.flex.push("augment~Dig on This~Roll ở cấp 7 cho Lucian, Galio và Bard 3★. Galio cầm đồ chống chịu, Lucian cầm đồ vật lý và Bard nhận đồ phép.~dig-on-this-jazz");
 for (const [id,title,tier] of [
   ["classic-vladimir","Jazz Vlad Max Cap","A"],
   ["rb-jazz-mel-locke-duo","ALiocke","B"],

@@ -6,11 +6,11 @@ const livePatch = {
   date: "15/12/2026",
   source: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
   metaVersion: "19.1c",
-  tierVersion: "19.2",
+  tierVersion: "19.2b",
   next: {
     version: "19.2",
-    checked: "16/12/2026",
-    note: "Riot đăng ghi chú chính thức lúc 02:00 ngày 16/12 theo giờ Việt Nam.",
+    checked: "21/12/2026",
+    note: "Bản cân bằng giữa kỳ ngày 18/12 của Riot giảm lá chắn Annie và sát thương đòn cường hóa Jax. R&B đã được tính lại vào điều kiện mở Smeech.",
     notes: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
     source: "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
     changes: [
@@ -35,8 +35,12 @@ const livePatch = {
       {id:"da_gragas19",type:"unit",direction:"nerf",changes:[
         ["Hồi máu ở 1★ / 2★ / 3★ / 4★", "60 / 66 / 74 / 85% SMPT", "55 / 60 / 65 / 75% SMPT"],
       ],note:"Mô tả kỹ năng của Gragas 3★ cập nhật ngay khi gắn Ấn."},
+      {id:"da_annie19",type:"unit",direction:"nerf",changes:[
+        ["Lá chắn ở 1★ / 2★ / 3★ · 19.2b", "325 / 375 / 525% SMPT", "300 / 350 / 475% SMPT"],
+      ],note:"Giảm chống chịu của Annie trong bài Ashe–Lulu và các bài reroll dùng Annie làm tank chính."},
       {id:"da_jax19",type:"unit",direction:"nerf",changes:[
         ["Sát thương tia EDM ở 1★ / 2★ / 3★", "50 / 75 / 115% SMPT", "42 / 63 / 100% SMPT"],
+        ["Sát thương đòn cường hóa ở 1★ / 2★ / 3★ · 19.2b", "200 / 300 / 480% SMPT", "190 / 285 / 450% SMPT"],
       ]},
       {id:"da_lulu19",type:"unit",direction:"adjust",changes:[
         ["Sát thương cộng thêm từ kỹ năng Lulu", "Có thể tính sai hiệu suất đòn đánh", "Tính theo hệ số đòn đánh của đồng minh"],
@@ -141,7 +145,7 @@ const livePatch = {
       {id:"da_smeech19",type:"unit",direction:"buff",changes:[
         ["Sát thương cú vả đơn mục tiêu ở 1★ / 2★", "200 / 300% SMCK", "215 / 330% SMCK"],
         ["Lá chắn ở 1★ / 2★", "200 / 300% SMPT", "250 / 325% SMPT"],
-      ],note:"Smeech tung chiêu được khi sang hỗ trợ đồng đội trong Cặp Đôi Hoàn Hảo."},
+      ],note:"Riot đã sửa lỗi R&B không được tính vào 9 hệ mở Smeech đầu bản 19.2. Smeech cũng đã tung chiêu được khi sang hỗ trợ đồng đội trong Cặp Đôi Hoàn Hảo."},
       {id:"da_sona19",type:"unit",direction:"adjust",changes:[
         ["Bản sao Sona 3★", "Có thể cầm đồ và gây sát thương Linh Thú", "Không nhận đồ hoặc gây sát thương Linh Thú"],
       ]},
@@ -571,6 +575,9 @@ const dataTftSource = {
 };
 
 const patchNews = [
+  {date:"18/12/2026",tag:"19.2b · Riot",title:"Giảm lá chắn Annie và sát thương Jax",
+    text:"Annie 3★ còn 475% SMPT lá chắn, Jax 3★ còn 450% SMPT ở đòn cường hóa. Riot cũng xác nhận R&B đã được tính lại để mở Smeech.",
+    comps:["academy-ashe-lulu","edm-jax"],route:"#ban-va/thay-doi",url:livePatch.next.notes,source:"Ghi chú Riot"},
   {date:"16/12/2026",tag:"19.2 · Riot",title:"Riot công bố bản cân bằng 19.2",
     text:"Varus dễ tung kỹ năng hơn, Jazz 4 đổi cách chia sức mạnh và nhiều lõi Vòng Tròn, Vương Miện đổi tướng đi kèm. Bảng 19.2 có từng thay đổi theo nhóm.",
     route:"#ban-va/thay-doi",url:livePatch.next.notes,source:"Ghi chú Riot"},

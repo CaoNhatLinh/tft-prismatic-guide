@@ -140,7 +140,7 @@ window.AUGMENT_EFFECTS = {
     "da_choreographer19_danceparty2": "Khi bạn thắng giao tranh, mỗi tướng sống sót có 5% tỉ lệ rơi ra 1 vàng. Tỉ lệ này tăng thêm 15% với mỗi tướng Biên Đạo bạn đang triển khai. Nhận 2 tướng Biên Đạo.",
     "da_swiftstriker19_deathbyathousandcuts2": "Sau 250 và 1000 đòn đánh của tướng Tốc Kích, nhận 1 Gói Trang Bị Hoàn Chỉnh và 12 Vàng. Nhận 1 Ziggs và 1 Yunara.",
     "da_demonvision19_deathbringer2": "Sau mỗi 2 mạng hạ gục của các tướng Rock hoặc Thần Tượng Hỏa Ngục, hắn nhận vĩnh viễn 15 Máu cùng 2% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Nhận 1 Varus, 1 Olaf và 1 Camille.",
-    "da_jazz19_digonthis2": "Các tướng Jazz của bạn nhận thêm 150% Máu và Khuếch Đại Sát Thương từ tộc/hệ Jazz. Nhận 1 Lucian và 1 Galio.",
+    "da_jazz19_digonthis2": "Các tướng Jazz của bạn nhận thêm 220% Máu và Khuếch Đại Sát Thương từ tộc/hệ Jazz. Nhận 1 Lucian và 1 Galio.",
     "da_doubletrouble2": "Khi triển khai đúng 2 bản sao của một tướng, cả 2 tướng đó được tăng 30% SMCK & SMPT, và 30 Giáp & Kháng Phép. Khi ghép tướng 3 sao, nhận 1 bản sao 2 sao.",
     "da_duoqueue2": "Nhận 2 tướng 5 vàng ngẫu nhiên và 2 bản sao của một trang bị thành phần ngẫu nhiên.",
     "da_earlylearnings2": "Đội của bạn nhận 3% Sức Mạnh Công Kích & Sức Mạnh Phép Thuật. Lượng này sẽ tăng thêm 1% sau mỗi giao tranh người chơi. Tướng 1 vàng nhận gấp đôi.",

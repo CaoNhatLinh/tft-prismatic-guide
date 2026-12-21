@@ -82,7 +82,7 @@ const guideDetails = Object.fromEntries(playbook.guides.map(row => {
 }));
 
 function latestCompTierReview(reviews) {
-  const patches = [livePatch.tierVersion,livePatch.metaVersion];
+  const patches = [livePatch.tierVersion,livePatch.next.version,livePatch.metaVersion];
   return reviews.filter(review => patches.includes(review.patch) && !review.variant &&
     Object.hasOwn(grades,review.tier) && Number.isFinite(Date.parse(review.updated)))
     .sort((a,b) => patches.indexOf(a.patch) - patches.indexOf(b.patch) ||
@@ -94,12 +94,12 @@ function matchesCompRoster(roster, unitList) {
 }
 
 function dataTftTierReview(comp, stats) {
-  if (!stats || !matchesCompRoster(comp.roster,stats.units)) return;
+  if (!stats || stats.variant || !matchesCompRoster(comp.roster,stats.units)) return;
   // A snapshot date says when statistics were captured, not when the editorial tier changed.
   const updated = stats.tierUpdated || dataTft.tierUpdated;
   if (!Number.isFinite(Date.parse(updated))) return;
-  return {kind:"datatft", name:"DataTFT", patch:dataTft.patch, tier:stats.tier, title:"Thống kê đội hình",
-    scope:dataTft.rank, updated, url:dataTftSource.comps};
+  return {kind:"datatft", name:"DataTFT", patch:dataTft.compPatch || dataTft.patch, tier:stats.tier, title:"Thống kê đội hình",
+    scope:dataTft.compRank || dataTft.rank, updated, url:dataTftSource.comps};
 }
 
 const flowEntries = entries.map(entry => {
@@ -467,7 +467,7 @@ document.addEventListener("click",event => {
 function renderCatalogue() {
   const f = ui.filter;
   const hasLiveTiers = catalogue.some(comp => comp.tierReview?.patch === livePatch.tierVersion);
-  const tierSources = hasLiveTiers ? "Tier " + livePatch.tierVersion + " khi có · Tham chiếu " + livePatch.metaVersion : "Dữ liệu " + livePatch.metaVersion;
+  const tierSources = hasLiveTiers ? "Tier " + livePatch.tierVersion + " · Nguồn bản trước nếu chưa có đối chiếu mới" : "Dữ liệu " + livePatch.metaVersion;
   const tierFilters = [["", "Tất cả"], ...Object.keys(grades).map(tier => [tier,tier])];
   if (conditionalCount) tierFilters.push(["X", "X · Tình huống"]);
   getView().innerHTML = '<section class="view-section venue-catalogue">' +
@@ -1211,7 +1211,7 @@ document.addEventListener("change", e => {
 });
 window.addEventListener("hashchange",route);
 document.querySelectorAll("[data-patch-label]").forEach(label => {
-  label.textContent = "Bản vá " + livePatch.next.version;
+  label.textContent = "Bản vá " + livePatch.tierVersion;
 });
 document.querySelector("[data-patch-date]").textContent = livePatch.next.checked || livePatch.date;
 route();
@@ -1220,13 +1220,14 @@ route();
 function dataTftCompReference(comp) {
   const stats = comp.recentStats;
   if (!stats) return "";
-  const label = matchesCompRoster(comp.roster,stats.units) ? "Khớp đội hình" : "Nhánh tương ứng";
+  const label = stats.variant || (matchesCompRoster(comp.roster,stats.units) ? "Khớp bàn đang xem" : "Nhánh tương ứng");
   return '<div class="reference-row datatft-comp-row"><a href="' + dataTftSource.comps +
     '" target="_blank" rel="noopener">DataTFT · Tier ' + stats.tier + '</a>' +
     '<span>Hạng TB <strong>' + viMetric.format(stats.place) + '</strong></span><span>Top 4 <strong>' + viCount.format(stats.top4) + '%</strong></span>' +
     '<span>Thắng <strong>' + viCount.format(stats.won) + '%</strong></span></div>' +
-    '<p class="source">' + label + ' · ' + esc(dataTft.patch) + ' · ' + esc(dataTft.rank) + ' · 5 ngày · Nền ' +
-    viCount.format(dataTft.compBase) + ' người chơi · Ghi nhận ' + dataTft.date +
+    '<p class="source">' + label + ' · ' + esc(dataTft.compPatch || dataTft.patch) + ' · ' + esc(dataTft.compRank || dataTft.rank) + ' · ' +
+    (dataTft.compDays || 5) + ' ngày · Nền ' +
+    viCount.format(dataTft.compBase) + ' người chơi · Ghi nhận ' + esc(dataTft.compDate || dataTft.date) +
     (!stats.tierUpdated && !dataTft.tierUpdated ? ' · Nguồn chưa công bố thời điểm sửa tier; dùng để đối chiếu.' : '') + '</p>';
 }
 

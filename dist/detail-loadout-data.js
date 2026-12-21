@@ -702,12 +702,14 @@ const compLoadoutSources = {
     }
   },
   "academy-senna-amumu": {
+    patchByUnit: {da_senna19:"19.2"},
     good: ["da_deathblade","da_giantslayer","da_lastwhisper","da_redbuff","da_strikersflail","da_steadfastheart","da_crownguard","da_bluebuff","da_spiritvisage","da_protectorsvow","da_warmogsarmor"],
     units: {
       "da_senna19": {
         board: [["da_infinityedge"],["da_spearofshojin"],["da_spearofshojin","da_bluebuff"]],
-        bis: [["da_artifact_goldcollector"],["da_spearofshojin"],["da_spearofshojin","da_infinityedge"]],
-        alt1: [["da_artifact_silvermeredawn"],["da_bluebuff"],["da_infinityedge"]],
+        bis: [["da_artifact_silvermeredawn"],["da_spearofshojin"],["da_spearofshojin"]],
+        alt1: [["da_artifact_goldcollector"],["da_spearofshojin"],["da_spearofshojin","da_infinityedge"]],
+        alt2: [["da_artifact_silvermeredawn"],["da_bluebuff"],["da_infinityedge"]],
       },
       "da_amumu19": {
         board: [["da_gargoylestoneplate"],["da_gargoylestoneplate"],["da_spiritvisage","da_warmogsarmor"]],
@@ -722,11 +724,13 @@ const compLoadoutSources = {
     }
   },
   "academy-samira-qiyana": {
+    patchByUnit: {da_qiyana19:"19.2"},
     good: ["da_deathblade","da_giantslayer","da_infinityedge","da_nashorstooth","da_handofjustice","da_strikersflail","da_thiefsgloves","da_jeweledgauntlet","da_steadfastheart","da_crownguard","da_rabadonsdeathcap","da_spiritvisage","da_protectorsvow","da_evenshroud","da_warmogsarmor","da_gargoylestoneplate"],
     units: {
       "da_qiyana19": {
         board: [["da_edgeofnight"],["da_handofjustice"],["da_handofjustice","da_strikersflail","da_infinityedge","da_deathblade"]],
-        bis: [["da_artifact_goldcollector"],["da_edgeofnight"],["da_handofjustice"]],
+        bis: [["da_artifact_silvermeredawn"],["da_bluebuff"],["da_edgeofnight"]],
+        alt1: [["da_artifact_goldcollector"],["da_edgeofnight"],["da_handofjustice"]],
       },
       "da_evelynn19": {
         board: [["da_nashorstooth"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap","da_quicksilver","da_hextechgunblade","da_giantslayer"]],

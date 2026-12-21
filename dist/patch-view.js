@@ -112,9 +112,9 @@ function patchList(rows) {
 
 function patchReleaseStatus(showLink = true) {
   return '<section class="patch-release-status" aria-labelledby="patch-release-title"><div><p class="eyebrow">19.2 · Ghi chú chính thức</p>' +
-    '<h3 id="patch-release-title">Riot đã công bố thay đổi 19.2</h3>' +
+    '<h3 id="patch-release-title">Bản cân bằng giữa kỳ ' + esc(livePatch.tierVersion) + '</h3>' +
     '<p>' + esc(livePatch.next.note) + '</p>' +
-    '<p>Tier dùng nguồn <strong>' + esc(livePatch.tierVersion) + '</strong> khi đã đối chiếu. Các bài còn lại tham chiếu ' + esc(livePatch.metaVersion) + '.</p></div>' +
+    '<p>Tier ưu tiên nguồn <strong>' + esc(livePatch.tierVersion) + '</strong> đã đối chiếu. Bản của nguồn hiện trong chi tiết từng bài.</p></div>' +
     (showLink ? '<a class="btn" href="#ban-va/thay-doi">Xem chỉ số 19.2 ↗</a>' : '') + '</section>';
 }
 
@@ -168,7 +168,8 @@ function renderPatchView(section = "",search = "") {
     '<span>Đối chiếu ' + esc(archive ? livePatch.date : patch.checked) + '</span><a href="' +
     esc(archive ? livePatch.source : patch.notes) + '" target="_blank" rel="noopener">Ghi chú chính thức ↗</a></p>' +
     '<p><strong>Dữ liệu chỉ số và điểm sức mạnh</strong><span>Bản ' + esc(livePatch.metaVersion) + '</span></p>' +
-    '<p><strong>Mẫu DataTFT ' + esc(dataTft.patch) + '</strong><span>' + esc(dataTft.date) + ' · ' + esc(dataTft.rank) + '</span>' +
+    '<p><strong>Đội hình DataTFT ' + esc(dataTft.compPatch || dataTft.patch) + '</strong><span>' +
+    esc(dataTft.compDate || dataTft.date) + ' · ' + esc(dataTft.compRank || dataTft.rank) + '</span>' +
     '<a href="' + esc(dataTftSource.explorer) + '" target="_blank" rel="noopener">Thống kê DataTFT ↗</a></p></div>' +
     (archive || impact || history ? "" : patchSourceLinks()) + (news ? patchReleaseStatus() + patchNewsMarkup() :
       impact ? metaImpactReport(search) : history ? metaMatchReport(search === "kim-cuong" ? search : "") : patchFilterControls(archive,group,initial)) +

@@ -56,11 +56,14 @@ function artifactProtectedItem(record) {
 
 function authoredAlternateLoadouts(comp,member,equipped) {
   const alias = artifactGuideAliases[comp.id];
-  const own = compLoadoutSources[comp.id]?.units[member.unit];
+  const loadout = compLoadoutSources[comp.id];
+  const own = loadout?.units[member.unit];
   const aliased = !own && alias?.holders.includes(member.unit);
   const source = own || (aliased && compLoadoutSources[alias.profile]?.units[member.unit]);
   if (!source) return [];
-  const url = (aliased ? alias.url : comp.sources?.find(entry => entry.url?.includes("tftflow.com/composition/set19/"))?.url) ||
+  const patch = (own ? loadout : compLoadoutSources[alias.profile])?.patchByUnit?.[member.unit] || window.TFT_FLOW_CONDITIONS.patch;
+  const reportedSource = comp.tierReviews?.find(review => review.kind === "flow" && review.patch === patch && !review.variant);
+  const url = (aliased ? alias.url : reportedSource?.url || comp.sources?.find(entry => entry.url?.includes("tftflow.com/composition/set19/"))?.url) ||
     ("https://tftflow.com/composition/set19/" + comp.id);
   const locked = equipped.filter(item => artifactProtectedItem(item) || (comp.requirement && item.kind === "artifact"));
   const rows = [];
@@ -75,7 +78,7 @@ function authoredAlternateLoadouts(comp,member,equipped) {
       const artifact = items.find(record => record.kind === "artifact");
       if (!artifact && (aliased || mode === "bis")) continue;
       if (locked.some(record => !items.some(item => item.id === record.id))) continue;
-      rows.push({unit:member.unit,items,artifact,source:"TFT Flow",patch:window.TFT_FLOW_CONDITIONS.patch,url});
+      rows.push({unit:member.unit,items,artifact,source:"TFT Flow",patch,url});
     }
   }
   return rows;
