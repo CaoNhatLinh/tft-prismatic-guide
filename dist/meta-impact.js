@@ -13,13 +13,13 @@ function metaImpactFor(comp) {
   return rows.find(row => row.board || row.stage) || rows[0];
 }
 
-function metaImpactBadge(comp,short = false) {
+function metaImpactBadge(comp) {
   const row = metaImpactFor(comp);
   if (!row) return "";
   const {title,symbol} = metaImpactDirections[row.direction];
   const label = livePatch.next.version + " · " + title;
   return '<span class="meta-impact-badge" data-impact="' + row.direction + '" title="' + esc(label) +
-    '" aria-label="' + esc(label) + '">' + symbol + ' ' + esc(short ? livePatch.next.version : title) + '</span>';
+    '" aria-label="' + esc(label) + '">' + symbol + ' ' + esc(title) + '</span>';
 }
 
 function metaImpactEvidence(row) {

@@ -18,8 +18,6 @@
 }
 .meta-impact-badge[data-impact="nerf"] { --meta-color:#ffacbb; --meta-bg:#3d2231; }
 .meta-impact-badge[data-impact="mixed"] { --meta-color:#ffda9a; --meta-bg:#382b20; }
-.comp-tier-caption .meta-impact-badge { margin-top:4px; padding:2px 5px; font-size:.62rem; }
-.album-label > .meta-impact-badge { margin-block:4px; }
 .comp-meta-impact,.meta-board-card,.meta-history-card,.meta-intro {
   border:1px solid #494053;
   border-radius:10px;

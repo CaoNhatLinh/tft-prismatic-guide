@@ -322,7 +322,7 @@ function compCard(comp, matchText = "") {
     '<span class="album-art"><img src="' + esc(art) + '" alt="" loading="lazy" decoding="async" width="900" height="400">' + tierBadge(comp.tier) + '</span>' +
     '<span class="album-label"><span class="card-title">' + esc(comp.title) + '</span><span class="card-meta"><span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span>' +
     (comp.ceiling && comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span>' +
-    metaImpactBadge(comp) + '<span class="card-desc">' + esc(matchText || comp.signal) + '</span><span class="comp-cover">' + roster.slice(0,5).map(cover).join("") + '</span></span></button>' +
+    '<span class="card-desc">' + esc(matchText || comp.signal) + '</span><span class="comp-cover">' + roster.slice(0,5).map(cover).join("") + '</span></span></button>' +
     '<div class="card-foot"><div class="card-tags">' + selectedTraitBadges(comp) +
     goals.map(({id,star}) => '<span class="tag star-tag">' + esc(unitLabel(id)) + ' ' + star + '★</span>').join("") +
     (hasSmeech ? '<button class="tag lime tag-button" type="button" data-open-smeech="' + comp.id + '">Smeech ↗</button>' : '') + (comp.requirement ? '<span class="tag warn">Có điều kiện</span>' : '') + '</div>' + markButton(comp) + '</div></article>';
@@ -405,7 +405,7 @@ function compTierTile(comp) {
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
     (comp.requirement ? '<span class="comp-base-rank" data-rank="' + esc(comp.tier) + '">' + esc(comp.tier) + '</span>' : '') +
     '</button>' + compTierSignals(comp) + '</div><label class="comp-tier-caption" for="' + buttonId + '"><span class="comp-tier-name">' + esc(name) + '</span>' +
-    (variants.length ? '<span class="comp-tier-variant">' + esc(variants.join(" · ")) + '</span>' : '') + metaImpactBadge(comp,true) + '</label>' + markButton(comp) + '</li>';
+    (variants.length ? '<span class="comp-tier-variant">' + esc(variants.join(" · ")) + '</span>' : '') + '</label>' + markButton(comp) + '</li>';
 }
 function compTierRows(comps) {
   const groups = new Map([...Object.keys(grades), "X"].map(rank => [rank, []]));
