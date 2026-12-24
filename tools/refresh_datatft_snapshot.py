@@ -46,6 +46,22 @@ COMP_VARIANTS_19_2 = {
     "heartsteel-flex": "Ấn Heartsteel trên Leona",
 }
 
+COMP_ADDITIONS_19_2B = {
+    "academy-true-damage-cashout": 16373,
+    "bardxophone": 16436,
+    "draven-viego": 16407,
+    "heartsteel-flex": 16419,
+    "pentakill": 16427,
+}
+
+COMP_VARIANTS_19_2B = {
+    **COMP_VARIANTS_19_2,
+    "academy-true-damage-cashout": "Yasuo và Akali cùng Leona, Vi và Pyke ở cấp 9",
+    "draven-viego": "Draven và Viego cùng Garen ở cấp 7",
+    "heartsteel-flex": "Bàn Aphelios ở cấp 9 thêm Nunu & Willump",
+    "pentakill": "Mordekaiser cùng Nidalee, Mel và Rell ở cấp 9",
+}
+
 
 def read_response(path):
     response = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -91,9 +107,14 @@ def read_augment_tiers(path, catalog):
 
 def read_comp_stats(teams, patch):
     matches = COMP_MATCHES.copy()
-    if patch == "19.2":
+    variants = {}
+    if patch in {"19.2", "19.2b"}:
         del matches["rock-trickshot"]
         matches.update(COMP_ADDITIONS_19_2)
+        variants = COMP_VARIANTS_19_2
+    if patch == "19.2b":
+        matches.update(COMP_ADDITIONS_19_2B)
+        variants = COMP_VARIANTS_19_2B
 
     rows = {row["id"]: row for row in teams["list"] if row.get("heros")}
     comps = {}
@@ -112,8 +133,8 @@ def read_comp_stats(teams, patch):
             "sourceId": source_id,
             "sourceTitle": row["title"],
         }
-        if patch == "19.2" and comp in COMP_VARIANTS_19_2:
-            comps[comp]["variant"] = COMP_VARIANTS_19_2[comp]
+        if comp in variants:
+            comps[comp]["variant"] = variants[comp]
     return comps
 
 
@@ -126,6 +147,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--teams", type=Path, required=True)
     parser.add_argument("--equipment", type=Path)
+    parser.add_argument("--hero-catalog", type=Path, help="Public DataTFT Set 19 game catalog (heros19)")
     parser.add_argument("--comps-only", action="store_true",
                         help="Refresh team stats while preserving the saved item and augment snapshots")
     parser.add_argument("--augment-tiers", type=Path)
@@ -138,7 +160,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("dist/datatft-data.js"))
     args = parser.parse_args()
     if args.comps_only:
-        if args.equipment or args.augment_tiers or args.augment_patch or args.keep_augment_tiers:
+        if args.equipment or args.hero_catalog or args.augment_tiers or args.augment_patch or args.keep_augment_tiers:
             parser.error("Use --comps-only without item or augment options")
     elif not args.equipment:
         parser.error("Provide --equipment or use --comps-only")
@@ -168,7 +190,12 @@ def main():
 def read_full_snapshot(args, teams, comp_snapshot):
     previous = read_snapshot(args.output) if args.keep_augment_tiers else None
     equipment = read_response(args.equipment)
-    unit_ids = {hero["id"]: hero["key"].lower() for row in teams["list"] for hero in row.get("heros", [])}
+    unit_ids = {str(hero["id"]): hero["key"].lower() for row in teams["list"] for hero in row.get("heros", [])}
+    if args.hero_catalog:
+        heroes = json.loads(args.hero_catalog.read_text(encoding="utf-8-sig"))["heros19"]
+        # The team feed uses the site's IDs for Ahri and Seraphine. Fill gaps only.
+        for hero in heroes:
+            unit_ids.setdefault(str(hero["chessId"]), hero["key"].lower())
     snapshot = {
         "patch": args.patch,
         "rank": args.rank,
@@ -183,9 +210,12 @@ def read_full_snapshot(args, teams, comp_snapshot):
     }
 
     for row in equipment["equips"]:
+        holders = [str(key) for key in row.get("heros", [])]
+        if args.hero_catalog and any(key not in unit_ids for key in holders):
+            raise ValueError(f"Unknown champion in equipment stats for {row['key']}")
         snapshot["items"][row["key"].lower()] = {
             "count": row["count"], "place": row["place"], "top4": row["top4"], "won": row["won"],
-            "units": [unit_ids[key] for key in row.get("heros", []) if key in unit_ids],
+            "units": [unit_ids[key] for key in holders if key in unit_ids],
         }
     return snapshot
 

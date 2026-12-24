@@ -47,6 +47,19 @@ window.TFT_STRATEGIES = {
     "Attack Specialist":["Infinity Edge","Spear of Shojin","Last Whisper"],
     "Hybrid Specialist":["Guinsoo's Rageblade","Infinity Edge","Last Whisper"]
   },
+  // TFT Flow, 22/12/2026: https://tftflow.com/composition/set19/k-da-reroll
+  conditionalLoadouts: {
+    "k-da-reroll":{
+      da_evelynn19:[{
+        condition:"da_renegade19_emblem",
+        slots:[
+          ["da_nashorstooth"],
+          ["da_jeweledgauntlet","da_rabadonsdeathcap"],
+          ["da_strikersflail","da_rabadonsdeathcap","da_quicksilver","da_hextechgunblade","da_giantslayer"]
+        ]
+      }]
+    }
+  },
   slotGroups: [
     ["Năng lượng","Spear of Shojin|Blue Buff|Adaptive Helm|Nashor's Tooth","Shojin hợp tướng đánh đều; Bùa Xanh hợp kỹ năng ít mana. Chọn Mũ Thích Nghi nếu cần cả mana và kháng."],
     ["Tốc đánh","Guinsoo's Rageblade|Quicksilver|Kraken's Fury|Red Buff|Nashor's Tooth","Cuồng Đao tăng tốc tốt trong giao tranh dài. Dùng Thủy Ngân khi sợ khống chế, Bùa Đỏ nếu đội thiếu giảm hồi máu."],

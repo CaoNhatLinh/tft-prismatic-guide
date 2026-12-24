@@ -196,7 +196,7 @@ window.AUGMENT_EFFECTS = {
     "da_pinata2": "Nhận 1 Hình Nhân mang 3 Đai Khổng Lồ. Các hình nhân của bạn sẽ rơi ra 1 vàng với mỗi 700 sát thương gánh chịu.",
     "da_plotarmor2": "Đội của bạn nhận 10 Giáp và Kháng Phép. Sau khi còn dưới 50% Máu, tăng hiệu ứng này lên thành 40 cho đến hết giao tranh.",
     "da_portableforge2": "Chọn 1 trong 4 Tạo Tác. Tạo Tác là những trang bị mạnh mẽ hơn với hiệu ứng đặc biệt.",
-    "da_promisedprotection2": "Nhận 1 Lời Thề Hộ Vệ. Lời Thề Hộ Vệ cho chủ sở hữu thêm 20% Năng Lượng từ mọi nguồn và 175 Máu tối đa.",
+    "da_promisedprotection2": "Nhận 1 Lời Thề Hộ Vệ. Lời Thề Hộ Vệ cho chủ sở hữu thêm 15% Năng Lượng từ mọi nguồn và 175 Máu tối đa.",
     "da_randuinsomenaugment2": "Nhận 1 Khiên Băng Randuin, trang bị trao 33 Giáp & Kháng Phép cho chủ sở hữu và đồng minh trong phạm vi 1 ô.",
     "da_19_rarecollection2": "Đội của bạn nhận 40 Máu và 3% Tốc Độ Đánh với mỗi tướng có thể mở khóa khác nhau được triển khai.",
     "da_replication2": "Chọn 1 trong 3 trang bị thành phần. Trong 2 vòng đấu tiếp theo, nhận 1 bản sao của trang bị thành phần đó.",

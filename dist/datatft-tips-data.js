@@ -3,11 +3,82 @@
 window.TFT_DATATFT_TIPS = {
   "season": 19,
   "platform": "TFT PC",
-  "checked": "15/12/2026",
+  "checked": "24/12/2026",
   "source": "https://www.datatft.com/tip?lang=vn&season=19&platform=1",
-  "sourceCount": 45,
-  "latestSourceUpdate": "2026-12-14T17:47:04",
+  "sourceCount": 47,
+  "latestSourceUpdate": "2026-12-21T08:38:57",
   "entries": [
+    {
+      "id": 2528,
+      "title": "R&B được tính khi mở khóa Smeech",
+      "status": "fixed",
+      "categories": [
+        "unit"
+      ],
+      "body": [
+        "Ở cấp 9, R&B đang kích hoạt được tính là một trong chín tộc/hệ thường cần để mở Smeech. Riot đã sửa lỗi bỏ sót R&B xuất hiện ngày đầu bản 19.2."
+      ],
+      "sourceUpdated": "2026-12-21T08:38:57",
+      "important": false,
+      "entities": [
+        {
+          "type": "hero",
+          "key": "da_smeech19"
+        },
+        {
+          "type": "trait",
+          "key": "da_rnb19"
+        }
+      ]
+    },
+    {
+      "id": 2526,
+      "title": "Đồ ghép từ Giáp Lưới cũng mở được Alistar",
+      "status": "interaction",
+      "categories": [
+        "unit",
+        "item"
+      ],
+      "body": [
+        "Từ cấp 7, cho một Thuật Sư hoặc Xạ Thủ cầm món đồ đã ghép từ Giáp Lưới. Theo ghi nhận của DataTFT, món hoàn chỉnh vẫn đáp ứng điều kiện mở Alistar."
+      ],
+      "sourceUpdated": "2026-12-21T08:32:08",
+      "important": false,
+      "entities": [
+        {
+          "type": "hero",
+          "key": "da_alistar19"
+        },
+        {
+          "type": "equip",
+          "key": "da_component_chainvest"
+        }
+      ]
+    },
+    {
+      "id": 2470,
+      "title": "Thệ Ước Bảo Hộ tính từng Lời Thề Hộ Vệ trên PC",
+      "status": "platform",
+      "categories": [
+        "item",
+        "augment"
+      ],
+      "body": [
+        "Trên ĐTCL PC, mỗi Lời Thề Hộ Vệ cho người cầm thêm 175 máu và tăng 15% lượng năng lượng nhận từ mọi nguồn. Theo DataTFT, các bản của món này cộng dồn trên cùng tướng. Bản cập nhật ngày 17/12 cũng ghi nhận Cờ Vàng đã sửa lỗi chỉ tính hiệu ứng một lần."
+      ],
+      "sourceUpdated": "2026-12-17T20:57:34",
+      "important": false,
+      "entities": [
+        {
+          "type": "hex",
+          "key": "da_promisedprotection"
+        },
+        {
+          "type": "equip",
+          "key": "da_protectorsvow"
+        }
+      ]
+    },
     {
       "id": 2519,
       "title": "Xem đối thủ tiếp theo bằng biểu tượng hai thanh kiếm",
@@ -477,55 +548,19 @@ window.TFT_DATATFT_TIPS = {
       ]
     },
     {
-      "id": 2471,
-      "title": "Nồi Nấu Ăn cộng Máu khi sang vòng chuẩn bị",
-      "status": "platform",
+      "id": 2472,
+      "title": "Xem cấp đối thủ ngay trên bảng người chơi",
+      "status": "historical",
       "categories": [
-        "item",
-        "augment"
+        "other"
       ],
       "body": [
-        "Trên ĐTCL PC, lõi bắt đầu cộng Máu vào vòng chuẩn bị sau vòng bạn chọn lõi. Trên Cờ Vàng, lần cộng diễn ra khi trận đánh bắt đầu."
+        "Cấp của đối thủ nằm cạnh ảnh đại diện. Kiểm tra ai đã lên cấp trước khi quyết định đổi cửa hàng hay giữ vàng."
       ],
+      "note": "Thao tác này có từ bản 18.5.",
       "sourceUpdated": "2026-12-02T17:26:06",
       "important": false,
-      "entities": [
-        {
-          "type": "hex",
-          "key": "da_cookingpot"
-        },
-        {
-          "type": "equip",
-          "key": "da_component_spatula"
-        },
-        {
-          "type": "equip",
-          "key": "da_component_fryingpan"
-        }
-      ]
-    },
-    {
-      "id": 2474,
-      "title": "Tăng Vốn bỏ qua tiền lãi vòng 3-2 trên PC",
-      "status": "platform",
-      "categories": [
-        "augment"
-      ],
-      "body": [
-        "Trên ĐTCL PC, khoản Tăng Vốn đã tích không tăng thêm bằng tiền lãi vòng 3-2. Khi cân nhắc lõi, xem số vàng ghi trên lõi. Cờ Vàng tính cả lượt lãi này."
-      ],
-      "sourceUpdated": "2026-12-02T17:26:06",
-      "important": false,
-      "entities": [
-        {
-          "type": "hex",
-          "key": "da_capitalgainsii"
-        },
-        {
-          "type": "hex",
-          "key": "da_capitalgainsi"
-        }
-      ]
+      "entities": []
     },
     {
       "id": 2454,
@@ -769,19 +804,27 @@ window.TFT_DATATFT_TIPS = {
       ]
     },
     {
-      "id": 2472,
-      "title": "Xem cấp đối thủ ngay trên bảng người chơi",
-      "status": "historical",
+      "id": 2474,
+      "title": "Tăng Vốn bỏ qua tiền lãi vòng 3-2 trên PC",
+      "status": "platform",
       "categories": [
-        "other"
+        "augment"
       ],
       "body": [
-        "Cấp của đối thủ nằm cạnh ảnh đại diện. Kiểm tra ai đã lên cấp trước khi quyết định đổi cửa hàng hay giữ vàng."
+        "Trên ĐTCL PC, khoản Tăng Vốn đã tích không tăng thêm bằng tiền lãi vòng 3-2. Khi cân nhắc lõi, xem số vàng ghi trên lõi. Cờ Vàng tính cả lượt lãi này."
       ],
-      "note": "Thao tác này có từ bản 18.5.",
       "sourceUpdated": "2026-12-02T17:26:06",
       "important": false,
-      "entities": []
+      "entities": [
+        {
+          "type": "hex",
+          "key": "da_capitalgainsii"
+        },
+        {
+          "type": "hex",
+          "key": "da_capitalgainsi"
+        }
+      ]
     },
     {
       "id": 2455,
@@ -954,26 +997,30 @@ window.TFT_DATATFT_TIPS = {
       ]
     },
     {
-      "id": 2470,
-      "title": "Thệ Ước Bảo Hộ tính từng Lời Thề Hộ Vệ trên PC",
+      "id": 2471,
+      "title": "Nồi Nấu Ăn cộng Máu khi sang vòng chuẩn bị",
       "status": "platform",
       "categories": [
         "item",
         "augment"
       ],
       "body": [
-        "Theo DataTFT, mỗi Lời Thề Hộ Vệ trên cùng một tướng đều được tính hiệu ứng lõi trên ĐTCL PC. Cờ Vàng chỉ tính một lần cho mỗi tướng."
+        "Trên ĐTCL PC, lõi bắt đầu cộng Máu vào vòng chuẩn bị sau vòng bạn chọn lõi. Trên Cờ Vàng, lần cộng diễn ra khi trận đánh bắt đầu."
       ],
       "sourceUpdated": "2026-12-02T17:26:06",
       "important": false,
       "entities": [
         {
           "type": "hex",
-          "key": "da_promisedprotection"
+          "key": "da_cookingpot"
         },
         {
           "type": "equip",
-          "key": "da_protectorsvow"
+          "key": "da_component_spatula"
+        },
+        {
+          "type": "equip",
+          "key": "da_component_fryingpan"
         }
       ]
     },

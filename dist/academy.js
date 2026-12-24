@@ -227,14 +227,14 @@ window.PLAYBOOK.extra.push(
   ]},
   {"id":"academy-xayah-flex","tier":"B","family":"academy","pace":"fast8","conditions":[{"kind":"augment","name":"Epic Rolldown"},{"kind":"augment","name":"Carve a Path"},{"kind":"augment","name":"Swordsmith"}],"roster":[
     {"unit":"da_illaoi19","position":3,"star":2,"items":[]},
-    {"unit":"da_lucian19","position":27,"star":2,"items":[]},
+    {"unit":"da_lucian19","position":22,"star":2,"items":["DA_LastWhisper"]},
     {"unit":"da_galio19","position":4,"star":2,"items":[]},
-    {"unit":"da_yone19","position":24,"star":2,"items":[]},
-    {"unit":"da_wukong19","position":2,"star":1,"items":["DA_WarmogsArmor","DA_BrambleVest","DA_DragonsClaw"]},
-    {"unit":"da_xayah19","position":21,"star":1,"items":["DA_LastWhisper","DA_SpearOfShojin","DA_InfinityEdge"]},
-    {"unit":"da_yuumi19","position":22,"star":2,"items":["DA_Morellonomicon","DA_SpearOfShojin","DA_VoidStaff"]},
+    {"unit":"da_yone19","position":27,"star":2,"items":[]},
+    {"unit":"da_wukong19","position":2,"star":1,"items":["DA_WarmogsArmor","DA_ProtectorsVow","DA_GargoyleStoneplate"]},
+    {"unit":"da_xayah19","position":21,"star":2,"items":["DA_BlueBuff","DA_InfinityEdge","DA_StrikersFlail"]},
+    {"unit":"da_yuumi19","position":24,"star":2,"items":["DA_Morellonomicon","DA_SpearOfShojin","DA_VoidStaff"]},
     {"unit":"da_rell19","position":5,"star":2,"items":[]},
-    {"unit":"da_smeech19","position":23,"star":2,"items":[]}
+    {"unit":"da_smeech19","position":26,"star":2,"items":[]}
   ]},
 );
 
@@ -305,7 +305,7 @@ window.PLAYBOOK.tierReviews["heartsteel-flex"].push({
 
 // Academy’s 4 Xạ Thuật Sư board keeps the same Draven/Kai’Sa reroll core.
 const academyDravenKaiSa19_2b = {
-  kind:"academy",name:"TFT Academy",patch:"19.2b",tier:"A",updated:"2026-12-20T09:23:24.034Z",
+  kind:"academy",name:"TFT Academy",patch:"19.2b",tier:"A",updated:"2026-12-23T15:24:52.578Z",
   title:"Draven Kai’Sa",variant:"4 Xạ Thuật Sư với Twisted Fate",
   url:"https://tftacademy.com/tierlist/comps/set-19-draven-kaisa"
 };
@@ -326,33 +326,33 @@ window.PLAYBOOK.flowBoards["illbeats-draven"] = {boards:[
   }
 ]};
 
-// Set 19 Live comp sources reviewed on 21/12/2026. Timestamps reflect the published source.
-const december21TierSources = {
+// Set 19 Live tier reviews. Keep source edit dates for substantive guide changes.
+const live19_2TierSources = {
   academy:["TFT Academy","19.2b","https://tftacademy.com/tierlist/comps/"],
   casita:["La Casita","19.2b","https://lacasitadeltft.com/en/tierlist/comps/19/"],
   flow:["TFT Flow","19.2","https://tftflow.com/composition/set19/"],
   tftflex:["TFT Flex","19.2","https://tftflex.com/en/meta/set-19/"]
 };
 for (const [id,kind,slug,title,tier,updated,variant] of [
-  ["academy-samira-qiyana","academy","set-19-samira-qiyana","Renegade Reroll","S","2026-12-20T09:23:24.034Z"],
-  ["edm-jax","academy","set-19-jaxdd","JAXDD","A","2026-12-20T09:23:24.034Z"],
+  ["academy-samira-qiyana","academy","set-19-samira-qiyana","Renegade Reroll","S","2026-12-23T15:24:52.600Z"],
+  ["edm-jax","academy","set-19-jaxdd","JAXDD","A","2026-12-23T07:43:36.568Z"],
   ["rb-jazz-mel-locke-duo","academy","set-19-backstage-access","Backstage Access","A","2026-12-20T09:23:24.046Z"],
   ["alistar-aurora","academy","set-19-backstage-access","Backstage Access","A","2026-12-20T09:23:24.046Z","Khung Backstage Access của Academy có Mel và Pyke"],
   ["malou-ahri","academy","set-19-ahri-yuumi","Ahri Yuumi","A","2026-12-20T09:23:24.046Z"],
-  ["academy-ashe-lulu","academy","set-19-ashe-lulu","Ashe Lulu","A","2026-12-20T09:23:24.154Z"],
+  ["academy-ashe-lulu","academy","set-19-ashe-lulu","Ashe Lulu","A","2026-12-23T07:43:36.678Z"],
   ["academy-vayne-graves","academy","set-19-vayne-graves","Vayne Graves","A","2026-12-20T09:23:24.361Z"],
-  ["ionic-jazz","academy","set-19-ionic-spazz","Jazz Jinx Yuumi","B","2026-12-20T09:23:24.127Z"],
+  ["ionic-jazz","academy","set-19-ionic-spazz","Jazz Jinx Yuumi","B","2026-12-23T07:43:36.678Z"],
   ["ionic-spark","academy","set-19-ionic-spark","Ionic Spark","B","2026-12-20T09:23:24.156Z","Khung dùng K’Sante thay Leona"],
   ["classical-jhin","academy","set-19-jhin-flex","Jazz Jhin","B","2026-12-20T09:23:24.155Z","Bàn cấp 8, thêm Smeech để đủ khung cấp 9"],
-  ["heartsteel-flex","academy","set-19-heartsteel","Heartsteel Aphelios","B","2026-12-20T09:23:24.426Z"],
+  ["heartsteel-flex","academy","set-19-heartsteel","Heartsteel Aphelios","B","2026-12-23T15:31:06.830Z"],
   ["zeri-fast-9","academy","set-19-goth-baddie","Goth Baddie","B","2026-12-20T09:23:24.285Z"],
   ["beach-pop","academy","set-19-beach-rock","Beach Beats","B","2026-12-20T09:23:24.416Z","Nhánh Beach Pop có Zoe và Taliyah cùng Illaoi–Yuumi"],
-  ["k-da-reroll","academy","set-19-kda-reroll","K/DA RE/ROLL","B","2026-12-20T09:23:24.395Z"],
+  ["k-da-reroll","academy","set-19-kda-reroll","K/DA RE/ROLL","C","2026-12-23T15:23:54.459Z"],
   ["malzahar-reroll-3","academy","set-19-malzahar-prodigy","Malzahar Prodigy","B","2026-12-20T09:23:24.397Z","Nhánh có Amumu"],
-  ["academy-xayah-flex","academy","set-19-xayah-flex","Xayah Flex","B","2026-12-20T09:23:24.417Z"],
+  ["academy-xayah-flex","academy","set-19-xayah-flex","Xayah Flex","B","2026-12-23T07:43:36.644Z"],
   ["academy-senna-amumu","academy","set-19-sad-senna","Sad Senna","B","2026-12-20T09:23:24.390Z"],
   ["emo-slayers","academy","set-19-slayer-viego","Slayer Viego","B","2026-12-20T09:23:24.393Z"],
-  ["im-a-dj","academy","set-19-sona-max-cap","Sona Max Cap","B","2026-12-20T09:23:24.363Z","Bàn Sona có ba Rakan và khung riêng"],
+  ["im-a-dj","academy","set-19-sona-max-cap","Sona Max Cap","B","2026-12-23T21:21:43.074Z","Bàn Sona có ba Rakan và khung riêng"],
   ["hyperpop-reroll","academy","set-19-hyperpop-reroll","Hyperpop Reroll","C","2026-12-20T09:23:24.352Z","Bàn 7 tướng, thêm Garen ở cấp 8"],
   ["bardxophone","academy","set-19-sad-sax","Sad Sax","B","2026-12-20T09:23:24.415Z"],
   ["pentakill","academy","set-19-chordekaiser","Chordekaiser","C","2026-12-20T09:23:24.345Z","Mordekaiser Biên Đạo với Nidalee ở cấp 8"],
@@ -362,9 +362,11 @@ for (const [id,kind,slug,title,tier,updated,variant] of [
   ["academy-kayn-katarina","academy","set-19-kaynarina","Kaynarina","C","2026-12-20T09:23:24.431Z"],
   ["rock","academy","set-19-rock-idol","Rock Idol","C","2026-12-20T09:23:24.377Z","Bàn Rock có Ấn Rock cho Nunu ở cấp 9"],
   ["academy-karthus-juggernaut","academy","set-19-jugg-karthus","Karthus Juggs","C","2026-12-20T09:23:24.326Z"],
+  ["juggernatu-is-back","academy","set-19-ap-juggs-yuumi","AP Juggs","C","2026-12-23T07:43:36.678Z"],
+  ["kda-flex-duo","academy","set-19-foxtrot-ahri","Foxtrot Ahri","C","2026-12-23T07:43:36.673Z","Bàn cấp 9 có Viego thay Dr. Mundo"],
   ["gu-feng","academy","set-19-gu-feng","BEAST Gu Feng","X","2026-12-20T09:23:24.156Z","Nhánh tình huống Cổ Phong"],
-  ["aphelios-choreographer","academy","set-19-max-cap-aphelios","Max Cap Aphelios","X","2026-12-20T09:23:24.172Z","Nhánh có Rell thay Ahri"],
-  ["not-solo-evelynn","academy","set-19-kda-eve-kaisa","100% Chance of Slay","X","2026-12-20T09:23:24.430Z","Cần lõi 100% Chance of Slay"],
+  ["aphelios-choreographer","academy","set-19-max-cap-aphelios","Max Cap Aphelios","B","2026-12-23T07:43:36.678Z","Bàn cấp 9 có Rell thay Ahri"],
+  ["not-solo-evelynn","academy","set-19-kda-eve-kaisa","100% Chance of Slay","X","2026-12-24T01:05:56.993Z","Cần lõi 100% Chance of Slay"],
   ["hes-electric-kennen","academy","set-19-hes-electric-kennen","He's Electric Kennen","X","2026-12-20T09:23:24.211Z","Nhánh True Damage của lõi Kennen"],
   ["lifeguard-on-duty-renekton","academy","set-19-lifeguard-on-duty-renekton","Lifeguard on Duty Renekton","X","2026-12-20T09:23:24.413Z","Đội hình cần lõi anh hùng"],
   ["dancin-n-prancin-lillia","academy","set-19-dancin-n-prancin-lillia","Dancin N Prancin Lillia","X","2026-12-20T09:23:24.415Z","Đội hình cần lõi anh hùng"],
@@ -373,7 +375,7 @@ for (const [id,kind,slug,title,tier,updated,variant] of [
   ["bite-marks-elise","academy","set-19-bite-marks-elise","Bite Marks Elise","X","2026-12-20T09:23:24.386Z","Đội hình cần lõi anh hùng"],
   ["tibbers-i-cant-see-the-stage","academy","set-19-tibbers-i-cant-see-the-stage-annie","Tibbers, I Can't See the Stage Annie","X","2026-12-20T09:23:24.264Z","Đội hình cần lõi anh hùng"],
   ["pentakill","academy","set-19-pentakayle","PentaKayle","B","2026-12-20T09:23:24.046Z","Bàn cấp 8 có Ấn Pentakill trên Locke"],
-  ["illbeats-ashe","academy","set-19-ashe-reroll","Ashe Strikers","C","2026-12-20T09:23:24.336Z","Nhánh Ashe Tốc Kích"],
+  ["illbeats-ashe","academy","set-19-ashe-reroll","Ashe Strikers","C","2026-12-23T07:43:36.725Z","Nhánh Ashe Tốc Kích đã rời bảng meta TFT Academy"],
   ["draven-viego","academy","set-19-draven-viego","DIEGO","B","2026-12-20T09:23:24.035Z"],
   ["academy-vayne-juggernauts","academy","set-19-ad-juggs-vayne","Trickshot Juggs","A","2026-12-20T09:23:24.160Z"],
   ["classic-vladimir","academy","set-19-vlad-romance","Goth Vladdies","B","2026-12-20T09:23:24.378Z"],
@@ -419,7 +421,7 @@ for (const [id,kind,slug,title,tier,updated,variant] of [
   ["ionic-spark","tftflex","ionic-sparks-20261124","Jinx và Gwen Ionic Spark","C","2026-12-20T12:23:39.808Z"],
   ["academy-vayne-graves","tftflex","graves-beach-pop-20261124","Graves và Vayne","A","2026-12-20T04:02:36.722Z"],
 ]) {
-  const [name,patch,base] = december21TierSources[kind];
+  const [name,patch,base] = live19_2TierSources[kind];
   (window.PLAYBOOK.tierReviews[id] ||= []).push({kind,name,patch,title,tier,updated,variant,url:base + slug});
 }
 

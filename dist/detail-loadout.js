@@ -80,6 +80,11 @@ function loadoutRows(comp, member) {
       rows.push({label,slots});
     }
   }
+  for (const variant of window.TFT_STRATEGIES.conditionalLoadouts?.[comp.id]?.[id] || []) {
+    const condition = referenceById.get(variant.condition);
+    const slots = variant.slots.map(ids => ids.map(buildRecord).filter(Boolean));
+    if (condition && slots.every(slot => slot.length)) rows.push({label:"Khi có " + condition.vi,slots});
+  }
   const matchesSet = (records,slots) => records.length === slots.length &&
     records.map(r => r.id || r.original).sort().join("|") === slots.map(slot => slot[0].id || slot[0].original).sort().join("|");
   if (board.length && !rows.some(row => matchesSet(board,row.slots))) {

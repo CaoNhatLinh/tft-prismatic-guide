@@ -9,7 +9,7 @@ const livePatch = {
   tierVersion: "19.2b",
   next: {
     version: "19.2",
-    checked: "21/12/2026",
+    checked: "24/12/2026",
     note: "Bản cân bằng giữa kỳ ngày 18/12 của Riot giảm lá chắn Annie và sát thương đòn cường hóa Jax. R&B đã được tính lại vào điều kiện mở Smeech.",
     notes: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
     source: "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
@@ -575,6 +575,12 @@ const dataTftSource = {
 };
 
 const patchNews = [
+  {date:"24/12/2026",tag:"19.2b · Đội hình",title:"Cập nhật tier và thêm Graves · Aurora Ngoại Đạo",
+    text:"Cập nhật theo các bàn trùng của Mobalytics, TFT Academy và La Casita. Bàn Graves mới dùng Zac đỡ đòn, Aurora cầm đồ phép và Pyke hoàn thành 5 Ngoại Đạo. Aphelios Biên Đạo có lựa chọn Rell thay Ahri ở cấp 9.",
+    url:"https://mobalytics.gg/tft/guides/best-tft-comps",source:"Mobalytics · Tier list 23/12",comps:["renegade-graves-aurora","rb-jazz-mel-locke-duo","jazz-kayle","aphelios-choreographer"]},
+  {date:"24/12/2026",tag:"19.2b · Thống kê",title:"Làm mới số liệu Kim Cương+ và mẹo chơi",
+    text:"DataTFT có 29 đối chiếu đội hình, 136 trang bị và hai mẹo mới về R&B mở Smeech và Giáp Lưới mở Alistar. Tạo Tác dùng mẫu người cầm 19.2b của TFT Ninja.",
+    url:"https://www.datatft.com/comps?lang=vn",source:"DataTFT · Kim Cương+"},
   {date:"18/12/2026",tag:"19.2b · Riot",title:"Giảm lá chắn Annie và sát thương Jax",
     text:"Annie 3★ còn 475% SMPT lá chắn, Jax 3★ còn 450% SMPT ở đòn cường hóa. Riot cũng xác nhận R&B đã được tính lại để mở Smeech.",
     comps:["academy-ashe-lulu","edm-jax"],route:"#ban-va/thay-doi",url:livePatch.next.notes,source:"Ghi chú Riot"},

@@ -62,7 +62,7 @@ Object.assign(window.PLAYBOOK, {
   unlockVi:{
     "Akali (K/DA)":"Tổng 12 sao K/DA trên các tướng khác nhau, khi chưa mở Akali True Damage.",
     "Akali (True Damage)":"Tích 320 Hào Nhoáng khi chưa mở Akali K/DA.",
-    Alistar:"Đeo Giáp Lưới cho một tướng có vai trò Thuật Sư hoặc Xạ Thủ.",
+    Alistar:"Từ cấp 7, cho một Thuật Sư hoặc Xạ Thủ cầm Giáp Lưới hoặc món hoàn chỉnh ghép từ Giáp Lưới.",
     Alune:"Bày 4 tướng khác nhau thuộc Heartsteel hoặc Phi Thường.",
     Aphelios:"Nâng Alune hoặc Yone lên 2★.",
     Ashe:"Đeo 2 món cho một tướng Beach Pop.",

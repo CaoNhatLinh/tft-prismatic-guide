@@ -68,6 +68,7 @@ malou-ahri~Ahri · Yuumi Jazz~AP~Ahri|Yuumi|Garen~Có đồ phép cho Ahri và �
 window.PLAYBOOK.socialSources = {
   "ahri-yuumi-unlock":{name:"TFT Flow · Ahri Yuumi và cách mở Smeech",kind:"flow",platform:"TFT Flow",url:"https://tftflow.com/composition/set19/choreographer-ahri"},
   "tftup-manager-aphelios-192":{name:"Quản Lý Aphelios · cấp 9 · tier A",kind:"tftup",platform:"tftup",url:"https://tftup.com/zh-CN/meta-comps-tier-list/manager-aphelios-a769e9ca2a4f"},
+  "casita-aphelios-rell":{name:"La Casita · Aphelios với Rell",kind:"casita",platform:"La Casita",url:"https://lacasitadeltft.com/en/tierlist/comps/19/fast-9-aphelios"},
   "ninja-aphelios-192":{name:"Aphelios · dữ liệu mở khóa bản 19.2",kind:"tftninja",platform:"TFT Ninja",url:"https://tft.ninja/sets/19/units/aphelios"},
   "moba-unlocks-19":{name:"Điều kiện mở Ashe, Alune và Aphelios",kind:"mobalytics",platform:"Mobalytics",url:"https://mobalytics.gg/tft/guides/set-19-unlockable-champions"},
   "aphelios-ding-192":{name:"ding#JTHG · TW · 3 Top 1 trong 13 ván Aphelios",kind:"opgg",platform:"OP.GG",url:"https://op.gg/tft/summoners/tw/ding-JTHG"},
@@ -205,7 +206,7 @@ augment~Level Up!~~classic-vladimir|legendary-nidalee-flex|legendary-aphelios
 
 window.PLAYBOOK.extra.push({
   id:"aphelios-choreographer", tier:"A", pace:"fast9",
-  sourceKeys:["tftup-manager-aphelios-192","ninja-aphelios-192","moba-unlocks-19"],
+  sourceKeys:["tftup-manager-aphelios-192","ninja-aphelios-192","moba-unlocks-19","casita-aphelios-rell"],
   core:["Guinsoo's Rageblade","Infinity Edge","Kraken's Fury","Gargoyle Stoneplate"],
   credit:"Hai bàn cấp 8 dựng lại theo ảnh trận. Vị trí và đồ là gợi ý. Tier A tham khảo bàn cấp 9 Quản Lý Aphelios của tftup, bản 19.2, xếp hạng Lục Bảo trở lên, mọi khu vực.",
   boards:[
@@ -218,6 +219,10 @@ window.PLAYBOOK.extra.push({
       levelNine:{
         add:"Nidalee@24:JeweledGauntlet,SpearOfShojin", star:1, stars:{Aphelios:2},
         note:"Thêm Nidalee để đạt 3 Biên Đạo cùng Garen và Ahri. Ưu tiên Aphelios 2★ và Garen 2★. Đặt Twisted Fate sát Aphelios khi muốn nối Tango cho chủ lực và dời cả hai sang cánh kia để né kỹ năng nhắm góc.",
+        flex:[{
+          from:"Ahri",to:"Rell",position:0,items:[],
+          note:"Thêm Rell khi gặp sớm và cần chống chịu. Nidalee và Twisted Fate giữ sát thương phụ. Giữ Ahri nếu cần mốc Biên Đạo hoặc Ahri đã 2★ cầm đồ."
+        }],
       },
     },
     {
@@ -358,6 +363,29 @@ window.PLAYBOOK.extra.push({
   ]
 });
 window.PLAYBOOK.flex.push("augment~Dig on This~Roll ở cấp 7 cho Lucian, Galio và Bard 3★. Galio cầm đồ chống chịu, Lucian cầm đồ vật lý và Bard nhận đồ phép.~dig-on-this-jazz");
+
+const renegadeRadioUrl = "https://mobalytics.gg/tft/comps-guide/renegade-3MPjU93dw2rzDvd9HPoIDtA1W3v";
+window.PLAYBOOK.guides.push([
+  "renegade-graves-aurora","Graves · Aurora Ngoại Đạo","Hỗn hợp","Graves|Zac|Aurora|Pyke",
+  "Chọn khi đã có bàn Beach Pop hoặc Ngoại Đạo giữ máu, đủ vàng mở Pyke và có cả đồ đấu sĩ lẫn đồ phép.",
+  "Bày Taric, Renekton, Zoe và Annie để giữ máu. Zoe giữ Shojin cho Aurora. Ghép đồ chống chịu lên tướng 2★ và giữ găng, cung hoặc nước mắt để làm đồ cho Graves.",
+  "Ở cấp 7 bày 5 tướng Beach Pop hoặc Dũng Sĩ khác nhau để mở Zac. Dùng 3 tướng K/DA hoặc Ngoại Đạo khác nhau để mở Evelynn. Nếu đang thắng, kết thúc một vòng giao tranh với ít nhất 85 vàng để mở Pyke trước khi mua cấp 8.",
+  "Cấp 8 tìm Graves, Aurora và Zac 2★ để ổn định bàn. Pyke hoàn thành 5 Ngoại Đạo và cầm đồ cận chiến dư. Lên 9 thêm Vi để đạt 4 Dũng Sĩ, ưu tiên xếp Zac cạnh các quân đỡ đòn để chia sát thương.",
+  "Nếu đang thấp máu hoặc không thể giữ 85 vàng, dùng tiền nâng Graves và tank ở cấp 8. Có thể chuyển sang Graves · Beach Pop hoặc Zac Dũng Sĩ trong khi Pyke còn khóa.",
+  "beach-pop|juggernaut-graves|academy-samira-qiyana"
+].join("~"));
+window.PLAYBOOK.extra.push({
+  id:"renegade-graves-aurora",family:"mobalytics",pace:"fast8",tier:"B",url:renegadeRadioUrl,
+  core:["Striker's Flail","Hand of Justice","Gargoyle Stoneplate","Spear of Shojin","Void Staff"],
+  credit:"Mobalytics xếp B cho khung Graves, Aurora, Zac và Pyke ở 19.2b. Bàn 8 dùng Taric để giữ 3 Beach Pop, Vi vào ở cấp 9.",
+  boards:[{
+    key:"ngoai-dao",label:"Graves · Aurora Ngoại Đạo",damage:"Hỗn hợp",carries:"Graves|Zac|Aurora|Pyke",
+    starterRows:[["da_taric19","DA_WarmogsArmor"],["da_renekton19"],["da_annie19"],["da_zoe19","DA_SpearOfShojin"]],
+    board:"Zac@3:WarmogsArmor,GargoyleStoneplate,SteadfastHeart|Yorick@2|Taric@4|Evelynn@9|Graves@10:StrikersFlail,LastWhisper,HandOfJustice|Pyke@11:EdgeOfNight,HandOfJustice,StrikersFlail|Qiyana@15|Aurora@27:SpearOfShojin,RedBuff,VoidStaff",
+    levelSeven:"Mở Zac cấp 7 với 5 quân Beach Pop/Dũng Sĩ khác nhau. Nếu bàn khỏe, kết thúc một giao tranh với ít nhất 85 vàng để mở Pyke rồi mới mua cấp 8.",
+    levelNine:{add:"Vi@1",star:1,note:"Thêm Vi đạt 4 Dũng Sĩ. Chỉ mua cấp 9 sau khi Graves, Aurora và Zac đã giữ được máu."},
+  }],
+});
 for (const [id,title,tier] of [
   ["classic-vladimir","Jazz Vlad Max Cap","A"],
   ["rb-jazz-mel-locke-duo","ALiocke","B"],

@@ -141,6 +141,7 @@ const compLoadoutSources = {
     }
   },
   "renata-bodyguards": {
+    patchByUnit: {da_jax19:"19.2"},
     good: ["da_spearofshojin","da_bloodthirster","da_titansresolve","da_steadfastheart","da_handofjustice","da_archangelsstaff","da_ionicspark","da_crownguard","da_bluebuff","da_spiritvisage","da_sunfirecape","da_warmogsarmor"],
     units: {
       "da_renataglasc19": {
@@ -153,7 +154,7 @@ const compLoadoutSources = {
         board: [["da_spearofshojin"],["da_titansresolve"],["da_bloodthirster","da_hextechgunblade","da_handofjustice","da_edgeofnight"]],
         bis: [["da_artifact_dawncore"],["da_bloodthirster"],["da_titansresolve"]],
         alt1: [["da_bloodthirster"],["da_titansresolve"],["da_guinsoosrageblade","da_quicksilver","da_archangelsstaff"]],
-        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_titansresolve"]],
+        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_bloodthirster","da_titansresolve"]],
         alt3: [["da_artifact_witsend"],["da_spearofshojin"],["da_titansresolve"]],
         alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
       },
@@ -602,6 +603,7 @@ const compLoadoutSources = {
     }
   },
   "lifeguard-on-duty-renekton": {
+    patchByUnit: {da_jax19:"19.2"},
     good: ["da_steraksgage","da_infinityedge","da_bloodthirster","da_edgeofnight","da_giantslayer","da_deathblade","da_lastwhisper","da_redbuff","da_krakensfury","da_guinsoosrageblade","da_handofjustice","da_protectorsvow","da_spiritvisage","da_warmogsarmor","da_evenshroud"],
     units: {
       "da_renekton19": {
@@ -620,7 +622,7 @@ const compLoadoutSources = {
         board: [["da_spearofshojin"],["da_titansresolve"],["da_bloodthirster","da_hextechgunblade","da_handofjustice","da_edgeofnight"]],
         bis: [["da_artifact_dawncore"],["da_bloodthirster"],["da_titansresolve"]],
         alt1: [["da_bloodthirster"],["da_titansresolve"],["da_guinsoosrageblade","da_quicksilver","da_archangelsstaff"]],
-        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_titansresolve"]],
+        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_bloodthirster","da_titansresolve"]],
         alt3: [["da_artifact_witsend"],["da_spearofshojin"],["da_titansresolve"]],
         alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
       },
@@ -724,7 +726,7 @@ const compLoadoutSources = {
     }
   },
   "academy-samira-qiyana": {
-    patchByUnit: {da_qiyana19:"19.2"},
+    patchByUnit: {da_qiyana19:"19.2",da_evelynn19:"19.2"},
     good: ["da_deathblade","da_giantslayer","da_infinityedge","da_nashorstooth","da_handofjustice","da_strikersflail","da_thiefsgloves","da_jeweledgauntlet","da_steadfastheart","da_crownguard","da_rabadonsdeathcap","da_spiritvisage","da_protectorsvow","da_evenshroud","da_warmogsarmor","da_gargoylestoneplate"],
     units: {
       "da_qiyana19": {
@@ -733,7 +735,7 @@ const compLoadoutSources = {
         alt1: [["da_artifact_goldcollector"],["da_edgeofnight"],["da_handofjustice"]],
       },
       "da_evelynn19": {
-        board: [["da_nashorstooth"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap","da_quicksilver","da_hextechgunblade","da_giantslayer"]],
+        board: [["da_nashorstooth"],["da_jeweledgauntlet","da_rabadonsdeathcap"],["da_strikersflail","da_rabadonsdeathcap","da_quicksilver","da_hextechgunblade","da_giantslayer"]],
         bis: [["da_nashorstoothradiant"],["da_strikersflail"],["da_handofjustice","da_rabadonsdeathcap","da_giantslayer"]],
         alt1: [["da_handofjustice"],["da_jeweledgauntlet"],["da_strikersflail","da_nashorstooth","da_rabadonsdeathcap","da_quicksilver","da_giantslayer"]],
       },
@@ -766,13 +768,14 @@ const compLoadoutSources = {
     }
   },
   "edm-jax": {
+    patchByUnit: {da_jax19:"19.2"},
     good: ["da_bloodthirster","da_hextechgunblade","da_redbuff","da_steadfastheart","da_thiefsgloves","da_jeweledgauntlet","da_morellonomicon","da_crownguard","da_ionicspark","da_rabadonsdeathcap","da_archangelsstaff","da_spiritvisage","da_bluebuff","da_protectorsvow","da_warmogsarmor","da_sunfirecape","da_bodyguard19_emblem"],
     units: {
       "da_jax19": {
         board: [["da_spearofshojin"],["da_titansresolve"],["da_bloodthirster","da_hextechgunblade","da_handofjustice","da_edgeofnight"]],
         bis: [["da_artifact_dawncore"],["da_bloodthirster"],["da_titansresolve"]],
         alt1: [["da_bloodthirster"],["da_titansresolve"],["da_guinsoosrageblade","da_quicksilver","da_archangelsstaff"]],
-        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_titansresolve"]],
+        alt2: [["da_artifact_lichbane"],["da_spearofshojin"],["da_bloodthirster","da_titansresolve"]],
         alt3: [["da_artifact_witsend"],["da_spearofshojin"],["da_titansresolve"]],
         alt4: [["da_item_artifact_talismanofascension"],["da_bloodthirster"],["da_titansresolve"]],
       },

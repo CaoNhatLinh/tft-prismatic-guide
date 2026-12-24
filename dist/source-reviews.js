@@ -45,3 +45,37 @@ for (const {id,...review} of [
   updated:"2026-12-17", url:"https://tftup.com/zh-CN/meta-comps-tier-list/manager-aphelios-a769e9ca2a4f",
   scope:"Xếp Hạng · Lục Bảo+ · Tham chiếu nhóm bàn Quản Lý, cùng khung 9 tướng"
 });
+
+// La Casita r1605 was published at 2026-12-23T17:27:37.922709Z.
+// Use the tier movement for K/DA and the new guide's creation time for Aphelios.
+(window.PLAYBOOK.tierReviews["k-da-reroll"] ||= []).push({
+  kind:"casita", name:"La Casita", title:"K/DA Reroll", tier:"C", patch:"19.2b",
+  updated:"2026-12-23T17:27:35.688Z", url:"https://lacasitadeltft.com/en/tierlist/comps/19/full-potencial-reroll-kda",
+  scope:"La Casita hạ tier ngày 23/12. Bàn đủ 8 tướng, dùng Gragas chống chịu, Evelynn cầm đồ phép và Seraphine cầm đồ giảm hồi máu, kháng phép."
+});
+(window.PLAYBOOK.tierReviews["aphelios-choreographer"] ||= []).push({
+  kind:"casita", name:"La Casita", title:"Fast 9 Aphelios", tier:"A", patch:"19.2b",
+  updated:"2026-12-21T20:10:24.828Z", url:"https://lacasitadeltft.com/en/tierlist/comps/19/fast-9-aphelios",
+  variant:"Bàn cấp 9 dùng Rell thay Ahri, giữ Nidalee và Twisted Fate.",
+  scope:"Bài đăng ngày 21/12. Aphelios dùng Cuồng Đao, Vô Cực Kiếm và Chùy Đoản Côn. Garen cầm đồ chống chịu."
+});
+
+// Mobalytics dated its 19.2b tier list December 23. Individual review times are unavailable.
+for (const [id,title,tier,slug,scope,variant] of [
+  ["rb-jazz-mel-locke-duo","Backline Bangers","S","backline-bangers-3MjT1AfSoYJXMxD3oGdQYARCyii","Khớp 8 tướng, Fast 8. Alistar đỡ đòn, Aurora và Locke gây sát thương."],
+  ["academy-vayne-graves","Wall of Sound","S","juggernaut-swiftstrike-3MPlhjCplqgL3vhp08oF7kdfMDc","Khớp bàn cấp 8. Cấp 9 thêm Twisted Fate."],
+  ["jazz-kayle","Smeech Operator","S","jazz-3M94U1BZKbRJFwULtVLH0r1dmWQ","Khớp 9 tướng, ổn định ở cấp 8 rồi thêm Smeech khi mở."],
+  ["edm-jax","SeraGuards","S","renata-glasc-bodyguard-3MHaNtMcoJlUgssgk9IEdSxCOOB","Khớp bàn Jax, Nasus và Seraphine. Roll cấp 6."],
+  ["zeri-fast-9","Nine at the Disco","A","ad-fast-9-3MMhWYM8Qng0cq8ybEj4YAfHmIA","Khớp 9 tướng. Zeri cầm đồ AD, Dr. Mundo đỡ đòn."],
+  ["classic-vladimir","Blood and Thunder","A","blood-and-thunder-3MtQ6ZKxERtGmGp2PPcJaF5DMhM","Khớp 9 tướng. Vladimir và Zeri gây sát thương, Rell làm tank chính."],
+  ["ionic-jazz","Jazz Fusion","A","jazz-fusion-3McGknhoBOMTXefjVY7jnk67fCz","Khớp 9 tướng. Jinx và Mel gây sát thương, Shyvana đỡ đòn."],
+  ["gu-feng","Gu Feng Groove","A","gu-feng-3MHHBaou1AhclRgdk6LORdhzlZl","Khớp 9 tướng. Cấp 9 tìm Xayah, Janna và Ngộ Không."],
+  ["heartsteel-flex","Heartsteel Fan Club","A","heartsteel-3M8uF4U8l1AGAH7gvWpaiA04AtJ","Khớp bàn 7 Heartsteel cấp 8 trước khi thêm Dr. Mundo. K’Sante đỡ đòn, Aphelios và Yone cầm đồ sát thương."],
+  ["renegade-graves-aurora","Renegade Radio","B","renegade-3MPjU93dw2rzDvd9HPoIDtA1W3v","Khớp 9 tướng. Fast 8 với 5 Ngoại Đạo, cấp 9 thêm Vi."],
+  ["illbeats-draven","Draven n Bass","S","illbeats-reroll-3MG8UyKueBTQmipehVH1L2VBftB","Roll cấp 7 cho Draven, Kai’Sa và Braum 3★.","Bàn dùng Twisted Fate thay Yuumi để kích 4 Xạ Thuật Sư."],
+]) {
+  (window.PLAYBOOK.tierReviews[id] ||= []).push({
+    kind:"mobalytics",name:"Mobalytics",title,tier,patch:"19.2b",updated:"2026-12-23",
+    url:"https://mobalytics.gg/tft/comps-guide/" + slug,scope,...(variant ? {variant} : {}),
+  });
+}

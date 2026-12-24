@@ -1,4 +1,20 @@
 {
+  "2528": {
+    "title": "R&B được tính khi mở khóa Smeech",
+    "status": "fixed",
+    "body": [
+      "Ở cấp 9, R&B đang kích hoạt được tính là một trong chín tộc/hệ thường cần để mở Smeech. Riot đã sửa lỗi bỏ sót R&B xuất hiện ngày đầu bản 19.2."
+    ],
+    "sourceHash": "37e6580a3776b3361244a53686ac27f110a664e62ea6ff1699125331c2015ae6"
+  },
+  "2526": {
+    "title": "Đồ ghép từ Giáp Lưới cũng mở được Alistar",
+    "status": "interaction",
+    "body": [
+      "Từ cấp 7, cho một Thuật Sư hoặc Xạ Thủ cầm món đồ đã ghép từ Giáp Lưới. Theo ghi nhận của DataTFT, món hoàn chỉnh vẫn đáp ứng điều kiện mở Alistar."
+    ],
+    "sourceHash": "70a1ba567a86bbd86753abbfcac2b6903492bb2faa7ac466dc0aea298be518a0"
+  },
   "2519": {
     "title": "Xem đối thủ tiếp theo bằng biểu tượng hai thanh kiếm",
     "status": "fixed",
@@ -353,9 +369,9 @@
     "title": "Thệ Ước Bảo Hộ tính từng Lời Thề Hộ Vệ trên PC",
     "status": "platform",
     "body": [
-      "Theo DataTFT, mỗi Lời Thề Hộ Vệ trên cùng một tướng đều được tính hiệu ứng lõi trên ĐTCL PC. Cờ Vàng chỉ tính một lần cho mỗi tướng."
+      "Trên ĐTCL PC, mỗi Lời Thề Hộ Vệ cho người cầm thêm 175 máu và tăng 15% lượng năng lượng nhận từ mọi nguồn. Theo DataTFT, các bản của món này cộng dồn trên cùng tướng. Bản cập nhật ngày 17/12 cũng ghi nhận Cờ Vàng đã sửa lỗi chỉ tính hiệu ứng một lần."
     ],
-    "sourceHash": "91a50a773ba38f6353bcbd91ebf7748b80d196c9c1152486870e4105c755727b"
+    "sourceHash": "557820d27db599b3f6c0a7037b1be95471d6236e941a2605bd769f3dd492685e"
   },
   "2438": {
     "title": "Giáp Tâm Linh vẫn hồi Máu khi màn hình không hiện số",
