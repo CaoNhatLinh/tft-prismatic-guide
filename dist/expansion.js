@@ -333,7 +333,7 @@ window.PLAYBOOK.tierReviews["dig-on-this-jazz"] = [digOnThisCasita,digOnThisFlex
 }];
 window.PLAYBOOK.requiredConditions["dig-on-this-jazz"] = ["da_jazz19_digonthis2"];
 window.PLAYBOOK.guides.push([
-  "dig-on-this-jazz","Lucian · Galio Jazz","Hỗn hợp","Lucian|Galio|Bard",
+  "dig-on-this-jazz","Lucian · Bard Jazz","Hỗn hợp","Lucian|Bard|Galio",
   "Chọn bài khi có lõi Tận Hưởng Nào. Lõi cho một Lucian và một Galio, đồng thời tăng phần Máu và Khuếch Đại Sát Thương mà các tướng Jazz nhận từ hệ.",
   "Ghép Ngọn Giáo Shojin cho Lucian, giữ đồ tank cho Galio. Dùng Ziggs 2★ cầm một món để mở Kobuko, rồi kiếm 5 mạng khi đang bật Hyperpop để mở Tristana.",
   "Lên cấp 7 ở 4-1, hoặc từ 3-5 nếu dư vàng. Tìm Lucian, Galio và Bard 2★ để giữ máu. Khi bàn đã ổn, tích lại 50 vàng rồi roll phần dư để nâng cả ba lên 3★.",
@@ -344,16 +344,16 @@ window.PLAYBOOK.guides.push([
 window.PLAYBOOK.extra.push({
   id:"dig-on-this-jazz", family:"casita", pace:"reroll3", tier:"A", url:digOnThisCasita.url,
   requiredAugment:"Dig on This", conditions:[{kind:"augment",name:"Dig on This"}],
-  reroll:["Lucian|Galio|Bard",""], core:["Spear of Shojin","Gargoyle Stoneplate","Infinity Edge"],
+  reroll:["Lucian|Bard|Galio",""], core:["Spear of Shojin","Gargoyle Stoneplate","Infinity Edge"],
   credit:"La Casita xếp A cho bàn Swain–Ezreal trong 19.2b. TFT Academy xếp bài vào nhóm tình huống và yêu cầu lõi Tận Hưởng Nào.",
   boards:[
     {
-      key:"swain-ezreal", label:"Swain · Ezreal", damage:"Hỗn hợp", carries:"Lucian|Galio|Bard",
+      key:"swain-ezreal", label:"Swain · Ezreal", damage:"Hỗn hợp", carries:"Lucian|Bard|Galio",
       board:"Galio@3:WarmogsArmor,SpiritVisage,GargoyleStoneplate|Swain@9|Bard@21:SpearOfShojin,Morellonomicon,JeweledGauntlet|Ezreal@22|Lucian@23:SpearOfShojin,LastWhisper,InfinityEdge|Tristana@24|Ziggs@25",
       levelSeven:"Swain đứng sau Galio và bật Pháp Sư cùng Ziggs. Ezreal kích Encore với Lucian và Heartsteel. Bàn có sẵn tám hệ thường. Thêm Mel để lấy R&B và đủ chín hệ khi đạt cấp 9."
     },
     {
-      key:"illaoi-yuumi", label:"Illaoi · Yuumi", damage:"Hỗn hợp", carries:"Lucian|Galio|Bard",
+      key:"illaoi-yuumi", label:"Illaoi · Yuumi", damage:"Hỗn hợp", carries:"Lucian|Bard|Galio",
       tier:"B", tierReview:digOnThisFlex, reroll:["Lucian|Galio","Bard"],
       mid:"Lên cấp 7, roll Lucian, Galio và Bard 2★ trước. Tích lại 50 vàng rồi dùng phần dư ưu tiên Lucian và Galio 3★. Mua thêm Bard khi gần đủ bản.",
       credit:"TFT Flex xếp B cho biến thể Illaoi–Yuumi ở 19.2. Bàn mẫu đánh dấu Lucian và Galio 3★. Tristana cầm Cung Xanh để Lucian dành ô thứ ba cho Chùy Đoản Côn.",
@@ -512,3 +512,38 @@ for (const [id,title,tier] of [
 }
 
 window.PLAYBOOK.tankIds = ["da_alistar19", "da_amumu19", "da_annie19", "da_braum19", "da_drmundo19", "da_ekko19", "da_elise19", "da_galio19", "da_garen19", "da_gragas19", "da_illaoi19", "da_kobuko19", "da_ksante19", "da_leona19", "da_lillia19", "da_nasus19", "da_rell19", "da_renekton19", "da_sett19", "da_shyvana19", "da_swain19", "da_taric19", "da_thresh19", "da_tibbers19", "da_wukong19", "da_yorick19", "da_zac19"];
+
+const yasuoYoneChoreographerUrl = "https://op.gg/vi/tft/meta-trends/comps?deckId=14624fc087c6031d44c0d08b3381e61c&region=global&runId=20261225T022651Z&tier=PLATINUM%2B&version=set19-v54&window=72";
+const yasuoYoneChoreographerBoard = "Garen@3:SteraksGage,GargoyleStoneplate,Crownguard|Leona@8|K'Sante@12|Viego@15|Yasuo@16:InfinityEdge,HandOfJustice,EdgeOfNight|Yone@18:HandOfJustice,TitansResolve,InfinityEdge|Kayn@20|Ahri@27";
+window.PLAYBOOK.guides.push([
+  "yasuo-yone-choreographer","Yasuo · Yone Biên Đạo","AD","Yasuo|Yone|Garen",
+  "Có đồ cận chiến cho hai Đồ Tể và đủ kinh tế lên 8. Chọn khi còn đường mở Yasuo ở cấp 7.",
+  "Dùng Kayn hoặc Camille 2★ giữ đồ Yasuo. Gom Kayn, Kennen và Camille để lấy tổng sao mở khóa. K’Sante cầm đồ tank tạm nếu đã lên 2★.",
+  "Từ cấp 7, bày các quân True Damage hoặc Đồ Tể khác nhau có tổng 6 sao. Ví dụ Kayn, Camille và Kennen đều 2★. Khi đã mở Yasuo, lên cấp 8 rồi roll lấy Yasuo, Yone và Garen 2★.",
+  "Bàn cấp 8 dùng 4 Đồ Tể, 3 Biên Đạo và 3 Heartsteel. Yasuo và Yone cầm đồ đánh chính, Garen cầm tank. Khi đã ổn định, cấp 9 thêm Nidalee để đạt 4 Biên Đạo và dùng đồ phép dư.",
+  "Nếu thiếu Yasuo hoặc bàn đang mất nhiều máu, giữ Camille hoặc Briar đã lên sao trong lúc roll. Rakan thay được Nidalee ở cấp 9 nếu đã mở bằng cả chuỗi 4 thắng và chuỗi 3 thua từ cấp 8.",
+  "cn-true-heartsteel|emo-slayers|ahri-lv8"
+].join("~"));
+window.PLAYBOOK.extra.push({
+  id:"yasuo-yone-choreographer",family:"opgg",pace:"fast8",tier:"C",url:yasuoYoneChoreographerUrl,
+  core:["Infinity Edge","Hand of Justice","Edge of Night","Gargoyle Stoneplate"],
+  credit:"OP.GG xếp C trong mẫu toàn cầu Bạch Kim+, 72 giờ, bản 19.2b ghi nhận ngày 25/12. Cụm bài đạt hạng trung bình 4,75 và Top 4 45,64%. Bàn cấp 8 có 2.027 lượt trong các ván đạt cấp 8 trở lên. Vị trí tướng là gợi ý.",
+  boards:[
+    {
+      key:"bien-dao",label:"Yasuo · Yone Biên Đạo",damage:"AD",carries:"Yasuo|Yone|Garen",
+      board:yasuoYoneChoreographerBoard,
+      starterRows:[["da_kayn19","DA_HandOfJustice"],["da_camille19"],["da_kennen19"],["da_ksante19","DA_GargoyleStoneplate"]],
+      levelSeven:"Bày Kayn, Camille và Kennen 2★ để đủ 6 sao mở Yasuo. Giữ các tướng đã lên sao đến khi mua được Yasuo.",
+    },
+    {
+      key:"nidalee",label:"+ Nidalee",damage:"Hỗn hợp",carries:"Yasuo|Yone|Garen|Nidalee",
+      board:yasuoYoneChoreographerBoard + "|Nidalee@24:SpearOfShojin,JeweledGauntlet",
+      stars:{Nidalee:1},
+      note:"Nidalee vào ô trống để đạt 4 Biên Đạo. Trong mẫu OP.GG, khung này có 626 ván và hạng trung bình 3,97 ở các ván đã lên được cấp 9.",
+    },
+  ],
+});
+(window.PLAYBOOK.tierReviews["yasuo-yone-choreographer"] ||= []).push({
+  kind:"opgg",name:"OP.GG",title:"Biên Đạo Yasuo/Yone",tier:"C",patch:"19.2b",url:yasuoYoneChoreographerUrl,
+  scope:"Mẫu ghi nhận 25/12 · Bạch Kim+ toàn cầu · 72 giờ. Bàn cấp 8 khớp 8/8 tướng.",
+});
