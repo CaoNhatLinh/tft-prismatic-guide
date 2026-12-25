@@ -12,10 +12,10 @@ const compGroups = {
   // Shared traits alone do not make the same strategy: Neeko, Lillia hero,
   // and Evelynn/Kai'Sa have different primary carries and reroll plans.
   "not-solo-evelynn": [["evelynn-kaisa-bodyguard","Evelynn 4 Vệ Sĩ"]],
-  "malzahar-reroll-3": [["full-tanky-malzahar","Dàn Dũng Sĩ"],["baron-phi-thuong","Baron"]],
+  "malzahar-reroll-3": [["malzahar-amumu","Amumu Phi Thường"],["full-tanky-malzahar","Dàn Dũng Sĩ"],["baron-phi-thuong","Baron"]],
   "renata-bodyguards": [["edm-jax","Seraphine EDM"],["jax-bard-swiftstriker","Bard Tốc Kích"]],
-  "senna-reroll-4": [["academy-senna-amumu","Amumu 5 True Damage"]],
-  "illbeats-draven": [["draven-viego","Viego Pentakill"],["trickshot-draven","Xạ Thuật Sư"],["kaisa-titanic-hydra","Kai’Sa · Rìu Đại Mãng Xà"]],
+  "senna-reroll-4": [["academy-senna-amumu","Amumu 5 True Damage"],["senna-gu-feng","Amumu Cổ Phong"]],
+  "illbeats-draven": [["draven-viego","Viego Pentakill"],["draven-viego-garen","Viego và Garen"],["trickshot-draven","Xạ Thuật Sư"],["kaisa-titanic-hydra","Kai’Sa · Rìu Đại Mãng Xà"]],
   "true-damage": [["cn-true-heartsteel","Yasuo và Yone"],["academy-true-damage-cashout","Yasuo–Pyke sau hũ"]],
   "academy-vayne-graves": [["academy-vayne-juggernauts","4 Xạ Thuật Sư"]],
   "special-qiyana-rng": [["academy-samira-qiyana","Qiyana và Evelynn"]],

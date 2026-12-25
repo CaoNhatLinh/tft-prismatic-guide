@@ -206,7 +206,9 @@ function renderTierPreview() {
     else button.removeAttribute("aria-controls");
   }
   if (!anchor) return;
-  const comp = compViewBoard(catalogueById[ui.preview.id],undefined,undefined,ui.preview.substitutions);
+  ui.preview.board = anchor.dataset.previewBoard;
+  const board = ui.preview.id === ui.preview.anchor ? ui.preview.board : undefined;
+  const comp = compViewBoard(catalogueById[ui.preview.id],board,undefined,ui.preview.substitutions);
   anchor.closest(".comp-tier-row").insertAdjacentHTML("afterend",tierPreviewMarkup(comp));
 }
 

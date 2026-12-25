@@ -186,7 +186,7 @@ window.PLAYBOOK.extra.push(
     {"unit":"da_pyke19","position":23,"star":2,"items":[]},
     {"unit":"da_twistedfate19","position":27,"star":2,"items":[]}
   ]},
-  {"id":"academy-ashe-lulu","tier":"A","family":"academy","pace":"reroll2","reroll":["Ashe|Lulu|Annie"],"conditions":[{"kind":"augment","name":"Death by a Thousand Cuts"},{"kind":"augment","name":"Trade Sector"}],"roster":[
+  {"id":"academy-ashe-lulu","tier":"B","family":"academy","pace":"reroll2","reroll":["Ashe|Lulu|Annie"],"conditions":[{"kind":"augment","name":"Death by a Thousand Cuts"},{"kind":"augment","name":"Trade Sector"}],"roster":[
     {"unit":"da_taric19","position":8,"star":2,"items":[]},
     {"unit":"da_ziggs19","position":27,"star":2,"items":[]},
     {"unit":"da_annie19","position":3,"star":3,"items":["DA_GargoyleStoneplate","DA_Crownguard","DA_GargoyleStoneplate"]},
@@ -305,7 +305,7 @@ window.PLAYBOOK.tierReviews["heartsteel-flex"].push({
 
 // Academy’s 4 Xạ Thuật Sư board keeps the same Draven/Kai’Sa reroll core.
 const academyDravenKaiSa19_2b = {
-  kind:"academy",name:"TFT Academy",patch:"19.2b",tier:"A",updated:"2026-12-23T15:24:52.578Z",
+  kind:"academy",name:"TFT Academy",patch:"19.2b",tier:"S",updated:"2026-12-25T04:02:57.214Z",
   title:"Draven Kai’Sa",variant:"4 Xạ Thuật Sư với Twisted Fate",
   url:"https://tftacademy.com/tierlist/comps/set-19-draven-kaisa"
 };
@@ -318,7 +318,7 @@ window.PLAYBOOK.flowBoards["illbeats-draven"] = {boards:[
   },
   {
     key:"twisted-fate",label:"4 Xạ Thuật Sư · Twisted Fate",carries:"Draven|Kai'Sa|Braum",
-    tier:"A",tierReview:academyDravenKaiSa19_2b,
+    tier:academyDravenKaiSa19_2b.tier,tierReview:academyDravenKaiSa19_2b,
     stars:{Braum:3,Draven:3,"Kai'Sa":3,"Twisted Fate":1},
     board:"Illaoi@1|Swain@2|Olaf@3|Braum@4:GargoyleStoneplate,Crownguard,ProtectorsVow|Vayne@21|Kai'Sa@25:GuinsoosRageblade,KrakensFury,LastWhisper|Draven@26:InfinityEdge,SpearOfShojin,Deathblade|Twisted Fate@27",
     signal:"Dùng chung khung reroll Draven và Braum. Đổi Yuumi sang Twisted Fate để bật 4 Xạ Thuật Sư khi có đủ Vayne và hai chủ lực.",
@@ -339,7 +339,7 @@ for (const [id,kind,slug,title,tier,updated,variant] of [
   ["rb-jazz-mel-locke-duo","academy","set-19-backstage-access","Backstage Access","A","2026-12-20T09:23:24.046Z"],
   ["alistar-aurora","academy","set-19-backstage-access","Backstage Access","A","2026-12-20T09:23:24.046Z","Khung Backstage Access của Academy có Mel và Pyke"],
   ["malou-ahri","academy","set-19-ahri-yuumi","Ahri Yuumi","A","2026-12-20T09:23:24.046Z"],
-  ["academy-ashe-lulu","academy","set-19-ashe-lulu","Ashe Lulu","A","2026-12-23T07:43:36.678Z"],
+  ["academy-ashe-lulu","academy","set-19-ashe-lulu","Ashe Lulu","B","2026-12-25T04:02:57.492Z"],
   ["academy-vayne-graves","academy","set-19-vayne-graves","Vayne Graves","A","2026-12-20T09:23:24.361Z"],
   ["ionic-jazz","academy","set-19-ionic-spazz","Jazz Jinx Yuumi","B","2026-12-23T07:43:36.678Z"],
   ["ionic-spark","academy","set-19-ionic-spark","Ionic Spark","B","2026-12-20T09:23:24.156Z","Khung dùng K’Sante thay Leona"],

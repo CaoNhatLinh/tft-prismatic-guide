@@ -386,6 +386,110 @@ window.PLAYBOOK.extra.push({
     levelNine:{add:"Vi@1",star:1,note:"Thêm Vi đạt 4 Dũng Sĩ. Chỉ mua cấp 9 sau khi Graves, Aurora và Zac đã giữ được máu."},
   }],
 });
+
+const jinxGuFengUrl = "https://tftdesk.com/en/comps/5-ionic-spark-jinx/";
+const malzaharAmumuUrl = "https://www.pivottft.com/comps/prodigy-malzahar/";
+const sennaGuFengUrl = "https://tftdesk.com/en/comps/gu-feng-senna/";
+const dravenViegoGarenUrl = "https://www.pivottft.com/comps/trickshot-draven-reroll/";
+window.PLAYBOOK.guides.push(
+  [
+    "jinx-xayah-gu-feng","Jinx · Xayah Cổ Phong","Hỗn hợp","Jinx|Shyvana|Xayah|Gwen",
+    "Có hai bộ đồ đánh xa, bàn Ionic Spark mở sớm và đủ kinh tế lên 9. Bày Xayah càng sớm càng tốt để tích tiến độ Cổ Phong.",
+    "Mở 3 Ionic Spark với Elise, Annie và Yunara. Dùng Yunara cầm đồ Jinx. Nếu giữ được chuỗi, ghép sớm Cuồng Đao và đồ tank. Giữ Lux để chốt mốc 5 Ionic Spark.",
+    "Đeo 3 món lên Yunara hoặc quân Ionic Spark/Hát Chính để mở Jinx. Cấp 8 tìm Jinx, Shyvana và Xayah 2★. Dùng Annie hoặc Tibbers giữ ô trước khi có Gwen, Janna và Lee Sin.",
+    "Cấp 9 chốt 5 Ionic Spark và 4 Cổ Phong. Jinx và Xayah đứng tách góc. Shyvana cầm bộ tank chính, Ngộ Không nhận đồ thủ dư, Gwen nhận đồ phép và hiệu ứng.",
+    "Khi bày Xayah, tích 25.000 sát thương của đội để mở Ngộ Không, 25 vàng lãi để mở Janna và 40 sát thương người chơi để mở Lee Sin. Nếu đang thấp máu, roll ở cấp 8 và giữ bài Jinx Ionic Spark. Thiếu Lee Sin vẫn đánh 3 Cổ Phong.",
+    "ionic-spark|ionic-jazz|gu-feng"
+  ].join("~"),
+  [
+    "malzahar-amumu","Malzahar · Amumu Phi Thường","AP","Malzahar|Amumu|Alune|Ekko",
+    "Có nhiều bản Malzahar và Amumu từ cấp 7, kèm đồ phép và một bộ tank. Có thể chơi bằng quân gốc nếu tìm được Alune.",
+    "Dùng Neeko, Lux và Ekko. Đồ phép cho Lux hoặc tướng giữ đồ 2★, đồ tank cho Ekko tạm. Chỉ mua nhạc cụ khi không hụt nâng sao giữ máu.",
+    "Cấp 7 bày 4 quân Phi Thường hoặc Heartsteel khác nhau để mở Alune. Tìm Malzahar và Amumu 2★ trước. Khi bàn ổn, dùng vàng trên 50 để tìm Malzahar và Amumu 3★.",
+    "Lên 8 thêm Leona để nối Quản Lý với Alune. Nếu Ekko đã có nhiều bản, nâng 3★ làm tank phụ. Alune cầm giảm hồi máu và kháng phép, Malzahar đứng góc đối diện.",
+    "Nếu Amumu ít bản hoặc bị tranh, chuyển đồ tank sang Ekko và dùng bàn Phi Thường gốc. Tránh giữ nhiều cặp 3 vàng nếu làm mất lãi trong lúc bàn còn yếu.",
+    "malzahar-reroll-3|full-tanky-malzahar|baron-phi-thuong"
+  ].join("~"),
+  [
+    "senna-gu-feng","Senna · Amumu Cổ Phong","AD","Senna|Amumu|Xayah",
+    "Có nhiều Senna và Amumu để roll ở cấp 7, sau đó gặp Xayah đủ sớm để mở Ngộ Không và Lee Sin.",
+    "Giữ Kennen và Ekko để bật 3 True Damage khi mua Senna. Cho một xạ thủ 2★ cầm đồ Senna và để đồ tank cho Amumu.",
+    "Roll cấp 7 để có Senna và Amumu 2★. Khi bàn đủ giữ máu, roll phần vàng trên 50 để tìm cả hai lên 3★. Đưa Xayah vào sớm để tích điều kiện Cổ Phong.",
+    "Ở cấp 8, khi đã mở Ngộ Không và Lee Sin, dùng cả hai để bật 3 Cổ Phong với Xayah. Yasuo giữ 3 True Damage với Senna và Ekko. Xayah cầm đồ đánh xa hoặc giảm giáp còn dư.",
+    "Nếu chưa mở Lee Sin, giữ Kennen và khung True Damage đã nâng. Đừng bán tank 2★ đang giữ máu để cố ghép đủ Cổ Phong khi Xayah mới lên bàn.",
+    "academy-senna-amumu|senna-reroll-4|gu-feng"
+  ].join("~"),
+  [
+    "draven-viego-garen","Draven · Viego Biên Đạo","AD","Draven|Braum|Viego",
+    "Có nhiều bản Draven, Braum và Viego, kèm hai bộ đồ vật lý. Garen vào khi lên 8 để kích Biên Đạo cùng Viego.",
+    "Giữ Gnar và Olaf để mở Pentakill cùng Viego. Cho tướng Xạ Thuật Sư 2★ cầm Bùa Xanh và Vô Cực Kiếm nếu chưa ra Draven.",
+    "Cấp 7 lên Draven, Braum và Viego 2★. Khi đã giữ máu được, roll phần vàng trên 50 cho Draven và Braum 3★. Đuổi Viego 3★ khi đủ bản và có đồ cận chiến.",
+    "Lên 8 bày Garen để bật Biên Đạo. Braum giữ đồ tank. Đặt Draven và Twisted Fate ở hai góc, cho Viego đứng lệch cánh để tránh bị dồn sát thương đầu trận.",
+    "Nếu Viego bị tranh hoặc thiếu đồ cận chiến, giữ Kai’Sa để dùng đồ đánh xa dư theo nhánh Illbeats.",
+    "draven-viego|illbeats-draven|emo-slayers"
+  ].join("~"),
+);
+window.PLAYBOOK.extra.push(
+  {
+    id:"jinx-xayah-gu-feng",family:"tftdesk",pace:"fast9",tier:"A",url:jinxGuFengUrl,
+    core:["Guinsoo's Rageblade","Infinity Edge","Last Whisper","Gargoyle Stoneplate","Spear of Shojin"],
+    credit:"TFT Desk xếp A trong mẫu 19.2b ghi nhận 25/12, Bạch Kim+ tại KR, NA, EUW, VN và TW. Cụm 1.209 bàn đạt Top 4 54,4%. Riêng cấp 9 có 667 bàn, Top 4 57,1% và hạng trung bình 4,16.",
+    boards:[{
+      key:"co-phong",label:"Jinx · Xayah Cổ Phong",damage:"Hỗn hợp",carries:"Jinx|Shyvana|Xayah|Gwen",
+      starterRows:[["da_elise19"],["da_annie19"],["da_lux19"],["da_yunara19","DA_GuinsoosRageblade"]],
+      board:"Elise@2|Ngộ Không@3:WarmogsArmor,SpiritVisage|Shyvana@4:GargoyleStoneplate,Crownguard,SpiritVisage|Gwen@8:JeweledGauntlet,Morellonomicon,VoidStaff|Lee Sin@11|Xayah@21:InfinityEdge,SpearOfShojin|Lux@22|Janna@26|Jinx@27:GuinsoosRageblade,InfinityEdge,LastWhisper",
+    }],
+  },
+  {
+    id:"malzahar-amumu",family:"pivottft",pace:"reroll3",tier:"B",url:malzaharAmumuUrl,
+    reroll:["Malzahar|Amumu","Ekko"],core:["Jeweled Gauntlet","Striker's Flail","Gargoyle Stoneplate","Spirit Visage"],
+    credit:"Bàn Phi Thường cấp 8 của PivotTFT, ngày 23/12, bản 19.2b. Amumu thay Yuumi và cầm đồ chống chịu chính.",
+    boards:[{
+      key:"amumu",label:"Malzahar · Amumu Phi Thường",damage:"AP",carries:"Malzahar|Amumu|Alune|Ekko",
+      stars:{Malzahar:3,Amumu:3},
+      starterRows:[["da_neeko19"],["da_lux19","DA_JeweledGauntlet"],["da_ekko19","DA_GargoyleStoneplate"],["da_malzahar19"]],
+      board:"Leona@1|Ekko@2|Amumu@3:GargoyleStoneplate,SpiritVisage,Crownguard|Braum@4|Neeko@15|Malzahar@21:JeweledGauntlet,HextechGunblade,StrikersFlail|Lux@22|Alune@27:Morellonomicon,VoidStaff,SpearOfShojin",
+    }],
+  },
+  {
+    id:"senna-gu-feng",family:"tftdesk",pace:"reroll3",tier:"B",url:sennaGuFengUrl,
+    reroll:["Senna|Amumu",""],core:["Spear of Shojin","Infinity Edge","Gargoyle Stoneplate","Last Whisper"],
+    credit:"Mẫu TFT Desk ngày 25/12, bản 19.2b. Riêng bàn cấp 8 có 91 lượt, Top 4 53,8% và hạng trung bình 4,35. Dùng tier B tham khảo cho khung này.",
+    boards:[{
+      key:"co-phong",label:"Senna · Amumu Cổ Phong",damage:"AD",carries:"Senna|Amumu|Xayah",
+      stars:{Senna:3,Amumu:3},
+      board:"Amumu@3:GargoyleStoneplate,SpiritVisage,Crownguard|Ekko@1|Ngộ Không@4|Yasuo@8|Yone@9|Lee Sin@11|Xayah@21:LastWhisper|Senna@27:SpearOfShojin,InfinityEdge,StrikersFlail",
+    }],
+  },
+  {
+    id:"draven-viego-garen",family:"pivottft",pace:"reroll3",tier:"S",url:dravenViegoGarenUrl,
+    reroll:["Draven|Braum","Viego"],core:["Blue Buff","Infinity Edge","Crownguard","Edge of Night"],
+    credit:"PivotTFT xếp S ngày 23/12 cho bàn Draven–Viego có Garen ở bản 19.2b.",
+    boards:[{
+      key:"bien-dao",label:"Draven · Viego Biên Đạo",damage:"AD",carries:"Draven|Braum|Viego",
+      stars:{Draven:3,Braum:3,Viego:3},
+      board:"Yone@1|Yorick@2|Braum@3:Crownguard,GargoyleStoneplate,WarmogsArmor|Garen@4|Viego@5:EdgeOfNight,HandOfJustice,InfinityEdge|Draven@21:BlueBuff,InfinityEdge,LastWhisper|Gnar@24|Twisted Fate@27",
+    }],
+  },
+);
+
+for (const [id,title,tier,url,scope] of [
+  ["malzahar-amumu","Prodigy Malzahar","B",malzaharAmumuUrl,"Bàn 5 Phi Thường, Amumu giữ đồ tank, roll cấp 7."],
+  ["draven-viego-garen","Trickshot Draven Reroll","S",dravenViegoGarenUrl,"Bàn dùng Garen thay Kai’Sa, roll 3 vàng ở cấp 7."],
+]) {
+  (window.PLAYBOOK.tierReviews[id] ||= []).push({
+    kind:"pivottft",name:"PivotTFT",title,tier,patch:"19.2b",updated:"2026-12-23",url,scope,
+  });
+}
+
+(window.PLAYBOOK.tierReviews["jinx-xayah-gu-feng"] ||= []).push({
+  kind:"tftdesk",name:"TFT Desk",title:"Ionic Spark Jinx · 4 Gu Feng",tier:"A",patch:"19.2b",
+  url:jinxGuFengUrl,scope:"Mẫu 25/12 · Bạch Kim+ · 1.209 bàn, riêng cấp 9 có 667 bàn.",
+});
+(window.PLAYBOOK.tierReviews["senna-gu-feng"] ||= []).push({
+  kind:"tftdesk",name:"TFT Desk",title:"Gu Feng Senna",tier:"S",patch:"19.2b",
+  url:sennaGuFengUrl,variant:"Tier của cả cụm Senna Cổ Phong",scope:"Mẫu 25/12 · 274 bàn trên nhiều cấp. Riêng khung cấp 8 có 91 bàn.",
+});
 for (const [id,title,tier] of [
   ["classic-vladimir","Jazz Vlad Max Cap","A"],
   ["rb-jazz-mel-locke-duo","ALiocke","B"],

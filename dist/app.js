@@ -8,7 +8,8 @@ const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;
 const split = (value = "") => value ? value.split("|") : [];
 const sourceFilters = {
   datatft:"DataTFT", academy:"TFT Academy", tftflex:"TFT Flex", flow:"TFT Flow", casita:"La Casita",
-  opgg:"OP.GG", lum:"LUM.GG", tftup:"tftup", tftcoach:"TFT Coach", tftninja:"TFT Ninja", mobalytics:"Mobalytics", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
+  opgg:"OP.GG", lum:"LUM.GG", tftup:"tftup", tftcoach:"TFT Coach", tftninja:"TFT Ninja", mobalytics:"Mobalytics",
+  tftdesk:"TFT Desk", pivottft:"PivotTFT", cn:"Nguồn Trung Quốc", pro:"Tuyển thủ / MXH", raptor:"Demacian Raptor"
 };
 const dataTft = window.DATATFT_STATS;
 const viCount = new Intl.NumberFormat("vi-VN");
@@ -318,7 +319,8 @@ function compCard(comp, matchText = "") {
   const goals = compStars(comp).filter(row => row.priority === "main").slice(0,2);
   const hasSmeech = usesSmeech(comp);
   const art = roster[0] ? splashPath(roster[0]) : "assets/venue.webp";
-  return '<article class="comp album-card"><button class="card-main" type="button" data-open="' + comp.id + '" aria-label="Xem đội hình ' + esc(comp.title) + '">' +
+  const boardAttribute = comp.selectedBoard ? ' data-open-board="' + esc(comp.selectedBoard) + '"' : "";
+  return '<article class="comp album-card"><button class="card-main" type="button" data-open="' + comp.id + '"' + boardAttribute + ' aria-label="Xem đội hình ' + esc(comp.title) + '">' +
     '<span class="album-art"><img src="' + esc(art) + '" alt="" loading="lazy" decoding="async" width="900" height="400">' + tierBadge(comp.tier) + '</span>' +
     '<span class="album-label"><span class="card-title">' + esc(comp.title) + '</span><span class="card-meta"><span>' + esc(playbook.paces[comp.pace]) + '</span><span>' + esc(comp.damage) + '</span>' +
     (comp.ceiling && comp.ceiling !== comp.tier ? '<span title="Tiềm năng khi có điều kiện phù hợp">Trần ' + esc(comp.ceiling) + '</span>' : '') + '</span>' +
@@ -329,6 +331,14 @@ function compCard(comp, matchText = "") {
 }
 function isReroll(comp) { return comp.pace.startsWith("reroll"); }
 function catalogueRank(comp) { return comp.requirement ? "X" : comp.tier; }
+
+function catalogueBoardForTier(comp,tier) {
+  if (comp.requirement || tier === comp.tier) return comp;
+  const board = comp.boards?.filter(plan => plan.tierReview?.patch === livePatch.tierVersion &&
+    (tier ? plan.tier === tier : grades[plan.tier] < grades[comp.tier]))
+    .sort((a,b) => grades[a.tier] - grades[b.tier])[0];
+  return board ? {...compViewBoard(comp,board.key),title:comp.title + " · " + board.label} : comp;
+}
 
 function compTierSourceMarkup(comp) {
   const review = comp.tierReview;
@@ -360,7 +370,7 @@ const signatureItems = {
 };
 
 function compTierSignature(comp) {
-  const report = teamTraits(compViewBoard(comp));
+  const report = teamTraits(compViewBoard(comp,comp.selectedBoard));
   const signature = signatureTraits[comp.id];
   if (signature) return report.find(trait => trait.id === signature && trait.active) || {id:signature};
   const words = text => " " + normalize(text).replace(/[^a-z0-9]+/g," ").trim() + " ";
@@ -399,7 +409,8 @@ function compTierTile(comp) {
   const description = [comp.title, "Tier " + comp.tier, comp.tierReview?.name, comp.tierReview?.patch, comp.requirement,
     units[lead].unlock && "Chủ lực cần mở khóa"].filter(Boolean).join(" · ");
   const buttonId = "tier-preview-open-" + esc(comp.id);
-  return '<li class="comp-tier-tile"><div class="comp-tier-portrait"><button class="comp-tier-open" type="button" id="' + buttonId + '" data-tier-preview="' + esc(comp.id) + '" aria-expanded="false"' +
+  const boardAttribute = comp.selectedBoard ? ' data-preview-board="' + esc(comp.selectedBoard) + '"' : "";
+  return '<li class="comp-tier-tile"><div class="comp-tier-portrait"><button class="comp-tier-open" type="button" id="' + buttonId + '" data-tier-preview="' + esc(comp.id) + '"' + boardAttribute + ' aria-expanded="false"' +
     ' aria-label="Xem nhanh ' + esc(description) + '"><span class="comp-tier-icon cost-' + units[lead].cost + '">' +
     '<img src="' + esc(unitAvatar(lead)) + '" loading="lazy" decoding="async" width="64" height="64" alt=""></span>' +
     (units[lead].unlock ? '<span class="comp-tier-lock">' + portraitLockIcon() + '</span>' : '') +
@@ -496,7 +507,7 @@ function renderCatalogueResults() {
   const searchText = normalize(text).replace(/\b(?:tf|mf)\b/g,term => normalize(teamSearchAliases.get(term))).trim();
   const terms = searchText.split(/\s+/).filter(Boolean);
   const requiredMatches = new Set();
-  const candidates = catalogue.filter(comp => {
+  const candidates = catalogue.map(comp => catalogueBoardForTier(comp,tier)).filter(comp => {
     if (tier === "X" && !comp.requirement) return false;
     if (damage && comp.damage !== damage || pace && (pace === "reroll" ? !isReroll(comp) : comp.pace !== pace)) return false;
     if ((onlySaved && !favorite.has(compPrimary(comp.id))) || (smeech && !usesSmeech(comp))) return false;
@@ -1034,7 +1045,8 @@ document.addEventListener("click", e => {
   if (d.tierPreview || d.tierPreviewFlex || d.closeTierPreview !== undefined) {
     const anchor = ui.preview?.anchor;
     if (d.tierPreview) {
-      ui.preview = anchor === d.tierPreview ? null : {anchor:d.tierPreview,id:d.tierPreview};
+      ui.preview = anchor === d.tierPreview && ui.preview.board === d.previewBoard ? null :
+        {anchor:d.tierPreview,id:d.tierPreview,board:d.previewBoard};
     } else if (d.tierPreviewFlex && ui.preview) {
       if (ui.preview.id !== d.tierPreviewFlex) ui.preview.substitutions = [];
       ui.preview.id = d.tierPreviewFlex;
@@ -1070,7 +1082,7 @@ document.addEventListener("click", e => {
     $(panel + ' [data-board-swap="' + d.boardSwap + '"]')?.focus({preventScroll:true});
     return;
   }
-  if (d.open) { location.hash = "#doi-hinh/" + d.open; return; }
+  if (d.open) { location.hash = "#doi-hinh/" + d.open + (d.openBoard ? "/" + d.openBoard : ""); return; }
   if (d.openSmeech) { location.hash = "#doi-hinh/" + d.openSmeech + "/smeech"; return; }
   if (d.openFlex) {
     if (d.openFlex === ui.detail) return;

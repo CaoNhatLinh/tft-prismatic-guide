@@ -79,3 +79,31 @@ for (const [id,title,tier,slug,scope,variant] of [
     url:"https://mobalytics.gg/tft/comps-guide/" + slug,scope,...(variant ? {variant} : {}),
   });
 }
+
+(window.PLAYBOOK.tierReviews["alistar-aurora"] ||= []).push({
+  kind:"flow", name:"TFT Flow", title:"Alistar Aurora", tier:"B", patch:"19.2",
+  updated:"2026-12-24T08:56:14Z", url:"https://tftflow.com/composition/set19/alistar-aurora",
+  scope:"Khớp 9 tướng của bàn Rell. Alistar đỡ đòn, Aurora gây sát thương. Bard cầm Trượng Hư Vô và Quỷ Thư Morello."
+});
+(window.PLAYBOOK.tierReviews["choreographer-ahri"] ||= []).push({
+  kind:"flow", name:"TFT Flow", title:"Choreographer Ahri", tier:"A", patch:"19.2",
+  updated:"2026-12-24T08:58:47Z", url:"https://tftflow.com/composition/set19/choreographer-ahri",
+  variant:"Bàn Jazz cấp 9 có Yuumi và Smeech. TFT Flow tách Alune thành một biến thể riêng.",
+  scope:"Giữ Garen làm tank cho Ahri. Yuumi cầm Trượng Hư Vô, Quỷ Thư Morello và Ngọn Giáo Shojin."
+});
+(window.PLAYBOOK.tierReviews["ionic-spark"] ||= []).push({
+  kind:"tftflex", name:"TFTFlex", title:"Ionic Sparks", tier:"B", patch:"19.2",
+  updated:"2026-12-25T01:22:42.583Z", url:"https://tftflex.com/vi/meta/set-19/ionic-sparks-20261124",
+  scope:"Khớp 9 tướng. Jinx cầm Cuồng Đao, Vô Cực Kiếm và Cung Xanh. Gwen hỗ trợ bằng Quỷ Thư Morello và Trượng Hư Vô, Shyvana cầm đồ chống chịu."
+});
+
+const mobalyticsNidaleePentakill = {
+  kind:"mobalytics", name:"Mobalytics", title:"Mosh Pit Mayhem", tier:"A", patch:"19.2b",
+  updated:"2026-12-23", url:"https://mobalytics.gg/tft/comps-guide/pentakill-3M903mMdDJkK3YVRKfQhdskxjzI",
+  variant:"Mordekaiser và Nidalee, cấp 9 thêm Rell.",
+  scope:"Khớp 9 tướng. Mordekaiser cầm Cuồng Đao và Huyết Kiếm. Mel mang Trượng Hư Vô, Quỷ Thư Morello và Bùa Xanh. Bàn mẫu của nguồn giao đồ chống chịu cho Yorick."
+};
+window.PLAYBOOK.tierReviews.pentakill.push(mobalyticsNidaleePentakill);
+const nidaleePentakillBoard = window.PLAYBOOK.flowBoards.pentakill.boards.find(board => board.key === "nidalee-rb");
+nidaleePentakillBoard.tier = mobalyticsNidaleePentakill.tier;
+nidaleePentakillBoard.tierReview = mobalyticsNidaleePentakill;

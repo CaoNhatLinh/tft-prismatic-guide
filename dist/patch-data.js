@@ -9,7 +9,7 @@ const livePatch = {
   tierVersion: "19.2b",
   next: {
     version: "19.2",
-    checked: "24/12/2026",
+    checked: "25/12/2026",
     note: "Bản cân bằng giữa kỳ ngày 18/12 của Riot giảm lá chắn Annie và sát thương đòn cường hóa Jax. R&B đã được tính lại vào điều kiện mở Smeech.",
     notes: "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
     source: "https://support.riotgames.com/en-us/tft/events/patch-schedule-teamfight-tactics",
@@ -575,6 +575,12 @@ const dataTftSource = {
 };
 
 const patchNews = [
+  {date:"25/12/2026",tag:"19.2b · Đội hình",title:"Jinx–Xayah Cổ Phong và tier mới cho Draven–Kai’Sa",
+    text:"Thêm Jinx–Xayah 4 Cổ Phong, 5 Ionic Spark. Draven–Kai’Sa 4 Xạ Thuật Sư lên S theo TFT Academy. Ashe–Lulu reroll xuống B.",
+    url:"https://tftacademy.com/tierlist/comps",source:"TFT Academy",comps:["jinx-xayah-gu-feng","illbeats-draven","academy-ashe-lulu"]},
+  {date:"25/12/2026",tag:"19.2b · Bàn Flex",title:"Thêm nhánh Amumu và Viego–Garen",
+    text:"Malzahar có bàn Amumu Phi Thường. Senna có bàn Amumu Cổ Phong. Draven–Viego thêm nhánh Garen Biên Đạo. Mordekaiser–Nidalee có bậc A cho bàn 9 thêm Rell.",
+    url:"https://www.pivottft.com/patches/19-2b/",source:"PivotTFT · Báo cáo 19.2b",comps:["malzahar-amumu","senna-gu-feng","draven-viego-garen","pentakill"]},
   {date:"24/12/2026",tag:"19.2b · Đội hình",title:"Cập nhật tier và thêm Graves · Aurora Ngoại Đạo",
     text:"Cập nhật theo các bàn trùng của Mobalytics, TFT Academy và La Casita. Bàn Graves mới dùng Zac đỡ đòn, Aurora cầm đồ phép và Pyke hoàn thành 5 Ngoại Đạo. Aphelios Biên Đạo có lựa chọn Rell thay Ahri ở cấp 9.",
     url:"https://mobalytics.gg/tft/guides/best-tft-comps",source:"Mobalytics · Tier list 23/12",comps:["renegade-graves-aurora","rb-jazz-mel-locke-duo","jazz-kayle","aphelios-choreographer"]},

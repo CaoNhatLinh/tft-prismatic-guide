@@ -400,6 +400,7 @@ const compLoadoutSources = {
     }
   },
   "alistar-aurora": {
+    patchByUnit: {da_bard19:"19.2",da_mel19:"19.2"},
     good: ["da_spearofshojin","da_edgeofnight","da_hextechgunblade","da_nashorstooth","da_redbuff","da_thiefsgloves","da_jeweledgauntlet","da_strikersflail","da_steadfastheart","da_handofjustice","da_rabadonsdeathcap","da_ionicspark","da_crownguard","da_protectorsvow","da_spiritvisage","da_bluebuff","da_warmogsarmor","da_gargoylestoneplate","da_renegade19_emblem"],
     units: {
       "da_alistar19": {
@@ -423,8 +424,11 @@ const compLoadoutSources = {
         alt3: [["da_handofjustice"],["da_jeweledgauntlet"],["da_strikersflail","da_rabadonsdeathcap","da_edgeofnight"]],
       },
       "da_mel19": {
-        board: [["da_voidstaff"],["da_morellonomicon"],["da_bluebuff","da_spearofshojin","da_adaptivehelm"]],
         bis: [["da_artifact_blightingjewel"],["da_voidstaff"],["da_bluebuff","da_morellonomicon","da_spearofshojin"]],
+        alt1: [["da_voidstaff"],["da_morellonomicon"],["da_bluebuff","da_spearofshojin","da_adaptivehelm"]],
+      },
+      "da_bard19": {
+        board: [["da_voidstaff"],["da_morellonomicon"]],
       },
       "da_pyke19": {
         board: [["da_thiefsgloves"]],
